@@ -10,7 +10,9 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
+  SheetDescription,
 } from '@/Components/ui/sheet';
+import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 
 interface Props {
   open: boolean;
@@ -26,9 +28,87 @@ const page = usePage();
 
 // Determine if user is admin from shared props
 const isAdmin = computed(() => (page.props.auth as { user: any; isAdmin?: boolean })?.isAdmin ?? false);
+const isManager = computed(() => (page.props.auth as { user: any })?.user?.role === 'manager');
+const isIfsManager = computed(() => (page.props.auth as { user: any })?.user?.role === 'ifs_manager');
 
 // Select navigation based on user role
-const navigation = computed(() => isAdmin.value ? mainNavigation : userNavigation);
+const navigation = computed<NavSection[]>(() => {
+  let sections: NavSection[] = [];
+
+  if (isIfsManager.value) {
+    // Manager IFS:
+    // - Menu Utama
+    // - Approval Status
+    // - Approval Permintaan
+    // - Rest of Admin Menus (Inventory, Permintaan, Audit)
+    const menuUtama = mainNavigation.find(section => section.title === 'MENU UTAMA');
+    const approvalStatus = userNavigation.find(section => section.title === 'APPROVAL ASET');
+    const approvalPermintaan = userNavigation.find(section => section.title === 'APPROVAL');
+    const restOfAdmin = mainNavigation.filter(section => section.title !== 'MENU UTAMA' && section.title !== 'Permintaan');
+    
+    sections = [
+      menuUtama,
+      approvalStatus,
+      approvalPermintaan,
+      ...restOfAdmin
+    ].filter((section): section is NavSection => !!section);
+  } else if (isAdmin.value) {
+    // Admin:
+    // - Menu Utama
+    // - Inventory
+    // - Permintaan
+    // - Audit
+    sections = mainNavigation;
+  } else if (isManager.value) {
+    // Manager:
+    // - Menu Utama
+    // - Approval Permintaan
+    // - Permintaan
+    const menuUtama = userNavigation.find(section => section.title === 'MENU UTAMA');
+    const approvalPermintaan = userNavigation.find(section => section.title === 'APPROVAL');
+    const permintaan = userNavigation.find(section => section.title === 'Permintaan');
+    
+    sections = [
+      menuUtama,
+      approvalPermintaan,
+      permintaan
+    ].filter((section): section is NavSection => !!section);
+  } else {
+    // User:
+    // - Menu Utama
+    // - Permintaan
+    const menuUtama = userNavigation.find(section => section.title === 'Menu Utama');
+    const permintaan = userNavigation.find(section => section.title === 'Permintaan');
+    
+    sections = [
+      menuUtama,
+      permintaan
+    ].filter((section): section is NavSection => !!section);
+  }
+
+  // Get dynamic counts from shared Inertia page props
+  const pendingRequestCount = (page.props.auth as any)?.pendingRequestCount ?? 0;
+  const pendingAssetStatusCount = (page.props.auth as any)?.pendingAssetStatusCount ?? 0;
+
+  // Map the navigation items to inject badges dynamically
+  return sections.map(section => ({
+    ...section,
+    items: section.items.map(item => {
+      let badge = item.badge;
+      
+      if (item.href === '/smart/approve') {
+        badge = pendingRequestCount > 0 ? 'Baru' : undefined;
+      } else if (item.href === '/smart/approve-status') {
+        badge = pendingAssetStatusCount > 0 ? 'Baru' : undefined;
+      }
+      
+      return {
+        ...item,
+        badge
+      };
+    })
+  }));
+});
 
 const isActive = (href: string): boolean => {
   const currentPath = page.url;
@@ -76,7 +156,7 @@ const isActive = (href: string): boolean => {
                 :class="[
                   'text-xs',
                   isActive(item.href) 
-                    ? 'bg-white/20 text-white hover:bg-white/30' 
+                    ? 'bg-white/90 text-primary hover:bg-white' 
                     : 'bg-primary/10 text-primary hover:bg-primary/20'
                 ]"
               >
@@ -101,7 +181,7 @@ const isActive = (href: string): boolean => {
         class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 transition-all duration-200 hover:bg-red-50 cursor-pointer"
       >
         <LogOut class="h-5 w-5" />
-        Log Out
+        Keluar
       </Link>
     </div>
   </aside>
@@ -111,11 +191,14 @@ const isActive = (href: string): boolean => {
     <SheetContent side="left" class="w-[280px] max-w-[85vw] p-0 bg-sidebar flex flex-col h-full">
       <SheetHeader class="p-4 border-b border-sidebar-border flex-shrink-0">
         <SheetTitle class="flex items-center gap-2">
-          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-primary">
-            <span class="text-sm font-bold text-white">S</span>
+          <div class="flex h-9 w-9 items-center justify-center rounded-lg overflow-hidden">
+            <ApplicationLogo class="h-full w-full object-contain" />
           </div>
           <span class="font-bold text-xl text-gradient-primary">SMART</span>
         </SheetTitle>
+        <SheetDescription class="sr-only">
+          Navigasi utama untuk aplikasi SMART.
+        </SheetDescription>
       </SheetHeader>
       
       <!-- Scrollable Menu Area -->
@@ -155,8 +238,8 @@ const isActive = (href: string): boolean => {
                   :class="[
                     'text-xs',
                     isActive(item.href) 
-                      ? 'bg-white/20 text-white hover:bg-white/30' 
-                      : 'bg-primary/10 text-primary hover:bg-primary/20'
+                    ? 'bg-white/90 text-primary hover:bg-white' 
+                    : 'bg-primary/10 text-primary hover:bg-primary/20'
                   ]"
                 >
                   {{ item.badge }}

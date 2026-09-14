@@ -19,7 +19,6 @@ class AuthenticatedSessionController extends Controller
     public function create(): Response
     {
         return Inertia::render('Auth/Login', [
-            'canResetPassword' => Route::has('password.request'),
             'status' => session('status'),
         ]);
     }
@@ -33,7 +32,12 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('smart.dashboard', absolute: false));
+        $user = Auth::user();
+        if ($user && $user->role === 'admin') {
+            return redirect()->intended(route('smart.dashboard', absolute: false));
+        }
+
+        return redirect()->intended(route('smart.user.dashboard', absolute: false));
     }
 
     /**

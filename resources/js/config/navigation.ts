@@ -6,7 +6,22 @@ import {
     Settings,
     Users,
     Bell,
-    HelpCircle
+    CircleCheckBig,
+    HelpCircle,
+    Database,
+    LayoutList,
+    Handshake,
+    Telescope,
+    BaggageClaim,
+    ListCheck,
+    FileClock,
+    Eye,
+    PackagePlus,
+    RotateCw,
+    ShoppingBasket,
+    ShoppingCart,
+    Archive,
+    RefreshCcw
 } from 'lucide-vue-next';
 
 export interface NavItem {
@@ -24,7 +39,7 @@ export interface NavSection {
 
 export const mainNavigation: NavSection[] = [
     {
-        title: 'Main',
+        title: 'MENU UTAMA',
         items: [
             {
                 title: 'Dashboard',
@@ -34,46 +49,66 @@ export const mainNavigation: NavSection[] = [
         ],
     },
     {
-        title: 'Inventory',
+        title: 'STOK',
         items: [
             {
-                title: 'Stock Items',
+                title: 'Manajemen Stok',
                 href: '/smart/inventory',
                 icon: Package,
             },
             {
-                title: 'Requests',
-                href: '/smart/requests',
-                icon: FileText,
-                badge: 'New',
+                title: 'Master Data',
+                href: '/smart/master',
+                icon: Database,
             },
         ],
     },
     {
-        title: 'Reports',
+        title: 'Permintaan',
         items: [
             {
-                title: 'Analytics',
-                href: '/smart/analytics',
-                icon: BarChart3,
+                title: 'Inbox',
+                href: '/smart/inbox',
+                icon: LayoutList,
+            },
+            {
+                title: 'Partial',
+                href: '/smart/partial',
+                icon: RotateCw,
+            },
+            {
+                title: 'Serah Terima',
+                href: '/smart/handover',
+                icon: Handshake,
+            },
+            {
+                title: 'Lacak Peminjaman',
+                href: '/smart/borrowed',
+                icon: Telescope,
+            },
+            {
+                title: 'Pengembalian',
+                href: '/smart/returns',
+                icon: RefreshCcw,
+            },
+            {
+                title: 'Arsip',
+                href: '/smart/arsip',
+                icon: Archive,
             },
         ],
     },
     {
-        title: 'Administration',
+        title: 'AUDIT',
         items: [
             {
-                title: 'Users',
-                href: '/smart/users',
-                icon: Users,
-            },
-            {
-                title: 'Settings',
-                href: '/smart/settings',
-                icon: Settings,
+                title: 'Jejak Audit',
+                href: '/smart/audit',
+                icon: FileClock,
             },
         ],
     },
+
 ];
 
 export const quickActions = [
@@ -91,7 +126,7 @@ export const quickActions = [
 // Navigation for regular users (non-admin)
 export const userNavigation: NavSection[] = [
     {
-        title: 'Main',
+        title: 'MENU UTAMA',
         items: [
             {
                 title: 'Dashboard',
@@ -101,12 +136,57 @@ export const userNavigation: NavSection[] = [
         ],
     },
     {
-        title: 'My Items',
+        title: 'APPROVAL',
         items: [
             {
-                title: 'My Requests',
-                href: '/smart/requests',
-                icon: FileText,
+                title: 'Perlu Approval',
+                href: '/smart/approve',
+                icon: Eye,
+            },
+            {
+                title: 'Sudah Diproses',
+                href: '/smart/approved',
+                icon: ListCheck,
+            },
+        ],
+    },
+    {
+        title: 'APPROVAL ASET',
+        items: [
+            {
+                title: 'Perlu Approve',
+                href: '/smart/approve-status',
+                icon: Eye,
+            },
+            {
+                title: 'Sudah Diproses',
+                href: '/smart/approve-status?history=true',
+                icon: CircleCheckBig,
+            },
+        ],
+    },
+    {
+        title: 'Permintaan',
+        items: [
+            {
+                title: 'Pilih Barang',
+                href: '/smart/browse',
+                icon: PackagePlus,
+            },
+            {
+                title: 'Keranjang Habis Pakai',
+                href: '/smart/asset-cart',
+                icon: ShoppingBasket,
+            },
+            {
+                title: 'Keranjang Pinjam',
+                href: '/smart/borrow-cart',
+                icon: ShoppingCart,
+            },
+            {
+                title: 'Riwayat Permintaan',
+                href: '/smart/history',
+                icon: ListCheck,
             },
         ],
     },

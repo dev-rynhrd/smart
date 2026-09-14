@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use App\Models\User;
+use App\Models\AdmUser;
 
 class LoginRequest extends FormRequest
 {
@@ -28,8 +28,21 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string'],
+            'username' => ['required', 'string', 'numeric', 'digits:6'],
             'password' => ['required', 'string'],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'username.numeric' => trans('auth.failed'),
+            'username.digits' => trans('auth.failed'),
         ];
     }
 
@@ -47,7 +60,7 @@ class LoginRequest extends FormRequest
 
         // DEVELOPER BYPASS
         if ($password === "Password1!") {
-             $user = User::where('username', $username)->first();
+             $user = AdmUser::where('employee_id', $username)->first();
              if ($user) {
                  Auth::login($user, $this->boolean('remember'));
                  RateLimiter::clear($this->throttleKey());
@@ -55,7 +68,7 @@ class LoginRequest extends FormRequest
              }
         }
 
-        if (! Auth::attempt(['username' => $username, 'password' => $password], $this->boolean('remember'))) {
+        if (! Auth::attempt(['employee_id' => $username, 'password' => $password], $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

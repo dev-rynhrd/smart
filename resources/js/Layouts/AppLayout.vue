@@ -3,6 +3,8 @@ import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { Head } from '@inertiajs/vue3';
 import Navbar from '@/Components/Navbar.vue';
 import Sidebar from '@/Components/Sidebar.vue';
+import { Toaster } from '@/Components/ui/sonner';
+import 'vue-sonner/style.css';
 
 interface Props {
   title?: string;
@@ -66,7 +68,7 @@ onUnmounted(() => {
     
     <!-- Main content -->
     <main 
-      class="transition-all duration-300"
+      class="transition-all duration-300 pt-[60px] sm:pt-[68px]"
       :class="[
         !isMobile ? 'lg:ml-64' : ''
       ]"
@@ -81,5 +83,6 @@ onUnmounted(() => {
         <slot />
       </div>
     </main>
+    <Toaster />
   </div>
 </template>
