@@ -101,6 +101,7 @@ class RoleAndPermissionSeeder extends Seeder
             ['name' => 'inventory.manual_request', 'label' => 'Create Manual Stock Requests', 'group' => 'inventory'],
             ['name' => 'inventory.status_approval.request', 'label' => 'Submit Unit Status Change Requests', 'group' => 'inventory'],
             ['name' => 'inventory.status_approval.decide', 'label' => 'Approve or Reject Unit Status Changes', 'group' => 'inventory'],
+            ['name' => 'inventory.opname.perform', 'label' => 'Perform Asset Opname Verification and Follow-Ups', 'group' => 'inventory'],
             ['name' => 'inventory.maintenance', 'label' => 'Record and Manage Asset Maintenance History', 'group' => 'inventory'],
 
             // Requests / Requisitions
@@ -158,7 +159,7 @@ class RoleAndPermissionSeeder extends Seeder
             $roles['superadmin']->permissions()->sync($allPermissionIds);
 
             // Admin CFS & Admin ICT get all permissions EXCEPT access management (exclusive to superadmin)
-            // and inventory status approval decisions (exclusive to IFS Manager / superadmin)
+            // and manager approval decisions (exclusive to IFS Manager / superadmin)
             $adminPermissionIds = collect($permissions)
                 ->filter(fn($p) => $p->group !== 'access' && $p->name !== 'inventory.status_approval.decide')
                 ->pluck('id')
@@ -166,11 +167,12 @@ class RoleAndPermissionSeeder extends Seeder
             $roles['admin_cfs']->permissions()->sync($adminPermissionIds);
             $roles['admin_ict']->permissions()->sync($adminPermissionIds);
 
-            // Organizer CFS & Organizer ICT get admin permissions EXCEPT borrowing, requests, and master data mutations
+            // Organizer CFS & Organizer ICT get admin permissions EXCEPT borrowing, requests, opname, and master data mutations
             $organizerExcludedPermissions = [
                 'inventory.borrow',
                 'inventory.manual_request',
                 'inventory.status_approval.request',
+                'inventory.opname.perform',
                 'master.manage',
                 'requests.archive.view',
                 'requests.confirm',
@@ -237,6 +239,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'inventory.borrow',
                 'inventory.manual_request',
                 'inventory.status_approval.request',
+                'inventory.opname.perform',
                 'master.manage',
                 'requests.archive.view',
                 'requests.confirm',
@@ -255,6 +258,13 @@ class RoleAndPermissionSeeder extends Seeder
                 if (!$roles[$organizerRoleName]->permissions()->exists()) {
                     $roles[$organizerRoleName]->permissions()->sync($organizerPermissionIds);
                 }
+            }
+
+            // Safely attach newly introduced Opname permissions to factory roles without resetting custom role grants
+            if ($permissions['inventory.opname.perform']->wasRecentlyCreated) {
+                $roles['superadmin']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
+                $roles['admin_cfs']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
+                $roles['admin_ict']->permissions()->syncWithoutDetaching([$permissions['inventory.opname.perform']->id]);
             }
 
             $this->command?->warn('RoleAndPermissionSeeder: Default permission sync skipped to protect active permissions. (Use FORCE_ROLE_SEED=true to override).');

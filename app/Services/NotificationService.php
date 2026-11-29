@@ -7,6 +7,7 @@ use App\Mail\DMBulkAssetActivationRequest;
 use App\Mail\DMAssetDeletionRequest;
 use App\Mail\DMBulkAssetDeletionRequest;
 use App\Mail\ManagerRequestApprovalMail;
+use App\Mail\OpnameDirectTransferNoticeMail;
 use App\Mail\RequesterRequestRejectedMail;
 use App\Mail\SoftwareLicenseExpiringMail;
 use App\Models\Inventory\Model;
@@ -14,6 +15,7 @@ use App\Models\Inventory\Lot;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetDeletionApproval;
 use App\Models\Inventory\AssetActivationApproval;
+use App\Models\Inventory\AssetOpname;
 use App\Models\Request\Request as SmartRequest;
 use App\Models\User;
 use App\Notifications\AppNotification;
@@ -1150,6 +1152,141 @@ class NotificationService
                 'message_params' => $messageParams,
             ]
         );
+    }
+
+    /**
+     * Notify affected employees (Email + In-App) and IFS Manager (In-App only) when a low-risk Opname LT transfer executes directly.
+     */
+    public function notifyOpnameDirectTransfer(AssetOpname $opname): void
+    {
+        $opname->loadMissing([
+            'asset.lot.model.brand',
+            'expectedHolder',
+            'observedHolder',
+            'auditor',
+        ]);
+
+        $asset = $opname->asset;
+        if (!$asset) {
+            return;
+        }
+
+        $brand = $asset->lot?->model?->brand?->name ?? '';
+        $name = $asset->lot?->model?->name ?? '';
+        $fromUser = $opname->expectedHolder;
+        $toUser = $opname->observedHolder;
+        $auditorName = $opname->auditor?->name ?? 'Admin';
+        $scanUrl = '/smart/scan/' . $asset->getRouteKey();
+
+        $userTitleKey = 'inventory.notification_opname_direct_transfer_user_title';
+
+        if ($fromUser) {
+            $msgKey = 'inventory.notification_opname_direct_transfer_from_message';
+            $msgParams = [
+                'number' => $asset->number,
+                'brand' => $brand,
+                'name' => $name,
+                'to_user' => $toUser?->name ?? '-',
+            ];
+
+            $this->sendToUser(
+                $fromUser,
+                __($userTitleKey),
+                __($msgKey, $msgParams),
+                'info',
+                $scanUrl,
+                [
+                    'asset_id' => $asset->id,
+                    'asset_number' => $asset->number,
+                    'opname_id' => $opname->id,
+                    'title_key' => $userTitleKey,
+                    'title_params' => [],
+                    'message_key' => $msgKey,
+                    'message_params' => $msgParams,
+                ]
+            );
+
+            $this->sendSafeEmail($fromUser, new OpnameDirectTransferNoticeMail($opname, $fromUser->name, false), false);
+        }
+
+        if ($toUser) {
+            $msgKey = 'inventory.notification_opname_direct_transfer_to_message';
+            $msgParams = [
+                'number' => $asset->number,
+                'brand' => $brand,
+                'name' => $name,
+                'from_user' => $fromUser?->name ?? '-',
+            ];
+
+            $this->sendToUser(
+                $toUser,
+                __($userTitleKey),
+                __($msgKey, $msgParams),
+                'info',
+                $scanUrl,
+                [
+                    'asset_id' => $asset->id,
+                    'asset_number' => $asset->number,
+                    'opname_id' => $opname->id,
+                    'title_key' => $userTitleKey,
+                    'title_params' => [],
+                    'message_key' => $msgKey,
+                    'message_params' => $msgParams,
+                ]
+            );
+
+            $this->sendSafeEmail($toUser, new OpnameDirectTransferNoticeMail($opname, $toUser->name, true), false);
+        }
+
+        // IFS Manager receives In-App notification only (no email) for low-risk direct transfers
+        $dmTitleKey = 'inventory.notification_opname_direct_transfer_dm_title';
+        $dmMsgKey = 'inventory.notification_opname_direct_transfer_dm_message';
+        $dmMsgParams = [
+            'number' => $asset->number,
+            'brand' => $brand,
+            'name' => $name,
+            'from_user' => $fromUser?->name ?? '-',
+            'to_user' => $toUser?->name ?? '-',
+            'auditor' => $auditorName,
+        ];
+
+        $this->sendToRole(
+            'ifs_manager',
+            __($dmTitleKey),
+            __($dmMsgKey, $dmMsgParams),
+            'info',
+            '/smart/audit-trail',
+            [
+                'asset_id' => $asset->id,
+                'asset_number' => $asset->number,
+                'opname_id' => $opname->id,
+                'title_key' => $dmTitleKey,
+                'title_params' => [],
+                'message_key' => $dmMsgKey,
+                'message_params' => $dmMsgParams,
+            ]
+        );
+    }
+
+    /**
+     * Safely send an email to a recipient after enforcing non-production safety guards.
+     */
+    private function sendSafeEmail(User $recipient, \Illuminate\Mail\Mailable $mailable, bool $requireIfsCheck): void
+    {
+        try {
+            $allowed = $requireIfsCheck
+                ? $this->isAllowedIfsRecipient($recipient)
+                : $this->isAllowedRecipient($recipient, $recipient->email);
+
+            if ($allowed && $recipient->email && filter_var($recipient->email, FILTER_VALIDATE_EMAIL)) {
+                Mail::to($recipient->email)->send($mailable);
+            }
+        } catch (\Throwable $e) {
+            Log::error("Gagal mengirim email Opname ke {$recipient->email}: " . $e->getMessage(), [
+                'exception' => $e,
+                'user_id' => $recipient->id,
+            ]);
+        }
     }
 
     /**

@@ -7,6 +7,7 @@ export default {
   aktif: 'Active',
   tersedia: 'Available',
   diAssignLt: 'Di-assign (LT)',
+  assignmentTidakValid: 'Invalid Assignment',
   dipinjamSt: 'Borrowed (ST)',
   dipinjamSewa: 'Borrowed (Rent)',
   dipinjam: 'Borrowed',

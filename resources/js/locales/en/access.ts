@@ -70,6 +70,10 @@ export default {
           request: 'Submit Unit Status Change Requests',
           decide: 'Approve or Reject Unit Status Changes',
         },
+        opname: {
+          perform: 'Perform Asset Opname Verification and Follow-Ups',
+          decide: 'Approve or Reject High-Risk Opname LT Transfers',
+        },
         maintenance: 'Record and Manage Asset Maintenance History',
       },
       requests: {

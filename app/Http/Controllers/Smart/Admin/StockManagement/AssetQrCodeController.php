@@ -23,6 +23,11 @@ class AssetQrCodeController extends Controller
      */
     public function show(Asset $asset): Response
     {
+        $asset->loadMissing('lot.model.type.category');
+        if ($asset->is_software) {
+            abort(403, __('inventory.software_not_scannable'));
+        }
+
         $assetCode = $asset->number;
 
         // 1. Generate QR Code containing only the Asset Code/Number

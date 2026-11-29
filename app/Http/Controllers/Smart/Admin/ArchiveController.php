@@ -27,7 +27,8 @@ class ArchiveController extends Controller
             'user:id,employee_name',
             'statusLogs:id,request_id,status_from,status_to,note',
             'items' => fn($q) => $q->select('id', 'request_id', 'start_date', 'end_date', 'status'),
-            'items.fulfillments:id,request_item_id,asset_id',
+            'items.fulfillments:id,request_item_id,asset_id,return_id,opname_transfer_from_at',
+            'items.fulfillments.return:id,completed_at',
             'items.fulfillments.asset:id,borrowing_type,status',
         ])
             ->whereIn('status', ['success', 'rejected', 'cancelled'])
@@ -46,8 +47,17 @@ class ArchiveController extends Controller
                 if ($req->start_date) {
                     $startTime = $req->start_date->format('d-m-Y H:i');
                 }
-                if ($req->end_date) {
-                    $endTime = $req->end_date->format('d-m-Y H:i');
+
+                $latestReturnedAt = $req->items
+                    ->flatMap->fulfillments
+                    ->map(fn ($f) => $f->effective_returned_at)
+                    ->filter()
+                    ->sortDesc()
+                    ->first();
+
+                $effectiveEndDate = $req->end_date ?? $latestReturnedAt;
+                if ($effectiveEndDate) {
+                    $endTime = $effectiveEndDate->format('d-m-Y H:i');
                 }
 
                 return [

@@ -69,6 +69,8 @@ describe('assetStatus utility', () => {
   it('resolves badge classes and localized labels', () => {
     expect(getAssetStatusBadgeClass('Tersedia')).toContain('bg-emerald-100');
     expect(getAssetStatusBadgeClass('Di-assign (LT)')).toContain('bg-sky-100');
+    expect(getAssetStatusBadgeClass('Assignment Tak Valid')).toContain('bg-orange-100');
+    expect(getAssetStatusBadgeClass('Assignment Tidak Valid')).toContain('bg-orange-100');
     expect(getAssetStatusBadgeClass('Dipinjam (ST)')).toContain('bg-amber-100');
     expect(getAssetStatusBadgeClass('Dipinjam (sewa)')).toContain('bg-indigo-100');
     expect(getAssetStatusBadgeClass('borrowed (rent)')).toContain('bg-indigo-100');
@@ -85,6 +87,7 @@ describe('assetStatus utility', () => {
     const mockT = (k: string) => ({
       'status.tersedia': 'Available',
       'status.diAssignLt': 'Di-assign (LT)',
+      'status.assignmentTidakValid': 'Invalid Assignment',
       'status.dipinjamSt': 'Borrowed (ST)',
       'status.pendingDm': 'Pending:DM',
       'status.tidakAktif': 'Inactive',
@@ -95,6 +98,8 @@ describe('assetStatus utility', () => {
 
     expect(getAssetStatusLabel('Tersedia', mockT)).toBe('Available');
     expect(getAssetStatusLabel('Di-assign (LT)', mockT)).toBe('Di-assign (LT)');
+    expect(getAssetStatusLabel('Assignment Tak Valid', mockT)).toBe('Invalid Assignment');
+    expect(getAssetStatusLabel('Assignment Tidak Valid', mockT)).toBe('Invalid Assignment');
     expect(getAssetStatusLabel('Dipinjam (ST)', mockT)).toBe('Borrowed (ST)');
     expect(getAssetStatusLabel('Lisensi Kedaluwarsa', mockT)).toBe('License Expired');
     expect(formatAssetStatusLabels('Tidak Aktif,Pending:BoD/BoC', mockT)).toBe('Inactive, Pending:BoD/BoC');

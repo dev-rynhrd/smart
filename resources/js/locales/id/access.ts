@@ -70,6 +70,10 @@ export default {
           request: 'Ajukan Permintaan Perubahan Status Unit',
           decide: 'Setujui atau Tolak Perubahan Status Unit',
         },
+        opname: {
+          perform: 'Lakukan Verifikasi dan Tindak Lanjut Asset Opname',
+          decide: 'Setujui atau Tolak Transfer LT Opname Berisiko Tinggi',
+        },
         maintenance: 'Catat dan Kelola Riwayat Perawatan Aset',
       },
       requests: {

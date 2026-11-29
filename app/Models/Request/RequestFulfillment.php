@@ -17,7 +17,9 @@ class RequestFulfillment extends Model
         'unit_id',
         'lot_id',
         'handover_id',
+        'opname_transfer_to_at',
         'return_id',
+        'opname_transfer_from_at',
         'quantity_fulfilled',
         'assigned_at',
     ];
@@ -25,7 +27,41 @@ class RequestFulfillment extends Model
     protected $casts = [
         'quantity_fulfilled' => 'integer',
         'assigned_at' => 'datetime',
+        'opname_transfer_to_at' => 'datetime',
+        'opname_transfer_from_at' => 'datetime',
     ];
+
+    /**
+     * Scope fulfillments that have not been returned (neither via RequestReturn nor Opname Transfer).
+     */
+    public function scopeActive($query)
+    {
+        return $query->whereNull('return_id')->whereNull('opname_transfer_from_at');
+    }
+
+    /**
+     * Whether this fulfillment has been returned (via RequestReturn or Opname Transfer).
+     */
+    public function isReturned(): bool
+    {
+        return $this->return_id !== null || $this->opname_transfer_from_at !== null;
+    }
+
+    /**
+     * Whether this fulfillment has been handed over (via RequestHandover or Opname Transfer).
+     */
+    public function isHandedOver(): bool
+    {
+        return $this->handover_id !== null || $this->opname_transfer_to_at !== null;
+    }
+
+    /**
+     * Effective return timestamp (Opname Transfer timestamp takes precedence if no RequestReturn exists).
+     */
+    public function getEffectiveReturnedAtAttribute(): ?\Illuminate\Support\Carbon
+    {
+        return $this->opname_transfer_from_at ?? $this->return?->completed_at;
+    }
 
     /**
      * Request item associated with this fulfillment.

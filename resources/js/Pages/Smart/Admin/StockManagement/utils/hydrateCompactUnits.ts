@@ -68,6 +68,7 @@ export interface CompactUnitSparse {
   lv?: number;
   qp?: boolean;
   lq?: string;
+  lpic?: number;
 }
 
 export type CompactUnitTuple = [

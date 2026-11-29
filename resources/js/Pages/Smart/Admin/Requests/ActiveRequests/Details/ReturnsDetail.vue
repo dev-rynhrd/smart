@@ -66,6 +66,7 @@ interface RequestDetail {
   form_url?: string | null;
   handover_proof_url?: string | null;
   is_manual?: boolean;
+  is_opname_transfer?: boolean;
   requester: string;
   requester_department?: string | null;
   approver: string;
@@ -158,17 +159,18 @@ const timelineSteps = computed((): TimelineStep[] => {
   const adminName = r.created_by_admin || r.confirmation_by || 'Admin';
 
   if (isManual) {
+    const isOpnameTransfer = Boolean(r.is_opname_transfer);
     // For manual/Admin-driven requests, combine creation & confirmation into a unified step
     steps.push({
       title: t('fulfillment.manualTimelineTitle', { type: typeLabelTitle.value }),
       time: r.createdAt,
       status: 'done',
-      description: t('fulfillment.manualTimelineDesc', {
+      description: t(isOpnameTransfer ? 'fulfillment.opnameTransferTimelineDesc' : 'fulfillment.manualTimelineDesc', {
         type: typeLabelTitle.value,
         requester: `<span class="font-bold text-foreground">${r.requester}</span>`,
         admin: `<span class="font-bold text-foreground">${adminName}</span>`
       }),
-      proofUrl: r.handover_proof_url || null,
+      proofUrl: isOpnameTransfer ? null : (r.handover_proof_url || null),
     });
   } else {
     // Step 1: Initial creation (User-driven requests)
@@ -198,7 +200,7 @@ const timelineSteps = computed((): TimelineStep[] => {
       let status: 'done' | 'active' | 'rejected' | 'pending' = 'done';
       let description = log.note || '';
 
-      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment.value);
+      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment.value, typeLabelTitle.value, log.user);
 
       if (localizedLog) {
         title = localizedLog.title || '';

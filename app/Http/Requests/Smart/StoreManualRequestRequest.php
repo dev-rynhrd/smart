@@ -80,6 +80,7 @@ class StoreManualRequestRequest extends FormRequest
             ],
             'handover_proof' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
             'reasoning' => ['nullable', 'string', 'max:2000'],
+            'opname_id' => ['nullable', 'integer', 'exists:asset_opnames,id'],
             'date' => ['nullable', 'required_if:request_type,consumable', 'date'],
             'start_date' => ['nullable', 'required_if:request_type,st,lt,rent', 'date'],
             'end_date' => ['nullable', 'required_if:request_type,st,rent', 'date', 'after_or_equal:start_date'],

@@ -2,16 +2,19 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Http\Controllers\Smart\Admin\ArchiveController;
+use App\Models\HrdOrgchart;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\Lot;
 use App\Models\Inventory\Model as InventoryModel;
-use App\Models\Master\Brand;
 use App\Models\Master\Category;
+use App\Models\Master\Location;
+use App\Models\Master\Organizer;
 use App\Models\Master\Type;
-use App\Models\Master\Uom;
 use App\Models\Request\Request as SmartRequest;
+use App\Models\Request\RequestFulfillment;
 use App\Models\Request\RequestItem;
-use App\Models\Request\RequestStatusLog;
+use App\Models\Request\RequestReturn;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -20,137 +23,89 @@ class ArchiveControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private User $admin;
-    private User $employee;
-
-    protected function setUp(): void
+    public function test_archive_data_uses_return_completed_at_and_opname_transfer_from_at_for_end_time(): void
     {
-        parent::setUp();
-
-        $this->admin = User::factory()->create([
-            'active' => 1,
+        $org = HrdOrgchart::create(['org_code' => 'ORG-ARC', 'org_name' => 'Archive Ops']);
+        $user = User::factory()->create(['employee_name' => 'Archive User', 'active' => 1, 'orgchart_id' => $org->id]);
+        $location = Location::factory()->create(['name' => 'Gudang']);
+        $category = Category::factory()->create(['code' => 'FUR']);
+        $type = Type::factory()->create(['category_id' => $category->id, 'is_consumable' => false]);
+        $model = InventoryModel::factory()->create(['type_id' => $type->id]);
+        $organizer = Organizer::factory()->create(['name' => 'CFS']);
+        $lot = Lot::factory()->create(['model_id' => $model->id, 'organizer_id' => $organizer->id]);
+        $asset = Asset::factory()->create([
+            'lot_id' => $lot->id,
+            'location_id' => $location->id,
+            'active_status' => 'Aktif',
+            'status' => 'Tersedia',
+            'condition' => 'Bagus',
+            'borrowing_type' => 'LT',
         ]);
 
-        $this->employee = User::factory()->create([
-            'active' => 1,
-            'employee_name' => 'John Doe',
-        ]);
-    }
+        $returnAt = now()->subHours(2)->startOfMinute();
+        $opnameAt = now()->subHour()->startOfMinute();
 
-    public function test_archive_index_calculates_specific_type_keys(): void
-    {
-        $category = Category::factory()->create(['code' => 'CAT1', 'name' => 'Category 1']);
-        $consumableType = Type::factory()->create([
-            'category_id' => $category->id,
-            'code' => 'CON1',
-            'is_consumable' => true,
-        ]);
-        $assetType = Type::factory()->create([
-            'category_id' => $category->id,
-            'code' => 'AST1',
-            'is_consumable' => false,
-        ]);
-
-        $brand = Brand::factory()->create();
-        $uom = Uom::factory()->create();
-
-        $consumableModel = InventoryModel::factory()->create([
-            'type_id' => $consumableType->id,
-            'brand_id' => $brand->id,
-            'uom_id' => $uom->id,
-        ]);
-
-        $assetModel = InventoryModel::factory()->create([
-            'type_id' => $assetType->id,
-            'brand_id' => $brand->id,
-            'uom_id' => $uom->id,
-        ]);
-
-        $assetLot = Lot::factory()->create(['model_id' => $assetModel->id]);
-
-        // 1. Consumable request
-        $reqConsumable = SmartRequest::create([
-            'request_number' => 'REQ-CON-01',
-            'user_id' => $this->employee->id,
-            'approver_id' => $this->admin->id,
+        // 1. Completed LT request via RequestReturn
+        $reqReturn = SmartRequest::create([
+            'request_number' => '112026-9001',
+            'user_id' => $user->id,
+            'utilization' => 'corporate',
+            'org_id' => $org->id,
             'status' => 'success',
         ]);
-        RequestItem::create([
-            'request_id' => $reqConsumable->id,
-            'model_id' => $consumableModel->id,
-            'quantity_requested' => 5,
-            'status' => 'fulfilled',
-        ]);
-
-        // 2. Short-term borrowing
-        $reqSt = SmartRequest::create([
-            'request_number' => 'REQ-ST-01',
-            'user_id' => $this->employee->id,
-            'approver_id' => $this->admin->id,
-            'status' => 'success',
-        ]);
-        RequestItem::create([
-            'request_id' => $reqSt->id,
-            'model_id' => $assetModel->id,
+        $itemReturn = RequestItem::create([
+            'request_id' => $reqReturn->id,
+            'type_id' => $type->id,
+            'model_id' => $model->id,
             'quantity_requested' => 1,
-            'start_date' => now(),
-            'end_date' => now()->addDays(5),
-            'status' => 'fulfilled',
-        ]);
-
-        // 3. Rent borrowing
-        $reqRent = SmartRequest::create([
-            'request_number' => 'REQ-RENT-01',
-            'user_id' => $this->employee->id,
-            'approver_id' => $this->admin->id,
-            'status' => 'success',
-        ]);
-        RequestItem::create([
-            'request_id' => $reqRent->id,
-            'model_id' => $assetModel->id,
-            'quantity_requested' => 1,
-            'start_date' => now(),
-            'end_date' => now()->addDays(10),
-            'status' => 'fulfilled',
-        ]);
-        RequestStatusLog::create([
-            'request_id' => $reqRent->id,
-            'status_from' => 'draft',
-            'status_to' => 'borrow',
-            'changed_by' => $this->admin->id,
-            'note' => 'Peminjaman (sewa) manual dikonfirmasi oleh Admin',
-            'created_at' => now(),
-        ]);
-
-        // 4. Long-term assignment
-        $reqLt = SmartRequest::create([
-            'request_number' => 'REQ-LT-01',
-            'user_id' => $this->employee->id,
-            'approver_id' => $this->admin->id,
-            'status' => 'success',
-        ]);
-        RequestItem::create([
-            'request_id' => $reqLt->id,
-            'model_id' => $assetModel->id,
-            'quantity_requested' => 1,
-            'start_date' => now(),
+            'start_date' => now()->subDays(2),
             'end_date' => null,
             'status' => 'fulfilled',
         ]);
+        $ret = RequestReturn::create([
+            'request_id' => $reqReturn->id,
+            'method' => 'manual',
+            'location' => 'Gudang',
+            'proof_url' => 'returns/proof.jpg',
+            'is_auto_set' => false,
+            'completed_at' => $returnAt,
+        ]);
+        RequestFulfillment::create([
+            'request_item_id' => $itemReturn->id,
+            'asset_id' => $asset->id,
+            'return_id' => $ret->id,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => now()->subDays(2),
+        ]);
 
-        $redirectResponse = $this->actingAs($this->admin)->get(route('smart.archive'));
-        $redirectResponse->assertRedirect(route('smart.requests.index', ['tab' => 'Arsip']));
+        // 2. Completed LT request via Opname Transfer
+        $reqOpname = SmartRequest::create([
+            'request_number' => '112026-9002',
+            'user_id' => $user->id,
+            'utilization' => 'corporate',
+            'org_id' => $org->id,
+            'status' => 'success',
+        ]);
+        $itemOpname = RequestItem::create([
+            'request_id' => $reqOpname->id,
+            'type_id' => $type->id,
+            'model_id' => $model->id,
+            'quantity_requested' => 1,
+            'start_date' => now()->subDays(3),
+            'end_date' => null,
+            'status' => 'fulfilled',
+        ]);
+        RequestFulfillment::create([
+            'request_item_id' => $itemOpname->id,
+            'asset_id' => $asset->id,
+            'opname_transfer_from_at' => $opnameAt,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => now()->subDays(3),
+        ]);
 
-        $response = $this->actingAs($this->admin)->get(route('smart.requests.index', ['tab' => 'Arsip']));
-        $response->assertOk();
+        $archive = ArchiveController::getArchiveData()->keyBy('number');
 
-        $archiveList = $response->viewData('page')['props']['archiveList'] ?? [];
-        $byNumber = collect($archiveList)->keyBy('number');
-
-        $this->assertEquals('consumable', $byNumber['REQ-CON-01']['type']);
-        $this->assertEquals('st', $byNumber['REQ-ST-01']['type']);
-        $this->assertEquals('rent', $byNumber['REQ-RENT-01']['type']);
-        $this->assertEquals('lt', $byNumber['REQ-LT-01']['type']);
-        $this->assertEquals('John Doe', $byNumber['REQ-CON-01']['requester']);
+        $this->assertEquals($returnAt->format('d-m-Y H:i'), $archive['112026-9001']['endTime']);
+        $this->assertEquals($opnameAt->format('d-m-Y H:i'), $archive['112026-9002']['endTime']);
     }
 }

@@ -21,8 +21,11 @@ use Illuminate\Validation\ValidationException;
 class RequestSubmissionService
 {
     public function __construct(
-        protected NotificationService $notificationService
-    ) {}
+        protected NotificationService $notificationService,
+        protected ?RequestNumberService $requestNumberService = null
+    ) {
+        $this->requestNumberService ??= app(RequestNumberService::class);
+    }
 
     /**
      * Submit a consumable request or asset borrow request atomically.
@@ -212,19 +215,6 @@ class RequestSubmissionService
      */
     protected function generateRequestNumber(): string
     {
-        $monthYear = now()->format('mY');
-
-        $lastRequest = SmartRequest::where('request_number', 'like', $monthYear . '-%')
-            ->orderBy('id', 'desc')
-            ->lockForUpdate()
-            ->first();
-
-        $seq = 1;
-        if ($lastRequest) {
-            $parts = explode('-', $lastRequest->request_number);
-            $seq = ((int) end($parts)) + 1;
-        }
-
-        return $monthYear . '-' . str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
+        return $this->requestNumberService->generate();
     }
 }

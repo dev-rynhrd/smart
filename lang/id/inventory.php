@@ -103,4 +103,32 @@ return [
     'notification_license_expiring_today_message' => '[:number] :brand :name kedaluwarsa hari ini. Silakan koordinasikan perpanjangan.',
     'notification_license_expired_title' => 'Lisensi Software Kedaluwarsa',
     'notification_license_expired_message' => '[:number] :brand :name telah kedaluwarsa. Status telah diubah menjadi Lisensi Kedaluwarsa.',
+
+    // Pesan & Notifikasi Asset Opname
+    'opname_recorded_match' => 'Asset Opname diverifikasi: data aset sesuai kondisi fisik.',
+    'opname_recorded_physical' => 'Asset Opname diverifikasi dan data fisik aset diperbarui.',
+    'opname_recorded_unrecorded_return' => 'Aset dikembalikan ke gudang dan assignment aktif ditutup.',
+    'opname_recorded_invalid_assignment' => 'Aset ditandai Assignment Tak Valid dan masuk ke Daftar Tindak Lanjut Opname.',
+    'opname_recorded_direct_transfer' => 'Assignment (LT) langsung ditransfer berdasarkan hasil Asset Opname.',
+    'opname_recorded_dm_approval' => 'Pengajuan transfer assignment berisiko tinggi dikirim ke IFS Manager untuk persetujuan.',
+    'opname_reclaimed_success' => 'Aset dikembalikan ke gudang dan status Assignment Tak Valid diselesaikan.',
+    'opname_transfer_approved' => 'Transfer assignment (LT) hasil opname disetujui.',
+    'opname_transfer_rejected' => 'Transfer assignment (LT) hasil opname ditolak.',
+    'software_not_scannable' => 'Aset dengan kategori tersebut tidak dapat dipindai.',
+
+    'notification_opname_direct_transfer_user_title' => 'Assignment Aset Diperbarui via Opname',
+    'notification_opname_direct_transfer_from_message' => '[:number] :brand :name dipindahkan dari Anda ke :to_user saat Asset Opname.',
+    'notification_opname_direct_transfer_to_message' => '[:number] :brand :name kini di-assign (LT) kepada Anda dari :from_user melalui Asset Opname.',
+    'notification_opname_direct_transfer_dm_title' => 'Transfer LT Langsung via Asset Opname',
+    'notification_opname_direct_transfer_dm_message' => '[:number] :brand :name dipindahkan dari :from_user ke :to_user oleh :auditor saat Asset Opname.',
+
+    'notification_opname_approval_dm_title' => 'Persetujuan Transfer LT Opname',
+    'notification_opname_approval_dm_message' => '[:number] :brand :name ditemukan pada :to_user (sebelumnya :from_user) saat Opname dan memerlukan persetujuan Anda.',
+    'notification_opname_approval_user_title' => 'Transfer Assignment Aset Menunggu Persetujuan',
+    'notification_opname_approval_user_message' => '[:number] :brand :name diajukan untuk ditransfer dari :from_user ke :to_user saat Asset Opname dan menunggu persetujuan IFS Manager.',
+
+    'notification_opname_decision_approved_title' => 'Transfer LT Opname Disetujui',
+    'notification_opname_decision_approved_message' => 'Transfer [:number] :brand :name dari :from_user ke :to_user disetujui oleh :actor.',
+    'notification_opname_decision_rejected_title' => 'Transfer LT Opname Ditolak',
+    'notification_opname_decision_rejected_message' => 'Transfer [:number] :brand :name dari :from_user ke :to_user ditolak oleh :actor. Aset tetap di-assign ke :from_user.',
 ];

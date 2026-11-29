@@ -6,14 +6,14 @@
  */
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Info, SquarePen, Wrench } from 'lucide-vue-next';
+import { Info, Wrench, ClipboardCheck } from 'lucide-vue-next';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from '@/Components/ui/breadcrumb';
 import { usePermissions } from '@/composables/usePermissions';
 import { hasAssetStatus } from '@/lib/assetStatus';
 import ScanAssetDetailTab from './ScanResult/ScanAssetDetailTab.vue';
-import ScanEditAssetTab from './ScanResult/ScanEditAssetTab.vue';
 import ScanMaintenanceTab from './ScanResult/ScanMaintenanceTab.vue';
+import ScanOpnameTab from './ScanResult/ScanOpnameTab.vue';
 
 interface Props {
   asset: any;
@@ -31,7 +31,11 @@ const props = defineProps<Props>();
 const { t } = useI18n();
 const { can } = usePermissions();
 
-const activeTab = ref<'detail' | 'edit' | 'maintain'>('detail');
+const activeTab = ref<'detail' | 'opname' | 'maintain'>('detail');
+
+const canOpname = computed(() => {
+  return can('inventory.opname.perform');
+});
 
 const isMaintenanceAllowed = computed(() => {
   if (!props.asset?.status) return true;
@@ -82,17 +86,18 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
             <span class="max-[380px]:hidden">{{ t('scanner.tabDetail') }}</span>
           </button>
 
-          <!-- Edit Tab -->
+          <!-- Opname Tab (Conditional based on permissions) -->
           <button
+            v-if="canOpname"
             type="button"
-            @click="activeTab = 'edit'"
+            @click="activeTab = 'opname'"
             class="flex-1 py-1.5 rounded-lg text-center text-sm font-bold transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5"
-            :class="activeTab === 'edit' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
-            :title="t('scanner.tabEdit')"
-            :aria-label="t('scanner.tabEdit')"
+            :class="activeTab === 'opname' ? 'bg-card text-primary shadow-sm border border-primary' : 'text-muted-foreground hover:text-foreground'"
+            :title="t('scanner.tabOpname')"
+            :aria-label="t('scanner.tabOpname')"
           >
-            <SquarePen class="w-4 h-4 min-[380px]:hidden shrink-0" />
-            <span class="max-[380px]:hidden">{{ t('scanner.tabEdit') }}</span>
+            <ClipboardCheck class="w-4 h-4 min-[380px]:hidden shrink-0" />
+            <span class="max-[380px]:hidden">{{ t('scanner.tabOpname') }}</span>
           </button>
 
           <!-- Maintain Tab (Conditional based on permissions & asset status) -->
@@ -117,12 +122,11 @@ const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: str
           :locations="props.locations"
           :lot="props.lot"
           :barang="props.barang"
-          @edit="activeTab = 'edit'"
         />
 
-        <!-- Tab: Edit -->
-        <ScanEditAssetTab
-          v-else-if="activeTab === 'edit'"
+        <!-- Tab: Opname -->
+        <ScanOpnameTab
+          v-else-if="activeTab === 'opname' && canOpname"
           :asset="props.asset"
           :locations="props.locations"
           :projects="props.projects"

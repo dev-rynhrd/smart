@@ -103,4 +103,32 @@ return [
     'notification_license_expiring_today_message' => '[:number] :brand :name license expires today. Please coordinate renewal.',
     'notification_license_expired_title' => 'Software License Expired',
     'notification_license_expired_message' => '[:number] :brand :name license has expired. Status has been changed to License Expired.',
+
+    // Asset Opname Messages & Notifications
+    'opname_recorded_match' => 'Asset Opname verified: asset data matches physical state.',
+    'opname_recorded_physical' => 'Asset Opname verified and physical attributes updated.',
+    'opname_recorded_unrecorded_return' => 'Asset returned to storage and active assignment closed.',
+    'opname_recorded_invalid_assignment' => 'Asset flagged as Invalid Assignment and added to the Opname Follow-Up List.',
+    'opname_recorded_direct_transfer' => 'Assignment (LT) transferred immediately based on Asset Opname.',
+    'opname_recorded_dm_approval' => 'High-risk assignment transfer submitted for IFS Manager approval.',
+    'opname_reclaimed_success' => 'Asset reclaimed to storage and Invalid Assignment resolved.',
+    'opname_transfer_approved' => 'Opname LT assignment transfer approved.',
+    'opname_transfer_rejected' => 'Opname LT assignment transfer rejected.',
+    'software_not_scannable' => 'Asset with that category is not possible to be scanned.',
+
+    'notification_opname_direct_transfer_user_title' => 'Asset Assignment Updated via Opname',
+    'notification_opname_direct_transfer_from_message' => '[:number] :brand :name was transferred from you to :to_user during Asset Opname.',
+    'notification_opname_direct_transfer_to_message' => '[:number] :brand :name is now assigned (LT) to you from :from_user via Asset Opname.',
+    'notification_opname_direct_transfer_dm_title' => 'Asset Opname Direct LT Transfer',
+    'notification_opname_direct_transfer_dm_message' => '[:number] :brand :name was transferred from :from_user to :to_user by :auditor during Asset Opname.',
+
+    'notification_opname_approval_dm_title' => 'Opname LT Transfer Approval Needed',
+    'notification_opname_approval_dm_message' => '[:number] :brand :name was found with :to_user (assigned to :from_user) during Opname and requires your approval.',
+    'notification_opname_approval_user_title' => 'Asset Assignment Transfer Pending Approval',
+    'notification_opname_approval_user_message' => '[:number] :brand :name transfer from :from_user to :to_user was submitted during Asset Opname and is awaiting IFS Manager approval.',
+
+    'notification_opname_decision_approved_title' => 'Opname LT Transfer Approved',
+    'notification_opname_decision_approved_message' => '[:number] :brand :name transfer from :from_user to :to_user was approved by :actor.',
+    'notification_opname_decision_rejected_title' => 'Opname LT Transfer Rejected',
+    'notification_opname_decision_rejected_message' => '[:number] :brand :name transfer from :from_user to :to_user was rejected by :actor. Asset remains assigned to :from_user.',
 ];

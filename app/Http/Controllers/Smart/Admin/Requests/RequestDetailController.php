@@ -36,11 +36,12 @@ class RequestDetailController extends Controller
             'adminConfirmation.admin:id,employee_name',
             'handover:id,request_id,method,location,proof_url,scheduled_date,user_confirmed_at',
             'items' => fn($q) => $q->select('id', 'request_id', 'model_id', 'type_id', 'quantity_requested', 'reasoning', 'start_date', 'end_date', 'status'),
-            'items.fulfillments:id,request_item_id,asset_id,handover_id,return_id',
+            'items.fulfillments:id,request_item_id,asset_id,handover_id,opname_transfer_to_at,return_id,opname_transfer_from_at',
             'items.fulfillments.return:id,method,scheduled_date,location,proof_url,completed_at',
             'items.fulfillments.asset:id,number,borrowing_type,status,comp_specification',
-            'items.model' => fn($q) => $q->select('id', 'type_id', 'brand_id', 'name', 'specification')->with('lots:id,model_id,image_url'),
+            'items.model' => fn($q) => $q->select('id', 'type_id', 'brand_id', 'uom_id', 'name', 'specification')->with('lots:id,model_id,image_url'),
             'items.model.brand:id,name',
+            'items.model.uom:id,name',
             'items.model.type:id,category_id,name',
             'items.model.type.category:id,code,name',
             'items.type:id,category_id,name',
@@ -104,10 +105,8 @@ class RequestDetailController extends Controller
             $allocatedAssets = $item->fulfillments
                 ->filter(fn($f) => $f->asset !== null)
                 ->map(function ($f) {
-                    $isReturned = !empty($f->return_id);
-                    $returnedAt = $f->return?->completed_at
-                        ? $f->return->completed_at->format('d-m-Y H:i')
-                        : null;
+                    $isReturned = $f->isReturned();
+                    $returnedAt = $f->effective_returned_at?->format('d-m-Y H:i');
                     $proofUrl = $f->return?->proof_url ? '/media/' . ltrim($f->return->proof_url, '/') : null;
 
                     return [
@@ -154,6 +153,7 @@ class RequestDetailController extends Controller
                 'type' => $typeName,
                 'subcategory' => $typeName,
                 'quantity' => (int) $item->quantity_requested,
+                'uom' => $item->model?->uom?->name ?? 'Unit',
                 'assets' => $assets,
                 'allocated_assets' => $allocatedAssets,
                 'imageUrl' => $imageUrl,
@@ -162,7 +162,7 @@ class RequestDetailController extends Controller
             ];
         });
 
-        $hasActiveAssets = $req->items->flatMap->fulfillments->whereNull('return_id')->isNotEmpty();
+        $hasActiveAssets = $req->items->flatMap->fulfillments->filter(fn ($f) => !$f->isReturned())->isNotEmpty();
         $locations = Location::with('parent')->active()->orderBy('name')->get();
 
         $requestData = [
@@ -171,7 +171,9 @@ class RequestDetailController extends Controller
             'form_url' => $req->form_url ? '/media/' . ltrim($req->form_url, '/') : null,
             'handover_proof_url' => $req->handover?->proof_url ? '/media/' . ltrim($req->handover->proof_url, '/') : null,
             'handover_location' => $req->handover?->location,
-            'is_manual' => !empty($req->form_url),
+            'is_manual' => $req->isAdminCompletable(),
+            'origin' => $req->origin ?? 'user',
+            'is_opname_transfer' => $req->origin === SmartRequest::ORIGIN_OPNAME_TRANSFER,
             'has_active_assets' => $hasActiveAssets,
             'requester' => $req->user->name ?? '-',
             'requester_department' => $req->department?->org_name ?? $req->department?->name ?? null,
@@ -222,7 +224,7 @@ class RequestDetailController extends Controller
     {
         $req = SmartRequest::findOrFail($id);
 
-        if (empty($req->form_url)) {
+        if (!$req->isAdminCompletable()) {
             abort(403, 'Aksi ini hanya dapat dilakukan untuk peminjaman/assignment manual.');
         }
 
@@ -253,7 +255,7 @@ class RequestDetailController extends Controller
             // 2. Identify active fulfillments
             $itemIds = $req->items()->pluck('id');
             $fulfillments = RequestFulfillment::whereIn('request_item_id', $itemIds)
-                ->whereNull('return_id')
+                ->active()
                 ->get();
 
             $assetIds = $fulfillments->pluck('asset_id')->filter()->unique();
@@ -300,7 +302,7 @@ class RequestDetailController extends Controller
             }
 
             RequestFulfillment::whereIn('request_item_id', $itemIds)
-                ->whereNull('return_id')
+                ->active()
                 ->update([
                     'return_id' => $requestReturn->id,
                 ]);
@@ -330,7 +332,7 @@ class RequestDetailController extends Controller
     {
         $req = SmartRequest::findOrFail($id);
 
-        if (empty($req->form_url)) {
+        if (!$req->isAdminCompletable()) {
             abort(403, 'Aksi ini hanya dapat dilakukan untuk peminjaman/assignment manual.');
         }
 
@@ -408,7 +410,7 @@ class RequestDetailController extends Controller
             // Check if all fulfillments have been returned
             $itemIds = $req->items()->pluck('id');
             $remainingActive = RequestFulfillment::whereIn('request_item_id', $itemIds)
-                ->whereNull('return_id')
+                ->active()
                 ->exists();
 
             $adminName = $request->user()->name;

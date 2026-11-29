@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Cart\AssetBasket;
 use App\Models\Cart\ConsumableBasket;
 use App\Models\Inventory\AssetDeletionApproval;
+use App\Models\Inventory\AssetOpname;
 use App\Models\Inventory\InventoryLog;
 use App\Models\Request\Request;
 use App\Models\Request\RequestAdminConfirmation;
@@ -867,6 +868,14 @@ class User extends Authenticatable
     public function requestStatusLogs(): HasMany
     {
         return $this->hasMany(RequestStatusLog::class, 'changed_by', 'id');
+    }
+
+    /**
+     * Asset Opname audits performed by this user.
+     */
+    public function opnamesConducted(): HasMany
+    {
+        return $this->hasMany(AssetOpname::class, 'auditor_id', 'id');
     }
 
     /**

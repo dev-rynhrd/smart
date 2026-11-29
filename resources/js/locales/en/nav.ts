@@ -12,6 +12,7 @@ export default {
     approvalBorrow: 'BORROWING APPROVAL',
     approvalDeletion: 'DELETION APPROVAL',
     approvalActivation: 'ACTIVATION APPROVAL',
+    approvalOpname: 'OPNAME TRANSFER APPROVAL',
     superadmin: 'SUPERADMIN',
   },
   items: {
@@ -31,6 +32,7 @@ export default {
     archive: 'Archive',
     auditTrail: 'Asset Movement',
     inventoryAudit: 'Stock Management Audit',
+    assetOpname: 'Asset Opname',
     needApproval: 'Pending Approval',
     processed: 'Processed',
     browseItems: 'Select Items',

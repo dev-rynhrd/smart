@@ -57,6 +57,9 @@ describe('auditAction utility', () => {
     expect(getLocalizedAuditAction('perubahan_status')).toBe('Status Change');
     expect(getLocalizedAuditAction('perubahan_kondisi')).toBe('Condition Change');
     expect(getLocalizedAuditAction('registrasi')).toBe('Registration');
+    expect(getLocalizedAuditAction('Assignment Tak Valid')).toBe('Invalid Assignment');
+    setI18nLanguage('id');
+    expect(getLocalizedAuditAction('Assignment Tak Valid')).toBe('Assignment Tak Valid');
   });
 
   it('supports passing custom component-scoped translator function', () => {

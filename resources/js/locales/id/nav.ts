@@ -12,6 +12,7 @@ export default {
     approvalBorrow: 'APPROVAL PEMINJAMAN',
     approvalDeletion: 'APPROVAL PENGHAPUSAN',
     approvalActivation: 'APPROVAL AKTIVASI',
+    approvalOpname: 'APPROVAL TRANSFER OPNAME',
     superadmin: 'SUPERADMIN',
   },
   items: {
@@ -31,6 +32,7 @@ export default {
     archive: 'Arsip',
     auditTrail: 'Pergerakan Aset',
     inventoryAudit: 'Audit Manajemen Stok',
+    assetOpname: 'Asset Opname',
     needApproval: 'Perlu Approval',
     processed: 'Sudah Diproses',
     browseItems: 'Pilih Barang',

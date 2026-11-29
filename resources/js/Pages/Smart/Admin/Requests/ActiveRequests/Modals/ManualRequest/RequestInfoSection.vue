@@ -52,6 +52,7 @@ const props = defineProps<{
   approverCandidates: OptionItem[];
   loadingUserOptions?: boolean;
   loadingApproverOptions?: boolean;
+  lockRequestType?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -130,15 +131,16 @@ const viewFormFileInNewTab = () => {
           </FieldLabel>
           <FieldContent>
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+              <DropdownMenuTrigger asChild :disabled="lockRequestType">
                 <Button
                   variant="outline"
                   data-testid="request-type-trigger"
+                  :disabled="lockRequestType"
                   class="w-full justify-between rounded-[14px] font-normal h-10 px-4 bg-background"
                   :class="[errors.request_type ? 'border-destructive' : '']"
                 >
                   {{ requestTypeLabel }}
-                  <ChevronDown class="w-4 h-4 opacity-50" />
+                  <ChevronDown v-if="!lockRequestType" class="w-4 h-4 opacity-50" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">

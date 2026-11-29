@@ -54,6 +54,7 @@ interface RequestItem {
   subcategory: string;
   type?: string;
   quantity: number;
+  uom?: string;
   assets: string[];
   allocated_assets?: Array<{
     fulfillment_id: number;
@@ -75,6 +76,8 @@ interface RequestDetail {
   handover_proof_url?: string | null;
   handover_location?: string | null;
   is_manual?: boolean;
+  origin?: string;
+  is_opname_transfer?: boolean;
   has_active_assets?: boolean;
   requester: string;
   requester_department?: string | null;
@@ -238,18 +241,19 @@ const timelineSteps = computed((): TimelineStep[] => {
   const adminName = r.created_by_admin || r.confirmation_by || 'Admin';
 
   if (isManual) {
+    const isOpnameTransfer = Boolean(r.is_opname_transfer);
     // For manual/Admin-driven requests, combine creation & confirmation into a unified distinguished step
     steps.push({
       title: t('fulfillment.manualTimelineTitle', { type: typeLabelTitle.value }),
       time: r.createdAt,
       status: 'done',
-      description: t('fulfillment.manualTimelineDesc', {
+      description: t(isOpnameTransfer ? 'fulfillment.opnameTransferTimelineDesc' : 'fulfillment.manualTimelineDesc', {
         type: typeLabelTitle.value,
         requester: `<span class="font-bold text-foreground">${r.requester}</span>`,
         admin: `<span class="font-bold text-foreground">${adminName}</span>`
       }),
-      location: r.handover_location || null,
-      proofUrl: r.handover_proof_url || null,
+      location: isOpnameTransfer ? null : (r.handover_location || null),
+      proofUrl: isOpnameTransfer ? null : (r.handover_proof_url || null),
     });
   } else {
     // Step 1: Initial creation (Natural / User-driven requests)
@@ -279,7 +283,7 @@ const timelineSteps = computed((): TimelineStep[] => {
       let status: 'done' | 'active' | 'rejected' | 'pending' = 'done';
       let description = log.note || '';
 
-      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment.value);
+      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment.value, typeLabelTitle.value, log.user);
 
       if (localizedLog) {
         title = localizedLog.title || '';
@@ -418,6 +422,12 @@ const activeStepIndex = computed(() => {
                 >
                   {{ typeLabelTitle }}
                 </span>
+                <span
+                  v-if="request.is_opname_transfer"
+                  class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-semibold bg-violet-100 text-violet-800 dark:bg-violet-950/40 dark:text-violet-300"
+                >
+                  {{ t('inventory.opname.opnameTransferBadge') }}
+                </span>
                 <span 
                   v-for="badge in getRequestStatusBadges(request.raw_status || request.status)" 
                   :key="badge.label" 
@@ -506,6 +516,7 @@ const activeStepIndex = computed(() => {
                 :category="item.category"
                 :subcategory="item.subcategory"
                 :quantity="item.quantity"
+                :uom="item.uom"
                 :assets="item.assets"
                 :allocated-assets="item.allocated_assets"
                 :can-finish-asset="Boolean(request.is_manual && (request.raw_status || request.status) === 'borrow')"

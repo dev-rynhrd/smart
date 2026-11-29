@@ -110,6 +110,9 @@ interface RequestHistory {
   handover_proof_url?: string | null;
   form_url?: string | null;
   is_manual?: boolean;
+  is_opname_transfer?: boolean;
+  created_by_admin?: string | null;
+  requester?: string | null;
   logs?: any[];
 }
 
@@ -385,6 +388,7 @@ const timelineSteps = computed((): TimelineStep[] => {
   if (!r) return [];
   const steps: TimelineStep[] = [];
   const isManual = Boolean(r.is_manual || r.form_url);
+  const isOpnameTransfer = Boolean(r.is_opname_transfer);
 
   // Step 1: Created
   steps.push({
@@ -393,7 +397,16 @@ const timelineSteps = computed((): TimelineStep[] => {
       : t('requests.timeline.created', { type: typeLabelTitle.value }),
     time: r.created_at ? `${formatDate(r.created_at)} 08:30` : '',
     status: 'done',
-    proofUrl: isManual ? (r.handover_proof_url || null) : null,
+    ...(isOpnameTransfer
+      ? {
+          description: t('fulfillment.opnameTransferTimelineDesc', {
+            type: typeLabelTitle.value,
+            requester: `<span class="font-bold text-foreground">${r.requester || '-'}</span>`,
+            admin: `<span class="font-bold text-foreground">${r.created_by_admin || r.confirmation_by || 'Admin'}</span>`,
+          }),
+        }
+      : {}),
+    proofUrl: isManual && !isOpnameTransfer ? (r.handover_proof_url || null) : null,
   });
 
   // Step 2: Historical Logs
@@ -407,7 +420,7 @@ const timelineSteps = computed((): TimelineStep[] => {
       let description = log.note || '';
 
       const isAssignment = request.value?.type_key === 'lt' || (request.value as any)?.specific_type === 'lt';
-      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment);
+      const localizedLog = parseAndLocalizeTimelineNote(log.note, t, isAssignment, typeLabelTitle.value, log.user);
 
       if (localizedLog) {
         title = localizedLog.title || '';

@@ -5,8 +5,7 @@
  */
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { ChevronDown, ExternalLink } from 'lucide-vue-next';
-import { Button } from '@/Components/ui/button';
+import { ChevronDown } from 'lucide-vue-next';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import { formatDate, formatLocation } from '@/lib/utils';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
@@ -20,9 +19,6 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const emit = defineEmits<{
-  (e: 'edit'): void;
-}>();
 
 const { t, locale } = useI18n();
 
@@ -263,6 +259,14 @@ const activeUserName = computed(() => {
           </div>
         </div>
 
+        <!-- 4b. Last Opname (non-software) -->
+        <div v-if="!isSoft" class="flex justify-between items-start gap-4">
+          <span class="text-muted-foreground font-medium shrink-0">{{ t('inventory.opname.lastOpnamed') }}</span>
+          <span class="text-foreground font-semibold text-right">
+            {{ props.asset?.latest_opname?.audited_at || t('inventory.opname.neverOpnamed') }}
+          </span>
+        </div>
+
         <!-- 5. Location (non-software) -->
         <div v-if="!isSoft" class="flex justify-between items-start gap-4">
           <span class="text-muted-foreground font-medium shrink-0">{{ t('scanner.location') }}</span>
@@ -383,15 +387,5 @@ const activeUserName = computed(() => {
         </div>
       </Transition>
     </div>
-
-    <!-- Edit Button Trigger -->
-    <Button
-      @click="emit('edit')"
-      variant="primary"
-      size="lg"
-      class="w-full h-12 rounded-xl flex items-center justify-center gap-2 text-sm font-bold shadow-md cursor-pointer"
-    >
-      {{ t('scanner.editLocationAndDetail') }}
-    </Button>
   </div>
 </template>

@@ -49,6 +49,9 @@ export const AUDIT_ACTION_KEY_MAP: Record<string, string> = {
   'hapus': 'admin.auditActionTypes.delete',
   'assignment': 'admin.auditActionTypes.assignment',
   'penetapan': 'admin.auditActionTypes.assignment',
+  'assignment tak valid': 'admin.auditActionTypes.assignmentTakValid',
+  'assignment tidak valid': 'admin.auditActionTypes.assignmentTakValid',
+  'invalid assignment': 'admin.auditActionTypes.assignmentTakValid',
   'disapproval': 'admin.auditActionTypes.disapproval',
   'penolakan': 'admin.auditActionTypes.disapproval',
   'quality control': 'admin.auditActionTypes.qualityControl',
@@ -56,6 +59,11 @@ export const AUDIT_ACTION_KEY_MAP: Record<string, string> = {
   'qc': 'admin.auditActionTypes.qualityControl',
   'pemeriksaan qc': 'admin.auditActionTypes.qualityControl',
   'perubahan qc': 'admin.auditActionTypes.qualityControl',
+  'stock opname': 'admin.auditActionTypes.stockOpname',
+  'stock_opname': 'admin.auditActionTypes.stockOpname',
+  'transfer opname': 'admin.auditActionTypes.transferOpname',
+  'transfer_opname': 'admin.auditActionTypes.transferOpname',
+  'pengembalian assignment': 'admin.auditActionTypes.pengembalianAssignment',
 };
 
 /**

@@ -34,10 +34,20 @@ class AssetScanController extends Controller
             ], 404);
         }
 
+        $asset->loadMissing('lot.model.type.category');
+        if ($asset->is_software) {
+            return response()->json([
+                'found' => true,
+                'scannable' => false,
+                'message' => __('inventory.software_not_scannable'),
+            ], 422);
+        }
+
         $cleanNumber = preg_replace('/[^a-zA-Z0-9]/', '', (string)$asset->number);
 
         return response()->json([
             'found' => true,
+            'scannable' => true,
             'id' => $asset->id,
             'number' => $asset->number,
             'legacy_number' => $asset->legacy_number,
@@ -51,15 +61,22 @@ class AssetScanController extends Controller
      */
     public function show(Asset $asset): Response
     {
+        $asset->loadMissing('lot.model.type.category');
+        if ($asset->is_software) {
+            abort(403, __('inventory.software_not_scannable'));
+        }
+
         $asset->load([
             'location.parent.parent', 'locationPic:id,employee_id,employee_name', 'deletionApprovals',
             'lot.model.type.category', 'lot.model.brand', 'lot.model.uom',
             'lot.organizer', 'lot.vendor', 'lot.legacyVendor', 'legacyVendor',
             'project',
-            'fulfillments' => fn ($q) => $q->whereNull('return_id')->with('requestItem.request.user'),
+            'fulfillments' => fn ($q) => $q->active()->with('requestItem.request.user'),
+            'latestOpname.auditor:id,employee_id,employee_name',
         ]);
 
         $pendingApproval = $asset->deletionApprovals->firstWhere('decision', 'pending');
+        $latestOpname = $asset->latestOpname;
         $approvedApproval = ($asset->active_status === 'Tidak Aktif' || $asset->hasStatus('Pending:BoD/BoC') || $asset->hasStatus('Dihapus'))
             ? $asset->deletionApprovals->where('decision', 'approved')->sortByDesc('id')->first()
             : null;
@@ -117,6 +134,18 @@ class AssetScanController extends Controller
             'vehicle_registration' => $asset->vehicle_registration,
             'is_assigned_to_location' => (bool) $asset->is_assigned_to_location,
             'location_pic_id' => $asset->location_pic_id,
+            'is_opname_allowed' => !$asset->is_software
+                && !in_array($asset->active_status, ['Tidak Aktif', 'Belum Aktif'], true)
+                && !in_array($asset->status, \App\Actions\Inventory\RecordAssetOpname::DISALLOWED_ASSET_STATUSES, true)
+                && empty($asset->approval_status),
+            'latest_opname' => $latestOpname ? [
+                'id' => $latestOpname->id,
+                'outcome' => $latestOpname->outcome,
+                'resolution_status' => $latestOpname->resolution_status,
+                'audited_at' => $latestOpname->audited_at?->format('d-m-Y H:i'),
+                'auditor_name' => $latestOpname->auditor?->name ?? '-',
+                'note' => $latestOpname->note,
+            ] : null,
             'updated_at' => $asset->updated_at ? $asset->updated_at->format('d-m-Y H:i') : '-',
             
             // Asset-specific legacy vendor

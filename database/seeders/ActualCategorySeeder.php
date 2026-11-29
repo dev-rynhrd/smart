@@ -117,7 +117,7 @@ class ActualCategorySeeder extends Seeder
             DB::table('categories')->upsert(
                 $chunk,
                 ['id'],
-                ['code', 'name', 'updated_at']
+                ['code', 'name', 'updated_at'],
             );
         }
 

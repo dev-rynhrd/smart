@@ -11,6 +11,9 @@ export const STATUS_KEY_MAP: Record<string, string> = {
   'available': 'status.tersedia',
   'di-assign (lt)': 'status.diAssignLt',
   'di-assign': 'status.diAssignLt',
+  'assignment tak valid': 'status.assignmentTidakValid',
+  'assignment tidak valid': 'status.assignmentTidakValid',
+  'invalid assignment': 'status.assignmentTidakValid',
   'dipinjam (st)': 'status.dipinjamSt',
   'borrowed (st)': 'status.dipinjamSt',
   'dipinjam (sewa)': 'status.dipinjamSewa',
@@ -132,7 +135,10 @@ export function isRestrictedAssetStatus(rawStatus?: string | null, activeStatus?
       s === 'pending' ||
       s.startsWith('pending') ||
       s === 'belum diverifikasi' ||
-      s === 'verifikasi ditolak'
+      s === 'verifikasi ditolak' ||
+      s === 'assignment tak valid' ||
+      s === 'assignment tidak valid' ||
+      s === 'invalid assignment'
     );
   });
 }
@@ -186,6 +192,9 @@ export function getAssetStatusBadgeClass(status?: string | null): string {
   }
   if (s === 'Verifikasi Ditolak' || lower === 'verifikasi ditolak' || lower === 'verification rejected') {
     return 'bg-rose-50 text-rose-900 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700';
+  }
+  if (s === 'Assignment Tak Valid' || lower === 'assignment tak valid' || s === 'Assignment Tidak Valid' || lower === 'assignment tidak valid' || lower === 'invalid assignment') {
+    return 'bg-orange-100 text-orange-800 border border-orange-300 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-700';
   }
   if (
     s === 'Tersedia' ||

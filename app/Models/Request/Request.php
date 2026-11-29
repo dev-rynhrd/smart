@@ -3,6 +3,7 @@
 namespace App\Models\Request;
 
 use App\Models\HrdOrgchart;
+use App\Models\Inventory\AssetOpname;
 use App\Models\TbProject;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -18,6 +19,10 @@ class Request extends Model
 
     protected $table = 'requests';
 
+    public const ORIGIN_USER = 'user';
+    public const ORIGIN_MANUAL = 'manual';
+    public const ORIGIN_OPNAME_TRANSFER = 'opname_transfer';
+
     protected $fillable = [
         'uuid',
         'request_number',
@@ -29,6 +34,8 @@ class Request extends Model
         'reasoning',
         'form_url',
         'status',
+        'origin',
+        'opname_id',
     ];
 
     /**
@@ -153,6 +160,23 @@ class Request extends Model
     public function inventoryLogs(): HasMany
     {
         return $this->hasMany(\App\Models\Inventory\InventoryLog::class, 'request_id');
+    }
+
+    /**
+     * The Asset Opname record that generated this request (for opname-backed LT transfers).
+     */
+    public function opname(): BelongsTo
+    {
+        return $this->belongsTo(AssetOpname::class, 'opname_id');
+    }
+
+    /**
+     * Determine whether this request can be completed directly by Admin (manual or opname-transfer LT).
+     */
+    public function isAdminCompletable(): bool
+    {
+        return !empty($this->form_url)
+            || in_array($this->origin, [self::ORIGIN_MANUAL, self::ORIGIN_OPNAME_TRANSFER], true);
     }
 
     public function returns(): HasMany

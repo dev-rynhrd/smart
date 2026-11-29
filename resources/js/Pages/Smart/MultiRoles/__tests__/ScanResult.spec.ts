@@ -4,7 +4,6 @@ import { mount } from '@vue/test-utils';
 import { i18n, setI18nLanguage } from '@/locales';
 import ScanResult from '../ScanResult.vue';
 import ScanAssetDetailTab from '../ScanResult/ScanAssetDetailTab.vue';
-import ScanEditAssetTab from '../ScanResult/ScanEditAssetTab.vue';
 import ScanMaintenanceTab from '../ScanResult/ScanMaintenanceTab.vue';
 
 const { mockRouterPost } = vi.hoisted(() => ({
@@ -92,7 +91,7 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
   ];
 
   describe('ScanResult.vue - Responsive Tab Bar and Navigation', () => {
-    it('renders shortened tab titles in Indonesian ("Detail", "Edit", "Perawatan") and English ("Details", "Edit", "Maintain")', async () => {
+    it('renders tabs in order Detail -> Opname -> Maintain without Edit tab', async () => {
       const wrapper = mount(ScanResult, {
         props: {
           asset: mockAsset,
@@ -113,17 +112,20 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         },
       });
 
-      // ID language
-      expect(wrapper.text()).toContain('Detail');
-      expect(wrapper.text()).toContain('Edit');
-      expect(wrapper.text()).toContain('Perawatan');
+      const idText = wrapper.text();
+      expect(idText).toContain('Detail');
+      expect(idText).toContain('Opname');
+      expect(idText).toContain('Perawatan');
+      expect(idText).not.toContain('Edit');
+      expect(idText.indexOf('Opname')).toBeLessThan(idText.indexOf('Perawatan'));
 
-      // EN language
       setI18nLanguage('en');
       await wrapper.vm.$nextTick();
-      expect(wrapper.text()).toContain('Details');
-      expect(wrapper.text()).toContain('Edit');
-      expect(wrapper.text()).toContain('Maintain');
+      const enText = wrapper.text();
+      expect(enText).toContain('Details');
+      expect(enText).toContain('Opname');
+      expect(enText).toContain('Maintain');
+      expect(enText).not.toContain('Edit');
     });
   });
 
@@ -160,6 +162,8 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
 
       expect(wrapper.text()).toContain('QC Pass');
       expect(wrapper.text()).toContain('01-11-2026');
+      expect(wrapper.text()).toContain('Opname Terakhir');
+      expect(wrapper.text()).not.toContain('Ubah Lokasi & Detail Aset');
     });
 
     it('renders third card collapsed by default and expands on click to show collapsible info', async () => {
@@ -181,47 +185,6 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
       expect(wrapper.text()).toContain('LT');
       expect(wrapper.text()).toContain('Aset');
       expect(wrapper.text()).toContain('IT Dept');
-    });
-  });
-
-  describe('ScanEditAssetTab.vue', () => {
-    it('has no "Samakan" or "Apply to All" buttons and no save icon', () => {
-      const wrapper = mount(ScanEditAssetTab, {
-        props: {
-          asset: mockAsset,
-          locations: mockLocations,
-          projects: mockProjects,
-        },
-        global: {
-          plugins: [i18n],
-        },
-      });
-
-      expect(wrapper.text()).not.toContain('Samakan');
-      expect(wrapper.text()).not.toContain('Apply to All');
-      // Save button exists without Save icon class
-      const saveBtn = wrapper.findAll('button').find(b => b.text().includes('Simpan') || b.text().includes('Save'));
-      expect(saveBtn).toBeDefined();
-      expect(saveBtn!.find('svg.lucide-save').exists()).toBe(false);
-    });
-
-    it('renders photo field with split Upload & Camera buttons and red trash button', () => {
-      const wrapper = mount(ScanEditAssetTab, {
-        props: {
-          asset: mockAsset,
-          locations: mockLocations,
-          projects: mockProjects,
-        },
-        global: {
-          plugins: [i18n],
-        },
-      });
-
-      expect(wrapper.text()).toContain('Unggah');
-      expect(wrapper.text()).toContain('Ambil Foto');
-      // Red delete button exists
-      const trashBtn = wrapper.findAll('button').find(b => b.attributes('title') === 'Hapus Foto' || b.find('svg.lucide-trash-2').exists());
-      expect(trashBtn).toBeDefined();
     });
   });
 
@@ -313,69 +276,6 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
       expect(text).toContain('Kepemilikan');
       expect(text).toContain('Hanya Dikelola');
       expect(text.indexOf('Kepemilikan')).toBeLessThan(text.indexOf('Organizer'));
-    });
-
-    it('renders serial_number and warranty_date at the bottom of ADDITIONAL DETAILS in ScanEditAssetTab', async () => {
-      const wrapper = mount(ScanEditAssetTab, {
-        props: {
-          asset: {
-            ...mockAsset,
-            serial_number: 'SN-EDIT-01',
-            warranty_date: '2028-05-10',
-          },
-          locations: mockLocations,
-          projects: mockProjects,
-        },
-        global: { plugins: [i18n] },
-      });
-
-      const detailsBtn = wrapper.findAll('button').find(b => b.text().toLowerCase().includes('detail tambahan'));
-      await detailsBtn?.trigger('click');
-
-      const snInput = wrapper.find('#scan-edit-serial-number');
-      const wdInput = wrapper.find('#scan-edit-warranty-date');
-      expect(snInput.exists()).toBe(true);
-      expect(wdInput.exists()).toBe(true);
-      expect((snInput.element as HTMLInputElement).value).toBe('SN-EDIT-01');
-      expect((wdInput.element as HTMLInputElement).value).toBe('2028-05-10');
-    });
-
-    it('renders Assign ke Lokasi and conditional PIC Assignment Lokasi in ScanEditAssetTab', async () => {
-      setI18nLanguage('id');
-      const wrapper = mount(ScanEditAssetTab, {
-        props: {
-          asset: {
-            ...mockAsset,
-            status: 'Tersedia',
-            is_assigned_to_location: false,
-            location_pic_id: null,
-          },
-          locations: mockLocations,
-          projects: mockProjects,
-          users: [{ id: 10, name: 'Budi PIC (99001)', employee_id: '99001' }],
-        },
-        global: { plugins: [i18n] },
-      });
-
-      const vm = wrapper.vm as any;
-      expect(wrapper.text()).toContain('Assign ke Lokasi');
-      expect(wrapper.text()).not.toContain('PIC Assignment Lokasi');
-
-      vm.handleAssignToLocationSelect(true);
-      await wrapper.vm.$nextTick();
-      expect(wrapper.text()).toContain('PIC Assignment Lokasi');
-      expect(vm.form.status).toBe('Di-assign (LT)');
-
-      vm.handleSubmit();
-      await wrapper.vm.$nextTick();
-      expect(vm.errors.location_pic_id).toBeTruthy();
-
-      vm.form.location_pic_id = 10;
-      vm.handleAssignToLocationSelect(false);
-      await wrapper.vm.$nextTick();
-      expect(vm.form.location_pic_id).toBeNull();
-      expect(vm.form.status).toBe('Tersedia');
-      expect(wrapper.text()).not.toContain('PIC Assignment Lokasi');
     });
   });
 });

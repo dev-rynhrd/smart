@@ -26,6 +26,7 @@ import {
     Clock,
     FileCheck,
     FilePlusCorner,
+    ClipboardCheck,
 } from 'lucide-vue-next';
 
 export interface NavItem {

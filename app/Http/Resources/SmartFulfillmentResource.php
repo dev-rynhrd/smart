@@ -207,7 +207,7 @@ class SmartFulfillmentResource extends JsonResource
                             $assignedAssetIds[] = $assetId;
                         }
 
-                        $isBorrowed = ($f->handover_id !== null) 
+                        $isBorrowed = $f->isHandedOver()
                             || ($asset && strtolower((string)$asset->status) === 'dipinjam')
                             || in_array($this->status, ['borrow', 'success']);
 
@@ -268,7 +268,8 @@ class SmartFulfillmentResource extends JsonResource
                     ->where('request_item_id', '!=', $item->id)
                     ->whereNull('assigned_at')
                     ->whereNull('handover_id')
-                    ->whereNull('return_id')
+                    ->whereNull('opname_transfer_to_at')
+                    ->active()
                     ->pluck('asset_id')
                     ->all();
 

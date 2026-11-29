@@ -37,7 +37,11 @@ class EmployeeController extends Controller
                     });
             })
             ->whereNotNull('rf.asset_id')
-            ->whereNotNull('rh.user_confirmed_at')
+            ->where(function ($q) {
+                $q->whereNotNull('rh.user_confirmed_at')
+                    ->orWhereNotNull('rf.opname_transfer_to_at');
+            })
+            ->whereNull('rf.opname_transfer_from_at')
             ->where(function ($q) {
                 $q->whereNull('rr.id')
                     ->orWhereNull('rr.completed_at');

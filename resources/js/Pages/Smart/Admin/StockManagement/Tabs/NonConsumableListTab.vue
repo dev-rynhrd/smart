@@ -468,8 +468,8 @@ const availableStatuses = computed(() => {
       : unitsBundle.value.facets.activeStandardStatuses;
     if (std.length > 0) return std;
     return showInactiveAssets.value
-      ? ['Aktif', 'Tidak Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Dihapus', 'Verifikasi Ditolak']
-      : ['Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Dihapus', 'Verifikasi Ditolak'];
+      ? ['Aktif', 'Tidak Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak']
+      : ['Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak'];
   }
   const statusSet = new Set<string>();
   const list = scopedUnits.value;
@@ -480,7 +480,7 @@ const availableStatuses = computed(() => {
     }
   }
   if (statusSet.size > 0) return Array.from(statusSet);
-  return ['Aktif', 'Belum Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Dihapus', 'Verifikasi Ditolak'];
+  return ['Aktif', 'Belum Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak'];
 });
 
 const availableConditions = ['Bagus', 'Rusak', 'Ditandai Rusak Total', 'Rusak Total', 'Hilang'];

@@ -4,6 +4,7 @@ namespace App\Actions\Request;
 
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetLifecycle;
+use App\Models\Inventory\AssetOpname;
 use App\Models\Inventory\Lot;
 use App\Models\Inventory\Model as InventoryModel;
 use App\Models\Master\Location;
@@ -15,6 +16,7 @@ use App\Models\Request\RequestStatusLog;
 use App\Services\ImageUploadService;
 use App\Services\InventoryLogService;
 use App\Services\NotificationService;
+use App\Services\RequestNumberService;
 use Carbon\Carbon;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -29,8 +31,10 @@ class ProcessManualRequest
     public function __construct(
         protected ImageUploadService $imageUploadService,
         protected InventoryLogService $inventoryLogService,
-        protected NotificationService $notificationService
+        protected NotificationService $notificationService,
+        protected ?RequestNumberService $requestNumberService = null
     ) {
+        $this->requestNumberService ??= app(RequestNumberService::class);
     }
 
     /**
@@ -125,7 +129,8 @@ class ProcessManualRequest
                 Carbon::parse($data['start_date'])->setTimeFrom(now()),
                 in_array($requestType, ['st', 'rent'], true) && !empty($data['end_date']) ? Carbon::parse($data['end_date'])->setTime(23, 59, 59) : null,
                 $itemsPayload,
-                $adminUserId
+                $adminUserId,
+                !empty($data['opname_id']) ? (int) $data['opname_id'] : null
             );
         });
     }
@@ -347,7 +352,8 @@ class ProcessManualRequest
         Carbon $startDate,
         ?Carbon $endDate,
         array $itemsPayload,
-        int $adminUserId
+        int $adminUserId,
+        ?int $opnameId = null
     ): SmartRequest {
         $expectedBorrowingType = $requestType === 'rent' ? null : strtoupper($requestType); // 'ST', 'LT', or null for Rent (both ST/LT)
         $newAssetStatus = match ($requestType) {
@@ -358,6 +364,16 @@ class ProcessManualRequest
         $lifecycleActionType = in_array($requestType, ['st', 'rent'], true) ? 'Peminjaman' : 'Assignment';
 
         $assetIds = array_values(array_unique(array_map(fn($i) => (int) $i['asset_id'], $itemsPayload)));
+
+        $lockedOpname = null;
+        if ($opnameId !== null) {
+            $lockedOpname = AssetOpname::where('id', $opnameId)->lockForUpdate()->first();
+            if (!$lockedOpname || $lockedOpname->outcome !== AssetOpname::OUTCOME_INVALID_ASSIGNMENT || $lockedOpname->resolution_status !== AssetOpname::RESOLUTION_FOLLOW_UP) {
+                throw ValidationException::withMessages([
+                    'opname_id' => ['Temuan opname tidak valid atau sudah diselesaikan.'],
+                ]);
+            }
+        }
 
         $lockedAssets = Asset::with('lot.model.type')
             ->whereIn('id', $assetIds)
@@ -376,7 +392,12 @@ class ProcessManualRequest
                 ]);
             }
 
-            if ($asset->status !== 'Tersedia' || $asset->approval_status !== null) {
+            $isResolvableInvalidAssignment = $lockedOpname !== null
+                && $requestType === 'lt'
+                && (int) $lockedOpname->asset_id === $asset->id
+                && $asset->status === Asset::STATUS_INVALID_ASSIGNMENT;
+
+            if ((!$isResolvableInvalidAssignment && $asset->status !== 'Tersedia') || $asset->approval_status !== null) {
                 throw ValidationException::withMessages([
                     "items.{$index}.asset_id" => [
                         "Aset {$asset->number} tidak tersedia atau sedang menunggu persetujuan.",
@@ -409,6 +430,8 @@ class ProcessManualRequest
             'reasoning' => $requestReasoning,
             'form_url' => $formUrl,
             'status' => 'borrow',
+            'origin' => SmartRequest::ORIGIN_MANUAL,
+            'opname_id' => $lockedOpname?->id,
         ]);
 
         $now = now();
@@ -469,6 +492,7 @@ class ProcessManualRequest
             $catatanPart = !empty($reasoning) ? ' Catatan: ' . rtrim($reasoning, '.') . '.' : '';
             $lifecycleNote = "{$actionTypeLabel} {$requestNumber} untuk {$userName} ({$userNpk}).{$catatanPart}";
 
+            $previousAssetStatus = $asset->status;
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
                 'request_id' => $smartRequest->id,
@@ -481,7 +505,7 @@ class ProcessManualRequest
                 'end_date' => null,
                 'actor_id' => $userId,
                 'note' => $lifecycleNote,
-                'previous_state' => ['status' => 'Tersedia'],
+                'previous_state' => ['status' => $previousAssetStatus],
                 'new_state' => [
                     'status' => $newAssetStatus,
                     'borrower_id' => $userId,
@@ -492,6 +516,15 @@ class ProcessManualRequest
             Asset::withoutEvents(function () use ($asset, $newAssetStatus) {
                 $asset->update(['status' => $newAssetStatus]);
             });
+        }
+
+        if ($lockedOpname) {
+            $lockedOpname->update([
+                'resolution_status' => AssetOpname::RESOLUTION_DONE,
+                'to_request_id' => $smartRequest->id,
+                'resolved_by' => $adminUserId,
+                'resolved_at' => $now,
+            ]);
         }
 
         $defaultNote = match ($requestType) {
@@ -545,19 +578,6 @@ class ProcessManualRequest
      */
     private function generateRequestNumber(): string
     {
-        $prefix = Carbon::now()->format('mY') . '-';
-
-        $latestRequest = SmartRequest::where('request_number', 'like', $prefix . '%')
-            ->orderByDesc('request_number')
-            ->lockForUpdate()
-            ->first();
-
-        $nextNumber = 1;
-        if ($latestRequest) {
-            $lastSequence = (int) substr($latestRequest->request_number, -4);
-            $nextNumber = $lastSequence + 1;
-        }
-
-        return $prefix . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        return $this->requestNumberService->generate();
     }
 }

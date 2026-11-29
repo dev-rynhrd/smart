@@ -281,7 +281,7 @@ const handleSubmit = () => {
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-4 pb-8">
     <div class="bg-card rounded-2xl p-5 border border-border shadow-sm space-y-4">
       <!-- 1. Sumber / Source -->
       <Field :data-invalid="!!errors.source || undefined">
@@ -541,30 +541,30 @@ const handleSubmit = () => {
         </FieldContent>
         <FieldError v-if="errors.solution">{{ errors.solution }}</FieldError>
       </Field>
+    </div>
 
-      <!-- Action Buttons -->
-      <div class="border-t border-border pt-4 flex gap-3">
-        <Button
-          @click="emit('cancel')"
-          variant="white"
-          size="lg"
-          class="flex-1 rounded-xl h-11 text-sm font-semibold cursor-pointer"
-        >
-          {{ t('common.cancel') }}
-        </Button>
-        <Button
-          @click="handleSubmit"
-          :disabled="isSubmitting"
-          variant="primary"
-          size="lg"
-          class="flex-1 rounded-xl h-11 text-sm font-semibold relative cursor-pointer"
-        >
-          <Loader2 v-if="isSubmitting" class="absolute inset-0 m-auto h-5 w-5 animate-spin" />
-          <span :class="{ 'opacity-0': isSubmitting }" class="flex items-center justify-center">
-            {{ t('inventory.saveMaintenance') || t('common.save') }}
-          </span>
-        </Button>
-      </div>
+    <!-- Action Buttons -->
+    <div class="border-t border-border pt-4 flex gap-3">
+      <Button
+        @click="emit('cancel')"
+        variant="white"
+        size="lg"
+        class="flex-1 rounded-xl h-11 text-sm font-semibold cursor-pointer"
+      >
+        {{ t('common.cancel') }}
+      </Button>
+      <Button
+        @click="handleSubmit"
+        :disabled="isSubmitting"
+        variant="primary"
+        size="lg"
+        class="flex-1 rounded-xl h-11 text-sm font-semibold relative cursor-pointer"
+      >
+        <Loader2 v-if="isSubmitting" class="absolute inset-0 m-auto h-5 w-5 animate-spin" />
+        <span :class="{ 'opacity-0': isSubmitting }" class="flex items-center justify-center">
+          {{ t('inventory.saveMaintenance') || t('common.save') }}
+        </span>
+      </Button>
     </div>
   </div>
 </template>

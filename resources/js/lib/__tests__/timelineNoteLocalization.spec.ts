@@ -122,6 +122,38 @@ describe('timelineNoteLocalization utility', () => {
       expect(enRes?.description).toBe('Asset return confirmed by Admin. Assets have returned to storage.');
     });
 
+    it('localizes opname transfer completion note in EN and ID', () => {
+      const note = 'Assignment selesai melalui transfer Asset Opname ke I Putu Sri Randha Yoga (265656).';
+
+      const enRes = parseAndLocalizeTimelineNote(note, tEn, true, 'Assignment (LT)', 'Muhamad Radifa Azizi');
+      expect(enRes?.title).toBe('Assignment (LT) Completed');
+      expect(enRes?.description).toBe(
+        'Assignment (LT) finished due to Stock Opname Result and transferred to <span class="font-bold text-foreground">I Putu Sri Randha Yoga</span> by <span class="font-bold text-foreground">Muhamad Radifa Azizi</span>.'
+      );
+
+      const idRes = parseAndLocalizeTimelineNote(note, tId, true, 'Assignment (LT)', 'Muhamad Radifa Azizi');
+      expect(idRes?.title).toBe('Assignment (LT) Selesai');
+      expect(idRes?.description).toBe(
+        'Assignment (LT) selesai karena hasil Stock Opname dan ditransfer ke <span class="font-bold text-foreground">I Putu Sri Randha Yoga</span> oleh <span class="font-bold text-foreground">Muhamad Radifa Azizi</span>.'
+      );
+    });
+
+    it('localizes opname transfer to location completion note in EN and ID', () => {
+      const note = 'Assignment karyawan dipindahkan ke Assignment Lokasi Graha RE 1, Lantai 4 (PIC: Rizky Saputra) berdasarkan hasil Asset Opname oleh Muhamad Radifa Azizi.';
+
+      const enRes = parseAndLocalizeTimelineNote(note, tEn, true, 'Assignment (LT)', 'Muhamad Radifa Azizi');
+      expect(enRes?.title).toBe('Assignment (LT) Completed');
+      expect(enRes?.description).toBe(
+        'Assignment (LT) finished due to Stock Opname Result and the assignment is transferred to location <span class="font-bold text-foreground">Graha RE 1, Lantai 4</span> with PIC <span class="font-bold text-foreground">Rizky Saputra</span> by <span class="font-bold text-foreground">Muhamad Radifa Azizi</span>.'
+      );
+
+      const idRes = parseAndLocalizeTimelineNote(note, tId, true, 'Assignment (LT)', 'Muhamad Radifa Azizi');
+      expect(idRes?.title).toBe('Assignment (LT) Selesai');
+      expect(idRes?.description).toBe(
+        'Assignment (LT) selesai karena hasil Stock Opname dan assignment dipindahkan ke lokasi <span class="font-bold text-foreground">Graha RE 1, Lantai 4</span> dengan PIC <span class="font-bold text-foreground">Rizky Saputra</span> oleh <span class="font-bold text-foreground">Muhamad Radifa Azizi</span>.'
+      );
+    });
+
     it('returns null for unrelated log notes', () => {
       expect(parseAndLocalizeTimelineNote(null, tEn)).toBeNull();
       expect(parseAndLocalizeTimelineNote('', tEn)).toBeNull();

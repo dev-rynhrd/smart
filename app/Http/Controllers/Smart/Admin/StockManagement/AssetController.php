@@ -346,7 +346,7 @@ class AssetController extends Controller
 
         $currentStatusLower = strtolower(trim($asset->status ?? ''));
         $isRestricted = in_array($asset->active_status, ['Tidak Aktif', 'Belum Aktif'], true)
-            || collect($asset->statuses)->contains(fn ($s) => in_array(strtolower($s), ['dihapus', 'pending', 'pending:dm', 'pending:bod/boc', 'belum diverifikasi', 'verifikasi ditolak']) || str_starts_with(strtolower($s), 'pending'))
+            || collect($asset->statuses)->contains(fn ($s) => in_array(strtolower($s), ['dihapus', 'pending', 'pending:dm', 'pending:bod/boc', 'belum diverifikasi', 'verifikasi ditolak', 'assignment tak valid']) || str_starts_with(strtolower($s), 'pending'))
             || in_array($asset->condition, $arrInactiveConditions);
 
         $borrowingType = $request->input('borrowing_type', $request->input('type'));
@@ -372,6 +372,7 @@ class AssetController extends Controller
                     'Belum Diverifikasi',
                     'Verifikasi Ditolak',
                     'Di-assign (LT)',
+                    'Assignment Tak Valid',
                     'Lisensi Kedaluwarsa',
                 ]),
             ],
@@ -728,7 +729,7 @@ class AssetController extends Controller
             'legacyVendor',
             'lifecycles.actor',
             'lifecycles.request:id,request_number',
-            'fulfillments' => fn ($q) => $q->whereNull('return_id')->with('requestItem.request.user'),
+            'fulfillments' => fn ($q) => $q->active()->with('requestItem.request.user'),
         ]);
 
         $pendingApproval = $asset->deletionApprovals->firstWhere('decision', 'pending');
@@ -739,6 +740,13 @@ class AssetController extends Controller
             ? $asset->deletionApprovals->where('decision', 'rejected')->sortByDesc('id')->first()
             : null;
         $latestDisapproval = $asset->deletionApprovals->whereNotNull('bod_boc_disapproval_url')->sortByDesc('id')->first();
+        $pendingInvalidOpname = $asset->status === Asset::STATUS_INVALID_ASSIGNMENT
+            ? \App\Models\Inventory\AssetOpname::where('asset_id', $asset->id)
+                ->where('outcome', \App\Models\Inventory\AssetOpname::OUTCOME_INVALID_ASSIGNMENT)
+                ->where('resolution_status', \App\Models\Inventory\AssetOpname::RESOLUTION_FOLLOW_UP)
+                ->latest('id')
+                ->first(['id', 'observed_holder_id', 'observed_location_id'])
+            : null;
 
         $lot = $asset->lot;
         $model = $lot?->model;
@@ -786,6 +794,11 @@ class AssetController extends Controller
             'vehicle_registration' => $asset->vehicle_registration,
             'is_assigned_to_location' => (bool)$asset->is_assigned_to_location,
             'location_pic_id' => $asset->location_pic_id,
+            'pending_invalid_opname' => $pendingInvalidOpname ? [
+                'id' => $pendingInvalidOpname->id,
+                'observed_holder_id' => $pendingInvalidOpname->observed_holder_id,
+                'observed_location_id' => $pendingInvalidOpname->observed_location_id,
+            ] : null,
             'license_exp_date' => $asset->license_exp_date ? $asset->license_exp_date->format('Y-m-d') : null,
             'renewal_reminder' => $asset->renewal_reminder,
             'warranty_date' => $asset->warranty_date ? $asset->warranty_date->format('Y-m-d') : null,

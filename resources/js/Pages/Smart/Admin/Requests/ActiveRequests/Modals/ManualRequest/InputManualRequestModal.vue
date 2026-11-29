@@ -24,8 +24,17 @@ import ItemSelectionSection, {
 import AddedItemsListSection from './AddedItemsListSection.vue';
 import HandoverInfoSection from './HandoverInfoSection.vue';
 
+export interface ManualRequestPrefill {
+  request_type?: 'consumable' | 'st' | 'lt' | 'rent';
+  user_id?: number | null;
+  asset_id?: number | null;
+  opname_id?: number | null;
+  location_id?: number | null;
+}
+
 const props = defineProps<{
   open: boolean;
+  prefill?: ManualRequestPrefill | null;
 }>();
 
 const emit = defineEmits<{
@@ -148,11 +157,16 @@ const fetchEmployeesIfNeeded = async () => {
   }
 };
 
-const fetchCatalogForType = async (type: 'consumable' | 'st' | 'lt' | 'rent', force = false) => {
+const fetchCatalogForType = async (
+  type: 'consumable' | 'st' | 'lt' | 'rent',
+  force = false,
+  opnameId?: number | null
+) => {
   if (!force && catalogLoaded[type]) return;
   loadingCatalog.value = true;
   try {
-    const res = await fetch(`/smart/requests/manual-catalog?type=${type}`, {
+    const opnameQuery = opnameId ? `&opname_id=${opnameId}` : '';
+    const res = await fetch(`/smart/requests/manual-catalog?type=${type}${opnameQuery}`, {
       headers: { Accept: 'application/json' },
     });
     if (res.ok) {
@@ -177,15 +191,56 @@ const fetchCatalogForType = async (type: 'consumable' | 'st' | 'lt' | 'rent', fo
 
 watch(
   () => props.open,
-  (isOpen) => {
+  async (isOpen) => {
     if (isOpen) {
       resetState();
       catalogLoaded.consumable = false;
       catalogLoaded.st = false;
       catalogLoaded.lt = false;
       catalogLoaded.rent = false;
-      fetchEmployeesIfNeeded();
-      fetchCatalogForType('consumable', true);
+      await fetchEmployeesIfNeeded();
+
+      if (props.prefill) {
+        const targetType = props.prefill.request_type || 'lt';
+        form.request_type = targetType;
+        if (props.prefill.location_id) {
+          form.handover_location_id = props.prefill.location_id;
+        }
+        await fetchCatalogForType(targetType, true, props.prefill.opname_id);
+
+        if (props.prefill.user_id) {
+          await handleUserChange(props.prefill.user_id);
+        }
+
+        if (props.prefill.asset_id && targetType === 'lt') {
+          const matchedAsset = catalogAssetsLt.value.find((a) => a.id === props.prefill?.asset_id);
+          if (matchedAsset) {
+            addedItems.value = [
+              {
+                key: `lt-${matchedAsset.id}`,
+                request_type: targetType,
+                model_id: matchedAsset.model_id,
+                asset_id: matchedAsset.id,
+                number: matchedAsset.number,
+                brand_name: matchedAsset.brand_name,
+                name: matchedAsset.model_name,
+                specification: matchedAsset.specification || '',
+                category_name: matchedAsset.category_name || '-',
+                type_name: matchedAsset.type_name || '-',
+                uom_name: matchedAsset.uom_name || 'Unit',
+                location_name: matchedAsset.location_name,
+                condition: matchedAsset.condition,
+                image_url: matchedAsset.image_url || null,
+                available_stock: 1,
+                quantity: 1,
+                reasoning: '',
+              },
+            ];
+          }
+        }
+      } else {
+        fetchCatalogForType('consumable', true);
+      }
     }
   },
   { immediate: true }
@@ -454,6 +509,10 @@ const handleSubmit = () => {
 
   if (form.handover_proof) {
     payload.handover_proof = form.handover_proof;
+  }
+
+  if (props.prefill?.opname_id) {
+    payload.opname_id = props.prefill.opname_id;
   }
 
   if (form.request_type === 'consumable') {

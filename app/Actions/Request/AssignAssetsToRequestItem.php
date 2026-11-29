@@ -40,6 +40,7 @@ class AssignAssetsToRequestItem
             $lockedFulfillments = RequestFulfillment::where('request_item_id', $item->id)
                 ->where(function ($q) {
                     $q->whereNotNull('handover_id')
+                      ->orWhereNotNull('opname_transfer_to_at')
                       ->orWhereNotNull('assigned_at')
                       ->orWhereHas('asset', fn($uq) => $uq->whereIn('status', ['Dipinjam (ST)', 'Di-assign (LT)', 'Dipinjam (sewa)']));
                 })
@@ -102,10 +103,11 @@ class AssignAssetsToRequestItem
                     // Check that asset is not locked by another confirmed active request
                     $isAssignedElsewhere = RequestFulfillment::where('asset_id', $asset->id)
                         ->where('request_item_id', '!=', $item->id)
-                        ->whereNull('return_id')
+                        ->active()
                         ->where(function ($q) {
                             $q->whereNotNull('assigned_at')
-                              ->orWhereNotNull('handover_id');
+                              ->orWhereNotNull('handover_id')
+                              ->orWhereNotNull('opname_transfer_to_at');
                         })
                         ->lockForUpdate()
                         ->exists();

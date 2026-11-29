@@ -114,8 +114,8 @@ class Asset extends Model
                     $locId = $asset->is_assigned_to_location
                         ? ($asset->location_id ?? $asset->getOriginal('location_id'))
                         : ($asset->getOriginal('location_id') ?? $asset->location_id);
-                    $location = $locId ? \App\Models\Master\Location::find($locId) : null;
-                    $locationName = $location?->name ?? $location?->full_name ?? '-';
+                    $location = $locId ? \App\Models\Master\Location::with('parent.parent')->find($locId) : null;
+                    $locationName = $location?->full_name ?? $location?->name ?? '-';
 
                     if ($asset->is_assigned_to_location) {
                         $pic = $asset->location_pic_id
@@ -349,6 +349,8 @@ class Asset extends Model
                 ->update(['unassigned_at' => $now]);
         });
     }
+
+    public const STATUS_INVALID_ASSIGNMENT = 'Assignment Tak Valid';
 
     public const DISALLOWED_MAINTENANCE_STATUSES = [
         'Belum Diverifikasi',
@@ -610,6 +612,22 @@ class Asset extends Model
     }
 
     /**
+     * Asset Opname verification and discrepancy records for this asset.
+     */
+    public function opnames(): HasMany
+    {
+        return $this->hasMany(AssetOpname::class, 'asset_id')->orderByDesc('audited_at')->orderByDesc('id');
+    }
+
+    /**
+     * Most recent Asset Opname record for this asset.
+     */
+    public function latestOpname(): HasOne
+    {
+        return $this->hasOne(AssetOpname::class, 'asset_id')->latestOfMany('id');
+    }
+
+    /**
      * Fulfillments associated with this asset.
      */
     public function fulfillments(): HasMany
@@ -626,11 +644,26 @@ class Asset extends Model
             return null;
         }
 
+        if ($this->is_assigned_to_location) {
+            $pic = $this->relationLoaded('locationPic')
+                ? $this->locationPic
+                : ($this->location_pic_id ? User::select('id', 'employee_id', 'employee_name')->find($this->location_pic_id) : null);
+
+            return $pic ? [
+                'assignment_id' => null,
+                'request_id' => null,
+                'request_number' => null,
+                'user_id' => $pic->id,
+                'user_name' => $pic->name ?? '-',
+                'is_location_assignment' => true,
+            ] : null;
+        }
+
         $assignment = $this->relationLoaded('fulfillments')
-            ? $this->fulfillments->whereNull('return_id')->sortByDesc('id')->first()
+            ? $this->fulfillments->filter(fn ($f) => !$f->isReturned())->sortByDesc('id')->first()
             : \App\Models\Request\RequestFulfillment::with(['requestItem.request.user'])
                 ->where('asset_id', $this->id)
-                ->whereNull('return_id')
+                ->active()
                 ->latest('id')
                 ->first();
 

@@ -2,7 +2,7 @@
 /**
  * Detail Asset Modal component displaying asset unit specifications, borrow assignments, QR code generation, and audit trail tabs.
  */
-import { computed, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useModalLock } from '@/composables/useModalLock';
 import { router, usePage } from '@inertiajs/vue3';
@@ -17,6 +17,8 @@ import StatusBadge from '@/Components/StatusBadge.vue';
 import Tabs from '@/Components/Tabs.vue';
 import AuditTrailTab from '@/Pages/Smart/MultiRoles/Tabs/AuditTrailTab.vue';
 import MaintenanceTab from './MaintenanceTab.vue';
+
+const InvalidAssignmentFollowUpTab = defineAsyncComponent(() => import('./InvalidAssignmentFollowUpTab.vue'));
 
 interface Props {
   open: boolean;
@@ -67,6 +69,7 @@ const isAssignmentOrBorrowing = computed(() => isBorrowing.value || isAssignment
 
 const fetchedActiveBorrowing = ref<any>(undefined);
 const fetchedAssetPatch = ref<Record<string, any> | null>(null);
+const fetchedPendingOpname = ref<any>(undefined);
 
 const handleEditClick = () => {
   emit('update:open', false);
@@ -93,6 +96,9 @@ const localLocationPicBorrowing = computed(() => {
 });
 
 const resolvedActiveBorrowing = computed(() => {
+  if (props.asset?.is_assigned_to_location) {
+    return localLocationPicBorrowing.value ?? props.asset?.active_borrowing ?? fetchedActiveBorrowing.value;
+  }
   if (props.asset?.active_borrowing !== undefined) {
     return props.asset.active_borrowing;
   }
@@ -103,6 +109,9 @@ const resolvedActiveBorrowing = computed(() => {
 });
 
 const activeRequestId = computed<number | null>(() => {
+  if (props.asset?.is_assigned_to_location) {
+    return null;
+  }
   if (resolvedActiveBorrowing.value?.request_id) {
     return Number(resolvedActiveBorrowing.value.request_id);
   }
@@ -123,14 +132,27 @@ const assignmentOrBorrowingUrl = computed<string | null>(() => {
   return `/smart/requests/${reqId}`;
 });
 
+const isInvalidAssignmentStatus = computed(() =>
+  hasAssetStatus(props.asset?.status, 'Assignment Tak Valid') || hasAssetStatus(props.asset?.status, 'Assignment Tidak Valid')
+);
+
+const resolvedPendingOpname = computed(() => {
+  if (props.asset?.pending_invalid_opname !== undefined) {
+    return props.asset.pending_invalid_opname;
+  }
+  return fetchedPendingOpname.value ?? null;
+});
+
 const fetchAssetDetailsIfNeeded = async () => {
   if (!props.open || !props.asset?.id) return;
   // If Jejak Audit is open and lifecycles already exists, no need to fetch
   const needsLifecycles = detailActiveTab.value === 'Jejak Audit' && !Array.isArray(props.asset.lifecycles);
   // If Perawatan is open or asset is borrowed/assigned, and active_borrowing is not yet resolved
   const needsBorrowing = (detailActiveTab.value === 'Perawatan' || isAssignmentOrBorrowing.value) && resolvedActiveBorrowing.value === undefined;
+  // If Tindak Lanjut is open and pending_invalid_opname is not yet resolved
+  const needsFollowUp = detailActiveTab.value === 'Tindak Lanjut' && props.asset?.pending_invalid_opname === undefined && fetchedPendingOpname.value === undefined;
 
-  if (!needsLifecycles && !needsBorrowing) {
+  if (!needsLifecycles && !needsBorrowing && !needsFollowUp) {
     if (detailActiveTab.value === 'Jejak Audit' && Array.isArray(props.asset.lifecycles)) {
       fetchedLifecycles.value = props.asset.lifecycles;
     }
@@ -154,6 +176,9 @@ const fetchAssetDetailsIfNeeded = async () => {
       if (data && data.active_borrowing !== undefined) {
         fetchedActiveBorrowing.value = data.active_borrowing;
       }
+      if (data && data.pending_invalid_opname !== undefined) {
+        fetchedPendingOpname.value = data.pending_invalid_opname;
+      }
       if (data) {
         fetchedAssetPatch.value = {
           ...(data.location_pic_id !== undefined ? { location_pic_id: data.location_pic_id } : {}),
@@ -170,6 +195,10 @@ const tabs = computed(() => {
   const list = [
     { id: 'Detail Aset', label: t('inventory.assetDetail') },
   ];
+
+  if (isInvalidAssignmentStatus.value && can('inventory.opname.perform')) {
+    list.push({ id: 'Tindak Lanjut', label: t('inventory.opname.followUpTab') });
+  }
 
   if (can('inventory.maintenance') && isMaintenanceAllowed(props.asset?.status, props.asset?.approval_status, props.asset?.active_status)) {
     list.push({ id: 'Perawatan', label: t('inventory.maintenanceTab') });
@@ -189,6 +218,7 @@ watch(
       isUploading.value = false;
       fetchedActiveBorrowing.value = undefined;
       fetchedAssetPatch.value = null;
+      fetchedPendingOpname.value = undefined;
       fetchedLifecycles.value = Array.isArray(props.asset?.lifecycles) ? props.asset.lifecycles : [];
       if (fileInputRef.value) {
         fileInputRef.value.value = '';
@@ -205,7 +235,7 @@ watch(
 );
 
 watch(detailActiveTab, (tab) => {
-  if (tab === 'Jejak Audit' || tab === 'Perawatan') {
+  if (tab === 'Jejak Audit' || tab === 'Perawatan' || tab === 'Tindak Lanjut') {
     void fetchAssetDetailsIfNeeded();
   }
 });
@@ -378,6 +408,18 @@ const handleBodBocDisapprovalUpload = (e: Event) => {
 
 const maintenanceTabRef = ref<any>(null);
 const isMaintenanceSubmitting = ref(false);
+const followUpTabRef = ref<any>(null);
+const isFollowUpSubmitting = ref(false);
+
+const handleFollowUpSaved = () => {
+  emit('update:open', false);
+};
+
+const triggerFollowUpSubmit = async () => {
+  if (followUpTabRef.value?.submitForm) {
+    await followUpTabRef.value.submitForm();
+  }
+};
 
 const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: string }) => {
   if (props.asset && payload.assetCondition) {
@@ -721,6 +763,18 @@ const isAssetLocationActive = computed(() => {
                 </div>
               </div>
 
+              <!-- ── TAB: TINDAK LANJUT ASSIGNMENT TAK VALID ── -->
+              <InvalidAssignmentFollowUpTab
+                ref="followUpTabRef"
+                v-if="detailActiveTab === 'Tindak Lanjut'"
+                :asset="props.asset"
+                :pending-opname="resolvedPendingOpname"
+                :locations="props.locations"
+                :users="props.users"
+                @saved="handleFollowUpSaved"
+                @submitting="isFollowUpSubmitting = $event"
+              />
+
               <!-- ── TAB 2: PERAWATAN / MAINTENANCE ── -->
               <MaintenanceTab
                 ref="maintenanceTabRef"
@@ -741,15 +795,41 @@ const isAssetLocationActive = computed(() => {
             <!-- Modal Footer -->
             <div 
               class="py-3 px-4 border-t border-border flex items-center shrink-0 bg-muted/10"
-              :class="detailActiveTab === 'Perawatan' ? 'justify-between' : 'justify-end gap-3'"
+              :class="(detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut') ? 'justify-between' : 'justify-end gap-3'"
             >
-              <!-- Left side required marker on Perawatan tab -->
-              <p v-if="detailActiveTab === 'Perawatan'" class="text-sm text-rose-500 italic font-medium">
+              <!-- Left side required marker on Perawatan / Tindak Lanjut tab -->
+              <p v-if="detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut'" class="text-sm text-rose-500 italic font-medium">
                 {{ t('inventory.requiredMarker') }}
               </p>
 
+              <!-- Tindak Lanjut Tab Footer Buttons -->
+              <div v-if="detailActiveTab === 'Tindak Lanjut'" class="flex items-center gap-3">
+                <Button
+                  type="button"
+                  @click="emit('update:open', false)"
+                  :disabled="isFollowUpSubmitting"
+                  variant="white"
+                  size="xl"
+                >
+                  {{ t('common.cancel') }}
+                </Button>
+                <Button
+                  type="button"
+                  @click="triggerFollowUpSubmit"
+                  :disabled="isFollowUpSubmitting"
+                  variant="primary"
+                  size="xl"
+                  class="relative inline-flex items-center gap-2"
+                >
+                  <Loader2 v-if="isFollowUpSubmitting" class="h-5 w-5 animate-spin" />
+                  <span :class="{ 'opacity-0': isFollowUpSubmitting }">
+                    {{ t('inventory.opname.saveFollowUp') }}
+                  </span>
+                </Button>
+              </div>
+
               <!-- Perawatan Tab Footer Buttons -->
-              <div v-if="detailActiveTab === 'Perawatan'" class="flex items-center gap-3">
+              <div v-else-if="detailActiveTab === 'Perawatan'" class="flex items-center gap-3">
                 <Button 
                   type="button"
                   @click="emit('update:open', false)"
@@ -778,7 +858,7 @@ const isAssetLocationActive = computed(() => {
               <template v-else>
                 <template v-if="detailActiveTab === 'Detail Aset'">
                 <Button 
-                  v-if="can('inventory.view') && asset"
+                  v-if="can('inventory.view') && asset && !isSoft"
                   as="a"
                   :href="`/smart/stock-management/assets/${asset.id}/qr-code`" 
                   download 

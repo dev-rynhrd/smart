@@ -17,6 +17,7 @@ class ManualRequestCatalogController extends Controller
     {
         $type = strtolower(trim((string) $request->input('type', 'consumable')));
         $search = trim((string) $request->input('search', ''));
+        $opnameId = $request->filled('opname_id') ? (int) $request->input('opname_id') : null;
 
         if ($type === 'consumable') {
             $models = $this->queryConsumableModels($search);
@@ -27,7 +28,7 @@ class ManualRequestCatalogController extends Controller
         }
 
         if (in_array($type, ['st', 'lt'], true)) {
-            $assets = $this->queryAvailableAssets(strtoupper($type), $search);
+            $assets = $this->queryAvailableAssets(strtoupper($type), $search, $type === 'lt' ? $opnameId : null);
             return response()->json([
                 'items' => $assets,
                 'assets' => $assets,
@@ -126,8 +127,17 @@ class ManualRequestCatalogController extends Controller
     /**
      * Query available non-consumable assets for ST, LT, or rent (both ST & LT) with null approval_status.
      */
-    private function queryAvailableAssets(?string $borrowingType, string $search): array
+    private function queryAvailableAssets(?string $borrowingType, string $search, ?int $opnameId = null): array
     {
+        $opnameAssetId = null;
+        if ($opnameId !== null) {
+            $opnameAssetId = DB::table('asset_opnames')
+                ->where('id', $opnameId)
+                ->where('outcome', 'assignment_tidak_valid')
+                ->where('resolution_status', 'perlu_tindak_lanjut')
+                ->value('asset_id');
+        }
+
         $query = DB::table('assets as a')
             ->join('lots as l', 'l.id', '=', 'a.lot_id')
             ->join('models as m', 'm.id', '=', 'l.model_id')
@@ -145,7 +155,15 @@ class ManualRequestCatalogController extends Controller
                 $q->where('a.borrowing_type', $borrowingType);
             })
             ->where('a.active_status', 'Aktif')
-            ->where('a.status', 'Tersedia')
+            ->where(function ($q) use ($opnameAssetId) {
+                $q->where('a.status', 'Tersedia');
+                if ($opnameAssetId !== null) {
+                    $q->orWhere(function ($oq) use ($opnameAssetId) {
+                        $oq->where('a.id', (int) $opnameAssetId)
+                            ->where('a.status', \App\Models\Inventory\Asset::STATUS_INVALID_ASSIGNMENT);
+                    });
+                }
+            })
             ->whereNull('a.approval_status')
             ->select([
                 'a.id',

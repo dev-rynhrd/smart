@@ -178,7 +178,8 @@ class ReturnController extends Controller
             'number' => $req->request_number,
             'form_url' => $req->form_url ? '/media/' . ltrim($req->form_url, '/') : null,
             'handover_proof_url' => $req->handover?->proof_url ? '/media/' . ltrim($req->handover->proof_url, '/') : null,
-            'is_manual' => !empty($req->form_url),
+            'is_manual' => $req->isAdminCompletable(),
+            'origin' => $req->origin ?? 'user',
             'requester' => $req->user->name ?? '-',
             'requester_department' => $req->department?->org_name ?? $req->department?->name ?? null,
             'approver' => $req->approver->name ?? '-',
@@ -250,7 +251,7 @@ class ReturnController extends Controller
 
                 if ($ret) {
                     RequestFulfillment::whereIn('request_item_id', $itemIds)
-                        ->whereNull('return_id')
+                        ->active()
                         ->update([
                             'return_id' => $ret->id,
                         ]);

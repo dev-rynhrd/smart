@@ -274,18 +274,34 @@ const processScannedData = async (rawText: string) => {
     try {
       // Lookup code via backend to ensure legacy_number resolves to the active asset's new alphanumericCode
       const response = await axios.get(`/smart/scan/lookup/${encodeURIComponent(extractedCode)}`);
+      if (response.data?.scannable === false) {
+        scanError.value = response.data.message || t('scanner.softwareNotScannable');
+        return;
+      }
       if (response.data && response.data.alphanumeric_code) {
         alphanumericCode = response.data.alphanumeric_code;
       }
-    } catch {
+    } catch (err: any) {
+      if (err?.response?.status === 422 || err?.response?.data?.scannable === false) {
+        scanError.value = err?.response?.data?.message || t('scanner.softwareNotScannable');
+        return;
+      }
       // If lookup query with extractedCode wasn't matched directly, check with alphanumericCode
       if (alphanumericCode !== extractedCode) {
         try {
           const fallbackResp = await axios.get(`/smart/scan/lookup/${encodeURIComponent(alphanumericCode)}`);
+          if (fallbackResp.data?.scannable === false) {
+            scanError.value = fallbackResp.data.message || t('scanner.softwareNotScannable');
+            return;
+          }
           if (fallbackResp.data && fallbackResp.data.alphanumeric_code) {
             alphanumericCode = fallbackResp.data.alphanumeric_code;
           }
-        } catch {
+        } catch (fallbackErr: any) {
+          if (fallbackErr?.response?.status === 422 || fallbackErr?.response?.data?.scannable === false) {
+            scanError.value = fallbackErr?.response?.data?.message || t('scanner.softwareNotScannable');
+            return;
+          }
           // Proceed with current alphanumericCode
         }
       }

@@ -48,6 +48,7 @@ use App\Http\Controllers\Smart\Admin\Master\VendorController;
 use App\Http\Controllers\Smart\Admin\Master\LocationController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetMaintenanceController;
+use App\Http\Controllers\Smart\Admin\StockManagement\AssetOpnameController;
 use App\Http\Controllers\Smart\Admin\StockManagement\BulkAssetController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetScanController;
 use App\Http\Controllers\Smart\Admin\StockManagement\AssetQrCodeController;
@@ -217,6 +218,12 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
         Route::post('/approve-deletion/bulk', [ManagerBulkAssetDeletionApprovalController::class, 'store'])->name('approve-deletion.bulk-store');
         Route::get('/approve-activation', [ManagerAssetActivationApprovalController::class, 'index'])->name('approve-activation');
         Route::post('/approve-activation/bulk', [ManagerBulkAssetActivationApprovalController::class, 'store'])->name('approve-activation.bulk-store');
+    });
+
+    // Asset Opname Verification & Follow-Up
+    Route::middleware(['permission:inventory.opname.perform'])->group(function () {
+        Route::post('/opname', [AssetOpnameController::class, 'store'])->name('opname.store');
+        Route::patch('/opname/{opname}', [AssetOpnameController::class, 'update'])->name('opname.update');
     });
 
     // Employee Directory & Loan History

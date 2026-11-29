@@ -103,5 +103,23 @@ class RequestFulfillmentTest extends TestCase
         $this->assertTrue($lot->fulfillments->contains($fulfillment));
         $this->assertTrue($handover->fulfillments->contains($fulfillment));
         $this->assertTrue($return->fulfillments->contains($fulfillment));
+
+        // Opname transfer timestamp helpers
+        $opnameFulfillment = RequestFulfillment::create([
+            'request_item_id' => $requestItem->id,
+            'asset_id' => $asset->id,
+            'opname_transfer_to_at' => now(),
+            'quantity_fulfilled' => 1,
+            'assigned_at' => now(),
+        ]);
+        $this->assertTrue($opnameFulfillment->isHandedOver());
+        $this->assertFalse($opnameFulfillment->isReturned());
+        $this->assertTrue(RequestFulfillment::where('id', $opnameFulfillment->id)->active()->exists());
+
+        $opnameFulfillment->update(['opname_transfer_from_at' => now()]);
+        $opnameFulfillment->refresh();
+        $this->assertTrue($opnameFulfillment->isReturned());
+        $this->assertNotNull($opnameFulfillment->effective_returned_at);
+        $this->assertFalse(RequestFulfillment::where('id', $opnameFulfillment->id)->active()->exists());
     }
 }
