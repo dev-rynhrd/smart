@@ -70,7 +70,7 @@ describe('InventoryAuditCard.vue', () => {
       },
     });
 
-    const link = wrapper.find('a[href="/smart/requests/42"]');
+    const link = wrapper.find('a[href="/smart/requests/112026-0001"]');
     expect(link.exists()).toBe(true);
     expect(link.text()).toContain('112026-0001');
 

@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Mail\BorrowingDeadlineAdminMail;
+use App\Mail\BorrowingDeadlineBorrowerMail;
 use App\Mail\DMAssetActivationRequest;
 use App\Mail\DMBulkAssetActivationRequest;
 use App\Mail\DMAssetDeletionRequest;
@@ -200,6 +202,30 @@ class NotificationService
 
         $roles = array_values(array_unique($roles));
         return !empty($roles) ? $roles : ['admin_cfs', 'admin_ict'];
+    }
+
+    /**
+     * Resolve target admin role(s) for an active borrowed request from its fulfilled assets' lot organizers.
+     * Falls back to resolveAdminRolesForRequest() if no fulfilled asset organizers are present.
+     *
+     * @return array<string>
+     */
+    public function resolveAdminRolesForBorrowedRequest(SmartRequest $request): array
+    {
+        $request->loadMissing('items.fulfillments.asset.lot.organizer');
+
+        $roles = [];
+        foreach ($request->items as $item) {
+            foreach ($item->fulfillments as $fulfillment) {
+                $orgName = $fulfillment->asset?->lot?->organizer?->name;
+                if ($orgName !== null && $orgName !== '') {
+                    $roles = array_merge($roles, $this->resolveAdminRoleForOrganizer($orgName));
+                }
+            }
+        }
+
+        $roles = array_values(array_unique($roles));
+        return !empty($roles) ? $roles : $this->resolveAdminRolesForRequest($request);
     }
 
     /**
@@ -1269,6 +1295,103 @@ class NotificationService
     }
 
     /**
+     * Notify the borrower (email) and target admin(s) (bilingual in-app + email) about a borrowing deadline milestone.
+     *
+     * @param SmartRequest $request
+     * @param int $daysRemaining Positive = days left (3, 1), 0 = due today, negative = days overdue (-1, -3, -7)
+     * @param array<string, \Illuminate\Support\Collection<int, User>>|null $cachedRoleUsers
+     */
+    public function notifyBorrowingDeadline(SmartRequest $request, int $daysRemaining, ?array $cachedRoleUsers = null): void
+    {
+        $request->loadMissing([
+            'user',
+            'department',
+            'project',
+            'items.fulfillments.asset.lot.organizer',
+            'items.model.brand',
+            'items.type',
+        ]);
+
+        $specificType = $request->specific_type_key;
+        $typeLabelEn = $specificType === 'rent' ? 'Rent (Sewa)' : 'Short-Term (ST)';
+        $typeLabelId = $specificType === 'rent' ? 'Sewa' : 'Jangka Pendek (ST)';
+        $borrowerName = $request->user?->name ?? 'User';
+        $dueDateFormatted = $request->end_date ? $request->end_date->format('d M Y') : '-';
+        $absDays = abs($daysRemaining);
+
+        if ($daysRemaining > 0) {
+            $titleKey = 'requests.notification_borrow_due_soon_title';
+            $messageKey = 'requests.notification_borrow_due_soon_message';
+            $notifType = 'info';
+        } elseif ($daysRemaining === 0) {
+            $titleKey = 'requests.notification_borrow_due_today_title';
+            $messageKey = 'requests.notification_borrow_due_today_message';
+            $notifType = 'warning';
+        } else {
+            $titleKey = 'requests.notification_borrow_overdue_title';
+            $messageKey = 'requests.notification_borrow_overdue_message';
+            $notifType = 'error';
+        }
+
+        $messageParams = [
+            'number' => $request->request_number,
+            'type' => $typeLabelEn,
+            'type_en' => $typeLabelEn,
+            'type_id' => $typeLabelId,
+            'borrower' => $borrowerName,
+            'days' => $absDays,
+            'date' => $dueDateFormatted,
+        ];
+
+        $title = __($titleKey);
+        $message = __($messageKey, $messageParams);
+        $targetUrl = "/smart/requests/{$request->request_number}";
+
+        $targetRoles = $this->resolveAdminRolesForBorrowedRequest($request);
+        $targetAdmins = collect();
+        foreach ($targetRoles as $role) {
+            $roleUsers = $cachedRoleUsers[$role] ?? User::getUsersByRole($role);
+            $targetAdmins = $targetAdmins->merge($roleUsers);
+        }
+        $targetAdmins = $targetAdmins->unique('id')->values();
+
+        if ($targetAdmins->isNotEmpty()) {
+            $this->sendToUsers(
+                $targetAdmins,
+                $title,
+                $message,
+                $notifType,
+                $targetUrl,
+                [
+                    'request_id' => $request->id,
+                    'request_number' => $request->request_number,
+                    'days_remaining' => $daysRemaining,
+                    'title_key' => $titleKey,
+                    'title_params' => [],
+                    'message_key' => $messageKey,
+                    'message_params' => $messageParams,
+                ]
+            );
+
+            foreach ($targetAdmins as $admin) {
+                $this->sendSafeEmail(
+                    $admin,
+                    new BorrowingDeadlineAdminMail($request, $daysRemaining, $admin->name),
+                    false
+                );
+            }
+        }
+
+        if ($request->user) {
+            $this->sendSafeEmail(
+                $request->user,
+                new BorrowingDeadlineBorrowerMail($request, $daysRemaining),
+                false
+            );
+        }
+    }
+
+    /**
      * Safely send an email to a recipient after enforcing non-production safety guards.
      */
     private function sendSafeEmail(User $recipient, \Illuminate\Mail\Mailable $mailable, bool $requireIfsCheck): void
@@ -1323,6 +1446,11 @@ class NotificationService
                 Log::warning("Blocked email to user with IFS org code in non-production environment: {$email}");
                 return false;
             }
+        }
+
+        if (str_ends_with($emailLower, '@re.rekayasa.co.id')) {
+            Log::warning("Blocked email to company domain (@re.rekayasa.co.id) in non-production environment: {$email}");
+            return false;
         }
 
         return true;

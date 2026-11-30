@@ -30,4 +30,10 @@ return [
     'cart_item_removed' => 'Item removed from cart.',
     'fulfillment_full_confirmed' => 'All asset allocations successfully confirmed (Full Fulfillment). Waiting for Handover.',
     'fulfillment_partial_confirmed' => 'Partial fulfillment successfully confirmed. Waiting for Handover (Partial).',
+    'notification_borrow_due_soon_title' => 'Borrowing Return Due Soon',
+    'notification_borrow_due_soon_message' => '[:number] :type_en borrowing by :borrower is due in :days day(s) (:date).',
+    'notification_borrow_due_today_title' => 'Borrowing Return Due Today',
+    'notification_borrow_due_today_message' => '[:number] :type_en borrowing by :borrower is due today (:date).',
+    'notification_borrow_overdue_title' => 'Borrowing Return Overdue',
+    'notification_borrow_overdue_message' => '[:number] :type_en borrowing by :borrower is overdue by :days day(s) (due :date).',
 ];

@@ -210,7 +210,7 @@ class OpnameControllerTest extends TestCase
         $this->assertDatabaseMissing('request_handovers', ['request_id' => $newReq->id]);
 
         $this->actingAs($this->admin)
-            ->get("/smart/requests/{$newReq->id}")
+            ->get("/smart/requests/{$newReq->request_number}")
             ->assertOk()
             ->assertInertia(fn ($page) => $page
                 ->where('request.is_opname_transfer', true)
@@ -218,7 +218,7 @@ class OpnameControllerTest extends TestCase
             );
 
         $this->actingAs($this->admin)
-            ->post("/smart/requests/{$newReq->id}/finish-asset/{$newFulfillment->id}", [
+            ->post("/smart/requests/{$newReq->request_number}/finish-asset/{$newFulfillment->id}", [
                 'proof' => UploadedFile::fake()->image('return.jpg'),
                 'location_id' => $this->warehouse->id,
             ])

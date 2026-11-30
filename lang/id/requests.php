@@ -30,4 +30,10 @@ return [
     'cart_item_removed' => 'Barang dihapus dari keranjang.',
     'fulfillment_full_confirmed' => 'Semua alokasi aset berhasil dikonfirmasi secara penuh (Full Fulfillment). Menunggu Serah Terima.',
     'fulfillment_partial_confirmed' => 'Pemenuhan sebagian (Partial Fulfillment) berhasil dikonfirmasi. Menunggu Serah Terima (Parsial).',
+    'notification_borrow_due_soon_title' => 'Pengembalian Peminjaman Segera Jatuh Tempo',
+    'notification_borrow_due_soon_message' => '[:number] Peminjaman :type_id oleh :borrower jatuh tempo dalam :days hari (:date).',
+    'notification_borrow_due_today_title' => 'Pengembalian Peminjaman Jatuh Tempo Hari Ini',
+    'notification_borrow_due_today_message' => '[:number] Peminjaman :type_id oleh :borrower jatuh tempo hari ini (:date).',
+    'notification_borrow_overdue_title' => 'Pengembalian Peminjaman Terlambat',
+    'notification_borrow_overdue_message' => '[:number] Peminjaman :type_id oleh :borrower terlambat :days hari (jatuh tempo :date).',
 ];

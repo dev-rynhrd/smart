@@ -309,41 +309,41 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     });
 
     it('renders external link icon next to status when Dipinjam or Di-assign and valid request_id exists', () => {
-      // Dipinjam with active_borrowing.request_id
+      // Dipinjam with active_borrowing.request_number
       const borrowedWrapper = mountModal({
         id: 1,
         number: 'AST-001',
         status: 'Dipinjam (ST)',
         condition: 'Bagus',
-        active_borrowing: { request_id: 123 },
+        active_borrowing: { request_id: 123, request_number: 'REQ-0000123' },
       });
-      const borrowLink = borrowedWrapper.find('a[href="/smart/requests/123"]');
+      const borrowLink = borrowedWrapper.find('a[href="/smart/requests/REQ-0000123"]');
       expect(borrowLink.exists()).toBe(true);
       expect(borrowLink.attributes('target')).toBe('_blank');
 
-      // Di-assign with request_id -> now correctly routes to /smart/requests/200
+      // Di-assign with request_number -> now correctly routes to /smart/requests/REQ-0000200
       const assignedWrapper = mountModal({
         id: 2,
         number: 'AST-002',
         status: 'Di-assign (LT)',
         condition: 'Bagus',
-        active_borrowing: { user_id: 45, request_id: 200 },
+        active_borrowing: { user_id: 45, request_id: 200, request_number: 'REQ-0000200' },
       });
-      const assignLink = assignedWrapper.find('a[href="/smart/requests/200"]');
+      const assignLink = assignedWrapper.find('a[href="/smart/requests/REQ-0000200"]');
       expect(assignLink.exists()).toBe(true);
       expect(assignLink.attributes('target')).toBe('_blank');
 
-      // Di-assign resolving request_id via lifecycles FK
+      // Di-assign resolving request_number via lifecycles FK
       const assignedWithLifecycleWrapper = mountModal({
         id: 4,
         number: 'AST-004',
         status: 'Di-assign (LT)',
         condition: 'Bagus',
         lifecycles: [
-          { id: 10, request_id: 300, action_type: 'Assignment', status: 'Di-assign (LT)' }
+          { id: 10, request_id: 300, request_number: 'REQ-0000300', action_type: 'Assignment', status: 'Di-assign (LT)' }
         ],
       });
-      const lifecycleLink = assignedWithLifecycleWrapper.find('a[href="/smart/requests/300"]');
+      const lifecycleLink = assignedWithLifecycleWrapper.find('a[href="/smart/requests/REQ-0000300"]');
       expect(lifecycleLink.exists()).toBe(true);
       expect(lifecycleLink.attributes('target')).toBe('_blank');
 

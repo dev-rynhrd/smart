@@ -36,7 +36,7 @@ class ManualRequestController extends Controller
             'created_request' => [
                 'id' => $smartRequest->id,
                 'number' => $smartRequest->request_number,
-                'target_url' => "/smart/requests/{$smartRequest->id}",
+                'target_url' => "/smart/requests/{$smartRequest->request_number}",
             ],
         ]);
     }

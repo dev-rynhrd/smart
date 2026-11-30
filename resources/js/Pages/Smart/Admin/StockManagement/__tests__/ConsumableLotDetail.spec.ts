@@ -144,7 +144,7 @@ describe('ConsumableLotDetail.vue', () => {
 
     await new Promise((r) => setTimeout(r, 20));
 
-    const reqLink = wrapper.find('a[href="/smart/requests/105"]');
+    const reqLink = wrapper.find('a[href="/smart/requests/112026-0005"]');
     expect(reqLink.exists()).toBe(true);
     expect(reqLink.text()).toContain('112026-0005');
   });

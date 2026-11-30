@@ -105,7 +105,7 @@ class RequestDetailControllerTest extends TestCase
             'assigned_at' => now()->subDays(2),
         ]);
 
-        $showResponse = $this->actingAs($this->admin)->get(route('smart.requests.show', $reqSt->id));
+        $showResponse = $this->actingAs($this->admin)->get(route('smart.requests.show', $reqSt->request_number));
         $showResponse->assertOk();
         $showRequest = $showResponse->viewData('page')['props']['request'] ?? [];
         $this->assertEquals('BRW-ST-01', $showRequest['number']);
@@ -176,7 +176,7 @@ class RequestDetailControllerTest extends TestCase
             'assigned_at' => now()->subDays(1),
         ]);
 
-        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->id));
+        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->request_number));
         $response->assertOk();
 
         $items = $response->viewData('page')['props']['request']['items'] ?? [];
@@ -264,7 +264,7 @@ class RequestDetailControllerTest extends TestCase
             'note' => 'Pengembalian aset selesai.',
         ]);
 
-        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->id));
+        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->request_number));
         $response->assertOk();
 
         $pageProps = $response->viewData('page')['props'] ?? [];
@@ -308,7 +308,7 @@ class RequestDetailControllerTest extends TestCase
 
         $proof = UploadedFile::fake()->create('return_proof.pdf', 500, 'application/pdf');
 
-        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->id), [
+        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->request_number), [
             'proof' => $proof,
             'location_id' => $location->id,
         ]);
@@ -361,7 +361,7 @@ class RequestDetailControllerTest extends TestCase
 
         $proof = UploadedFile::fake()->create('return_proof.pdf', 500, 'application/pdf');
 
-        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->id, $ful1->id]), [
+        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->request_number, $ful1->id]), [
             'proof' => $proof,
             'location_id' => $location->id,
         ]);
@@ -407,7 +407,7 @@ class RequestDetailControllerTest extends TestCase
 
         $proof = UploadedFile::fake()->create('return_proof.pdf', 500, 'application/pdf');
 
-        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->id, $ful1->id]), [
+        $response = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->request_number, $ful1->id]), [
             'proof' => $proof,
             'location_id' => $location->id,
         ]);
@@ -427,10 +427,10 @@ class RequestDetailControllerTest extends TestCase
             'form_url' => 'request_forms/manual.pdf',
         ]);
 
-        $resAll = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->id), []);
+        $resAll = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->request_number), []);
         $resAll->assertSessionHasErrors(['proof', 'location_id']);
 
-        $resAsset = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->id, 1]), []);
+        $resAsset = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->request_number, 1]), []);
         $resAsset->assertSessionHasErrors(['proof', 'location_id']);
     }
 
@@ -444,10 +444,10 @@ class RequestDetailControllerTest extends TestCase
             'form_url' => null,
         ]);
 
-        $responseAll = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->id));
+        $responseAll = $this->actingAs($this->admin)->post(route('smart.requests.finishAll', $req->request_number));
         $responseAll->assertStatus(403);
 
-        $responseAsset = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->id, 999]));
+        $responseAsset = $this->actingAs($this->admin)->post(route('smart.requests.finishAsset', [$req->request_number, 999]));
         $responseAsset->assertStatus(403);
     }
 
@@ -469,7 +469,7 @@ class RequestDetailControllerTest extends TestCase
             'end_date' => now()->addDays(7),
         ]);
 
-        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->id));
+        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->request_number));
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page

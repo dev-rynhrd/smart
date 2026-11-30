@@ -222,4 +222,10 @@ export default {
     inReturnProcess: 'Dalam Proses Pengembalian',
     inReturnProcessDesc: 'Jadwal pengembalian telah diajukan. Menunggu konfirmasi Admin.',
   },
+  notification_borrow_due_soon_title: 'Pengembalian Peminjaman Segera Jatuh Tempo',
+  notification_borrow_due_soon_message: '[{number}] Peminjaman {type_id} oleh {borrower} jatuh tempo dalam {days} hari ({date}).',
+  notification_borrow_due_today_title: 'Pengembalian Peminjaman Jatuh Tempo Hari Ini',
+  notification_borrow_due_today_message: '[{number}] Peminjaman {type_id} oleh {borrower} jatuh tempo hari ini ({date}).',
+  notification_borrow_overdue_title: 'Pengembalian Peminjaman Terlambat',
+  notification_borrow_overdue_message: '[{number}] Peminjaman {type_id} oleh {borrower} terlambat {days} hari (jatuh tempo {date}).',
 };

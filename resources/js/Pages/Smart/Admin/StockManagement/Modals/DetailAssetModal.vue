@@ -108,28 +108,28 @@ const resolvedActiveBorrowing = computed(() => {
   return localLocationPicBorrowing.value;
 });
 
-const activeRequestId = computed<number | null>(() => {
+const activeRequestNumber = computed<string | null>(() => {
   if (props.asset?.is_assigned_to_location) {
     return null;
   }
-  if (resolvedActiveBorrowing.value?.request_id) {
-    return Number(resolvedActiveBorrowing.value.request_id);
+  if (resolvedActiveBorrowing.value?.request_number) {
+    return String(resolvedActiveBorrowing.value.request_number);
   }
-  if (props.asset?.request_id) {
-    return Number(props.asset.request_id);
+  if (props.asset?.request_number) {
+    return String(props.asset.request_number);
   }
-  const lifecycleWithReq = effectiveLifecycles.value?.find((l: any) => l.request_id);
-  if (lifecycleWithReq?.request_id) {
-    return Number(lifecycleWithReq.request_id);
+  const lifecycleWithReq = effectiveLifecycles.value?.find((l: any) => l.request_number);
+  if (lifecycleWithReq?.request_number) {
+    return String(lifecycleWithReq.request_number);
   }
   return null;
 });
 
 const assignmentOrBorrowingUrl = computed<string | null>(() => {
   if (!isAssignmentOrBorrowing.value) return null;
-  const reqId = activeRequestId.value;
-  if (!reqId) return null;
-  return `/smart/requests/${reqId}`;
+  const reqNumber = activeRequestNumber.value;
+  if (!reqNumber) return null;
+  return `/smart/requests/${reqNumber}`;
 });
 
 const isInvalidAssignmentStatus = computed(() =>

@@ -317,10 +317,10 @@ onUnmounted(() => {
                   </p>
 
                   <!-- 11. Permintaan Terkait (if linked to a request) -->
-                  <p v-if="linkedRequestId" class="text-foreground">
+                  <p v-if="linkedRequestNumber" class="text-foreground">
                     <span class="text-foreground">{{ t('fulfillment.request') }}:</span>
                     <a 
-                      :href="`/smart/requests/${linkedRequestId}`"
+                      :href="`/smart/requests/${linkedRequestNumber}`"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="text-primary hover:underline font-semibold inline-flex items-center gap-1 ml-1"

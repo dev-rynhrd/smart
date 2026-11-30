@@ -15,3 +15,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('licenses:check-expirations')->dailyAt('08:00');
+Schedule::command('borrowings:check-deadlines')->dailyAt('08:00');

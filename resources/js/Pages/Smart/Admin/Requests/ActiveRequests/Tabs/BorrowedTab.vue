@@ -88,7 +88,7 @@ const clearFilters = () => {
 const dataTableRef = ref<any>(null);
 
 const handleViewDetail = (item: any) => {
-  const url = `/smart/requests/${item.id}`;
+  const url = `/smart/requests/${item.number}`;
   router.get(url);
 };
 

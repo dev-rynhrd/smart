@@ -549,8 +549,8 @@ const handleSubmit = () => {
     },
     onSuccess: (page: any) => {
       const createdRequest = page?.props?.flash?.created_request;
-      if (createdRequest?.target_url || createdRequest?.id) {
-        const targetUrl = createdRequest.target_url || `/smart/requests/${createdRequest.id}`;
+      if (createdRequest?.target_url || createdRequest?.number) {
+        const targetUrl = createdRequest.target_url || `/smart/requests/${createdRequest.number}`;
         toast.success(
           h('span', [
             t('fulfillment.manualRequest.submitSuccess'),

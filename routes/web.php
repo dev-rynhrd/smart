@@ -244,9 +244,9 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
         Route::get('/requests/manual-options', [ManualRequestOptionController::class, 'index'])->name('requests.manual-options');
         Route::get('/requests/manual-catalog', [ManualRequestCatalogController::class, 'index'])->name('requests.manual-catalog');
         Route::post('/requests/manual', [ManualRequestController::class, 'store'])->name('requests.manual.store');
-        Route::get('/requests/{id}', [RequestDetailController::class, 'show'])->name('requests.show');
-        Route::post('/requests/{id}/finish-all', [RequestDetailController::class, 'finishAll'])->name('requests.finishAll');
-        Route::post('/requests/{id}/finish-asset/{fulfillmentId}', [RequestDetailController::class, 'finishAsset'])->name('requests.finishAsset');
+        Route::get('/requests/{requestNumber}', [RequestDetailController::class, 'show'])->name('requests.show');
+        Route::post('/requests/{requestNumber}/finish-all', [RequestDetailController::class, 'finishAll'])->name('requests.finishAll');
+        Route::post('/requests/{requestNumber}/finish-asset/{fulfillmentId}', [RequestDetailController::class, 'finishAsset'])->name('requests.finishAsset');
         Route::get('/inbox', function (\Illuminate\Http\Request $request, \App\Services\InventoryStockService $stockService) {
             if ($request->wantsJson()) {
                 return app(AdminApprovedRequestController::class)->index($request, $stockService);

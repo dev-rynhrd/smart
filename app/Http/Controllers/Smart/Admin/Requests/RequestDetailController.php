@@ -25,7 +25,7 @@ class RequestDetailController extends Controller
     /**
      * Display detailed request information, timeline, and allocated items/assets.
      */
-    public function show($id)
+    public function show($requestNumber)
     {
         $req = SmartRequest::with([
             'user:id,employee_name,email',
@@ -52,7 +52,19 @@ class RequestDetailController extends Controller
             'statusLogs:id,request_id,status_from,status_to,changed_by,note,created_at',
             'statusLogs.changer:id,employee_name',
             'statusLogs.changer.roles:id,name',
-        ])->findOrFail($id);
+        ])->where('request_number', $requestNumber)->firstOrFail();
+
+        $user = auth()->user();
+        $isPrivilegedViewer = $user && (
+            in_array($user->role, ['superadmin', 'admin_cfs', 'admin_ict', 'organizer_cfs', 'organizer_ict', 'ifs_manager'], true)
+            || $user->is_admin
+            || (int) $req->user_id === (int) $user->id
+            || ($req->approver_id !== null && (int) $req->approver_id === (int) $user->id)
+        );
+
+        if (!$isPrivilegedViewer) {
+            abort(403, 'Unauthorized to view this request.');
+        }
 
         $daysLeft = '-';
         $dueDateStr = '-';
@@ -220,9 +232,9 @@ class RequestDetailController extends Controller
      * Selesaikan seluruh peminjaman/assignment manual (admin-driven) sekaligus.
      * Menggunakan batch update dan transaksi database untuk performa maksimal.
      */
-    public function finishAll(Request $request, $id, ImageUploadService $imageUploadService)
+    public function finishAll(Request $request, $requestNumber, ImageUploadService $imageUploadService)
     {
-        $req = SmartRequest::findOrFail($id);
+        $req = SmartRequest::where('request_number', $requestNumber)->firstOrFail();
 
         if (!$req->isAdminCompletable()) {
             abort(403, 'Aksi ini hanya dapat dilakukan untuk peminjaman/assignment manual.');
@@ -328,9 +340,9 @@ class RequestDetailController extends Controller
      * Selesaikan peminjaman/assignment aset spesifik secara manual.
      * Jika semua aset telah selesai, permintaan otomatis berstatus 'success'.
      */
-    public function finishAsset(Request $request, $id, $fulfillmentId, ImageUploadService $imageUploadService)
+    public function finishAsset(Request $request, $requestNumber, $fulfillmentId, ImageUploadService $imageUploadService)
     {
-        $req = SmartRequest::findOrFail($id);
+        $req = SmartRequest::where('request_number', $requestNumber)->firstOrFail();
 
         if (!$req->isAdminCompletable()) {
             abort(403, 'Aksi ini hanya dapat dilakukan untuk peminjaman/assignment manual.');
