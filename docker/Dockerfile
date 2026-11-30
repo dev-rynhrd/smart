@@ -29,12 +29,14 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get inst
 COPY docker/docker-php-size.ini /usr/local/etc/php/conf.d
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
-# Install fnm and Node.js for frontend asset tooling
+# Install fnm and Node.js for frontend asset tooling, then purge curl to match prod runtime packages
 RUN curl -fsSL https://fnm.vercel.app/install | bash -s -- --install-dir /root/.fnm \
     && /root/.fnm/fnm install 24 \
     && ln -s /root/.fnm/node-versions/v24.*/installation/bin/node /usr/local/bin/node \
     && ln -s /root/.fnm/node-versions/v24.*/installation/bin/npm /usr/local/bin/npm \
-    && ln -s /root/.fnm/node-versions/v24.*/installation/bin/npx /usr/local/bin/npx
+    && ln -s /root/.fnm/node-versions/v24.*/installation/bin/npx /usr/local/bin/npx \
+    && apt-get purge -y --auto-remove curl \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Copy and set the entrypoint script
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh

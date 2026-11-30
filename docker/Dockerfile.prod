@@ -9,7 +9,6 @@ WORKDIR /var/www/smart
 # install-php-extensions automatically downloads Microsoft ODBC Driver for SQL Server,
 # compiles extensions, and purges all build-time dev packages and apt caches.
 RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
-    curl \
     ca-certificates \
     && install-php-extensions \
     pdo_sqlsrv \
@@ -65,6 +64,14 @@ COPY docker/php.prod.ini /usr/local/etc/php/conf.d/php.prod.ini
 
 # Copy application source code
 COPY . /var/www/smart
+
+# Remove frontend package manifests and build configs not needed at runtime
+RUN rm -f /var/www/smart/package.json \
+    /var/www/smart/package-lock.json \
+    /var/www/smart/tsconfig.json \
+    /var/www/smart/vite.config.js \
+    /var/www/smart/tailwind.config.js \
+    /var/www/smart/components.json
 
 # Copy pre-built production vendor and frontend assets
 COPY --from=composer-builder /app/vendor /var/www/smart/vendor

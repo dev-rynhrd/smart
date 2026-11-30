@@ -106,7 +106,11 @@ Use `monitor` to snapshot your dependencies and production container in the Snyk
 
 ```bash
 # Snapshot dependencies
-snyk monitor --all-projects --exclude=vendor,node_modules --project-name=smart-app
+snyk monitor --all-projects --exclude=vendor,node_modules
+
+# Or snapshot each manifest individually with custom project names:
+# snyk monitor --file=composer.lock --project-name=smart-app-php
+# snyk monitor --file=package.json --project-name=smart-app-js
 
 # Snapshot production container image
 snyk container monitor smart-app:latest --file=docker/Dockerfile.prod --project-name=smart-app-prod-container
