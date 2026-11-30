@@ -78,6 +78,16 @@ class StoreManualRequestRequest extends FormRequest
                     }
                 },
             ],
+            'asset_location_id' => [
+                'nullable',
+                'required_if:request_type,st,lt,rent',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    if ($value !== null && !Location::query()->toBase()->where('id', $value)->where('is_active', true)->exists()) {
+                        $fail('Lokasi aset yang dipilih tidak valid atau sudah tidak aktif.');
+                    }
+                },
+            ],
             'handover_proof' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:5120'],
             'reasoning' => ['nullable', 'string', 'max:2000'],
             'opname_id' => ['nullable', 'integer', 'exists:asset_opnames,id'],

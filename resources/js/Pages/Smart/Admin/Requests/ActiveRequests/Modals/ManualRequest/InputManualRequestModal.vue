@@ -66,6 +66,7 @@ const form = reactive<ManualRequestFormState>({
   end_date: '',
   handover_method: 'pickup',
   handover_location_id: null,
+  asset_location_id: null,
   handover_proof: null,
   handover_proof_name: '',
 });
@@ -124,6 +125,7 @@ const resetState = () => {
   form.end_date = '';
   form.handover_method = 'pickup';
   form.handover_location_id = null;
+  form.asset_location_id = null;
   form.handover_proof = null;
   form.handover_proof_name = '';
   errors.value = {};
@@ -280,11 +282,13 @@ const handleUserChange = async (userId: number | null) => {
   form.org_id = null;
   form.project_id = null;
   form.approver_id = null;
+  form.asset_location_id = null;
   departments.value = [];
   projects.value = [];
   approverCandidates.value = [];
   cachedCorporateApprover.value = { auto_approver_id: null, approver_candidates: [] };
   delete errors.value.user_id;
+  delete errors.value.asset_location_id;
 
   if (!userId) return;
 
@@ -297,6 +301,7 @@ const handleUserChange = async (userId: number | null) => {
       const data = await res.json();
       departments.value = data.departments || [];
       projects.value = data.projects || [];
+      form.asset_location_id = data.default_asset_location_id ?? null;
       cachedCorporateApprover.value = {
         auto_approver_id: data.auto_approver_id ?? null,
         approver_candidates: data.approver_candidates || [],
@@ -395,6 +400,11 @@ const handleHandoverLocationChange = (locationId: number | string | null) => {
   delete errors.value.handover_location_id;
 };
 
+const handleAssetLocationChange = (locationId: number | string | null) => {
+  form.asset_location_id = locationId;
+  delete errors.value.asset_location_id;
+};
+
 const handleHandoverProofChange = (file: File | null) => {
   form.handover_proof = file;
   form.handover_proof_name = file ? file.name : '';
@@ -478,6 +488,10 @@ const validateForm = (): boolean => {
     nextErrors.handover_location_id = t('fulfillment.manualRequest.handoverLocationRequired');
   }
 
+  if (['st', 'lt', 'rent'].includes(form.request_type) && !form.asset_location_id) {
+    nextErrors.asset_location_id = t('fulfillment.manualRequest.assetLocationRequired');
+  }
+
   errors.value = nextErrors;
   return Object.keys(nextErrors).length === 0;
 };
@@ -520,8 +534,10 @@ const handleSubmit = () => {
   } else if (form.request_type === 'st' || form.request_type === 'rent') {
     payload.start_date = form.start_date;
     payload.end_date = form.end_date;
+    payload.asset_location_id = form.asset_location_id;
   } else {
     payload.start_date = form.start_date;
+    payload.asset_location_id = form.asset_location_id;
   }
 
   isSubmitting.value = true;
@@ -659,6 +675,7 @@ const handleSubmit = () => {
                 :locations="locations"
                 @change-handover-method="handleHandoverMethodChange"
                 @change-handover-location="handleHandoverLocationChange"
+                @change-asset-location="handleAssetLocationChange"
                 @change-handover-proof="handleHandoverProofChange"
               />
             </div>

@@ -39,6 +39,7 @@ export interface ManualRequestFormState {
   end_date: string;
   handover_method: 'pickup' | 'delivery';
   handover_location_id: number | string | null;
+  asset_location_id: number | string | null;
   handover_proof: File | null;
   handover_proof_name: string;
 }

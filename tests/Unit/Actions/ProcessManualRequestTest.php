@@ -542,4 +542,87 @@ class ProcessManualRequestTest extends TestCase
             ],
         ], $formFile, $this->admin->id);
     }
+
+    public function test_moves_and_logs_asset_locations_one_by_one_after_status_change(): void
+    {
+        $assetType = Type::factory()->create([
+            'category_id' => $this->category->id,
+            'code' => 'LAP3',
+            'name' => 'Laptop',
+            'is_consumable' => false,
+        ]);
+
+        $model = InventoryModel::factory()->create([
+            'type_id' => $assetType->id,
+            'brand_id' => $this->brand->id,
+            'uom_id' => $this->uom->id,
+        ]);
+
+        $lot = Lot::factory()->create([
+            'model_id' => $model->id,
+            'organizer_id' => $this->organizer->id,
+        ]);
+
+        $targetLocation = Location::factory()->create([
+            'name' => 'IT Department Room',
+            'related_departement' => $this->orgchart->id,
+            'is_active' => true,
+        ]);
+
+        $asset1 = Asset::factory()->create([
+            'lot_id' => $lot->id,
+            'location_id' => $this->location->id,
+            'number' => 'AST-MV-001',
+            'status' => 'Tersedia',
+            'approval_status' => null,
+            'borrowing_type' => 'ST',
+        ]);
+
+        $asset2 = Asset::factory()->create([
+            'lot_id' => $lot->id,
+            'location_id' => $targetLocation->id, // Already at target location
+            'number' => 'AST-MV-002',
+            'status' => 'Tersedia',
+            'approval_status' => null,
+            'borrowing_type' => 'ST',
+        ]);
+
+        $formFile = UploadedFile::fake()->create('form.pdf', 100, 'application/pdf');
+
+        $this->action->execute([
+            'request_type' => 'st',
+            'user_id' => $this->borrower->id,
+            'approver_id' => $this->dm->id,
+            'utilization' => 'corporate',
+            'org_id' => $this->orgchart->id,
+            'project_id' => null,
+            'reasoning' => null,
+            'handover_method' => 'pickup',
+            'handover_location_id' => $this->location->id,
+            'asset_location_id' => $targetLocation->id,
+            'start_date' => '2026-10-27',
+            'end_date' => '2026-10-30',
+            'items' => [
+                ['asset_id' => $asset1->id, 'reasoning' => null],
+                ['asset_id' => $asset2->id, 'reasoning' => null],
+            ],
+        ], $formFile, $this->admin->id);
+
+        $this->assertEquals($targetLocation->id, $asset1->fresh()->location_id);
+        $this->assertEquals('Dipinjam (ST)', $asset1->fresh()->status);
+
+        $asset1Lifecycles = AssetLifecycle::where('asset_id', $asset1->id)->orderBy('id')->get();
+        $this->assertCount(3, $asset1Lifecycles);
+        $this->assertEquals('Peminjaman', $asset1Lifecycles[1]->action_type);
+        $this->assertEquals('Pemindahan', $asset1Lifecycles[2]->action_type);
+        $this->assertEquals('Dipinjam (ST)', $asset1Lifecycles[2]->status);
+        $this->assertEquals($targetLocation->id, $asset1Lifecycles[2]->location_id);
+        $this->assertEquals(['location_id' => $this->location->id], $asset1Lifecycles[2]->previous_state);
+        $this->assertEquals(['location_id' => $targetLocation->id], $asset1Lifecycles[2]->new_state);
+
+        // Asset 2 was already at targetLocation, so no Pemindahan lifecycle should be added
+        $asset2Lifecycles = AssetLifecycle::where('asset_id', $asset2->id)->orderBy('id')->get();
+        $this->assertCount(2, $asset2Lifecycles);
+        $this->assertEquals('Peminjaman', $asset2Lifecycles[1]->action_type);
+    }
 }

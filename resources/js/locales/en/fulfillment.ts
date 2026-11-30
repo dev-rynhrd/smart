@@ -392,6 +392,9 @@ export default {
     handoverLocation: 'Handover Location',
     selectHandoverLocation: 'Select handover location...',
     handoverLocationRequired: 'Handover location is required.',
+    assetLocationDuring: 'Asset Location during {type}',
+    selectAssetLocation: 'Select asset location...',
+    assetLocationRequired: 'Asset location is required.',
     handoverProof: 'Proof of Handover',
   },
 };

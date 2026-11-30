@@ -29,12 +29,28 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'change-handover-method', val: 'pickup' | 'delivery'): void;
   (e: 'change-handover-location', val: number | string | null): void;
+  (e: 'change-asset-location', val: number | string | null): void;
   (e: 'change-handover-proof', file: File | null): void;
 }>();
 
 const { t } = useI18n();
 const photoInput = ref<HTMLInputElement | null>(null);
 const cameraInput = ref<HTMLInputElement | null>(null);
+
+const showAssetLocation = computed(() =>
+  ['lt', 'st', 'rent'].includes(props.form.request_type)
+);
+
+const assetLocationLabel = computed(() => {
+  const typeLabel =
+    props.form.request_type === 'rent'
+      ? t('fulfillment.manualRequest.typeRent')
+      : props.form.request_type === 'st'
+        ? t('fulfillment.manualRequest.typeSt')
+        : t('fulfillment.manualRequest.typeLt');
+
+  return t('fulfillment.manualRequest.assetLocationDuring', { type: typeLabel });
+});
 
 const handoverMethodLabel = computed(() => {
   return props.form.handover_method === 'delivery'
@@ -238,6 +254,26 @@ const handleFileUpload = async (e: Event) => {
             </div>
           </FieldContent>
           <FieldError v-if="errors.handover_proof">{{ errors.handover_proof }}</FieldError>
+        </Field>
+
+        <!-- 4. Asset Location during <type> (Row 2 Right - only for LT / ST / Rent) -->
+        <Field v-if="showAssetLocation" :data-invalid="!!errors.asset_location_id || undefined">
+          <FieldLabel for="manual-request-asset-location">
+            <span>{{ assetLocationLabel }}<span class="text-rose-500">*</span></span>
+          </FieldLabel>
+          <FieldContent>
+            <LocationCombobox
+              id="manual-request-asset-location"
+              :model-value="form.asset_location_id"
+              :locations="locations"
+              :placeholder="t('fulfillment.manualRequest.selectAssetLocation')"
+              :search-placeholder="t('admin.searchLocationPlaceholder', 'Cari lokasi...')"
+              :error="Boolean(errors.asset_location_id)"
+              :active-only="true"
+              @update:model-value="(val) => emit('change-asset-location', val)"
+            />
+          </FieldContent>
+          <FieldError v-if="errors.asset_location_id">{{ errors.asset_location_id }}</FieldError>
         </Field>
       </div>
     </div>

@@ -130,7 +130,8 @@ class ProcessManualRequest
                 in_array($requestType, ['st', 'rent'], true) && !empty($data['end_date']) ? Carbon::parse($data['end_date'])->setTime(23, 59, 59) : null,
                 $itemsPayload,
                 $adminUserId,
-                !empty($data['opname_id']) ? (int) $data['opname_id'] : null
+                !empty($data['opname_id']) ? (int) $data['opname_id'] : null,
+                !empty($data['asset_location_id']) ? (int) $data['asset_location_id'] : null
             );
         });
     }
@@ -353,7 +354,8 @@ class ProcessManualRequest
         ?Carbon $endDate,
         array $itemsPayload,
         int $adminUserId,
-        ?int $opnameId = null
+        ?int $opnameId = null,
+        ?int $assetLocationId = null
     ): SmartRequest {
         $expectedBorrowingType = $requestType === 'rent' ? null : strtoupper($requestType); // 'ST', 'LT', or null for Rent (both ST/LT)
         $newAssetStatus = match ($requestType) {
@@ -518,6 +520,10 @@ class ProcessManualRequest
             });
         }
 
+        if ($assetLocationId !== null) {
+            $this->moveAndLogAssetsLocation($itemsPayload, $lockedAssets, $assetLocationId, $newAssetStatus, $adminUserId);
+        }
+
         if ($lockedOpname) {
             $lockedOpname->update([
                 'resolution_status' => AssetOpname::RESOLUTION_DONE,
@@ -551,6 +557,64 @@ class ProcessManualRequest
         ]);
 
         return $smartRequest;
+    }
+
+    /**
+     * Move each non-software asset to the target location and log a Pemindahan lifecycle entry
+     * after the asset status has already transitioned, using a single O(1) location hierarchy lookup.
+     */
+    private function moveAndLogAssetsLocation(
+        array $itemsPayload,
+        \Illuminate\Support\Collection $lockedAssets,
+        int $targetLocationId,
+        string $newAssetStatus,
+        int $adminUserId
+    ): void {
+        $assetsToMove = [];
+        foreach ($itemsPayload as $itemInput) {
+            /** @var Asset|null $asset */
+            $asset = $lockedAssets->get((int) $itemInput['asset_id']);
+            if ($asset && !$asset->is_software && (int) $asset->location_id !== $targetLocationId) {
+                $assetsToMove[] = $asset;
+            }
+        }
+
+        if (empty($assetsToMove)) {
+            return;
+        }
+
+        $locationHierarchy = Location::hierarchyMap(
+            Location::query()->toBase()->select('id', 'name', 'parent_id', 'is_active')->get()
+        );
+        $newLocName = $locationHierarchy[$targetLocationId]['full_name'] ?? '-';
+        $moveNow = now();
+
+        foreach ($assetsToMove as $asset) {
+            $oldLocationId = $asset->location_id ? (int) $asset->location_id : null;
+            $oldLocName = $oldLocationId ? ($locationHierarchy[$oldLocationId]['full_name'] ?? '-') : '-';
+
+            AssetLifecycle::where('asset_id', $asset->id)
+                ->whereNull('end_date')
+                ->update(['end_date' => $moveNow]);
+
+            AssetLifecycle::create([
+                'asset_id' => $asset->id,
+                'action_type' => 'Pemindahan',
+                'status' => $newAssetStatus,
+                'condition' => $asset->condition ?? 'Bagus',
+                'location_id' => $targetLocationId,
+                'start_date' => $moveNow,
+                'end_date' => null,
+                'actor_id' => $adminUserId,
+                'note' => "Lokasi dipindahkan dari '{$oldLocName}' ke '{$newLocName}.'",
+                'previous_state' => ['location_id' => $oldLocationId],
+                'new_state' => ['location_id' => $targetLocationId],
+            ]);
+
+            Asset::withoutEvents(function () use ($asset, $targetLocationId) {
+                $asset->update(['location_id' => $targetLocationId]);
+            });
+        }
     }
 
     /**

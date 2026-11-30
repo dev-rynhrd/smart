@@ -70,6 +70,7 @@ const manualForm = reactive<ManualRequestFormState>({
   end_date: '',
   handover_method: 'pickup',
   handover_location_id: null,
+  asset_location_id: null,
   handover_proof: null,
   handover_proof_name: '',
 });
@@ -138,11 +139,13 @@ const handleUserChange = async (userId: number | null) => {
   manualForm.org_id = null;
   manualForm.project_id = null;
   manualForm.approver_id = null;
+  manualForm.asset_location_id = null;
   departments.value = [];
   projects.value = [];
   approverCandidates.value = [];
   cachedCorporateApprover.value = { auto_approver_id: null, approver_candidates: [] };
   delete manualErrors.value.user_id;
+  delete manualErrors.value.asset_location_id;
 
   if (!userId) return;
 
@@ -155,6 +158,7 @@ const handleUserChange = async (userId: number | null) => {
       const data = await res.json();
       departments.value = data.departments || [];
       projects.value = data.projects || [];
+      manualForm.asset_location_id = data.default_asset_location_id ?? null;
       cachedCorporateApprover.value = {
         auto_approver_id: data.auto_approver_id ?? null,
         approver_candidates: data.approver_candidates || [],
@@ -278,6 +282,9 @@ const validateManualLt = (): boolean => {
   if (!manualForm.handover_location_id) {
     nextErrors.handover_location_id = t('fulfillment.manualRequest.handoverLocationRequired');
   }
+  if (!manualForm.asset_location_id) {
+    nextErrors.asset_location_id = t('fulfillment.manualRequest.assetLocationRequired');
+  }
 
   manualErrors.value = nextErrors;
   return Object.keys(nextErrors).length === 0;
@@ -341,6 +348,7 @@ const submitManualLt = () => {
     form_file: manualForm.form_file,
     handover_method: manualForm.handover_method,
     handover_location_id: manualForm.handover_location_id,
+    asset_location_id: manualForm.asset_location_id,
     start_date: manualForm.start_date,
     opname_id: props.pendingOpname.id,
     items: [{ asset_id: props.asset.id, reasoning: null }],
@@ -473,6 +481,7 @@ defineExpose({ submitForm });
         :locations="effectiveLocations"
         @change-handover-method="(m) => { manualForm.handover_method = m; delete manualErrors.handover_method; }"
         @change-handover-location="(id) => { manualForm.handover_location_id = id; delete manualErrors.handover_location_id; }"
+        @change-asset-location="(id) => { manualForm.asset_location_id = id; delete manualErrors.asset_location_id; }"
         @change-handover-proof="(f) => { manualForm.handover_proof = f; manualForm.handover_proof_name = f ? f.name : ''; delete manualErrors.handover_proof; }"
       />
     </div>

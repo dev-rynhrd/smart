@@ -56,6 +56,7 @@ describe('InputManualRequestModal.vue', () => {
               departments: [{ id: 10, name: 'IT Division' }],
               projects: [{ id: 501, name: '[PRJ-501] Smart Project' }],
               auto_approver_id: 102,
+              default_asset_location_id: 50,
               approver_candidates: [
                 { id: 101, employee_id: 'NPK-101', name: 'NPK-101 - Andi Peminjam' },
                 { id: 102, employee_id: 'NPK-102', name: 'NPK-102 - Budi DM' },
@@ -404,10 +405,11 @@ describe('InputManualRequestModal.vue', () => {
     });
     await flushPromises();
 
-    // Set handover method and location
+    // Set handover method, location, and asset location
     const handoverSection = wrapper.findComponent(HandoverInfoSection);
     handoverSection.vm.$emit('change-handover-method', 'delivery');
     handoverSection.vm.$emit('change-handover-location', 50);
+    handoverSection.vm.$emit('change-asset-location', 50);
     await flushPromises();
 
     // Submit
@@ -422,6 +424,7 @@ describe('InputManualRequestModal.vue', () => {
     expect(payload.end_date).toBe('2026-11-15');
     expect(payload.handover_method).toBe('delivery');
     expect(payload.handover_location_id).toBe(50);
+    expect(payload.asset_location_id).toBe(50);
     expect(payload.items).toHaveLength(1);
     expect(payload.items[0].asset_id).toBe(201);
   });
@@ -549,5 +552,38 @@ describe('InputManualRequestModal.vue', () => {
     await flushPromises();
 
     expect(toast.success).toHaveBeenCalled();
+  });
+
+  it('shows Asset Location during <type> only for lt/st/rent and defaults it from user orgchart_id', async () => {
+    const wrapper = mountModal();
+    await flushPromises();
+
+    const handoverSection = wrapper.findComponent(HandoverInfoSection);
+    // Hidden for consumable (only Handover Location combobox is rendered)
+    expect(handoverSection.find('label[for="manual-request-asset-location"]').exists()).toBe(false);
+
+    // Select user -> populates default_asset_location_id = 50
+    const infoSection = wrapper.findComponent(RequestInfoSection);
+    infoSection.vm.$emit('change-user', 101);
+    await flushPromises();
+
+    // Switch to LT -> visible with LT label and defaulted to 50
+    infoSection.vm.$emit('change-request-type', 'lt');
+    await flushPromises();
+    expect(handoverSection.find('label[for="manual-request-asset-location"]').exists()).toBe(true);
+    expect(handoverSection.text()).toContain('Lokasi Aset selama Assignment (LT)');
+    expect(handoverSection.props('form').asset_location_id).toBe(50);
+
+    // Switch to ST -> visible with ST label
+    infoSection.vm.$emit('change-request-type', 'st');
+    await flushPromises();
+    expect(handoverSection.find('label[for="manual-request-asset-location"]').exists()).toBe(true);
+    expect(handoverSection.text()).toContain('Lokasi Aset selama Peminjaman (ST)');
+
+    // Switch to Rent -> visible with Rent label
+    infoSection.vm.$emit('change-request-type', 'rent');
+    await flushPromises();
+    expect(handoverSection.find('label[for="manual-request-asset-location"]').exists()).toBe(true);
+    expect(handoverSection.text()).toContain('Lokasi Aset selama Peminjaman (Sewa)');
   });
 });

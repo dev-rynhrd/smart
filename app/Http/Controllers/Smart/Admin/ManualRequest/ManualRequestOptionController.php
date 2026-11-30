@@ -88,12 +88,14 @@ class ManualRequestOptionController extends Controller
                 'projects' => [],
                 'auto_approver_id' => null,
                 'approver_candidates' => [],
+                'default_asset_location_id' => null,
             ];
         }
 
         $departments = [];
         $autoApproverId = null;
         $approverCandidates = [];
+        $defaultAssetLocationId = null;
 
         if (!empty($user->orgchart_id)) {
             $orgId = (int) $user->orgchart_id;
@@ -115,6 +117,14 @@ class ManualRequestOptionController extends Controller
                 $autoApproverId = $deptApprover['auto_approver_id'];
                 $approverCandidates = $deptApprover['approver_candidates'];
             }
+
+            $rawDefaultLocId = Location::query()
+                ->toBase()
+                ->where('related_departement', $orgId)
+                ->where('is_active', 1)
+                ->orderBy('id')
+                ->value('id');
+            $defaultAssetLocationId = $rawDefaultLocId !== null ? (int) $rawDefaultLocId : null;
         }
 
         $projects = [];
@@ -141,6 +151,7 @@ class ManualRequestOptionController extends Controller
             'projects' => $projects,
             'auto_approver_id' => $autoApproverId,
             'approver_candidates' => $approverCandidates,
+            'default_asset_location_id' => $defaultAssetLocationId,
         ];
     }
 

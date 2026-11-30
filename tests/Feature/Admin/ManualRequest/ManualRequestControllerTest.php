@@ -109,6 +109,7 @@ class ManualRequestControllerTest extends TestCase
                 'form_file' => UploadedFile::fake()->create('form.pdf', 200, 'application/pdf'),
                 'handover_method' => 'pickup',
                 'handover_location_id' => $location->id,
+                'asset_location_id' => $location->id,
                 'handover_proof' => UploadedFile::fake()->create('handover.pdf', 200, 'application/pdf'),
                 'items' => [
                     [
@@ -133,5 +134,141 @@ class ManualRequestControllerTest extends TestCase
             'location' => 'HQ',
             'auto_confirmed' => true,
         ]);
+    }
+
+    public function test_manual_options_returns_first_active_location_matching_user_orgchart_id(): void
+    {
+        Location::factory()->create([
+            'name' => 'Inactive Dept Room',
+            'related_departement' => $this->orgchart->id,
+            'is_active' => false,
+        ]);
+
+        $firstActive = Location::factory()->create([
+            'name' => 'Active Dept Room 1',
+            'related_departement' => $this->orgchart->id,
+            'is_active' => true,
+        ]);
+
+        Location::factory()->create([
+            'name' => 'Active Dept Room 2',
+            'related_departement' => $this->orgchart->id,
+            'is_active' => true,
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->getJson("/smart/requests/manual-options?user_id={$this->borrower->id}");
+
+        $response->assertOk()
+            ->assertJsonPath('default_asset_location_id', $firstActive->id);
+    }
+
+    public function test_requires_asset_location_id_for_st_lt_and_rent_requests(): void
+    {
+        $location = Location::factory()->create(['name' => 'HQ', 'is_active' => true]);
+
+        foreach (['st', 'lt', 'rent'] as $type) {
+            $payload = [
+                'request_type' => $type,
+                'user_id' => $this->borrower->id,
+                'approver_id' => $this->dm->id,
+                'utilization' => 'corporate',
+                'org_id' => $this->orgchart->id,
+                'start_date' => '2026-10-27',
+                'form_file' => UploadedFile::fake()->create('form.pdf', 200, 'application/pdf'),
+                'handover_method' => 'pickup',
+                'handover_location_id' => $location->id,
+                'items' => [
+                    ['asset_id' => 1],
+                ],
+            ];
+            if (in_array($type, ['st', 'rent'], true)) {
+                $payload['end_date'] = '2026-11-01';
+            }
+
+            $response = $this->actingAs($this->admin)
+                ->postJson(route('smart.requests.manual.store'), $payload);
+
+            $response->assertStatus(422)
+                ->assertJsonValidationErrors(['asset_location_id']);
+        }
+    }
+
+    public function test_stores_request_with_asset_location_id_and_logs_pemindahan_after_status_change(): void
+    {
+        $category = Category::factory()->create(['code' => 'IT2', 'name' => 'IT2']);
+        $brand = Brand::factory()->create(['name' => 'Dell']);
+        $uom = Uom::factory()->create(['name' => 'Unit']);
+        $organizer = Organizer::factory()->create(['name' => 'IT']);
+        $sourceLocation = Location::factory()->create(['name' => 'Warehouse', 'is_active' => true]);
+        $targetLocation = Location::factory()->create([
+            'name' => 'IT Room',
+            'related_departement' => $this->orgchart->id,
+            'is_active' => true,
+        ]);
+
+        $type = Type::factory()->create([
+            'category_id' => $category->id,
+            'code' => 'LAP2',
+            'name' => 'Laptop',
+            'is_consumable' => false,
+        ]);
+
+        $model = InventoryModel::factory()->create([
+            'type_id' => $type->id,
+            'brand_id' => $brand->id,
+            'uom_id' => $uom->id,
+        ]);
+
+        $lot = Lot::factory()->create([
+            'model_id' => $model->id,
+            'organizer_id' => $organizer->id,
+        ]);
+
+        $ltAsset = Asset::factory()->create([
+            'lot_id' => $lot->id,
+            'location_id' => $sourceLocation->id,
+            'number' => 'AST-HTTP-LT1',
+            'status' => 'Tersedia',
+            'approval_status' => null,
+            'borrowing_type' => 'LT',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->post(route('smart.requests.manual.store'), [
+                'request_type' => 'lt',
+                'user_id' => $this->borrower->id,
+                'approver_id' => $this->dm->id,
+                'utilization' => 'corporate',
+                'org_id' => $this->orgchart->id,
+                'start_date' => '2026-10-27',
+                'form_file' => UploadedFile::fake()->create('form.pdf', 200, 'application/pdf'),
+                'handover_method' => 'pickup',
+                'handover_location_id' => $sourceLocation->id,
+                'asset_location_id' => $targetLocation->id,
+                'items' => [
+                    ['asset_id' => $ltAsset->id],
+                ],
+            ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('assets', [
+            'id' => $ltAsset->id,
+            'status' => 'Di-assign (LT)',
+            'location_id' => $targetLocation->id,
+        ]);
+
+        $lifecycles = \App\Models\Inventory\AssetLifecycle::where('asset_id', $ltAsset->id)
+            ->orderBy('id')
+            ->get();
+        $this->assertCount(3, $lifecycles);
+        $this->assertEquals('Assignment', $lifecycles[1]->action_type);
+        $this->assertEquals('Di-assign (LT)', $lifecycles[1]->status);
+        $this->assertNotNull($lifecycles[1]->end_date);
+
+        $this->assertEquals('Pemindahan', $lifecycles[2]->action_type);
+        $this->assertEquals('Di-assign (LT)', $lifecycles[2]->status);
+        $this->assertEquals($targetLocation->id, $lifecycles[2]->location_id);
+        $this->assertNull($lifecycles[2]->end_date);
     }
 }

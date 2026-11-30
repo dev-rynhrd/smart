@@ -392,6 +392,9 @@ export default {
     handoverLocation: 'Lokasi Serah Terima',
     selectHandoverLocation: 'Pilih lokasi serah terima...',
     handoverLocationRequired: 'Lokasi serah terima wajib dipilih.',
+    assetLocationDuring: 'Lokasi Aset selama {type}',
+    selectAssetLocation: 'Pilih lokasi aset...',
+    assetLocationRequired: 'Lokasi aset wajib dipilih.',
     handoverProof: 'Bukti Serah Terima',
   },
 };
