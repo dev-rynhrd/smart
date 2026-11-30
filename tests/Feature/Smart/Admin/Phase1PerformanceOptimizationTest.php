@@ -97,7 +97,7 @@ class Phase1PerformanceOptimizationTest extends TestCase
                 'condition' => 'Bagus',
                 'burden' => 'Project',
                 'project_id' => $project->id_project,
-                'comp_specification' => 'Custom RAM 32GB',
+                'specification' => 'Custom RAM 32GB',
                 'price' => 25000000,
             ]);
         }
@@ -134,6 +134,7 @@ class Phase1PerformanceOptimizationTest extends TestCase
         $locEntry = $compact['locs'][$room->id];
         $this->assertEquals('HQ Building, Floor 3, IT Room', $locEntry);
         $this->assertEquals($room->id, $compact['rows'][0][4], 'Compact row tuple must preserve actual leaf location_id for hierarchical filtering');
+        $this->assertEquals('Custom RAM 32GB', $compact['rows'][0][8]['sp'] ?? null);
         $this->assertEquals('PRJ-OPT-100', $compact['projects'][$project->id_project]);
 
         // Also verify getFlatUnits() preserves actual leaf location_id and non-duplicated full_name

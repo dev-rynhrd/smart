@@ -139,7 +139,7 @@ const form = useForm({
   assignment_action: 'match' as AssignmentAction,
   observed_holder_id: null as number | null,
   location_pic_id: props.asset?.location_pic_id ? Number(props.asset.location_pic_id) : (null as number | null),
-  specification: props.asset?.comp_specification || props.asset?.specification || '',
+  specification: props.asset?.specification || '',
   borrowing_type: props.asset?.borrowing_type || props.asset?.type || 'LT',
   price: props.asset?.price !== null && props.asset?.price !== undefined ? props.asset.price : '',
   classification: props.asset?.classification || 'Aset',
@@ -163,7 +163,7 @@ watch(() => props.asset, (next) => {
   form.assignment_action = 'match';
   form.observed_holder_id = null;
   form.location_pic_id = next.location_pic_id ? Number(next.location_pic_id) : null;
-  form.specification = next.comp_specification || next.specification || '';
+  form.specification = next.specification || '';
   form.borrowing_type = next.borrowing_type || next.type || 'LT';
   form.price = next.price !== null && next.price !== undefined ? next.price : '';
   form.classification = next.classification || 'Aset';

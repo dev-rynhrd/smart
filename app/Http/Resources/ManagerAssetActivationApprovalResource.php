@@ -65,11 +65,8 @@ class ManagerAssetActivationApprovalResource extends JsonResource
         $catCode = $model?->type?->category?->code ?? $model?->subcategory?->category?->code ?? null;
         $typeName = $model?->type?->name ?? $model?->subcategory?->name ?? '-';
 
-        $isComp = ($catCode === 'COMP') || ($catName === 'Computer') || ($catName === 'Komputer');
-        $compSpec = $asset?->comp_specification;
-        $effectiveSpec = ($isComp && $compSpec !== null && $compSpec !== '')
-            ? $compSpec
-            : ($model?->specification ?? '-');
+        $assetSpec = $asset?->specification;
+        $effectiveSpec = ($assetSpec !== null && $assetSpec !== '') ? $assetSpec : '-';
 
         $details = [
             'id' => $asset?->id,
@@ -116,7 +113,6 @@ class ManagerAssetActivationApprovalResource extends JsonResource
             'barang_spec' => $model?->specification ?? '-',
             'barang_unit' => $model?->uom?->name ?? 'pcs',
             'specification' => $effectiveSpec,
-            'comp_specification' => $compSpec,
 
             'lifecycles' => $lifecycles,
         ];
@@ -138,7 +134,6 @@ class ManagerAssetActivationApprovalResource extends JsonResource
             'model_spec' => $model?->specification ?? '-',
             'barang_spec' => $model?->specification ?? '-',
             'specification' => $effectiveSpec,
-            'comp_specification' => $compSpec,
             'classification' => $asset?->classification ?? 'Aset',
             'borrowing_type' => $asset?->borrowing_type,
             'organizer' => $asset?->organizer ?? ($lot?->organizer->name ?? '-'),

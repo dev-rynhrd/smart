@@ -71,6 +71,7 @@ const projectOptions = computed(() => {
             <textarea
               v-model="form.specification"
               rows="2"
+              maxlength="255"
               :placeholder="t('inventory.specificationPlaceholder')"
               class="w-full px-4 py-2 text-sm border border-input rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
             />

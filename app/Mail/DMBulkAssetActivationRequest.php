@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Inventory\Lot;
 use App\Models\User;
+use App\Support\ItemDisplayNameFormatter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -50,7 +51,7 @@ class DMBulkAssetActivationRequest extends Mailable
 
         $brand = $this->lot->model?->brand?->name ?? '';
         $assetName = $this->lot->model?->name ?? '';
-        $this->brandAndName = trim("{$brand} {$assetName}") ?: ($this->lot->number ?? 'Aset Baru');
+        $this->brandAndName = ItemDisplayNameFormatter::format($brand, $assetName, $this->lot->number ?? 'Aset Baru');
 
         $this->locationText = $locationText ?? '-';
         $this->recipientName = $recipientName;

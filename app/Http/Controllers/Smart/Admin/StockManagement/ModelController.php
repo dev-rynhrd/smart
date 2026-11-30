@@ -36,8 +36,8 @@ class ModelController extends Controller
             'min_stock_threshold' => 'nullable|integer|min:0',
         ]);
 
-        $type = Type::with('category')->find($validated['type_id']);
-        if ($type?->category?->code === 'COMP') {
+        $type = Type::find($validated['type_id']);
+        if (!$type?->is_consumable) {
             $validated['specification'] = null;
         }
 
@@ -69,8 +69,8 @@ class ModelController extends Controller
             'min_stock_threshold' => 'nullable|integer|min:0',
         ]);
 
-        $type = Type::with('category')->find($validated['type_id']);
-        if ($type?->category?->code === 'COMP') {
+        $type = Type::find($validated['type_id']);
+        if (!$type?->is_consumable) {
             $validated['specification'] = null;
         }
 

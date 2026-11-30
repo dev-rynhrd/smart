@@ -216,7 +216,7 @@ export function useNonConsumableColumns(options: {
         },
         {
           id: 'specification',
-          accessorFn: (row: any) => row.comp_specification || row.specification || row.barang_specification || '-',
+          accessorFn: (row: any) => row.specification || row.barang_specification || '-',
           header: ({ column }) =>
             h(
               Button,
@@ -231,7 +231,7 @@ export function useNonConsumableColumns(options: {
               ]
             ),
           cell: ({ row }) => {
-            const spec = row.original.comp_specification || row.original.specification || row.original.barang_specification || '-';
+            const spec = row.original.specification || row.original.barang_specification || '-';
             return h(
               'div',
               {
@@ -405,9 +405,9 @@ export function useNonConsumableColumns(options: {
       }
     }
 
-    if (props.hideBarangColumns && isComp.value) {
+    if (props.hideBarangColumns) {
       list.push({
-        accessorKey: 'comp_specification',
+        accessorKey: 'specification',
         header: ({ column }) =>
           h(
             Button,
@@ -422,11 +422,11 @@ export function useNonConsumableColumns(options: {
             ]
           ),
         cell: ({ row }) => {
-          const spec = row.original.comp_specification || row.original.specification || '-';
+          const spec = row.original.specification || '-';
           return h(
             'div',
             {
-              class: 'text-foreground font-medium',
+              class: spec && spec !== '-' ? 'text-foreground font-medium' : 'text-muted-foreground',
               title: spec,
             },
             spec
@@ -461,8 +461,7 @@ export function useNonConsumableColumns(options: {
             {
               class: cn(
                 'text-sm',
-                !isActive ? 'text-destructive font-medium' : 'text-muted-foreground',
-                props.hideBarangColumns && isComp.value ? '' : ''
+                !isActive ? 'text-destructive font-medium' : 'text-muted-foreground'
               ),
               title: formattedLoc,
             },

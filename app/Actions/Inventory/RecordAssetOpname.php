@@ -407,8 +407,8 @@ class RecordAssetOpname
 
         if (array_key_exists('specification', $data)) {
             $spec = ($data['specification'] !== null && $data['specification'] !== '') ? (string) $data['specification'] : null;
-            if ($spec !== $asset->comp_specification) {
-                $attributes['comp_specification'] = $spec;
+            if ($spec !== $asset->specification) {
+                $attributes['specification'] = $spec;
                 $labels['spesifikasi'] = true;
             }
         }

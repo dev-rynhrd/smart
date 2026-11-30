@@ -45,6 +45,8 @@ class AssetController extends Controller
             $request->merge(['borrowing_type' => $borrowingType]);
         }
 
+        $isComp = ($lot->model?->type?->category?->code === 'COMP' || strtolower($lot->model?->type?->category?->name ?? '') === 'computer');
+
         $rules = [
             'number' => 'required|string|max:50|unique:assets,number',
             'lot_id' => 'required|exists:lots,id',
@@ -54,8 +56,7 @@ class AssetController extends Controller
             'borrowing_type' => 'required|string|in:LT,ST',
             'classification' => 'required|string|in:Aset,Inventaris',
             'is_non_owned' => 'required|boolean',
-            'comp_specification' => 'nullable|string|max:255',
-            'specification' => 'nullable|string|max:255',
+            'specification' => $isComp ? 'required|string|max:255' : 'nullable|string|max:255',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
             'use_lot_image' => 'nullable',
@@ -113,10 +114,7 @@ class AssetController extends Controller
         }
         $validated = $validator->validated();
 
-        $isComp = ($lot->model?->type?->category?->code === 'COMP');
-        $compSpec = $request->input('comp_specification', $request->input('specification'));
-        $validated['comp_specification'] = $isComp ? $compSpec : null;
-        unset($validated['specification']);
+        $validated['specification'] = ($validated['specification'] ?? null) ?: null;
 
         if ($needApproval) {
             $validated['active_status'] = 'Aktif';
@@ -381,7 +379,6 @@ class AssetController extends Controller
             'borrowing_type' => ['required', 'string', 'in:LT,ST'],
             'classification' => ['required', 'string', 'in:Aset,Inventaris'],
             'is_non_owned' => ['nullable', 'boolean'],
-            'comp_specification' => 'nullable|string|max:255',
             'specification' => 'nullable|string|max:255',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
@@ -411,6 +408,10 @@ class AssetController extends Controller
         }
 
         $lot = Lot::with('model.type.category')->findOrFail($request->input('lot_id'));
+        $isComp = ($lot->model?->type?->category?->code === 'COMP' || strtolower($lot->model?->type?->category?->name ?? '') === 'computer');
+        if ($isComp) {
+            $rules['specification'] = 'sometimes|required|string|max:255';
+        }
         $isSoft = ($lot->model?->type?->category?->code === 'SOFT' || strtolower($lot->model?->type?->category?->name ?? '') === 'software');
         if (!$isSoft && $request->has('is_assigned_to_location') && $request->boolean('is_assigned_to_location')) {
             $rules['location_pic_id'] = [
@@ -598,12 +599,9 @@ class AssetController extends Controller
             $validated['approval_status'] = 'Pending:DM';
         }
 
-        $isComp = ($lot->model?->type?->category?->code === 'COMP');
-        if ($request->has('comp_specification') || $request->has('specification')) {
-            $compSpec = $request->input('comp_specification', $request->input('specification'));
-            $validated['comp_specification'] = $isComp ? $compSpec : null;
+        if ($request->has('specification')) {
+            $validated['specification'] = $request->input('specification') ?: null;
         }
-        unset($validated['specification']);
 
         if ($isSoft) {
             $validated['location_id'] = null;
@@ -801,8 +799,7 @@ class AssetController extends Controller
             'borrowing_type' => $asset->borrowing_type,
             'classification' => $asset->classification,
             'is_non_owned' => (bool) $asset->is_non_owned,
-            'comp_specification' => $asset->comp_specification,
-            'specification' => $asset->comp_specification ?: ($asset->specification ?: ($model?->specification ?? '-')),
+            'specification' => $asset->specification,
             'image_url' => $asset->image_url,
             'vehicle_registration' => $asset->vehicle_registration,
             'is_assigned_to_location' => (bool)$asset->is_assigned_to_location,

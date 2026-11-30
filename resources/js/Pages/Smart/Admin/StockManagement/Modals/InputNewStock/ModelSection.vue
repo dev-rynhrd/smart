@@ -61,11 +61,6 @@ const selectedCategory = computed(() => {
   return props.categories.find(c => c.id === props.form.category_id);
 });
 
-const isCompCategory = computed(() => {
-  if (!selectedCategory.value) return false;
-  return selectedCategory.value.code === 'COMP' || selectedCategory.value.name?.toLowerCase() === 'computer';
-});
-
 const filteredTypes = computed(() => {
   if (!props.form.category_id) return [];
   return props.types.filter(t => t.category_id == props.form.category_id);
@@ -284,8 +279,8 @@ const onToggleCreateNewType = (checked: boolean | 'indeterminate' | null | undef
             <FieldError v-if="errors.model_name">{{ errors.model_name }}</FieldError>
           </Field>
 
-          <!-- Specification (longtext) - if category is not COMP -->
-          <Field v-if="!isCompCategory" :data-invalid="!!errors.model_specification || undefined">
+          <!-- Specification (consumables only) -->
+          <Field v-if="isConsumableSelected" :data-invalid="!!errors.model_specification || undefined">
             <FieldLabel for="new-model-specification">
               <span>{{ t('inventory.specification') }}<span class="text-rose-500">*</span></span>
             </FieldLabel>
@@ -294,7 +289,7 @@ const onToggleCreateNewType = (checked: boolean | 'indeterminate' | null | undef
                 id="new-model-specification"
                 v-model="form.model_specification"
                 rows="3"
-                maxlength="1000"
+                maxlength="255"
                 :placeholder="t('inventory.specificationPlaceholder')"
                 class="w-full px-4 py-2 border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm resize-none"
                 :class="[errors.model_specification ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"

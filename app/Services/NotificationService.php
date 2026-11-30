@@ -21,6 +21,7 @@ use App\Models\Inventory\AssetOpname;
 use App\Models\Request\Request as SmartRequest;
 use App\Models\User;
 use App\Notifications\AppNotification;
+use App\Support\ItemDisplayNameFormatter;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -531,7 +532,7 @@ class NotificationService
                 $asset->loadMissing(['lot.model.brand', 'location']);
                 $brand = $asset->lot?->model?->brand?->name ?? '';
                 $name = $asset->lot?->model?->name ?? '';
-                $brandAndName = trim("{$brand} {$name}") ?: $asset->number;
+                $brandAndName = ItemDisplayNameFormatter::format($brand, $name, $asset->number);
 
                 return [
                     'number' => $asset->number,
@@ -716,7 +717,7 @@ class NotificationService
         $lot->loadMissing(['model.brand', 'model.type.category']);
         $brand = $lot->model?->brand?->name ?? '';
         $assetName = $lot->model?->name ?? '';
-        $brandAndName = trim("{$brand} {$assetName}") ?: ($lot->number ?? 'Aset Baru');
+        $brandAndName = ItemDisplayNameFormatter::format($brand, $assetName, $lot->number ?? 'Aset Baru');
 
         $firstAsset = $assetsCollection->first();
         $lastAsset = $assetsCollection->last();
@@ -1069,7 +1070,7 @@ class NotificationService
         $asset->loadMissing(['lot.model.brand']);
         $brand = $asset->lot?->model?->brand?->name ?? '';
         $modelName = $asset->lot?->model?->name ?? '';
-        $softwareName = trim("{$brand} {$modelName}") ?: $asset->number;
+        $softwareName = ItemDisplayNameFormatter::format($brand, $modelName, $asset->number);
 
         if ($daysRemaining === 0) {
             $titleKey = 'inventory.notification_license_expiring_today_title';
@@ -1143,7 +1144,7 @@ class NotificationService
         $asset->loadMissing(['lot.model.brand']);
         $brand = $asset->lot?->model?->brand?->name ?? '';
         $modelName = $asset->lot?->model?->name ?? '';
-        $softwareName = trim("{$brand} {$modelName}") ?: $asset->number;
+        $softwareName = ItemDisplayNameFormatter::format($brand, $modelName, $asset->number);
 
         $titleKey = 'inventory.notification_license_expired_title';
         $messageKey = 'inventory.notification_license_expired_message';

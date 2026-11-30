@@ -168,7 +168,7 @@ class ManualRequestCatalogController extends Controller
             ->select([
                 'a.id',
                 'a.number as asset_number',
-                'a.comp_specification',
+                'a.specification',
                 'a.condition',
                 'a.borrowing_type',
                 'a.image_url as asset_image_url',
@@ -176,7 +176,6 @@ class ManualRequestCatalogController extends Controller
                 'm.id as model_id',
                 'm.number as model_code',
                 'm.name as model_name',
-                'm.specification as model_specification',
                 'm.type_id',
                 't.name as type',
                 'c.name as category',
@@ -193,9 +192,8 @@ class ManualRequestCatalogController extends Controller
             $like = '%' . $search . '%';
             $query->where(function ($q) use ($like) {
                 $q->where('a.number', 'like', $like)
-                    ->orWhere('a.comp_specification', 'like', $like)
+                    ->orWhere('a.specification', 'like', $like)
                     ->orWhere('m.name', 'like', $like)
-                    ->orWhere('m.specification', 'like', $like)
                     ->orWhere('b.name', 'like', $like)
                     ->orWhere('t.name', 'like', $like);
             });
@@ -208,7 +206,7 @@ class ManualRequestCatalogController extends Controller
                 $row->loc_name,
             ]));
             $imagePath = $row->asset_image_url ?: $row->lot_image_url;
-            $spec = trim((string) ($row->comp_specification ?: $row->model_specification));
+            $spec = trim((string) ($row->specification ?? ''));
             $assetNum = trim((string) $row->asset_number);
             $locationName = !empty($locParts) ? implode(' - ', $locParts) : '-';
 
@@ -223,8 +221,6 @@ class ManualRequestCatalogController extends Controller
                 'name' => $row->model_name,
                 'model_name' => $row->model_name,
                 'specification' => $spec,
-                'comp_specification' => $row->comp_specification ?? '',
-                'model_specification' => $row->model_specification ?? '',
                 'brand' => $row->brand,
                 'brand_name' => $row->brand,
                 'type' => $row->type,

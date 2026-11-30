@@ -236,7 +236,7 @@ class StockInventoryQueryService
             'a.borrowing_type',
             'a.classification',
             'a.is_non_owned',
-            'a.comp_specification',
+            'a.specification',
             'a.price',
             'a.image_url',
             'a.vehicle_registration',
@@ -301,10 +301,9 @@ class StockInventoryQueryService
             $locId = $row->location_id ? (int) $row->location_id : null;
             $locInfo = ($locId && isset($locationHierarchyMap[$locId])) ? $locationHierarchyMap[$locId] : null;
 
-            $isCompCategory = $lotInfo ? $lotInfo->is_comp_category : false;
             $isSwCategory = $lotInfo ? $lotInfo->is_sw_category : false;
             $modelSpec = $lotInfo->model_specification ?? null;
-            $specValue = $isCompCategory ? ($row->comp_specification ?? null) : $modelSpec;
+            $specValue = ($row->specification !== null && $row->specification !== '') ? $row->specification : null;
 
             $assetLegacyVendorId = $row->asset_legacy_vendor_id ? (int) $row->asset_legacy_vendor_id : null;
             $assetLegacyVendorName = ($assetLegacyVendorId && isset($vendorsById[$assetLegacyVendorId])) ? $vendorsById[$assetLegacyVendorId] : null;
@@ -354,7 +353,6 @@ class StockInventoryQueryService
                 'type' => $borrowingType,
                 'borrowing_type' => $borrowingType,
                 'classification' => $row->classification ?? 'Aset',
-                'comp_specification' => $specValue,
                 'specification' => $specValue,
                 'location' => $locInfo ? $locInfo['full_name'] : '-',
                 'location_id' => $locId,
@@ -593,7 +591,7 @@ class StockInventoryQueryService
             'a.condition',              // 7
             'a.borrowing_type',         // 8
             'a.classification',         // 9
-            'a.comp_specification',     // 10
+            'a.specification',          // 10
             'a.price',                  // 11
             'a.image_url',              // 12
             'a.vehicle_registration',   // 13
@@ -683,7 +681,7 @@ class StockInventoryQueryService
             if ($r[6] !== null && $r[6] !== '') $sparse['as'] = $r[6];
             if ($r[8] !== null && $r[8] !== '' && $r[8] !== 'LT') $sparse['bt'] = $r[8];
             if ($r[9] !== null && $r[9] !== '' && $r[9] !== 'Aset') $sparse['cl'] = $r[9];
-            if ($r[10] !== null && $r[10] !== '') $sparse['cs'] = $r[10];
+            if ($r[10] !== null && $r[10] !== '') $sparse['sp'] = $r[10];
             if ($r[11] !== null && (float) $r[11] > 0) $sparse['pr'] = (float) $r[11];
             if ($r[12] !== null && $r[12] !== '') $sparse['im'] = $r[12];
             if ($r[13] !== null && $r[13] !== '') $sparse['vr'] = $r[13];

@@ -47,7 +47,6 @@
                     <tr>
                         <th style="text-align: left; padding: 8px 6px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Asset Number</th>
                         <th style="text-align: left; padding: 8px 6px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Item Name</th>
-                        <th style="text-align: left; padding: 8px 6px; color: #64748b; border-bottom: 1px solid #e2e8f0;">Specification</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -55,7 +54,6 @@
                         <tr>
                             <td style="padding: 8px 6px; border-bottom: 1px solid #f1f5f9; font-family: monospace; font-weight: 600; color: #0f172a;">{{ $item['asset_number'] }}</td>
                             <td style="padding: 8px 6px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">{{ $item['name'] }}</td>
-                            <td style="padding: 8px 6px; border-bottom: 1px solid #f1f5f9; color: #475569;">{{ $item['specification'] ?: '-' }}</td>
                         </tr>
                     @endforeach
                 </tbody>

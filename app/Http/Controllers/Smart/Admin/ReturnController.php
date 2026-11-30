@@ -114,16 +114,7 @@ class ReturnController extends Controller
                 ? '/media/' . $item->model->image_url
                 : (($firstModel = $item->type?->models?->first()) && $firstModel->image_url ? '/media/' . $firstModel->image_url : null);
             $brandName = $item->model?->brand?->name ?? '-';
-
-            $isComp = $catCode === 'COMP' || strtolower($catName) === 'computer' || strtolower($catName) === 'komputer';
-            $compSpec = null;
-            if ($isComp) {
-                $compSpec = $item->fulfillments
-                    ->pluck('asset.comp_specification')
-                    ->filter()
-                    ->first();
-            }
-            $spec = $compSpec ?: ($item->model?->specification ?? '');
+            $spec = $item->resolveDisplaySpecification();
 
             return [
                 'id' => $item->id,

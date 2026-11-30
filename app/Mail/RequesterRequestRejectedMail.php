@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Request\Request as SmartRequest;
 use App\Models\User;
+use App\Support\ItemDisplayNameFormatter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -70,8 +71,9 @@ class RequesterRequestRejectedMail extends Mailable
         $this->formattedItems = $request->items->map(function ($item) {
             $brand = $item->model?->brand?->name;
             $name = $item->model?->name ?? $item->type?->name ?? 'Barang';
-            $fullName = trim("{$brand} {$name}") ?: 'Barang';
-            $spec = $item->model?->specification ?? '';
+            $fullName = ItemDisplayNameFormatter::format($brand, $name, 'Barang');
+            $isConsumable = (bool) $item->is_consumable;
+            $spec = $isConsumable ? ($item->model?->specification ?? '') : '';
             $category = $item->model?->type?->category?->name ?? $item->type?->category?->name ?? '-';
             $uom = $item->model?->uom?->name ?? $item->type?->models?->first()?->uom?->name ?? '';
 

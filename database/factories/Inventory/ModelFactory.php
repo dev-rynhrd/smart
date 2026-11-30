@@ -40,7 +40,10 @@ class ModelFactory extends Factory
             'brand_id' => Brand::inRandomOrder()->first() ?? Brand::factory(),
             'uom_id' => Uom::inRandomOrder()->first() ?? Uom::factory(),
             'name' => $this->faker->words(3, true),
-            'specification' => $this->faker->sentence(),
+            'specification' => function (array $attributes) {
+                $resolvedType = Type::find($attributes['type_id']);
+                return ($resolvedType && $resolvedType->is_consumable) ? $this->faker->sentence() : null;
+            },
         ];
     }
 }

@@ -67,11 +67,8 @@ class ManagerAssetDeletionApprovalResource extends JsonResource
         $brandName = $model?->brand?->name ?? '-';
         $modelName = $model?->name ?? '-';
 
-        $isComp = ($catCode === 'COMP') || ($catName === 'Computer') || ($catName === 'Komputer');
-        $compSpec = $asset?->comp_specification;
-        $effectiveSpec = ($isComp && $compSpec !== null && $compSpec !== '')
-            ? $compSpec
-            : ($model?->specification ?? '-');
+        $assetSpec = $asset?->specification;
+        $effectiveSpec = ($assetSpec !== null && $assetSpec !== '') ? $assetSpec : '-';
 
         $assetDetails = [
             'id' => $asset?->id,
@@ -118,7 +115,6 @@ class ManagerAssetDeletionApprovalResource extends JsonResource
             'category' => $catName,
             'subcategory' => $typeName,
             'specification' => $effectiveSpec,
-            'comp_specification' => $compSpec,
             'uom' => $model?->uom?->name ?? '-',
             'lifecycles' => $lifecycles,
         ];
@@ -140,7 +136,6 @@ class ManagerAssetDeletionApprovalResource extends JsonResource
             'model_spec' => $model?->specification ?? '-',
             'barang_spec' => $model?->specification ?? '-',
             'specification' => $effectiveSpec,
-            'comp_specification' => $compSpec,
             'qc_pass' => $asset?->qc_pass,
             'last_qc' => $asset?->last_qc?->format('Y-m-d H:i:s'),
             'last_qc_formatted' => $asset?->last_qc?->format('d-m-Y'),

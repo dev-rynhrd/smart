@@ -413,7 +413,7 @@ class Asset extends Model
         'burden',
         'project_id',
         'legacy_vendor_id',
-        'comp_specification',
+        'specification',
         'is_assigned_to_location',
         'license_exp_date',
         'renewal_reminder',

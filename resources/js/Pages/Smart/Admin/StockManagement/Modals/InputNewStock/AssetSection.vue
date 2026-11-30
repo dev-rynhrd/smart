@@ -212,17 +212,17 @@ const getClassificationLabel = (cls: string) => {
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
         <!-- Left Column -->
         <div class="space-y-6">
-          <!-- Specification (longtext) -> if the category is COMP -->
-          <Field v-if="isComp" :data-invalid="!!errors.asset_specification || undefined">
+          <!-- Specification (optional for non-COMP, required for COMP) -->
+          <Field :data-invalid="!!errors.asset_specification || undefined">
             <FieldLabel for="new-asset-specification">
-              <span>{{ t('inventory.specification') }}<span class="text-rose-500">*</span></span>
+              <span>{{ t('inventory.specification') }}<span v-if="isComp" class="text-rose-500">*</span></span>
             </FieldLabel>
             <FieldContent>
               <textarea
                 id="new-asset-specification"
                 v-model="form.asset_specification"
                 rows="3"
-                maxlength="1000"
+                maxlength="255"
                 :placeholder="t('inventory.specificationPlaceholder')"
                 class="w-full px-4 py-2 border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm resize-none"
                 :class="[errors.asset_specification ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"

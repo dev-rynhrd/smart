@@ -33,6 +33,9 @@ class BulkAssetController extends Controller
             $request->merge(['borrowing_type' => $borrowingType]);
         }
 
+        $lot = Lot::with('model.type.category')->findOrFail($request->input('lot_id'));
+        $isComp = ($lot->model?->type?->category?->code === 'COMP' || strtolower($lot->model?->type?->category?->name ?? '') === 'computer');
+
         $rules = [
             'number' => 'nullable|string|max:50',
             'lot_id' => 'required|exists:lots,id',
@@ -42,8 +45,7 @@ class BulkAssetController extends Controller
             'borrowing_type' => 'required|string|in:LT,ST',
             'classification' => 'required|string|in:Aset,Inventaris',
             'is_non_owned' => 'required|boolean',
-            'comp_specification' => 'nullable|string|max:255',
-            'specification' => 'nullable|string|max:255',
+            'specification' => $isComp ? 'required|string|max:255' : 'nullable|string|max:255',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
             'use_lot_image' => 'nullable',
@@ -55,7 +57,6 @@ class BulkAssetController extends Controller
             'warranty_date' => 'nullable|date',
         ];
 
-        $lot = Lot::with('model.type.category')->findOrFail($request->input('lot_id'));
         $isSoft = ($lot->model?->type?->category?->code === 'SOFT' || strtolower($lot->model?->type?->category?->name ?? '') === 'software');
         if ($isSoft) {
             $rules['license_exp_date'] = 'nullable|date';
@@ -101,9 +102,7 @@ class BulkAssetController extends Controller
         }
         $validated = $validator->validated();
 
-        $isComp = ($lot->model?->type?->category?->code === 'COMP');
-        $compSpec = $request->input('comp_specification', $request->input('specification'));
-        $finalCompSpec = $isComp ? $compSpec : null;
+        $finalSpec = ($validated['specification'] ?? null) ?: null;
 
         if ($needApproval) {
             $validated['active_status'] = 'Aktif';
@@ -155,7 +154,7 @@ class BulkAssetController extends Controller
             $validated,
             $borrowingType,
             $classification,
-            $finalCompSpec,
+            $finalSpec,
             $finalImagePath,
             $burden,
             $projectId,
@@ -195,7 +194,7 @@ class BulkAssetController extends Controller
                     'borrowing_type' => $borrowingType,
                     'classification' => $classification,
                     'is_non_owned' => $request->boolean('is_non_owned'),
-                    'comp_specification' => $finalCompSpec,
+                    'specification' => $finalSpec,
                     'price' => $validated['price'] ?? null,
                     'image_url' => $finalImagePath,
                     'vehicle_registration' => $validated['vehicle_registration'] ?? null,
@@ -306,7 +305,6 @@ class BulkAssetController extends Controller
             'type' => ['nullable', 'string', 'in:LT,ST'],
             'classification' => ['nullable', 'string', 'in:Aset,Inventaris'],
             'is_non_owned' => ['nullable', 'boolean'],
-            'comp_specification' => 'nullable|string|max:255',
             'specification' => 'nullable|string|max:255',
             'location_id' => 'nullable|exists:locations,id',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
@@ -610,11 +608,8 @@ class BulkAssetController extends Controller
             }
         }
 
-        if ($request->has('comp_specification') || $request->has('specification')) {
-            $firstLot = Lot::with('model.type.category')->find($assets->first()?->lot_id);
-            if ($firstLot?->model?->type?->category?->code === 'COMP') {
-                $updateData['comp_specification'] = $request->input('comp_specification', $request->input('specification'));
-            }
+        if ($request->filled('specification')) {
+            $updateData['specification'] = $request->input('specification');
         }
 
         $firstLot = Lot::with('model.type.category')->find($assets->first()?->lot_id);

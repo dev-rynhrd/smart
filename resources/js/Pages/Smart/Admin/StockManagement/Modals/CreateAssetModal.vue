@@ -349,10 +349,7 @@ const handleSubmit = () => {
       warranty_date: data.warranty_date || null,
     };
     if (isVehicle.value) fd.vehicle_registration = data.vehicle_registration;
-    if (isComp.value) {
-      fd.comp_specification = data.specification || null;
-      fd.specification = data.specification || null;
-    }
+    fd.specification = data.specification || null;
     if (isSoft.value) {
       fd.license_exp_date = data.license_type === 'Subscription' ? data.license_exp_date : null;
       fd.renewal_reminder = data.license_type === 'Subscription' ? (data.renewal_reminder !== null && data.renewal_reminder !== '' ? Number(data.renewal_reminder) : null) : null;
@@ -407,10 +404,10 @@ const handleSubmit = () => {
               <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
                 <!-- Left Column: Form Fields -->
                 <div class="space-y-6">
-                  <!-- Specification (Only for COMP category) -->
-                  <Field v-if="isComp" :data-invalid="!!errors.specification || undefined">
+                  <!-- Specification (Required for COMP, optional for other non-consumables) -->
+                  <Field :data-invalid="!!errors.specification || undefined">
                     <FieldLabel for="create-unit-specification">
-                      <span>{{ t('inventory.specification') }}<span class="text-rose-500">*</span></span>
+                      <span>{{ t('inventory.specification') }}<span v-if="isComp" class="text-rose-500">*</span></span>
                     </FieldLabel>
                     <FieldContent>
                       <textarea
@@ -418,7 +415,7 @@ const handleSubmit = () => {
                         name="specification"
                         v-model="form.specification"
                         rows="3"
-                        maxlength="1000"
+                        maxlength="255"
                         :placeholder="t('inventory.specificationPlaceholder')"
                         class="w-full px-4 py-2 border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors text-sm resize-none"
                         :class="[errors.specification ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"

@@ -141,7 +141,7 @@ class EmailTemplatesTest extends TestCase
         $this->assertStringContainsString('Category', $rendered);
         $this->assertStringContainsString('Quantity', $rendered);
         $this->assertStringContainsString('Lenovo ThinkPad T14', $rendered);
-        $this->assertStringContainsString('16GB RAM, 512GB SSD', $rendered);
+        $this->assertStringNotContainsString('16GB RAM, 512GB SSD', $rendered);
         $this->assertStringContainsString('Review & Provide Decision', $rendered);
         $this->assertStringContainsString('*This link is secure and valid for 48 hours.', $rendered);
         $this->assertStringContainsString('If the button above does not work or the link has expired', $rendered);
@@ -288,5 +288,64 @@ class EmailTemplatesTest extends TestCase
         $this->assertStringContainsString('Review Deletion Approvals', $rendered);
         $this->assertStringContainsString('/smart/approve-deletion', $rendered);
         $this->assertStringContainsString('Automated email from <strong>SMART</strong> &bull; Please do not reply to this email.', $rendered);
+    }
+
+    public function test_request_approval_email_shows_consumable_spec_and_deduplicates_brand_equal_to_name(): void
+    {
+        $employee = HrdEmployee::factory()->create(['email' => 'manager2@test.com']);
+        $manager = User::factory()->create(['name' => 'Bob Manager', 'employee_id' => $employee->employee_id]);
+        $requester = User::factory()->create(['name' => 'Charlie Requester']);
+
+        $cat = Category::factory()->create();
+        $consSub = Subcategory::factory()->create(['category_id' => $cat->id, 'name' => 'Consumables', 'is_consumable' => true]);
+        $swSub = Subcategory::factory()->create(['category_id' => $cat->id, 'name' => 'Software', 'is_consumable' => false]);
+        $paperBrand = Brand::factory()->create(['name' => 'PaperOne']);
+        $etapBrand = Brand::factory()->create(['name' => 'ETAP']);
+        $uom = Uom::factory()->create(['name' => 'Pack']);
+
+        $consBarang = Barang::factory()->create([
+            'subcategory_id' => $consSub->id,
+            'brand_id' => $paperBrand->id,
+            'uom_id' => $uom->id,
+            'name' => 'A4 Paper',
+            'specification' => '80 GSM White',
+        ]);
+        $swBarang = Barang::factory()->create([
+            'subcategory_id' => $swSub->id,
+            'brand_id' => $etapBrand->id,
+            'uom_id' => $uom->id,
+            'name' => 'etap',
+            'specification' => null,
+        ]);
+
+        $req = SmartRequest::create([
+            'request_number' => 'REQ-0000012',
+            'user_id' => $requester->id,
+            'approver_id' => $manager->id,
+            'utilization' => 'corporate',
+            'org_id' => $requester->hrdEmployee->orgchart_id,
+            'reasoning' => 'Check spec and brand deduplication',
+            'status' => 'wait',
+        ]);
+
+        RequestItem::create([
+            'request_id' => $req->id,
+            'barang_id' => $consBarang->id,
+            'quantity_requested' => 2,
+        ]);
+        RequestItem::create([
+            'request_id' => $req->id,
+            'barang_id' => $swBarang->id,
+            'quantity_requested' => 1,
+        ]);
+
+        $mail = new ManagerRequestApprovalMail($req, $manager, 'Permintaan');
+        $rendered = $mail->render();
+
+        $this->assertStringContainsString('PaperOne A4 Paper', $rendered);
+        $this->assertStringContainsString('80 GSM White', $rendered);
+        $this->assertStringContainsString('ETAP', $rendered);
+        $this->assertStringNotContainsString('ETAP etap', $rendered);
+        $this->assertStringNotContainsString('ETAP ETAP', $rendered);
     }
 }

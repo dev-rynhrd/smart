@@ -116,7 +116,7 @@ export default {
   specification: 'Spesifikasi',
   brand: 'Merek',
   category: 'Kategori',
-  categoryType: 'Kategori (Tipe)',
+  categoryType: 'Kategori (Jenis)',
   subcategory: 'Jenis',
   type: 'Jenis',
   borrowingType: 'Jenis Peminjaman',

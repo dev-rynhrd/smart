@@ -147,7 +147,7 @@ erDiagram
         int brand_id FK ""  
         int uom_id FK ""  
         varchar name  ""  
-        varchar specification  "nullable"  
+        varchar specification  "nullable | for consumables only"  
         int min_stock_threshold  "nullable | default to 0"  
         datetime last_restock_at  "nullable"  
     }
@@ -183,7 +183,7 @@ erDiagram
         varchar_50 status  "default to Belum Diverifikasi"  
         varchar_50 approval_status  "nullable | Pending:DM | Pending:BoD/BoC"  
         varchar condition  "nullable"  
-        varchar comp_specification  "nullable | specification for computer category"  
+        varchar specification  "nullable | specification for non-consumable assets"  
         varchar_2 borrowing_type  "LT | ST"  
         varchar_255 classification  "Aset | Inventaris"  
         numeric price  "nullable"  

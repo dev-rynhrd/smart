@@ -338,19 +338,20 @@ describe('ActivationApprovalModal.vue', () => {
     });
   });
 
-  describe('COMP Specification Display', () => {
-    it('uses asset comp_specification for COMP category code', () => {
+  describe('Asset Specification Display', () => {
+    it('uses unit_details.specification across categories and deduplicates brand equal to name', () => {
       setI18nLanguage('id');
       const compApproval = {
         ...sampleApproval,
         category: 'Komputer',
         category_code: 'COMP',
-        specification: 'Generic Model Spec',
-        comp_specification: 'Intel i7 32GB 1TB SSD',
+        brand: 'ETAP',
+        nama: 'ETAP',
+        specification: 'Generic Spec',
         unit_details: {
           ...sampleApproval.unit_details,
           category_code: 'COMP',
-          comp_specification: 'Intel i7 32GB 1TB SSD',
+          specification: 'Intel i7 32GB 1TB SSD',
         },
       };
 
@@ -359,8 +360,9 @@ describe('ActivationApprovalModal.vue', () => {
         mode: 'pending',
       });
 
-      expect(wrapper.text()).toContain('Intel i7 32GB 1TB SSD');
-      expect(wrapper.text()).not.toContain('Generic Model Spec');
+      expect(wrapper.text()).toContain('ETAP Intel i7 32GB 1TB SSD');
+      expect(wrapper.text()).not.toContain('ETAP ETAP');
+      expect(wrapper.text()).not.toContain('Generic Spec');
     });
   });
 });

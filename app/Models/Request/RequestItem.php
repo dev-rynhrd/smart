@@ -131,4 +131,26 @@ class RequestItem extends EloquentModel
     {
         return (bool) ($this->model?->is_consumable ?? $this->type?->is_consumable ?? false);
     }
+
+    /**
+     * Resolve display specification: consumables use model.specification;
+     * non-consumables resolve from allocated asset.specification only.
+     */
+    public function resolveDisplaySpecification(): string
+    {
+        if ($this->is_consumable) {
+            return (string) ($this->model?->specification ?? '');
+        }
+
+        if ($this->relationLoaded('fulfillments')) {
+            $assetSpec = $this->fulfillments
+                ->map(fn ($f) => $f->asset?->specification)
+                ->filter(fn ($s) => $s !== null && trim((string) $s) !== '')
+                ->first();
+
+            return $assetSpec !== null ? (string) $assetSpec : '';
+        }
+
+        return '';
+    }
 }

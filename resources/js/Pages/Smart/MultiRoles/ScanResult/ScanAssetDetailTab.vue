@@ -7,7 +7,7 @@ import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronDown } from 'lucide-vue-next';
 import StatusBadge from '@/Components/StatusBadge.vue';
-import { formatDate, formatLocation } from '@/lib/utils';
+import { formatDate, formatItemDisplayName, formatLocation } from '@/lib/utils';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
 import { isWarrantyActive, getWarrantyColorClass, formatWarrantyDate } from '@/lib/warranty';
 
@@ -44,12 +44,6 @@ const isVehicle = computed(() => {
          category.includes('motor') || subcategory.includes('motor');
 });
 
-const isComp = computed(() => {
-  const catCode = props.asset?.barang_category_code || props.barang?.category_code || props.asset?.model_category_code || '';
-  const cat = (props.asset?.barang_category || props.barang?.category || props.asset?.model_category || '').toLowerCase();
-  return catCode === 'COMP' || cat === 'computer' || cat === 'comp';
-});
-
 const isSoft = computed(() => {
   const catCode = props.asset?.barang_category_code || props.barang?.category_code || props.asset?.model_category_code || props.asset?.category_code || '';
   const cat = (props.asset?.barang_category || props.barang?.category || props.asset?.category || props.asset?.model_category || '').toLowerCase();
@@ -61,15 +55,11 @@ const brandAndName = computed(() => {
   const name = props.asset?.barang_nama || props.asset?.model_name || '';
   const cleanBrand = brand && brand !== '-' ? brand : '';
   const cleanName = name && name !== '-' ? name : '';
-  const parts = [cleanBrand, cleanName].filter(Boolean);
-  return parts.length > 0 ? parts.join(' ') : (props.asset?.number || '-');
+  return formatItemDisplayName({ brand: cleanBrand, name: cleanName, number: props.asset?.number || '-' });
 });
 
 const specDisplay = computed(() => {
-  if (isComp.value) {
-    return props.asset?.comp_specification || props.asset?.specification || '-';
-  }
-  return props.asset?.barang_specification || props.asset?.model_specification || props.asset?.specification || '-';
+  return props.asset?.specification || props.asset?.barang_specification || props.asset?.model_specification || '-';
 });
 
 const categoryWithSubcategory = computed(() => {

@@ -51,13 +51,13 @@ describe('EditModelModal.vue', () => {
   const sampleSingleItem = {
     id: 101,
     code: 'MDL-001',
-    category: 'Elektronik',
-    subcategory: 'Keyboard',
+    category: 'Alat Tulis',
+    subcategory: 'Kertas',
     brand_id: 20,
     uom_id: 1,
-    name: 'MK220',
-    specification: 'Wireless Combo',
-    is_consumable: false,
+    name: 'A4 Paper',
+    specification: '80 GSM',
+    is_consumable: true,
   };
 
   const mountModal = (props: {
@@ -105,12 +105,12 @@ describe('EditModelModal.vue', () => {
 
     // Disabled classification fields
     expect(inputValues).toContain('MDL-001');
-    expect(inputValues).toContain('Elektronik');
-    expect(inputValues).toContain('Keyboard');
+    expect(inputValues).toContain('Alat Tulis');
+    expect(inputValues).toContain('Kertas');
 
     // Editable name and spec
-    expect(inputValues).toContain('MK220');
-    expect(inputValues).toContain('Wireless Combo');
+    expect(inputValues).toContain('A4 Paper');
+    expect(inputValues).toContain('80 GSM');
   });
 
   it('does NOT render photo upload input, file selector, or photo delete button', async () => {
@@ -208,28 +208,25 @@ describe('EditModelModal.vue', () => {
     expect(payload).not.toHaveProperty('photo');
   });
 
-  it('blocks specification input as "Cannot be changed" in mass edit if at least one selected model is COMP', async () => {
-    const compItem = {
+  it('omits specification input in mass edit if any selected model is non-consumable', async () => {
+    const nonConsItem = {
       id: 201,
-      code: 'MDL-COMP-1',
-      category: 'Computer',
-      category_code: 'COMP',
-      subcategory: 'Laptop',
+      code: 'MDL-FURN-1',
+      category: 'Furniture',
+      category_code: 'FURN',
+      subcategory: 'Chair',
       brand_id: 10,
       uom_id: 1,
-      name: 'ThinkPad T14',
+      name: 'Office Chair',
       specification: '',
       is_consumable: false,
     };
-    const nonCompItem = { ...sampleSingleItem, id: 202 };
+    const consItem = { ...sampleSingleItem, id: 202 };
 
-    const wrapper = mountModal({ open: true, items: [compItem, nonCompItem] });
+    const wrapper = mountModal({ open: true, items: [nonConsItem, consItem] });
     await wrapper.vm.$nextTick();
 
-    // Specification input should be disabled with "Tidak dapat diubah"
-    const specInput = wrapper.findAll('input').find(i => (i.element as HTMLInputElement).value === 'Tidak dapat diubah');
-    expect(specInput).toBeDefined();
-    expect((specInput!.element as HTMLInputElement).disabled).toBe(true);
+    expect(wrapper.text()).not.toContain('Spesifikasi');
 
     currentFormState.uom_id = 2;
     currentFormState.specification = 'Should Not Be Sent';
@@ -243,11 +240,11 @@ describe('EditModelModal.vue', () => {
     expect(payload).not.toHaveProperty('specification');
   });
 
-  it('allows editable specification input in mass edit if none of the models are COMP', async () => {
-    const nonComp1 = { ...sampleSingleItem, id: 301, category_code: 'FURN', category: 'Furniture' };
-    const nonComp2 = { ...sampleSingleItem, id: 302, category_code: 'FURN', category: 'Furniture' };
+  it('allows editable specification input in mass edit when all selected models are consumable', async () => {
+    const cons1 = { ...sampleSingleItem, id: 301 };
+    const cons2 = { ...sampleSingleItem, id: 302 };
 
-    const wrapper = mountModal({ open: true, items: [nonComp1, nonComp2] });
+    const wrapper = mountModal({ open: true, items: [cons1, cons2] });
     await wrapper.vm.$nextTick();
 
     const specInput = wrapper.findAll('textarea, input').find(i => (i.element as HTMLInputElement | HTMLTextAreaElement).placeholder.toLowerCase() === 'tidak berubah');
@@ -265,21 +262,21 @@ describe('EditModelModal.vue', () => {
     expect(payload.specification).toBe('Bulk Spec Allowed');
   });
 
-  it('omits specification input in single edit if item is COMP', async () => {
-    const compItem = {
+  it('omits specification input in single edit for any non-consumable model', async () => {
+    const furnItem = {
       id: 401,
-      code: 'MDL-COMP-SINGLE',
-      category: 'Computer',
-      category_code: 'COMP',
-      subcategory: 'Desktop',
+      code: 'MDL-FURN-SINGLE',
+      category: 'Furniture',
+      category_code: 'FURN',
+      subcategory: 'Table',
       brand_id: 10,
       uom_id: 1,
-      name: 'OptiPlex',
+      name: 'Meeting Table',
       specification: '',
       is_consumable: false,
     };
 
-    const wrapper = mountModal({ open: true, items: [compItem] });
+    const wrapper = mountModal({ open: true, items: [furnItem] });
     await wrapper.vm.$nextTick();
 
     expect(wrapper.text()).not.toContain('Spesifikasi');

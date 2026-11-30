@@ -60,7 +60,7 @@ interface UnitDetails {
   barang_spec: string;
   barang_unit: string;
   model_spec?: string;
-  comp_specification?: string;
+  specification?: string;
   lifecycles: AssetLifecycle[];
 }
 
@@ -77,7 +77,6 @@ interface ApprovalItem {
   specification: string;
   model_spec?: string;
   barang_spec?: string;
-  comp_specification?: string;
   decision: string;
   note: string | null;
   requested_by: string;
@@ -244,21 +243,8 @@ const columns = computed<ColumnDef<ApprovalItem>[]>(() => [
     },
     cell: ({ row }) => {
       const item = row.original;
-      const isComp = (item.category_code === 'COMP') || (item.model_category_code === 'COMP') ||
-        (item.category === 'Computer') || (item.category === 'Komputer') ||
-        (item.subcategory && (item.subcategory.toLowerCase().includes('laptop') || item.subcategory.toLowerCase().includes('notebook') || item.subcategory.toLowerCase().includes('pc')));
-
-      let spec = item.specification;
-      if (isComp) {
-        const modelSpec = item.model_spec || item.barang_spec || item.unit_details?.model_spec || item.unit_details?.barang_spec || '';
-        const compSpec = item.comp_specification || item.unit_details?.comp_specification || item.specification || '';
-        const parts = [modelSpec, compSpec].filter(s => Boolean(s && String(s).trim() !== '' && String(s).trim() !== '-'));
-        const unique = Array.from(new Set(parts));
-        if (unique.length > 0) {
-          spec = unique.join(' - ');
-        }
-      }
-      return h('div', { class: 'text-foreground truncate', title: spec || '-' }, spec || '-');
+      const spec = item.specification || item.unit_details?.specification || '-';
+      return h('div', { class: 'text-foreground truncate', title: spec }, spec);
     },
   },
   {

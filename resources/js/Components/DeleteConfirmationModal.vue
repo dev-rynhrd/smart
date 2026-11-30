@@ -377,19 +377,14 @@ const displayFields = computed(() => {
      ('specification' in data || 'lastUpdate' in data || 'amount' in data || 'subcategory' in data));
 
   if (isModel) {
-    const isCompCategory = data.category_code?.toUpperCase() === 'COMP' ||
-      data.barang_category_code?.toUpperCase() === 'COMP' ||
-      data.category?.toLowerCase() === 'computer' ||
-      data.category?.toUpperCase() === 'COMP' ||
-      data.barang_category?.toLowerCase() === 'computer' ||
-      data.barang_category?.toUpperCase() === 'COMP';
+    const isConsumable = Boolean(data.is_consumable ?? data.subcategory?.is_consumable ?? false);
 
     if (data.code || data.number) fields.push({ label: t('inventory.typeCode'), value: data.code || data.number });
     if (data.category) fields.push({ label: t('inventory.category'), value: data.category });
     if (data.subcategory || data.type) fields.push({ label: t('inventory.subcategory'), value: data.subcategory || data.type });
     if (data.brand) fields.push({ label: t('inventory.brand'), value: data.brand });
     if (data.name || data.nama) fields.push({ label: t('inventory.name'), value: data.name || data.nama });
-    if (!isCompCategory && data.specification !== undefined) fields.push({ label: t('inventory.specification'), value: data.specification || '-' });
+    if (isConsumable && data.specification !== undefined) fields.push({ label: t('inventory.specification'), value: data.specification || '-' });
     if (data.lastUpdate) fields.push({ label: t('inventory.lastUpdate'), value: data.lastUpdate });
     if (data.amount !== undefined) fields.push({ label: t('inventory.total'), value: data.amount });
     return fields;

@@ -396,7 +396,7 @@ const initializeFormFromProps = () => {
     }
     form.burden = item.burden || 'Corporate';
     form.project_id = item.project_id || '';
-    form.specification = isComp.value ? (item.comp_specification || item.specification || '') : '';
+    form.specification = item.specification || '';
     const hasExpDate = item.license_exp_date !== null && item.license_exp_date !== undefined && item.license_exp_date !== '';
     form.license_type = hasExpDate ? 'Subscription' : 'Perpetual';
     form.license_exp_date = hasExpDate ? item.license_exp_date : null;
@@ -631,10 +631,7 @@ const handleSubmit = () => {
         fd.location_pic_id = (!isSoft.value && data.is_assigned_to_location === true) ? (data.location_pic_id || null) : null;
       }
       if (isVehicle.value) fd.vehicle_registration = data.vehicle_registration;
-      if (isComp.value) {
-        fd.comp_specification = data.specification || null;
-        fd.specification = data.specification || null;
-      }
+      fd.specification = data.specification || null;
       if (isSoft.value) {
         fd.license_exp_date = data.license_type === 'Subscription' ? data.license_exp_date : null;
         fd.renewal_reminder = data.license_type === 'Subscription' ? (data.renewal_reminder !== null && data.renewal_reminder !== '' ? Number(data.renewal_reminder) : null) : null;
@@ -696,7 +693,7 @@ const handleSubmit = () => {
       form.classification ||
       form.is_non_owned !== null ||
       form.location_id || form.price ||
-      (isComp.value && form.specification) ||
+      form.specification ||
       (isSoft.value && (form.license_exp_date || form.renewal_reminder !== null || form.license_type === 'Perpetual')) ||
       !!form.warranty_date ||
       form.image_url || form.memo_file || form.lost_doc_file || form.bod_boc_approval_file || form.bod_boc_disapproval_file ||
@@ -738,8 +735,7 @@ const handleSubmit = () => {
     }
     if (form.classification) payload.classification = form.classification;
     if (form.is_non_owned !== null) payload.is_non_owned = form.is_non_owned;
-    if (isComp.value && form.specification) {
-      payload.comp_specification = form.specification;
+    if (form.specification) {
       payload.specification = form.specification;
     }
     if (isSoft.value) {

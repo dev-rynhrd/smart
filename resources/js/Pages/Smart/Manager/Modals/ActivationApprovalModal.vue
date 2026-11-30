@@ -9,7 +9,7 @@ import { useI18n } from 'vue-i18n';
 import { useModalLock } from '@/composables/useModalLock';
 import { X, ThumbsUp, Ban, FileText, ChevronDown } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
-import { formatDate, formatLocation, isLocationActive, formatRupiah } from '@/lib/utils';
+import { formatDate, formatItemDisplayName, formatLocation, isLocationActive, formatRupiah } from '@/lib/utils';
 import { usePage } from '@inertiajs/vue3';
 import Tabs from '@/Components/Tabs.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
@@ -103,25 +103,14 @@ const getConditionLabel = (cond?: string | null) => {
   return key && te(key) ? t(key) : cond;
 };
 
-const isComp = computed(() => {
-  const catCode = props.approval?.unit_details?.category_code || 
-                  props.approval?.unit_details?.barang_category_code || 
-                  props.approval?.category_code || 
-                  props.approval?.model_category_code || '';
-  if (catCode === 'COMP') return true;
-  const cat = props.approval?.category || props.approval?.unit_details?.category || '';
-  return cat === 'Computer' || cat === 'Komputer' || cat === 'computer' || cat === 'komputer' || cat === 'comp';
-});
-
 const modelDisplay = computed(() => {
   if (!props.approval) return '-';
   const brand = props.approval.brand && props.approval.brand !== '-' ? props.approval.brand : '';
   const nama = (props.approval.name || props.approval.nama) && (props.approval.name || props.approval.nama) !== '-' ? (props.approval.name || props.approval.nama) : '';
-  const spec = isComp.value
-    ? (props.approval.unit_details?.comp_specification || props.approval.comp_specification || props.approval.unit_details?.specification || props.approval.specification || '')
-    : (props.approval.specification && props.approval.specification !== '-' ? props.approval.specification : (props.approval.unit_details?.specification || ''));
+  const rawSpec = props.approval.unit_details?.specification || props.approval.specification || '';
+  const spec = rawSpec && String(rawSpec).trim() !== '' && String(rawSpec).trim() !== '-' ? String(rawSpec).trim() : '';
 
-  return [brand, nama, spec].filter(s => Boolean(s && String(s).trim() !== '' && String(s).trim() !== '-')).join(' ') || '-';
+  return formatItemDisplayName({ brand, name: nama, spec, number: '-' });
 });
 
 const categoryWithSubcategory = computed(() => {

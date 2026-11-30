@@ -83,7 +83,7 @@ class PendingDeletionControllerTest extends TestCase
             'status' => 'Tersedia',
             'approval_status' => 'Pending:DM',
             'condition' => 'Rusak Total',
-            'comp_specification' => 'Intel Core i5, 16GB RAM, 512GB SSD',
+            'specification' => 'Intel Core i5, 16GB RAM, 512GB SSD',
         ]);
 
         AssetDeletionApproval::create([
@@ -114,7 +114,7 @@ class PendingDeletionControllerTest extends TestCase
         $this->assertEquals('Computer', $unit['barang_category']);
         $this->assertEquals('COMP', $unit['barang_category_code']);
         $this->assertEquals('Personal Computer', $unit['barang_subcategory']);
-        $this->assertEquals('Intel Core i5, 16GB RAM, 512GB SSD', $unit['comp_specification']);
+        $this->assertEquals('Intel Core i5, 16GB RAM, 512GB SSD', $unit['specification']);
         $this->assertEquals('Tersedia', $unit['status']);
         $this->assertEquals('Pending:DM', $unit['approval_status']);
         $this->assertEquals('Rusak Total', $unit['condition']);

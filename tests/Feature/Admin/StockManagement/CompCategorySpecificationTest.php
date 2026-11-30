@@ -118,8 +118,28 @@ class CompCategorySpecificationTest extends TestCase
         ]);
 
         $response->assertSessionHasNoErrors();
-        $barang = Barang::where('number', 'ELEC-TV-0001')->firstOrFail();
-        $this->assertSame('4K UHD, HDR10+, Smart Hub', $barang->specification);
+        $nonConsumable = Barang::where('number', 'ELEC-TV-0001')->firstOrFail();
+        $this->assertNull($nonConsumable->specification);
+
+        $consumableSubcategory = Subcategory::factory()->create([
+            'category_id' => $this->otherCategory->id,
+            'code' => 'CONS-INK',
+            'name' => 'Tinta Printer',
+            'is_consumable' => true,
+        ]);
+
+        $consResponse = $this->actingAs($this->user)->post('/smart/stock-management/models', [
+            'number' => 'CONS-INK-0001',
+            'subcategory_id' => $consumableSubcategory->id,
+            'brand_id' => $this->brand->id,
+            'uom_id' => $this->uom->id,
+            'name' => 'Epson T664',
+            'specification' => '70ml Black Ink',
+        ]);
+
+        $consResponse->assertSessionHasNoErrors();
+        $consumable = Barang::where('number', 'CONS-INK-0001')->firstOrFail();
+        $this->assertSame('70ml Black Ink', $consumable->specification);
     }
 
     public function test_identifiers_support_up_to_50_characters(): void
@@ -246,12 +266,13 @@ class CompCategorySpecificationTest extends TestCase
             'condition' => 'Bagus',
             'type' => 'LT',
             'classification' => 'Aset',
-            'comp_specification' => 'Core i7-1185G7, 32GB RAM, 512GB SSD',
+            'is_non_owned' => false,
+            'specification' => 'Core i7-1185G7, 32GB RAM, 512GB SSD',
         ]);
 
         $response->assertSessionHasNoErrors();
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
-        $this->assertSame('Core i7-1185G7, 32GB RAM, 512GB SSD', $unit->comp_specification);
+        $this->assertSame('Core i7-1185G7, 32GB RAM, 512GB SSD', $unit->specification);
 
         // Update specification
         $updateResponse = $this->actingAs($this->user)->put("/smart/stock-management/assets/{$unit->id}", [
@@ -262,21 +283,22 @@ class CompCategorySpecificationTest extends TestCase
             'condition' => 'Bagus',
             'type' => 'LT',
             'classification' => 'Aset',
-            'comp_specification' => 'Core i7-1185G7, 64GB RAM, 1TB SSD',
+            'is_non_owned' => false,
+            'specification' => 'Core i7-1185G7, 64GB RAM, 1TB SSD',
         ]);
 
         $updateResponse->assertSessionHasNoErrors();
-        $this->assertSame('Core i7-1185G7, 64GB RAM, 1TB SSD', $unit->fresh()->comp_specification);
+        $this->assertSame('Core i7-1185G7, 64GB RAM, 1TB SSD', $unit->fresh()->specification);
     }
 
-    public function test_non_comp_category_unit_forces_specification_null(): void
+    public function test_non_comp_category_unit_stores_optional_specification(): void
     {
         $barang = Barang::factory()->create([
             'number' => 'ELEC-TV-0002',
             'subcategory_id' => $this->otherSubcategory->id,
             'brand_id' => $this->brand->id,
             'uom_id' => $this->uom->id,
-            'specification' => '4K UHD, HDR10+',
+            'specification' => null,
         ]);
 
         $lot = Lot::factory()->create([
@@ -294,12 +316,28 @@ class CompCategorySpecificationTest extends TestCase
             'condition' => 'Bagus',
             'type' => 'LT',
             'classification' => 'Aset',
-            'comp_specification' => 'Unit spec that should be null for non-COMP',
+            'is_non_owned' => false,
+            'specification' => '55-inch 4K UHD Wall Mount',
         ]);
 
         $response->assertSessionHasNoErrors();
-        $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
-        $this->assertNull($unit->comp_specification);
+        $unit = Unit::where('lot_id', $lot->id)->latest('id')->firstOrFail();
+        $this->assertSame('55-inch 4K UHD Wall Mount', $unit->specification);
+
+        $emptySpecResponse = $this->actingAs($this->user)->post('/smart/stock-management/assets', [
+            'number' => 'UNIT-ELEC-02',
+            'lot_id' => $lot->id,
+            'location_id' => $this->location->id,
+            'status' => 'Belum Diverifikasi',
+            'condition' => 'Bagus',
+            'type' => 'LT',
+            'classification' => 'Aset',
+            'is_non_owned' => false,
+        ]);
+
+        $emptySpecResponse->assertSessionHasNoErrors();
+        $unitWithoutSpec = Unit::where('lot_id', $lot->id)->where('id', '!=', $unit->id)->firstOrFail();
+        $this->assertNull($unitWithoutSpec->specification);
     }
 
     public function test_bulk_unit_creation_stores_specification_for_comp_units(): void
@@ -326,14 +364,15 @@ class CompCategorySpecificationTest extends TestCase
             'condition' => 'Bagus',
             'type' => 'LT',
             'classification' => 'Aset',
-            'comp_specification' => 'Core i5-1135G7, 8GB RAM, 256GB SSD',
+            'is_non_owned' => false,
+            'specification' => 'Core i5-1135G7, 8GB RAM, 256GB SSD',
         ]);
 
         $response->assertSessionHasNoErrors();
         $units = Unit::where('lot_id', $lot->id)->get();
         $this->assertCount(2, $units);
         foreach ($units as $unit) {
-            $this->assertSame('Core i5-1135G7, 8GB RAM, 256GB SSD', $unit->comp_specification);
+            $this->assertSame('Core i5-1135G7, 8GB RAM, 256GB SSD', $unit->specification);
         }
     }
 }

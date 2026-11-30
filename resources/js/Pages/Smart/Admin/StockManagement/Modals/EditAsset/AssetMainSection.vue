@@ -104,10 +104,10 @@ const qcLabel = computed(() => {
         </FieldContent>
       </Field>
 
-      <!-- Specification (Only for COMP category) -->
-      <Field v-if="isComp" :data-invalid="(isSingle && !!errors.specification) || undefined">
+      <!-- Specification (Required for COMP, optional for other non-consumables) -->
+      <Field :data-invalid="(isSingle && !!errors.specification) || undefined">
         <FieldLabel for="edit-unit-specification">
-          <span>{{ t('inventory.specification') }}<span v-if="isSingle" class="text-rose-500">*</span></span>
+          <span>{{ t('inventory.specification') }}<span v-if="isSingle && isComp" class="text-rose-500">*</span></span>
         </FieldLabel>
         <FieldContent>
           <textarea
@@ -115,7 +115,7 @@ const qcLabel = computed(() => {
             name="specification"
             v-model="form.specification"
             rows="3"
-            maxlength="1000"
+            maxlength="255"
             :placeholder="isSingle ? t('inventory.specificationPlaceholder') : t('inventory.unchanged')"
             class="w-full px-4 py-2 text-sm border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
             :class="[(isSingle && errors.specification) ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"

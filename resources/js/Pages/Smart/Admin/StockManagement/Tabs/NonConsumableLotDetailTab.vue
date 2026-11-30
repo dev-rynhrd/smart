@@ -6,7 +6,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Plus, ExternalLink } from 'lucide-vue-next';
 import { Button } from "@/Components/ui/button";
-import { formatDate, formatLocation } from '@/lib/utils';
+import { formatDate, formatItemDisplayName, formatLocation } from '@/lib/utils';
 import AssetPhotoGrid from '@/Components/AssetPhotoGrid.vue';
 import CreateAssetModal from '../Modals/CreateAssetModal.vue';
 import NonConsumableListTab from './NonConsumableListTab.vue';
@@ -134,8 +134,7 @@ const lotCategoryWithSubcategory = computed(() => {
 const lotModelDisplay = computed(() => {
   const brand = props.lot?.barang_brand && props.lot?.barang_brand !== '-' ? props.lot.barang_brand : '';
   const name = props.lot?.barang_nama && props.lot?.barang_nama !== '-' ? props.lot.barang_nama : '';
-  const spec = props.lot?.barang_specification && props.lot?.barang_specification !== '-' ? props.lot.barang_specification : '';
-  return [brand, name, spec].filter(Boolean).join(' ') || '-';
+  return formatItemDisplayName({ brand, name, number: '-' });
 });
 
 const availableUnitsCount = computed(() => {

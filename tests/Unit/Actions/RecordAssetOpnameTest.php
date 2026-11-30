@@ -416,7 +416,7 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertEquals($this->floor3->id, $asset->location_id);
         $this->assertTrue((bool) $asset->qc_pass);
         $this->assertNotNull($asset->last_qc);
-        $this->assertEquals('Updated Spec 16GB', $asset->comp_specification);
+        $this->assertEquals('Updated Spec 16GB', $asset->specification);
         $this->assertEquals(2500000.0, (float) $asset->price);
         $this->assertEquals('Inventaris', $asset->classification);
         $this->assertTrue((bool) $asset->is_non_owned);

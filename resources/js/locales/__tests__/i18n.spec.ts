@@ -123,4 +123,12 @@ describe('i18n Configuration and Dictionaries', () => {
     expect(i18n.global.t('access.roles.groups.dashboard')).toBe('Dashboard');
     expect(i18n.global.t('access.roles.permissions.dashboard.admin.view')).toBe('Lihat Dashboard Admin');
   });
+
+  it('should localize inventory.categoryType as Kategori (Jenis) in Indonesian and Category (Type) in English', () => {
+    setI18nLanguage('id');
+    expect(i18n.global.t('inventory.categoryType')).toBe('Kategori (Jenis)');
+
+    setI18nLanguage('en');
+    expect(i18n.global.t('inventory.categoryType')).toBe('Category (Type)');
+  });
 });

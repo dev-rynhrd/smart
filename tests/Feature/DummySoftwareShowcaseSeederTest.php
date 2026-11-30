@@ -42,6 +42,7 @@ class DummySoftwareShowcaseSeederTest extends TestCase
         $this->assertCount(6, $models);
         foreach ($models as $model) {
             $this->assertFalse($model->is_consumable);
+            $this->assertNull($model->specification, "Software model {$model->number} specification should be null");
             $this->assertEquals($category->id, $model->type->category_id);
         }
 
@@ -59,7 +60,7 @@ class DummySoftwareShowcaseSeederTest extends TestCase
             $this->assertNull($asset->approval_status, "Asset {$asset->number} approval_status should be null when not in deactivation cycle");
             $this->assertNull($asset->location_id, "Software asset {$asset->number} should not have a physical location");
             $this->assertNull($asset->condition, "Software asset {$asset->number} should not have a physical condition");
-            $this->assertNull($asset->comp_specification, "Software asset {$asset->number} comp_specification should be null");
+            $this->assertNotNull($asset->specification, "Software asset {$asset->number} specification should live on assets");
         }
 
         // Check Asset 1: JetBrains All Products Pack (Expiring in 7 days)

@@ -313,6 +313,8 @@ watch(isConsumable, (val) => {
     form.plate_number = '';
     form.is_bulk = false;
     form.bulk_quantity = '';
+  } else {
+    form.model_specification = '';
   }
 }, { immediate: true });
 
@@ -338,7 +340,7 @@ const handleSubmit = () => {
   } else {
     if (!form.model_name) { errors.value.model_name = t('inventory.modelNameRequired'); isValid = false; }
     if (!form.uom_id) { errors.value.uom_id = t('inventory.uomRequired'); isValid = false; }
-    if (!isComp.value && !form.model_specification) {
+    if (isConsumable.value && !form.model_specification) {
       errors.value.model_specification = t('inventory.requiredMarker');
       isValid = false;
     }

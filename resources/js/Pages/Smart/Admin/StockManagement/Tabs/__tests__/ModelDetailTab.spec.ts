@@ -77,5 +77,34 @@ describe('ModelDetailTab.vue', () => {
     expect(infoContainer.classes()).toContain('text-foreground');
     expect(wrapper.text()).toContain('Dell');
     expect(wrapper.text()).toContain('Latitude 5420');
+    expect(wrapper.text()).not.toContain('Intel Core i5, 16GB, 512GB SSD');
+  });
+
+  it('renders specification for consumable models', () => {
+    const wrapper = mount(ModelDetailTab, {
+      props: {
+        barang: {
+          ...sampleBarang,
+          is_consumable: true,
+          category_code: 'ATK',
+          category: 'ATK',
+          specification: '80 GSM A4',
+        },
+        lots: sampleLots,
+        organizers: [],
+        vendors: [],
+        locations: [],
+        projects: [],
+      },
+      global: {
+        plugins: [i18n],
+        stubs: {
+          AssetPhotoGrid: { template: '<div></div>' },
+          LotListTab: { template: '<div></div>' },
+        },
+      },
+    });
+
+    expect(wrapper.text()).toContain('80 GSM A4');
   });
 });

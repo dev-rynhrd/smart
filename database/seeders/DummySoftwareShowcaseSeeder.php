@@ -285,7 +285,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             'brand_id' => $brand->id,
             'uom_id' => $uom->id,
             'name' => $modelName,
-            'specification' => $specification,
+            'specification' => null,
         ]);
 
         if ($adminUser) {
@@ -324,7 +324,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             'classification' => 'Aset',
             'price' => $price,
             'burden' => 'Corporate',
-            'comp_specification' => null,
+            'specification' => $specification,
             'license_exp_date' => $licenseExpDate?->toDateString(),
             'renewal_reminder' => $renewalReminder,
         ]));

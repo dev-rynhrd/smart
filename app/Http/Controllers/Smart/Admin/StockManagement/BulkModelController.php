@@ -49,13 +49,31 @@ class BulkModelController extends Controller
         }
 
         if (!empty($updateData)) {
-            $models = Model::whereIn('id', $request->input('ids'))->get();
+            $models = Model::with('type')->whereIn('id', $request->input('ids'))->get();
             $originals = [];
+            $consumableIds = [];
+            $nonConsumableIds = [];
             foreach ($models as $m) {
                 $originals[$m->id] = $m->getAttributes();
+                if ($m->type?->is_consumable) {
+                    $consumableIds[] = $m->id;
+                } else {
+                    $nonConsumableIds[] = $m->id;
+                }
             }
 
-            Model::whereIn('id', $request->input('ids'))->update($updateData);
+            if (!empty($consumableIds)) {
+                Model::whereIn('id', $consumableIds)->update($updateData);
+            }
+
+            if (!empty($nonConsumableIds)) {
+                $nonConsumableUpdateData = $updateData;
+                unset($nonConsumableUpdateData['specification']);
+                if (!empty($nonConsumableUpdateData)) {
+                    Model::whereIn('id', $nonConsumableIds)->update($nonConsumableUpdateData);
+                }
+            }
+
             $models = Model::whereIn('id', $request->input('ids'))->get();
             foreach ($models as $m) {
                 if ($request->user()) {

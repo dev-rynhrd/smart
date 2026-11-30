@@ -149,7 +149,7 @@ class RequestDetailControllerTest extends TestCase
             'number' => 'AST-COMP-01',
             'status' => 'Dipinjam (ST)',
             'borrowing_type' => 'ST',
-            'comp_specification' => $customSpec,
+            'specification' => $customSpec,
         ]);
 
         $req = SmartRequest::create([
@@ -211,7 +211,7 @@ class RequestDetailControllerTest extends TestCase
             'number' => 'AST-ARC-001',
             'status' => 'Tersedia',
             'borrowing_type' => 'ST',
-            'comp_specification' => 'Intel Core i7-1185G7, 16GB RAM, 512GB SSD',
+            'specification' => 'Intel Core i7-1185G7, 16GB RAM, 512GB SSD',
         ]);
 
         $department = HrdOrgchart::create([

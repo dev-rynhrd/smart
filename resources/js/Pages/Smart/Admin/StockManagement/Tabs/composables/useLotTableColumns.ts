@@ -288,7 +288,6 @@ export function useLotTableColumns(options: {
       const b = barang();
 
       const isConsumable = b.is_consumable;
-      const isComp = b.category_code === 'COMP' || b.category === 'Computer' || b.category === 'COMP';
       const availableStock = isConsumable ? (data.current_quantity ?? 0) : (data.availableAssetCount ?? 0);
       const initialStock = isConsumable ? (data.initial_quantity ?? 0) : (data.assetCount ?? 0);
       const entryNumber = (data.entry_type === 'Hibah' || data.entry_type === 'Grant')
@@ -304,7 +303,7 @@ export function useLotTableColumns(options: {
         { label: t('inventory.subcategory'), value: b.subcategory },
         { label: t('inventory.brand'), value: b.brand },
         { label: t('inventory.name'), value: b.name },
-        ...(!isComp ? [{ label: t('inventory.specification'), value: b.specification || '-' }] : []),
+        ...(isConsumable ? [{ label: t('inventory.specification'), value: b.specification || '-' }] : []),
         { label: t('inventory.availableStock'), value: availableStock },
         { label: t('inventory.initialStock'), value: initialStock },
         { label: t('inventory.entryType'), value: entryTypeLabel },

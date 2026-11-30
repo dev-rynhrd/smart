@@ -3,6 +3,7 @@
 namespace App\Mail\Concerns;
 
 use App\Models\Request\Request as SmartRequest;
+use App\Support\ItemDisplayNameFormatter;
 
 /**
  * Shared formatting helpers for borrowing deadline email notifications.
@@ -64,8 +65,7 @@ trait BuildsBorrowingDeadlineData
         foreach ($this->smartRequest->items as $item) {
             $brand = $item->model?->brand?->name ?? '';
             $modelName = $item->model?->name ?? $item->type?->name ?? 'Asset';
-            $itemName = trim("{$brand} {$modelName}") ?: 'Asset';
-            $spec = $item->model?->specification ?? '-';
+            $itemName = ItemDisplayNameFormatter::format($brand, $modelName, 'Asset');
 
             if ($item->fulfillments->isNotEmpty()) {
                 foreach ($item->fulfillments as $fulfillment) {
@@ -73,7 +73,6 @@ trait BuildsBorrowingDeadlineData
                     $items[] = [
                         'asset_number' => $asset?->number ?? '-',
                         'name' => $itemName,
-                        'specification' => $asset?->comp_specification ?: $spec,
                         'organizer' => strtoupper((string) ($asset?->lot?->organizer?->name ?? '-')),
                     ];
                 }
@@ -81,7 +80,6 @@ trait BuildsBorrowingDeadlineData
                 $items[] = [
                     'asset_number' => '-',
                     'name' => $itemName,
-                    'specification' => $spec,
                     'organizer' => '-',
                 ];
             }

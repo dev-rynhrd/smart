@@ -142,7 +142,6 @@ const processing = ref(false);
 
 const deleteFields = computed(() => {
   if (deleteMode.value === 'lot') {
-    const isComp = props.lot.category_code === 'COMP' || props.lot.category === 'Computer' || props.lot.category === 'COMP' || props.lot.barang_category === 'COMP';
     const isConsumable = props.lot.is_consumable ?? false;
     const availableStock = isConsumable ? (props.lot.current_quantity ?? 0) : (props.lot.availableAssetCount ?? (props.lot.assetCount ?? 0));
     const initialStock = isConsumable ? (props.lot.initial_quantity ?? 0) : (props.lot.assetCount ?? 0);
@@ -153,7 +152,7 @@ const deleteFields = computed(() => {
       { label: t('inventory.subcategory'), value: props.lot.barang_subcategory || props.lot.subcategory || '-' },
       { label: t('inventory.brand'), value: props.lot.barang_brand || props.lot.brand || '-' },
       { label: t('inventory.name'), value: props.lot.barang_nama || props.lot.name || '-' },
-      ...(!isComp ? [{ label: t('inventory.specification'), value: props.lot.barang_specification || props.lot.specification || '-' }] : []),
+      ...(isConsumable ? [{ label: t('inventory.specification'), value: props.lot.barang_specification || props.lot.specification || '-' }] : []),
       { label: t('inventory.availableStock'), value: availableStock },
       { label: t('inventory.initialStock'), value: initialStock },
       { label: t('inventory.location'), value: formatLocation(props.lot.location, props.lot.floor, props.lot.room) },

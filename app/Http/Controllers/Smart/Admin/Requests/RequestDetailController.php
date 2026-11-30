@@ -38,7 +38,7 @@ class RequestDetailController extends Controller
             'items' => fn($q) => $q->select('id', 'request_id', 'model_id', 'type_id', 'quantity_requested', 'reasoning', 'start_date', 'end_date', 'status'),
             'items.fulfillments:id,request_item_id,asset_id,handover_id,opname_transfer_to_at,return_id,opname_transfer_from_at',
             'items.fulfillments.return:id,method,scheduled_date,location,proof_url,completed_at',
-            'items.fulfillments.asset:id,number,borrowing_type,status,comp_specification',
+            'items.fulfillments.asset:id,number,borrowing_type,status,specification',
             'items.model' => fn($q) => $q->select('id', 'type_id', 'brand_id', 'uom_id', 'name', 'specification')->with('lots:id,model_id,image_url'),
             'items.model.brand:id,name',
             'items.model.uom:id,name',
@@ -126,6 +126,7 @@ class RequestDetailController extends Controller
                         'asset_id' => $f->asset_id,
                         'asset_number' => $f->asset->number,
                         'number' => $f->asset->number,
+                        'specification' => $f->asset->specification,
                         'is_returned' => $isReturned,
                         'returned_at' => $returnedAt,
                         'proof_url' => $proofUrl,
@@ -142,16 +143,7 @@ class RequestDetailController extends Controller
                 ? '/media/' . $item->model->image_url
                 : (($firstModel = $item->type?->models?->first()) && $firstModel->image_url ? '/media/' . $firstModel->image_url : null);
             $brandName = $item->model?->brand?->name ?? '-';
-
-            $isComp = $catCode === 'COMP' || strtolower($catName) === 'computer' || strtolower($catName) === 'komputer';
-            $compSpec = null;
-            if ($isComp) {
-                $compSpec = $item->fulfillments
-                    ->pluck('asset.comp_specification')
-                    ->filter()
-                    ->first();
-            }
-            $spec = $compSpec ?: ($item->model?->specification ?? '');
+            $spec = $item->resolveDisplaySpecification();
 
             return [
                 'id' => $item->id,

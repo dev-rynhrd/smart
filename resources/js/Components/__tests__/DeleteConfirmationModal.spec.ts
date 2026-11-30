@@ -56,8 +56,9 @@ describe('DeleteConfirmationModal.vue', () => {
       type: 'Laptop',
       subcategory: 'Laptop',
       brand: 'Lenovo',
-      name: 'ThinkPad T14',
-      specification: 'Core i7 / 16GB',
+      name: 'Paper A4',
+      specification: '80 GSM 500 Sheets',
+      is_consumable: true,
       lastUpdate: '20-10-2026 14:00',
       amount: 15,
     };
@@ -75,8 +76,8 @@ describe('DeleteConfirmationModal.vue', () => {
       expect(wrapper.text()).toContain('Elektronik');
       expect(wrapper.text()).toContain('Laptop');
       expect(wrapper.text()).toContain('Lenovo');
-      expect(wrapper.text()).toContain('ThinkPad T14');
-      expect(wrapper.text()).toContain('Core i7 / 16GB');
+      expect(wrapper.text()).toContain('Paper A4');
+      expect(wrapper.text()).toContain('80 GSM 500 Sheets');
       expect(wrapper.text()).toContain('20-10-2026 14:00');
       expect(wrapper.text()).toContain('15');
       // Ensure it does not mistakenly treat it as an asset/unit
@@ -99,7 +100,7 @@ describe('DeleteConfirmationModal.vue', () => {
       expect(wrapper.text()).toContain('Brand');
       expect(wrapper.text()).toContain('Lenovo');
       expect(wrapper.text()).toContain('Name');
-      expect(wrapper.text()).toContain('ThinkPad T14');
+      expect(wrapper.text()).toContain('Paper A4');
       expect(wrapper.text()).toContain('Specification');
       expect(wrapper.text()).toContain('Last Update');
       expect(wrapper.text()).toContain('Total');
@@ -107,23 +108,26 @@ describe('DeleteConfirmationModal.vue', () => {
       expect(wrapper.text()).not.toContain('Asset Number');
     });
 
-    it('hides specification details and row when model category is COMP (Computer)', () => {
+    it('hides specification details and row when model is non-consumable (even non-COMP)', () => {
       setI18nLanguage('en');
-      const compModel = {
+      const nonConsumableModel = {
         ...sampleModel,
-        category: 'Computer',
-        category_code: 'COMP',
+        name: 'ThinkPad T14',
+        specification: 'Core i7 / 16GB',
+        category: 'Furniture',
+        category_code: 'FURN',
+        is_consumable: false,
       };
       const wrapper = mountModal({
         itemCount: 1,
         itemName: 'Item Type',
-        itemData: compModel,
+        itemData: nonConsumableModel,
       });
 
       expect(wrapper.text()).toContain('Model Number');
-      expect(wrapper.text()).toContain('Computer');
+      expect(wrapper.text()).toContain('Furniture');
       expect(wrapper.text()).toContain('ThinkPad T14');
-      // Specification row & details should NOT be present
+      // Specification row & details should NOT be present for non-consumable models
       expect(wrapper.text()).not.toContain('Specification');
       expect(wrapper.text()).not.toContain('Core i7 / 16GB');
     });

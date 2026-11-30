@@ -45,22 +45,6 @@ const selectedItem = computed(() => {
   return isSingle.value && props.items.length > 0 ? props.items[0] : null;
 });
 
-const isCompCategory = computed(() => {
-  if (!props.open || !selectedItem.value) return false;
-  const code = selectedItem.value.category_code || selectedItem.value.barang_category_code;
-  const cat = selectedItem.value.category || selectedItem.value.barang_category;
-  return code === 'COMP' || cat === 'Computer' || cat === 'COMP';
-});
-
-const hasCompCategoryInItems = computed(() => {
-  if (!props.open || !props.items || props.items.length === 0) return false;
-  return props.items.some(item => {
-    const code = item.category_code || item.barang_category_code;
-    const cat = item.category || item.barang_category;
-    return code === 'COMP' || cat === 'Computer' || cat === 'COMP';
-  });
-});
-
 const isConsumable = computed(() => {
   if (!props.open) return false;
   if (isSingle.value) {
@@ -136,7 +120,7 @@ watch(() => props.open, (val) => {
     form.uom_id = selectedItem.value.uom_id;
     form.brand_id = selectedItem.value.brand_id;
     form.name = selectedItem.value.name;
-    form.specification = isCompCategory.value ? '' : (selectedItem.value.specification || '');
+    form.specification = isConsumable.value ? (selectedItem.value.specification || '') : '';
     form.min_stock_threshold = selectedItem.value.min_stock_threshold ?? null;
   }
 });
@@ -170,7 +154,7 @@ const handleSubmit = () => {
     }
   } else {
     const hasAtLeastOneField = !!(
-      form.uom_id || form.brand_id || form.name || (!hasCompCategoryInItems.value && form.specification) || (form.min_stock_threshold !== null && form.min_stock_threshold !== '')
+      form.uom_id || form.brand_id || form.name || (isConsumable.value && form.specification) || (isConsumable.value && form.min_stock_threshold !== null && form.min_stock_threshold !== '')
     );
     if (!hasAtLeastOneField) {
       toast.error(t('inventory.atLeastOneField'));
@@ -189,7 +173,7 @@ const handleSubmit = () => {
       formData.uom_id = data.uom_id;
       formData.brand_id = data.brand_id;
       formData.name = data.name;
-      formData.specification = isCompCategory.value ? null : data.specification;
+      formData.specification = isConsumable.value ? (data.specification || null) : null;
       if (isConsumable.value && data.min_stock_threshold !== null && data.min_stock_threshold !== '') {
         formData.min_stock_threshold = data.min_stock_threshold;
       }
@@ -197,7 +181,7 @@ const handleSubmit = () => {
       if (data.uom_id) formData.uom_id = data.uom_id;
       if (data.brand_id) formData.brand_id = data.brand_id;
       if (data.name) formData.name = data.name;
-      if (data.specification && !hasCompCategoryInItems.value) formData.specification = data.specification;
+      if (data.specification && isConsumable.value) formData.specification = data.specification;
       if (isConsumable.value && data.min_stock_threshold !== null && data.min_stock_threshold !== '') {
         formData.min_stock_threshold = data.min_stock_threshold;
       }
@@ -349,26 +333,14 @@ const handleSubmit = () => {
                     <FieldError v-if="isSingle && errors.uom_id">{{ errors.uom_id }}</FieldError>
                   </Field>
 
-                  <!-- Specification -->
-                  <Field v-if="!isSingle && hasCompCategoryInItems" data-disabled>
-                    <FieldLabel>{{ t('inventory.specification') }}</FieldLabel>
-                    <FieldContent>
-                      <input 
-                        type="text" 
-                        :value="t('inventory.cannotBeChanged')"
-                        disabled
-                        class="w-full px-4 py-2 text-sm border border-input rounded-[14px] bg-muted/30 text-muted-foreground cursor-not-allowed h-10"
-                      />
-                    </FieldContent>
-                  </Field>
-
-                  <Field v-else-if="!isSingle || !isCompCategory">
+                  <!-- Specification (Consumables only) -->
+                  <Field v-if="isConsumable">
                     <FieldLabel>{{ t('inventory.specification') }}</FieldLabel>
                     <FieldContent>
                       <textarea 
                         v-model="form.specification"
                         rows="3"
-                        maxlength="1000"
+                        maxlength="255"
                         :placeholder="isSingle ? t('inventory.specificationPlaceholder') : t('inventory.unchanged')" 
                         class="w-full px-4 py-2 text-sm border border-input rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors resize-none"
                       />

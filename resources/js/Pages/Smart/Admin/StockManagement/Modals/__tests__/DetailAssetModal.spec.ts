@@ -254,15 +254,15 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       expect(wrapper.text()).toContain('Komputer (Laptop)');
     });
 
-    it('renders dynamic model specifications: comp_specification for COMP and model spec for other', () => {
-      // COMP category uses asset comp_specification
+    it('renders asset specification for all non-consumables and deduplicates brand equal to name', () => {
+      // COMP category uses asset.specification
       const compWrapper = mountModal({
         id: 1,
         number: 'AST-COMP-01',
         barang_brand: 'Lenovo',
         barang_nama: 'ThinkPad T14',
         barang_specification: 'Base Model Spec',
-        comp_specification: 'Core i7 32GB 1TB SSD',
+        specification: 'Core i7 32GB 1TB SSD',
         barang_category_code: 'COMP',
         status: 'Tersedia',
         condition: 'Bagus',
@@ -271,18 +271,31 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       expect(compWrapper.text()).toContain('Lenovo ThinkPad T14 Core i7 32GB 1TB SSD');
       expect(compWrapper.text()).not.toContain('Base Model Spec');
 
-      // Non-COMP category uses model specification
+      // Non-COMP category also uses asset.specification
       const nonCompWrapper = mountModal({
         id: 2,
         number: 'AST-FURN-01',
         barang_brand: 'Informa',
         barang_nama: 'Ergonomic Chair',
-        barang_specification: 'Black Mesh Hydraulic',
+        specification: 'Black Mesh Hydraulic',
         barang_category_code: 'FURN',
         status: 'Tersedia',
         condition: 'Bagus',
       });
       expect(nonCompWrapper.text()).toContain('Informa Ergonomic Chair Black Mesh Hydraulic');
+
+      // Brand === Name deduplication (e.g., ETAP ETAP -> ETAP)
+      const etapWrapper = mountModal({
+        id: 3,
+        number: 'AST-SOFT-01',
+        barang_brand: 'ETAP',
+        barang_nama: 'ETAP',
+        specification: '20.6 Enterprise',
+        barang_category_code: 'SOFT',
+        status: 'Tersedia',
+      });
+      expect(etapWrapper.text()).toContain('ETAP 20.6 Enterprise');
+      expect(etapWrapper.text()).not.toContain('ETAP ETAP');
     });
 
     it('renders Nopol for vehicle category only', () => {

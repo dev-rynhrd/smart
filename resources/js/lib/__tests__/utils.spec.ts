@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatRupiah, formatDate, formatDateTime, formatLocation } from '../utils';
+import { formatRupiah, formatDate, formatDateTime, formatLocation, formatItemDisplayName } from '../utils';
 
 describe('utils.ts formatRupiah', () => {
   it('formats positive integers correctly', () => {
@@ -39,5 +39,17 @@ describe('utils.ts formatRupiah', () => {
     expect(formatRupiah('')).toBe('-');
     expect(formatRupiah('-')).toBe('-');
     expect(formatRupiah('invalid')).toBe('-');
+  });
+});
+
+describe('utils.ts formatItemDisplayName', () => {
+  it('combines brand, name, and specification when distinct', () => {
+    expect(formatItemDisplayName({ brand: 'Lenovo', name: 'ThinkPad T14', spec: 'i7 16GB' })).toBe('Lenovo ThinkPad T14 i7 16GB');
+  });
+
+  it('avoids duplicating name when name equals brand case-insensitively', () => {
+    expect(formatItemDisplayName({ brand: 'ETAP', name: 'ETAP' })).toBe('ETAP');
+    expect(formatItemDisplayName({ brand: 'Primavera', name: 'primavera', specification: 'P6 EPPM' })).toBe('Primavera P6 EPPM');
+    expect(formatItemDisplayName({ brand: 'AFES', name: 'afes' })).toBe('AFES');
   });
 });

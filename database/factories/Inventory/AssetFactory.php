@@ -38,7 +38,7 @@ class AssetFactory extends Factory
             'burden' => 'Corporate',
             'project_id' => null,
             'legacy_vendor_id' => null,
-            'comp_specification' => null,
+            'specification' => null,
             'is_assigned_to_location' => false,
             'license_exp_date' => null,
             'renewal_reminder' => null,
@@ -63,7 +63,7 @@ class AssetFactory extends Factory
     public function comp(): static
     {
         return $this->state(fn (array $attributes) => [
-            'comp_specification' => 'Intel Core i7-13700H, 16GB RAM, 512GB SSD',
+            'specification' => 'Intel Core i7-13700H, 16GB RAM, 512GB SSD',
         ]);
     }
 }

@@ -114,18 +114,20 @@ class DummySeederSplitTest extends TestCase
         $this->assertNotNull($dgx1);
         $this->assertEquals('Tersedia', $dgx1->status);
         $this->assertNull($dgx1->approval_status);
-        $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx1->comp_specification);
+        $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx1->specification);
 
         // DGX Unit 2 (Pending activation: Belum Diverifikasi)
         $dgx2 = $assets->firstWhere('number', '00002-COMP-SVR-ICT-PTRE-26');
         $this->assertNotNull($dgx2);
         $this->assertEquals('Belum Diverifikasi', $dgx2->status);
         $this->assertNull($dgx2->approval_status);
-        $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx2->comp_specification);
+        $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx2->specification);
 
         // Chair Unit 2 (Pending DM deactivation: Rusak Total)
         $chair2 = $assets->firstWhere('number', '00102-FUR-KK-CFS-PTRE-26');
         $this->assertNotNull($chair2);
+        $this->assertEquals('Warna Hitam', $chair2->specification);
+        $this->assertNull($chairLot->model->specification, 'Non-consumable chair model specification must be null');
         $this->assertEquals('Tersedia', $chair2->status);
         $this->assertEquals('Rusak Total', $chair2->condition);
         $this->assertEquals('Pending:DM', $chair2->approval_status);

@@ -189,21 +189,24 @@ describe('DeletionApprovalModal.vue', () => {
     expect(wrapper2.text()).toContain('LEGACY-999');
   });
 
-  it('uses asset comp_specification for COMP category code', () => {
+  it('uses asset_details.specification across categories and deduplicates brand equal to name', () => {
     setI18nLanguage('id');
     const compApproval = {
       ...sampleApproval,
       category_code: 'COMP',
-      specification: 'Model Default Spec',
+      brand: 'Primavera',
+      nama: 'Primavera',
+      specification: 'Fallback Spec',
       asset_details: {
         ...sampleApproval.asset_details,
         category_code: 'COMP',
-        comp_specification: 'Intel i9 64GB 2TB Custom',
+        specification: 'Intel i9 64GB 2TB Custom',
       },
     };
     const wrapper = mountModal({ approval: compApproval });
-    expect(wrapper.text()).toContain('Intel i9 64GB 2TB Custom');
-    expect(wrapper.text()).not.toContain('Model Default Spec');
+    expect(wrapper.text()).toContain('Primavera Intel i9 64GB 2TB Custom');
+    expect(wrapper.text()).not.toContain('Primavera Primavera');
+    expect(wrapper.text()).not.toContain('Fallback Spec');
   });
 
   it('formats project burden with project number and name', () => {

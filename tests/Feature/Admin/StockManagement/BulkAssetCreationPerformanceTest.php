@@ -94,8 +94,10 @@ class BulkAssetCreationPerformanceTest extends TestCase
             'condition' => 'Bagus',
             'type' => 'LT',
             'classification' => 'Aset',
+            'is_non_owned' => false,
             'burden' => 'Corporate',
             'price' => 15000000,
+            'specification' => 'Core i5-1235U, 16GB RAM, 512GB SSD',
             'bulk_quantity' => 50,
         ]);
 

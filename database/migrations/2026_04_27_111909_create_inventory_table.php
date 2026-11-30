@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->foreignId('brand_id')->constrained('brands');
             $table->foreignId('uom_id')->constrained('uoms');
             $table->string('name');
-            $table->string('specification')->nullable();
+            $table->string('specification')->nullable()->comment('Specification for consumable models only');
             $table->integer('min_stock_threshold')->default(0)->nullable()->comment('Threshold minimum stock untuk notifikasi barang consumable');
             $table->dateTime('last_restock_at')->nullable();
             $table->timestamps();
@@ -61,7 +61,7 @@ return new class extends Migration {
             $table->string('condition')->nullable();
             $table->boolean('qc_pass')->nullable();
             $table->dateTime('last_qc')->nullable();
-            $table->string('comp_specification')->nullable()->comment('Specification for computer category assets only');
+            $table->string('specification')->nullable()->comment('Specification for non-consumable assets');
             $table->string('borrowing_type', 2)->default('LT')->comment('LT | ST');
             $table->string('classification', 255)->default('Aset')->comment('Aset | Inventaris');
             $table->boolean('is_non_owned')->default(false);

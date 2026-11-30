@@ -52,15 +52,7 @@ class SmartRequestItemResource extends JsonResource
         $typeId = $this->type_id ?? $this->subcategory_id;
 
         $catCode = strtoupper((string) ($model?->type?->category?->code ?? $type?->category?->code ?? ''));
-        $isComp = $catCode === 'COMP' || strtolower($catName) === 'computer' || strtolower($catName) === 'komputer';
-        $compSpec = null;
-        if ($isComp && $this->relationLoaded('fulfillments')) {
-            $compSpec = $this->fulfillments
-                ->map(fn($f) => $f->asset?->comp_specification ?? $f->unit?->comp_specification)
-                ->filter()
-                ->first();
-        }
-        $spec = $compSpec ?: ($model?->specification ?? '');
+        $spec = $this->resource->resolveDisplaySpecification();
 
         $data = [
             'id' => $this->id,

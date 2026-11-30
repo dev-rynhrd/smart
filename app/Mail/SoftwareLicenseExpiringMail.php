@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Inventory\Asset;
+use App\Support\ItemDisplayNameFormatter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -41,7 +42,7 @@ class SoftwareLicenseExpiringMail extends Mailable
 
         $brand = $this->asset->lot?->model?->brand?->name ?? '';
         $assetName = $this->asset->lot?->model?->name ?? '';
-        $this->brandAndName = trim("{$brand} {$assetName}") ?: $this->asset->number;
+        $this->brandAndName = ItemDisplayNameFormatter::format($brand, $assetName, $this->asset->number);
         $this->softwareName = $assetName ?: $this->brandAndName;
 
         $this->expiryDate = $this->asset->license_exp_date ? $this->asset->license_exp_date->format('d M Y') : '-';

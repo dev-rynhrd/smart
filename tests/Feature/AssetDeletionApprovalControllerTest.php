@@ -240,7 +240,7 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $this->assertContains('Pemindahan', $actionTypes);
     }
 
-    public function test_deletion_approval_resource_resolves_comp_specification(): void
+    public function test_deletion_approval_resource_resolves_asset_specification(): void
     {
         $admin = User::factory()->create();
         $manager = $this->createManager();
@@ -258,14 +258,14 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $model = \App\Models\Inventory\Model::factory()->create([
             'type_id' => $compType->id,
             'name' => 'OptiPlex 7090',
-            'specification' => 'Default Model Spec',
+            'specification' => null,
         ]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'status' => 'Rusak',
             'approval_status' => 'Pending:DM',
-            'comp_specification' => 'Intel i9-13900 64GB RAM 2TB NVMe',
+            'specification' => 'Intel i9-13900 64GB RAM 2TB NVMe',
         ]);
 
         $approval = AssetDeletionApproval::create([
@@ -285,9 +285,8 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
             ->component('Smart/Manager/PendingDeletionApprovals')
             ->where('approvals.0.id', $approval->id)
-            ->where('approvals.0.comp_specification', 'Intel i9-13900 64GB RAM 2TB NVMe')
             ->where('approvals.0.specification', 'Intel i9-13900 64GB RAM 2TB NVMe')
-            ->where('approvals.0.asset_details.comp_specification', 'Intel i9-13900 64GB RAM 2TB NVMe')
+            ->where('approvals.0.asset_details.specification', 'Intel i9-13900 64GB RAM 2TB NVMe')
         );
     }
 }

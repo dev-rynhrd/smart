@@ -196,7 +196,7 @@ class SoftwareLicenseTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('assets', [
-            'comp_specification' => 'RAM 32GB',
+            'specification' => 'RAM 32GB',
             'location_id' => $this->location->id,
             'condition' => 'Bagus',
             'license_exp_date' => null,

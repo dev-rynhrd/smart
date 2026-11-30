@@ -4,6 +4,7 @@ namespace App\Mail;
 
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetOpname;
+use App\Support\ItemDisplayNameFormatter;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -41,7 +42,7 @@ class OpnameDirectTransferNoticeMail extends Mailable
         $this->asset = $this->opname->asset;
         $brand = $this->asset?->lot?->model?->brand?->name ?? '';
         $modelName = $this->asset?->lot?->model?->name ?? '';
-        $this->brandAndName = trim("{$brand} {$modelName}") ?: ($this->asset?->number ?? '-');
+        $this->brandAndName = ItemDisplayNameFormatter::format($brand, $modelName, $this->asset?->number ?? '-');
         $this->locationText = $this->asset?->location?->full_name ?? '-';
         $this->fromUserName = $this->opname->expectedHolder?->name ?? '-';
         $this->toUserName = $this->opname->observedHolder?->name ?? '-';

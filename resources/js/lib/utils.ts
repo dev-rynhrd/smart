@@ -101,12 +101,13 @@ export function formatItemDisplayName(item: {
   }
 
   const parts: string[] = [];
-  if (item.brand && item.brand !== '-') {
-    parts.push(item.brand);
+  const brandTrimmed = item.brand && item.brand !== '-' ? item.brand.trim() : '';
+  if (brandTrimmed) {
+    parts.push(brandTrimmed);
   }
 
-  const itemName = item.name && item.name !== 'Tidak Spesifik' ? item.name : '';
-  if (itemName) {
+  const itemName = item.name && item.name !== 'Tidak Spesifik' ? item.name.trim() : '';
+  if (itemName && itemName.toLowerCase() !== brandTrimmed.toLowerCase()) {
     parts.push(itemName);
   }
 

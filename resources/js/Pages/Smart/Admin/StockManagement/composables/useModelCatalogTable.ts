@@ -31,8 +31,9 @@ export function useModelCatalogTable(options: {
   onDeleteRequest: (item: any) => void;
   selectedBarang?: Ref<any | null>;
   activeBarang?: ComputedRef<any | null>;
+  showSpecification?: () => boolean;
 }) {
-  const { mode, lots, dataTableRef, t, canManage, onViewDetail, onDeleteRequest, selectedBarang, activeBarang } = options;
+  const { mode, lots, dataTableRef, t, canManage, onViewDetail, onDeleteRequest, selectedBarang, activeBarang, showSpecification } = options;
 
   // Precomputed O(1) initial stock sum by barang_id for consumables
   const initialStockByBarangId = computed<Map<string, number>>(() => {
@@ -48,6 +49,7 @@ export function useModelCatalogTable(options: {
 
   const columns = computed<ColumnDef<any>[]>(() => {
     const isConsumableMode = mode === 'consumable';
+    const shouldShowSpec = showSpecification ? showSpecification() : isConsumableMode;
     return [
       {
         id: 'select',
@@ -101,33 +103,37 @@ export function useModelCatalogTable(options: {
             row.getValue('name')
           ),
       },
-      {
-        accessorKey: 'specification',
-        header: ({ column }) =>
-          h(
-            Button,
+      ...(shouldShowSpec
+        ? [
             {
-              variant: 'ghost',
-              onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
-              class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start',
+              accessorKey: 'specification',
+              header: ({ column }: { column: any }) =>
+                h(
+                  Button,
+                  {
+                    variant: 'ghost',
+                    onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
+                    class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start',
+                  },
+                  () => [
+                    t('inventory.specification'),
+                    h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
+                  ]
+                ),
+              cell: ({ row }: { row: any }) => {
+                const spec = row.getValue('specification') as string | null | undefined;
+                return h(
+                  'div',
+                  {
+                    class: spec ? 'text-foreground' : 'text-muted-foreground',
+                    title: spec || '-',
+                  },
+                  spec || '-'
+                );
+              },
             },
-            () => [
-              t('inventory.specification'),
-              h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
-            ]
-          ),
-        cell: ({ row }) => {
-          const spec = row.getValue('specification') as string | null | undefined;
-          return h(
-            'div',
-            {
-              class: spec ? 'text-foreground' : 'text-muted-foreground',
-              title: spec || '-',
-            },
-            spec || '-'
-          );
-        },
-      },
+          ]
+        : []),
       {
         accessorKey: 'brand',
         enableGlobalFilter: isConsumableMode ? undefined : false,

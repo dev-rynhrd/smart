@@ -53,7 +53,7 @@ export interface CompactUnitSparse {
   as?: string;
   bt?: string;
   cl?: string;
-  cs?: string;
+  sp?: string;
   pr?: number;
   im?: string;
   sn?: string;
@@ -242,10 +242,9 @@ export function prepareUnitsBundle(
       const locFullName = typeof locEntry === 'string' ? locEntry : locEntry?.full_name;
       const daEntry = da[id];
 
-      const isCompCat = lotInfo ? lotInfo.is_comp : false;
       const isSwCat = lotInfo ? lotInfo.is_sw : false;
       const modelSpec = lotInfo ? lotInfo.barang_specification : null;
-      const specValue = isCompCat ? (sparse?.cs ?? null) : modelSpec;
+      const specValue = sparse?.sp ?? null;
 
       const assetLegacyVendorId = sparse?.lv ?? null;
       const assetLegacyVendorName = assetLegacyVendorId ? (vendors[assetLegacyVendorId] ?? null) : null;
@@ -272,7 +271,6 @@ export function prepareUnitsBundle(
         type: borrowingType,
         borrowing_type: borrowingType,
         classification: sparse?.cl || 'Aset',
-        comp_specification: specValue,
         specification: specValue,
         location: locFullName || '-',
         location_id: locId || null,

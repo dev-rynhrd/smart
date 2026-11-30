@@ -106,7 +106,7 @@ class ManualRequestCatalogControllerTest extends TestCase
             'brand_id' => $this->brand->id,
             'uom_id' => $this->uom->id,
             'name' => 'Latitude 5440',
-            'specification' => 'i7 16GB',
+            'specification' => null,
         ]);
 
         $lot = Lot::factory()->create([
@@ -122,6 +122,7 @@ class ManualRequestCatalogControllerTest extends TestCase
             'status' => 'Tersedia',
             'approval_status' => null,
             'borrowing_type' => 'ST',
+            'specification' => 'i7 32GB Asset Spec',
         ]);
 
         // Pending approval ST asset (must be excluded)
@@ -164,6 +165,7 @@ class ManualRequestCatalogControllerTest extends TestCase
         $this->assertEquals($stAvailable->id, $stResponse->json('items.0.id'));
         $this->assertEquals('AST-ST-100', $stResponse->json('items.0.number'));
         $this->assertEquals('Dell', $stResponse->json('items.0.brand_name'));
+        $this->assertEquals('i7 32GB Asset Spec', $stResponse->json('items.0.specification'));
         $this->assertEquals('Unit', $stResponse->json('items.0.uom_name'));
         $this->assertEquals('Room 101', $stResponse->json('items.0.location_name'));
 

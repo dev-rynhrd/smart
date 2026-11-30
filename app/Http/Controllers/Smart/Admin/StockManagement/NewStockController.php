@@ -48,8 +48,8 @@ class NewStockController extends Controller
                     'brand_id' => $validated['brand_id'],
                     'uom_id' => $validated['uom_id'],
                     'name' => $validated['model_name'],
-                    'specification' => $isComp ? null : ($validated['model_specification'] ?? null),
-                    'min_stock_threshold' => (bool)$type->is_consumable ? ($validated['min_stock_threshold'] ?? 0) : null,
+                    'specification' => $isConsumable ? ($validated['model_specification'] ?? null) : null,
+                    'min_stock_threshold' => $isConsumable ? ($validated['min_stock_threshold'] ?? 0) : null,
                 ]);
 
                 if ($request->user()) {
@@ -158,7 +158,7 @@ class NewStockController extends Controller
                             'borrowing_type' => $validated['borrowing_type'],
                             'classification' => $validated['classification'],
                             'is_non_owned' => $request->boolean('is_non_owned'),
-                            'comp_specification' => $isComp ? ($validated['asset_specification'] ?? null) : null,
+                            'specification' => ($validated['asset_specification'] ?? null) ?: null,
                             'price' => $validated['price'] ?? null,
                             'image_url' => $photoUrl,
                             'vehicle_registration' => $isKend ? ($validated['plate_number'] ?? null) : null,

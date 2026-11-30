@@ -106,15 +106,11 @@ class NewStockRequest extends FormRequest
             $rules['uom_id'] = ['required', Rule::exists(Uom::class, 'id')];
             $rules['model_number'] = ['nullable', 'string', 'max:50', 'unique:models,number'];
 
-            if ($isComp) {
-                $rules['model_specification'] = ['nullable', 'string', 'max:255'];
-            } else {
-                $rules['model_specification'] = ['required', 'string', 'max:1000'];
-            }
-
             if ($isConsumable) {
+                $rules['model_specification'] = ['required', 'string', 'max:255'];
                 $rules['min_stock_threshold'] = ['required', 'integer', 'min:0'];
             } else {
+                $rules['model_specification'] = ['nullable', 'string', 'max:255'];
                 $rules['min_stock_threshold'] = ['nullable', 'integer', 'min:0'];
             }
         }
@@ -176,9 +172,9 @@ class NewStockRequest extends FormRequest
                 $rules['warranty_date'] = ['nullable', 'date'];
 
                 if ($isComp) {
-                    $rules['asset_specification'] = ['required', 'string', 'max:1000'];
+                    $rules['asset_specification'] = ['required', 'string', 'max:255'];
                 } else {
-                    $rules['asset_specification'] = ['nullable', 'string', 'max:1000'];
+                    $rules['asset_specification'] = ['nullable', 'string', 'max:255'];
                 }
 
                 if ($isKend) {

@@ -106,9 +106,9 @@ class LotController extends Controller
             }
 
             if ($isComp) {
-                $assetRules['asset_specification'] = ['required', 'string', 'max:1000'];
+                $assetRules['asset_specification'] = ['required', 'string', 'max:255'];
             } else {
-                $assetRules['asset_specification'] = ['nullable', 'string', 'max:1000'];
+                $assetRules['asset_specification'] = ['nullable', 'string', 'max:255'];
             }
 
             if ($isKend) {
@@ -215,7 +215,7 @@ class LotController extends Controller
                         'borrowing_type' => $request->input('borrowing_type'),
                         'classification' => $request->input('classification'),
                         'is_non_owned' => $request->boolean('is_non_owned'),
-                        'comp_specification' => $isComp ? ($request->input('asset_specification') ?? null) : null,
+                        'specification' => ($request->input('asset_specification') ?? null) ?: null,
                         'price' => $request->input('price') ?? null,
                         'image_url' => $photoUrl,
                         'vehicle_registration' => $isKend ? ($request->input('plate_number') ?? null) : null,

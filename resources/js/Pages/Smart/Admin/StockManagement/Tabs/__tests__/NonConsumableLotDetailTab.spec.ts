@@ -64,7 +64,8 @@ describe('NonConsumableLotDetailTab.vue', () => {
     expect(text).not.toContain('Nomor LOT');
     expect(text).not.toContain('LOT-NC-2026-01');
     expect(text).toContain('Komputer (Laptop)');
-    expect(text).toContain('Dell Latitude 5420 Intel Core i5, 16GB, 512GB SSD');
+    expect(text).toContain('Dell Latitude 5420');
+    expect(text).not.toContain('Intel Core i5, 16GB, 512GB SSD');
     expect(text).toContain('3 Unit / 4 Unit');
     expect(text).toContain('PO-2026-0001');
     expect(text).toContain('PT Mitra Solusi');

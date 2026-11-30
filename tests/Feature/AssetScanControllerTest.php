@@ -34,7 +34,7 @@ class AssetScanControllerTest extends TestCase
             'type_id' => $type->id,
             'brand_id' => $brand->id,
             'name' => 'ThinkPad T14',
-            'specification' => 'Core i7 16GB 512GB',
+            'specification' => null,
         ]);
         $organizer = Organizer::factory()->create(['name' => 'IT Dept']);
         $lot = Lot::factory()->create([
@@ -51,6 +51,7 @@ class AssetScanControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'AST-2026-0001',
+            'specification' => 'Core i7 16GB 512GB Asset',
             'condition' => 'Bagus',
             'status' => 'Tersedia',
             'qc_pass' => true,
@@ -70,6 +71,7 @@ class AssetScanControllerTest extends TestCase
             ->component('Smart/MultiRoles/ScanResult')
             ->has('asset')
             ->where('asset.number', 'AST-2026-0001')
+            ->where('asset.specification', 'Core i7 16GB 512GB Asset')
             ->where('asset.qc_pass', true)
             ->where('asset.burden', 'Project')
             ->where('asset.project_id', $project->id_project)

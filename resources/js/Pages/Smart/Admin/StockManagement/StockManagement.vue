@@ -140,6 +140,7 @@ const {
   canManage: () => true,
   onViewDetail: handleViewDetail,
   onDeleteRequest: (item) => openDeleteModal(item),
+  showSpecification: () => typeFilter.value === 'Habis pakai',
 });
 
 const getExportData = () => {
@@ -149,12 +150,13 @@ const getExportData = () => {
 
 const getExportPayload = () => {
   const data = getExportData();
+  const includeSpec = typeFilter.value === 'Habis pakai';
   const headers = [
     t('inventory.code'),
     t('inventory.categoryType'),
     t('inventory.brand'),
     t('inventory.name'),
-    t('inventory.specification'),
+    ...(includeSpec ? [t('inventory.specification')] : []),
     t('inventory.total'),
   ];
   const rows = data.map((item: any) => [
@@ -162,7 +164,7 @@ const getExportPayload = () => {
     item.subcategory ? `${item.category} (${item.subcategory})` : (item.category || '-'),
     item.brand,
     item.name,
-    item.specification,
+    ...(includeSpec ? [item.specification] : []),
     item.amount,
   ]);
   return { headers, rows };
@@ -287,13 +289,20 @@ onUnmounted(() => {
                   />
                 </div>
 
-                <!-- Types (models:type / Subcategory) Combobox -->
-                <Combobox
-                  v-model="subcategoryFilter"
-                  :options="mainFilteredSubcategories"
-                  :search-placeholder="t('inventory.searchSubcategoryPlaceholder')"
-                  :default-label="t('inventory.allSubcategories')"
-                />
+                <!-- Kinds (Consumables, Asset) Dropdown -->
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" :class="['w-[200px] justify-between rounded-[14px] font-normal', !typeFilter ? 'text-muted-foreground' : 'text-foreground']">
+                      <span class="truncate">{{ typeFilter ? (typeFilter === 'Habis pakai' ? t('inventory.consumable') : t('inventory.asset')) : t('inventory.allKinds') }}</span>
+                      <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px]" align="start" :side-offset="4">
+                    <DropdownMenuItem @select="typeFilter = ''">{{ t('inventory.allKinds') }}</DropdownMenuItem>
+                    <DropdownMenuItem @select="typeFilter = 'Habis pakai'">{{ t('inventory.consumable') }}</DropdownMenuItem>
+                    <DropdownMenuItem @select="typeFilter = 'Aset'">{{ t('inventory.asset') }}</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
 
                 <!-- Category Dropdown -->
                 <DropdownMenu>
@@ -311,20 +320,13 @@ onUnmounted(() => {
                   </DropdownMenuContent>
                 </DropdownMenu>
 
-                <!-- Kinds (Consumables, Asset) Dropdown -->
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="outline" :class="['w-[200px] justify-between rounded-[14px] font-normal', !typeFilter ? 'text-muted-foreground' : 'text-foreground']">
-                      <span class="truncate">{{ typeFilter ? (typeFilter === 'Habis pakai' ? t('inventory.consumable') : t('inventory.asset')) : t('inventory.allKinds') }}</span>
-                      <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px]" align="start" :side-offset="4">
-                    <DropdownMenuItem @select="typeFilter = ''">{{ t('inventory.allKinds') }}</DropdownMenuItem>
-                    <DropdownMenuItem @select="typeFilter = 'Habis pakai'">{{ t('inventory.consumable') }}</DropdownMenuItem>
-                    <DropdownMenuItem @select="typeFilter = 'Aset'">{{ t('inventory.asset') }}</DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <!-- Types (models:type / Subcategory) Combobox -->
+                <Combobox
+                  v-model="subcategoryFilter"
+                  :options="mainFilteredSubcategories"
+                  :search-placeholder="t('inventory.searchSubcategoryPlaceholder')"
+                  :default-label="t('inventory.allSubcategories')"
+                />
 
                 <!-- Brand Combobox -->
                 <Combobox

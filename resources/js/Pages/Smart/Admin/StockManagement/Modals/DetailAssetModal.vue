@@ -9,7 +9,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
 import { X, FileText, Upload, Loader2, ExternalLink, ChevronDown } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
-import { formatDate, formatLocation, isLocationActive } from '@/lib/utils';
+import { formatDate, formatItemDisplayName, formatLocation, isLocationActive } from '@/lib/utils';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
 import { isWarrantyActive, getWarrantyColorClass, formatWarrantyDate } from '@/lib/warranty';
 import { hasAssetStatus, isMaintenanceAllowed } from '@/lib/assetStatus';
@@ -569,11 +569,6 @@ const finalLotAge = computed(() => {
 
 const finalLotOrganizer = computed(() => props.lot?.organizer || effectiveAsset.value?.lot_organizer || effectiveAsset.value?.organizer || '');
 const finalLotDateOfReceipt = computed(() => props.lot?.date_of_receipt || effectiveAsset.value?.lot_date_of_receipt || '');
-const isComp = computed(() => {
-  const catCode = effectiveAsset.value?.barang_category_code || props.lot?.barang_category_code || '';
-  const cat = (finalBarangCategory.value || '').toLowerCase();
-  return catCode === 'COMP' || cat === 'computer' || cat === 'comp';
-});
 
 const isSoft = computed(() => {
   const catCode = effectiveAsset.value?.barang_category_code || props.lot?.barang_category_code || effectiveAsset.value?.model_category_code || props.lot?.model_category_code || '';
@@ -605,11 +600,10 @@ const finalBarangUom = computed(() => props.lot?.barang_uom || effectiveAsset.va
 const modelDisplay = computed(() => {
   const brand = finalBarangBrand.value && finalBarangBrand.value !== '-' ? finalBarangBrand.value : '';
   const nama = finalBarangNama.value && finalBarangNama.value !== '-' ? finalBarangNama.value : '';
-  const spec = isComp.value
-    ? (effectiveAsset.value?.comp_specification || effectiveAsset.value?.specification || '')
-    : (finalBarangSpecification.value && finalBarangSpecification.value !== '-' ? finalBarangSpecification.value : '');
-  
-  return [brand, nama, spec].filter(s => Boolean(s && String(s).trim() !== '' && String(s).trim() !== '-')).join(' ') || '-';
+  const rawSpec = effectiveAsset.value?.specification || finalBarangSpecification.value || '';
+  const spec = rawSpec && String(rawSpec).trim() !== '' && String(rawSpec).trim() !== '-' ? String(rawSpec).trim() : '';
+
+  return formatItemDisplayName({ brand, name: nama, spec, number: '-' });
 });
 
 const categoryWithSubcategory = computed(() => {

@@ -58,7 +58,7 @@ class ReturnControllerTest extends TestCase
             'brand_id' => $brand->id,
             'uom_id' => $uom->id,
             'name' => 'ThinkPad T14',
-            'specification' => 'Intel Core i5',
+            'specification' => null,
         ]);
 
         $lot = Lot::factory()->create(['model_id' => $assetModel->id]);
@@ -68,7 +68,7 @@ class ReturnControllerTest extends TestCase
             'number' => 'AST-LAPT-001',
             'status' => 'Dipinjam (ST)',
             'borrowing_type' => 'ST',
-            'comp_specification' => 'Intel Core i7, 32GB RAM, 1TB SSD',
+            'specification' => 'Intel Core i7, 32GB RAM, 1TB SSD',
         ]);
 
         $department = HrdOrgchart::create([

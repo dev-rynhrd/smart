@@ -67,7 +67,7 @@ describe('hydrateCompactUnits / prepareUnitsBundle & formatLocation', () => {
         0,
         0,
         0,
-        { cs: 'Custom RAM 32GB', pr: 26000000, bu: 'Project', pi: 100 },
+        { sp: 'Custom RAM 32GB', pr: 26000000, bu: 'Project', pi: 100 },
       ],
       // Row 2: legacy same as number (0), deletion approval attached via da[502], legacy vendor override
       [
@@ -98,7 +98,6 @@ describe('hydrateCompactUnits / prepareUnitsBundle & formatLocation', () => {
     expect(u1.barang_category_code).toBe('COMP');
     expect(u1.barang_subcategory).toBe('Laptop');
     expect(u1.barang_uom).toBe('Unit');
-    expect(u1.comp_specification).toBe('Custom RAM 32GB');
     expect(u1.specification).toBe('Custom RAM 32GB');
     expect(u1.location).toBe('HQ Building, Floor 3, IT Room');
     expect(u1.location_id).toBe(30);

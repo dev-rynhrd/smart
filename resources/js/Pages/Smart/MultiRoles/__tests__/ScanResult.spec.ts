@@ -75,7 +75,6 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
     barang_category: 'Komputer',
     barang_category_code: 'COMP',
     barang_subcategory: 'Laptop',
-    comp_specification: 'Intel Core i7 16GB RAM 512GB SSD',
     specification: 'Intel Core i7 16GB RAM 512GB SSD',
     active_borrowing: {
       user_id: 42,

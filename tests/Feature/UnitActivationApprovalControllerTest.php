@@ -349,7 +349,7 @@ class UnitActivationApprovalControllerTest extends TestCase
         );
     }
 
-    public function test_activation_approval_resource_resolves_comp_specification(): void
+    public function test_activation_approval_resource_resolves_asset_specification(): void
     {
         $admin = $this->createAdmin();
         $ifsManager = $this->createIfsManager();
@@ -359,14 +359,14 @@ class UnitActivationApprovalControllerTest extends TestCase
         $model = \App\Models\Inventory\Model::factory()->create([
             'type_id' => $compType->id,
             'name' => 'ThinkPad T14',
-            'specification' => 'Generic Spec',
+            'specification' => null,
         ]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
             'status' => 'Belum Diverifikasi',
             'condition' => 'Bagus',
-            'comp_specification' => 'Intel Core i7 32GB 1TB SSD Custom',
+            'specification' => 'Intel Core i7 32GB 1TB SSD Custom',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -382,9 +382,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Smart/Manager/PendingActivationApprovals')
             ->where('approvals.0.id', $approval->id)
-            ->where('approvals.0.comp_specification', 'Intel Core i7 32GB 1TB SSD Custom')
             ->where('approvals.0.specification', 'Intel Core i7 32GB 1TB SSD Custom')
-            ->where('approvals.0.unit_details.comp_specification', 'Intel Core i7 32GB 1TB SSD Custom')
+            ->where('approvals.0.unit_details.specification', 'Intel Core i7 32GB 1TB SSD Custom')
         );
     }
 

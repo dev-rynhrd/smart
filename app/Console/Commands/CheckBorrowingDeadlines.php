@@ -72,11 +72,11 @@ class CheckBorrowingDeadlines extends Command
             'project:id_project,no_project,project_name',
             'statusLogs:id,request_id,note',
             'items:id,request_id,model_id,type_id,start_date,end_date',
-            'items.model:id,brand_id,name,specification',
+            'items.model:id,brand_id,name',
             'items.model.brand:id,name',
             'items.type:id,name',
             'items.fulfillments:id,request_item_id,asset_id',
-            'items.fulfillments.asset:id,lot_id,number,borrowing_type,status,comp_specification',
+            'items.fulfillments.asset:id,lot_id,number,borrowing_type,status',
             'items.fulfillments.asset.lot:id,organizer_id',
             'items.fulfillments.asset.lot.organizer:id,name',
         ])

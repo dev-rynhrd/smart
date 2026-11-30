@@ -85,11 +85,6 @@ const stockColorClass = computed(() => {
   }
   return 'text-foreground';
 });
-const isCompCategory = computed(() => {
-  return props.barang.category_code === 'COMP' ||
-    props.barang.category === 'Computer' ||
-    props.barang.category === 'COMP';
-});
 
 const distinctPhotos = computed(() => {
   if (props.barang?.image_url) return [props.barang.image_url];
@@ -118,7 +113,7 @@ const distinctPhotos = computed(() => {
         <div class="flex-grow flex flex-col gap-1.5 text-foreground">
           <p class="font-bold text-foreground"><span class="text-foreground">{{ t('inventory.brand') }}:</span> {{ props.barang.brand }}</p>
           <p class="font-bold text-foreground"><span class="text-foreground">{{ t('inventory.name') }}:</span> {{ props.barang.name }}</p>
-          <p v-if="!isCompCategory" class="font-bold text-foreground"><span class="text-foreground">{{ t('inventory.specification') }}:</span> {{ props.barang.specification || '-' }}</p>
+          <p v-if="props.barang.is_consumable" class="font-bold text-foreground"><span class="text-foreground">{{ t('inventory.specification') }}:</span> {{ props.barang.specification || '-' }}</p>
           <p class="font-bold text-foreground"><span class="text-foreground">{{ t('inventory.category') }}:</span> {{ props.barang.category }}</p>
           <p class="text-foreground">{{ t('inventory.subcategory') }}: {{ props.barang.subcategory }}</p>
           <p class="text-foreground">{{ t('inventory.lotCount') }}: {{ props.lots.length }}</p>
