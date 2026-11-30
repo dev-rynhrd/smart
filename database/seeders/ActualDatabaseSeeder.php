@@ -11,12 +11,14 @@ class ActualDatabaseSeeder extends Seeder
      * Order:
      * 1. Master Data (Categories, Types, UOMs, Brands, Vendors, Organizers, Locations)
      * 2. Inventory Data (Models, Lots, Assets)
+     * 3. Active Assignment / Borrowing Requests (LT & ST)
      */
     public function run(): void
     {
         $this->call([
             ActualMasterSeeder::class,
             ActualInventorySeeder::class,
+            ActualActiveRequestSeeder::class,
         ]);
     }
 }
