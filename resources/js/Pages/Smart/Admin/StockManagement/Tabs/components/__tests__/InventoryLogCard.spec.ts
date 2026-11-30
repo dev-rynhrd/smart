@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
-import InventoryAuditCard from '../InventoryAuditCard.vue';
+import InventoryLogCard from '../InventoryLogCard.vue';
 import { i18n, setI18nLanguage } from '@/locales';
 
 const mockVisit = vi.fn();
@@ -15,7 +15,7 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
   };
 });
 
-describe('InventoryAuditCard.vue', () => {
+describe('InventoryLogCard.vue', () => {
   beforeEach(() => {
     setI18nLanguage('id');
     mockVisit.mockClear();
@@ -61,7 +61,7 @@ describe('InventoryAuditCard.vue', () => {
   ];
 
   it('renders log records and turns request code into interactive hyperlink to request detail', () => {
-    const wrapper = mount(InventoryAuditCard, {
+    const wrapper = mount(InventoryLogCard, {
       props: {
         logs: sampleLogs,
       },
@@ -79,7 +79,7 @@ describe('InventoryAuditCard.vue', () => {
   });
 
   it('navigates consumable LOT link to model page with tab lots and lot_id query, and non-consumable to lot detail page', async () => {
-    const wrapper = mount(InventoryAuditCard, {
+    const wrapper = mount(InventoryLogCard, {
       props: {
         logs: sampleLogs,
       },
@@ -104,7 +104,7 @@ describe('InventoryAuditCard.vue', () => {
   });
 
   it('hides filter bar and search when hideFilters is true', () => {
-    const wrapper = mount(InventoryAuditCard, {
+    const wrapper = mount(InventoryLogCard, {
       props: {
         logs: sampleLogs,
         hideFilters: true,
@@ -124,7 +124,7 @@ describe('InventoryAuditCard.vue', () => {
 
   it('renders "Hide Stock In" checkbox pill filter and filters stock_in records when active', async () => {
     setI18nLanguage('en');
-    const wrapper = mount(InventoryAuditCard, {
+    const wrapper = mount(InventoryLogCard, {
       props: {
         logs: sampleLogs,
         hideFilters: true,
@@ -163,7 +163,7 @@ describe('InventoryAuditCard.vue', () => {
 
   it('displays "Sembunyikan Stok Masuk" in Indonesian locale', () => {
     setI18nLanguage('id');
-    const wrapper = mount(InventoryAuditCard, {
+    const wrapper = mount(InventoryLogCard, {
       props: {
         logs: sampleLogs,
         hideFilters: true,

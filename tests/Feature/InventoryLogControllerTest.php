@@ -14,9 +14,9 @@ use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 /**
- * Feature tests for InventoryAuditController managing the inventory audit trail page.
+ * Feature tests for InventoryLogController managing the inventory audit trail page.
  */
-class InventoryAuditControllerTest extends TestCase
+class InventoryLogControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -43,26 +43,26 @@ class InventoryAuditControllerTest extends TestCase
         ]);
     }
 
-    public function test_unauthenticated_user_cannot_access_inventory_audit_page(): void
+    public function test_unauthenticated_user_cannot_access_inventory_log_page(): void
     {
-        $response = $this->get(route('smart.inventory-audit'));
+        $response = $this->get(route('smart.inventory-log'));
         $response->assertRedirect();
     }
 
-    public function test_admin_can_access_inventory_audit_page(): void
+    public function test_admin_can_access_inventory_log_page(): void
     {
         $admin = $this->createAdmin();
 
-        $response = $this->actingAs($admin)->get(route('smart.inventory-audit'));
+        $response = $this->actingAs($admin)->get(route('smart.inventory-log'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
-            ->component('Smart/Admin/InventoryAudit')
+            ->component('Smart/Admin/InventoryLog')
             ->has('logs')
         );
     }
 
-    public function test_ifs_manager_can_access_inventory_audit_page(): void
+    public function test_ifs_manager_can_access_inventory_log_page(): void
     {
         config(['app.disable_test_admin_bypass' => true]);
 
@@ -75,32 +75,32 @@ class InventoryAuditControllerTest extends TestCase
         ]);
         $ifsManager->refresh();
 
-        $response = $this->actingAs($ifsManager)->get(route('smart.inventory-audit'));
+        $response = $this->actingAs($ifsManager)->get(route('smart.inventory-log'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
-            ->component('Smart/Admin/InventoryAudit')
+            ->component('Smart/Admin/InventoryLog')
             ->has('logs')
         );
 
         config(['app.disable_test_admin_bypass' => false]);
     }
 
-    public function test_regular_user_cannot_access_inventory_audit_page(): void
+    public function test_regular_user_cannot_access_inventory_log_page(): void
     {
         config(['app.disable_test_admin_bypass' => true]);
 
         $user = User::factory()->create();
         $this->assertEquals('user', $user->role);
 
-        $response = $this->actingAs($user)->get(route('smart.inventory-audit'));
+        $response = $this->actingAs($user)->get(route('smart.inventory-log'));
 
         $response->assertForbidden();
 
         config(['app.disable_test_admin_bypass' => false]);
     }
 
-    public function test_inventory_audit_returns_mapped_logs_with_barang_lot_and_actor_data(): void
+    public function test_inventory_log_returns_mapped_logs_with_barang_lot_and_actor_data(): void
     {
         $admin = $this->createAdmin();
         $actor = User::factory()->create(['name' => 'John Doe']);
@@ -117,11 +117,11 @@ class InventoryAuditControllerTest extends TestCase
             'created_at' => now(),
         ]);
 
-        $response = $this->actingAs($admin)->get(route('smart.inventory-audit'));
+        $response = $this->actingAs($admin)->get(route('smart.inventory-log'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
-            ->component('Smart/Admin/InventoryAudit')
+            ->component('Smart/Admin/InventoryLog')
             ->has('logs', 1)
             ->where('logs.0.id', $log->id)
             ->where('logs.0.barang_number', $barang->number)
@@ -134,7 +134,7 @@ class InventoryAuditControllerTest extends TestCase
         );
     }
 
-    public function test_inventory_audit_falls_back_to_previous_state_when_barang_deleted(): void
+    public function test_inventory_log_falls_back_to_previous_state_when_barang_deleted(): void
     {
         $admin = $this->createAdmin();
         $actor = User::factory()->create(['name' => 'Jane Doe']);
@@ -154,11 +154,11 @@ class InventoryAuditControllerTest extends TestCase
             'created_at' => now(),
         ]);
 
-        $response = $this->actingAs($admin)->get(route('smart.inventory-audit'));
+        $response = $this->actingAs($admin)->get(route('smart.inventory-log'));
 
         $response->assertOk();
         $response->assertInertia(fn (Assert $page) => $page
-            ->component('Smart/Admin/InventoryAudit')
+            ->component('Smart/Admin/InventoryLog')
             ->has('logs', 1)
             ->where('logs.0.barang_number', 'DEL-001')
             ->where('logs.0.barang_name', 'Barang Terhapus')

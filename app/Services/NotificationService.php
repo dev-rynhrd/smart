@@ -1281,7 +1281,7 @@ class NotificationService
             __($dmTitleKey),
             __($dmMsgKey, $dmMsgParams),
             'info',
-            '/smart/audit-trail',
+            '/smart/asset-lifecycle',
             [
                 'asset_id' => $asset->id,
                 'asset_number' => $asset->number,

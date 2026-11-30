@@ -189,23 +189,23 @@ class AccessManagementTest extends TestCase
         $superadmin = User::factory()->create(['employee_id' => '265656']);
         $role = Role::create(['name' => 'auditor', 'label' => 'Auditor']);
 
-        $this->assertFalse($role->hasPermissionTo('audit.view'));
+        $this->assertFalse($role->hasPermissionTo('log.view'));
 
         // Grant permission using 'enabled' (bug fix verification)
         $response = $this->actingAs($superadmin)->put(route('smart.access.roles.permissions.update', $role->id), [
-            'permission' => 'audit.view',
+            'permission' => 'log.view',
             'enabled' => true,
         ]);
         $response->assertSessionHasNoErrors();
-        $this->assertTrue($role->fresh()->hasPermissionTo('audit.view'));
+        $this->assertTrue($role->fresh()->hasPermissionTo('log.view'));
 
         // Revoke permission using 'granted' => false
         $response = $this->actingAs($superadmin)->put(route('smart.access.roles.permissions.update', $role->id), [
-            'permission' => 'audit.view',
+            'permission' => 'log.view',
             'granted' => false,
         ]);
         $response->assertSessionHasNoErrors();
-        $this->assertFalse($role->fresh()->hasPermissionTo('audit.view'));
+        $this->assertFalse($role->fresh()->hasPermissionTo('log.view'));
     }
 
     public function test_superadmin_can_sync_managers_and_regular_users_from_hris(): void
@@ -283,7 +283,7 @@ class AccessManagementTest extends TestCase
             'requests.view_own',
             'requests.approve',
             'karyawan.view',
-            'audit.view',
+            'log.view',
             'notifications.manage',
         ];
 

@@ -28,7 +28,6 @@ import {
 } from '@/Components/ui/breadcrumb';
 import AssetItemCard from '@/Components/AssetItemCard.vue';
 import DetailAssetModal from '@/Pages/Smart/Admin/StockManagement/Modals/DetailAssetModal.vue';
-import EditAssetModal from '@/Pages/Smart/Admin/StockManagement/Modals/EditAssetModal.vue';
 import axios from 'axios';
 import { toast } from 'vue-sonner';
 import { 
@@ -174,52 +173,10 @@ const openAssetDetail = async (assetNumber: string) => {
   }
 };
 
-// Edit Asset Modal Setup
-const isEditAssetModalOpen = ref(false);
-const selectedAssetsForEdit = ref<any[]>([]);
-
 const ensureProjectsLoaded = () => {
   if ((!props.projects || props.projects.length === 0) && typeof router?.reload === 'function') {
     router.reload({ only: ['projects'] });
   }
-};
-
-const openEditAssetModal = (asset: any) => {
-  if (!asset) return;
-  selectedAssetsForEdit.value = [asset];
-  isEditAssetModalOpen.value = true;
-  ensureProjectsLoaded();
-};
-
-const activeLotForEdit = computed(() => {
-  if (selectedAssetsForEdit.value.length === 1) {
-    const item = selectedAssetsForEdit.value[0];
-    return {
-      id: item.lot_id,
-      imageUrl: item.lot_imageUrl,
-      unitPrice: item.lot_unitPrice,
-      barang_category_code: item.model_category_code || item.barang_category_code,
-    };
-  }
-  return null;
-});
-
-const activeBarangForEdit = computed(() => {
-  if (selectedAssetsForEdit.value.length === 1) {
-    const item = selectedAssetsForEdit.value[0];
-    return {
-      id: item.barang_id || item.model_id,
-      name: item.barang_nama || item.model_name,
-      category: item.barang_category || item.model_category,
-      category_code: item.barang_category_code || item.model_category_code,
-    };
-  }
-  return null;
-});
-
-const handleAssetEditSuccess = () => {
-  selectedAssetsForEdit.value = [];
-  selectedAssetData.value = null;
 };
 
 interface TimelineStep {
@@ -670,19 +627,10 @@ const activeStepIndex = computed(() => {
     <DetailAssetModal
       v-model:open="isAssetModalOpen"
       :asset="selectedAssetData"
-      @edit="openEditAssetModal"
-    />
-
-    <!-- Edit Asset Modal -->
-    <EditAssetModal
-      v-model:open="isEditAssetModalOpen"
-      :items="selectedAssetsForEdit"
-      :lot="activeLotForEdit"
-      :barang="activeBarangForEdit"
       :locations="locations || []"
       :projects="projects"
       :users="users || []"
-      @success="handleAssetEditSuccess"
+      @request-edit-options="ensureProjectsLoaded"
     />
   </AppLayout>
 </template>

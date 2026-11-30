@@ -21,11 +21,11 @@ import type { ColumnDef } from '@tanstack/vue-table';
 import DataTable from '@/Components/DataTable.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import DetailAssetModal from '@/Pages/Smart/Admin/StockManagement/Modals/DetailAssetModal.vue';
-import { getLocalizedAuditAction, renderAuditNote } from '@/lib/auditAction';
+import { getLocalizedLogAction, renderLogNote } from '@/lib/logAction';
 
 const { t, te } = useI18n();
 
-interface AuditTrail {
+interface AssetLifecycle {
   id: number;
   asset_id?: number | null;
   kode_aset: string;
@@ -43,7 +43,7 @@ interface AuditTrail {
 }
 
 const props = defineProps<{
-  lifecycles: AuditTrail[];
+  lifecycles: AssetLifecycle[];
 }>();
 
 const parseDateTime = (val: string) => {
@@ -93,7 +93,7 @@ const formatCondition = (cond: string) => {
 const formatAction = (act: string) => {
   if (!act || act === '-') return '-';
   if (act === 'semua') return t('admin.allActions');
-  return getLocalizedAuditAction(act, t);
+  return getLocalizedLogAction(act, t);
 };
 
 const auditStatusFilterLabel = computed(() => {
@@ -205,8 +205,8 @@ const openAssetDetail = async (assetNumber: string) => {
   }
 };
 
-const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
-  const cols: ColumnDef<AuditTrail>[] = [
+const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
+  const cols: ColumnDef<AssetLifecycle>[] = [
     {
       accessorKey: 'kode_aset',
       header: ({ column }) => {
@@ -319,7 +319,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
           onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
           class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
         }, () => [
-          t('admin.auditAction'),
+          t('admin.logAction'),
           h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
         ])
       },
@@ -347,7 +347,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
     {
       accessorKey: 'catatan',
       header: () => h('div', { class: 'font-semibold text-foreground justify-start' }, t('admin.auditNotes')),
-      cell: ({ row }) => renderAuditNote(row.getValue('catatan'), row.original.request_id, row.original.request_number),
+      cell: ({ row }) => renderLogNote(row.getValue('catatan'), row.original.request_id, row.original.request_number),
     }
   ];
 
@@ -392,11 +392,11 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
 </script>
 
 <template>
-  <AppLayout :title="t('admin.auditTitle')">
+  <AppLayout :title="t('admin.assetLifecycleTitle')">
     <div class="space-y-4">
       <div class="px-4 bg-card rounded-xl border border-border shadow-sm overflow-hidden">
         <div class="py-3 no-print">
-          <h2 class="text-lg font-bold text-foreground">{{ t('admin.auditTitle') }}</h2>
+          <h2 class="text-lg font-bold text-foreground">{{ t('admin.assetLifecycleTitle') }}</h2>
 
           <!-- Filters & Actions -->
           <div class="mt-4 flex flex-col space-y-4">
@@ -407,7 +407,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
                   <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ t('admin.filter') }}</label>
                   <TableSearch 
                     v-model="auditSearch"
-                    :placeholder="t('admin.auditSearchPlaceholder')" 
+                    :placeholder="t('admin.assetLifecycleSearchPlaceholder')" 
                   />
                 </div>
 

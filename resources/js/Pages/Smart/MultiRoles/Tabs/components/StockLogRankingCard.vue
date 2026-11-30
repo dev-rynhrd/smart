@@ -46,7 +46,7 @@ const { t } = useI18n();
     <div class="flex items-center justify-between">
       <div>
         <h2 class="text-lg font-bold text-foreground">
-          {{ t('admin.stockMovementRankingTitle') }}
+          {{ t('admin.stockLogRankingTitle') }}
         </h2>
       </div>
     </div>

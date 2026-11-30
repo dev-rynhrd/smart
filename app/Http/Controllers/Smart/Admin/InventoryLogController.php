@@ -10,10 +10,10 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Controller providing administrative audit trail of all barang and LOT inventory transactions.
+ * Controller providing administrative log of all barang and LOT inventory transactions.
  * Adheres strictly to Cruddy by Design principles (standard index action for inventory logs).
  */
-class InventoryAuditController extends Controller
+class InventoryLogController extends Controller
 {
     /**
      * Display a listing of inventory logs.
@@ -21,7 +21,7 @@ class InventoryAuditController extends Controller
     public function index(Request $request): Response
     {
         $user = $request->user();
-        if (!$user || !$user->hasPermission('audit.view')) {
+        if (!$user || !$user->hasPermission('log.view')) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -118,7 +118,7 @@ class InventoryAuditController extends Controller
             ];
         });
 
-        return Inertia::render('Smart/Admin/InventoryAudit', [
+        return Inertia::render('Smart/Admin/InventoryLog', [
             'logs' => $logs,
         ]);
     }

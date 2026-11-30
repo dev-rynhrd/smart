@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { i18n } from '@/locales';
-import ConsumableMovementFilterBar from '../components/ConsumableMovementFilterBar.vue';
+import ConsumableLogFilterBar from '../components/ConsumableLogFilterBar.vue';
 
-describe('ConsumableMovementFilterBar.vue', () => {
+describe('ConsumableLogFilterBar.vue', () => {
   const categories = [{ id: 1, code: 'ATK', name: 'Alat Tulis Kantor' }];
   const types = [{ id: 10, code: 'HVS', name: 'Kertas HVS', category_id: 1 }];
   const models = [{ id: 100, number: 'MDL-HVS-01', name: 'Kertas A4 Sidu', type_id: 10 }];
@@ -13,7 +13,7 @@ describe('ConsumableMovementFilterBar.vue', () => {
   const availableYears = [2026, 2025];
 
   it('renders filter labels and comboboxes', () => {
-    const wrapper = mount(ConsumableMovementFilterBar, {
+    const wrapper = mount(ConsumableLogFilterBar, {
       props: {
         categories,
         types,
@@ -48,7 +48,7 @@ describe('ConsumableMovementFilterBar.vue', () => {
   });
 
   it('dynamically displays department filter when utilization is corporate', async () => {
-    const wrapper = mount(ConsumableMovementFilterBar, {
+    const wrapper = mount(ConsumableLogFilterBar, {
       props: {
         categories,
         types,
@@ -77,7 +77,7 @@ describe('ConsumableMovementFilterBar.vue', () => {
   });
 
   it('dynamically displays project filter when utilization is project', async () => {
-    const wrapper = mount(ConsumableMovementFilterBar, {
+    const wrapper = mount(ConsumableLogFilterBar, {
       props: {
         categories,
         types,
@@ -106,7 +106,7 @@ describe('ConsumableMovementFilterBar.vue', () => {
   });
 
   it('shows reset button when year is active and hides when all filters are all/default', async () => {
-    const wrapper = mount(ConsumableMovementFilterBar, {
+    const wrapper = mount(ConsumableLogFilterBar, {
       props: {
         categories,
         types,
@@ -147,7 +147,7 @@ describe('ConsumableMovementFilterBar.vue', () => {
       { id: 103, number: 'MDL-03', name: 'Marker Whiteboard', type_id: 10 },
     ];
 
-    const wrapper = mount(ConsumableMovementFilterBar, {
+    const wrapper = mount(ConsumableLogFilterBar, {
       props: {
         categories,
         types,

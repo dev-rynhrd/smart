@@ -11,17 +11,17 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Audit Controller aggregating all asset lifecycle events into a comprehensive audit trail.
+ * Asset Lifecycle Controller aggregating all asset lifecycle events into a comprehensive asset log.
  */
-class AuditTrailController extends Controller
+class AssetLifecycleController extends Controller
 {
     /**
-     * Display the primary Audit Trail overview page (aggregated audit logs for all assets).
+     * Display the primary Asset Log overview page (aggregated lifecycle logs for all assets).
      */
     public function index(Request $request): Response
     {
         $user = $request->user();
-        if (!$user || !$user->hasPermission('audit.view')) {
+        if (!$user || !$user->hasPermission('log.view')) {
             abort(403, 'Unauthorized action.');
         }
 
@@ -86,7 +86,7 @@ class AuditTrailController extends Controller
             ];
         });
 
-        return Inertia::render('Smart/Admin/AuditTrail', [
+        return Inertia::render('Smart/Admin/AssetLifecycle', [
             'lifecycles' => $lifecycles,
         ]);
     }

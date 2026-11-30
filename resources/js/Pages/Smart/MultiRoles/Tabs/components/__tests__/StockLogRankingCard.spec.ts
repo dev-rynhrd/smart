@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { mount } from '@vue/test-utils';
-import StockMovementRankingCard from '../StockMovementRankingCard.vue';
-import type { RankingRow } from '../StockMovementRankingCard.vue';
+import StockLogRankingCard from '../StockLogRankingCard.vue';
+import type { RankingRow } from '../StockLogRankingCard.vue';
 import { i18n, setI18nLanguage } from '@/locales';
 
-describe('StockMovementRankingCard.vue', () => {
+describe('StockLogRankingCard.vue', () => {
   beforeEach(() => {
     setI18nLanguage('en');
   });
@@ -35,7 +35,7 @@ describe('StockMovementRankingCard.vue', () => {
   ];
 
   it('renders the 6 table headers and card title', () => {
-    const wrapper = mount(StockMovementRankingCard, {
+    const wrapper = mount(StockLogRankingCard, {
       props: {
         ranking: sampleRanking,
       },
@@ -44,7 +44,7 @@ describe('StockMovementRankingCard.vue', () => {
       },
     });
 
-    expect(wrapper.text()).toContain('Stock Movement Ranking');
+    expect(wrapper.text()).toContain('Stock Log Ranking');
     const titleEl = wrapper.find('h2');
     expect(titleEl.exists()).toBe(true);
     expect(titleEl.classes()).toContain('text-lg');
@@ -70,7 +70,7 @@ describe('StockMovementRankingCard.vue', () => {
   });
 
   it('renders row-spanned cells and omits merged cells on secondary rows', () => {
-    const wrapper = mount(StockMovementRankingCard, {
+    const wrapper = mount(StockLogRankingCard, {
       props: {
         ranking: sampleRanking,
       },
@@ -111,7 +111,7 @@ describe('StockMovementRankingCard.vue', () => {
   });
 
   it('displays empty state when ranking data is empty', () => {
-    const wrapper = mount(StockMovementRankingCard, {
+    const wrapper = mount(StockLogRankingCard, {
       props: {
         ranking: [],
       },
@@ -120,6 +120,6 @@ describe('StockMovementRankingCard.vue', () => {
       },
     });
 
-    expect(wrapper.text()).toContain('No stock movement ranking data available for the selected filter.');
+    expect(wrapper.text()).toContain('No stock log ranking data available for the selected filter.');
   });
 });

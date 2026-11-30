@@ -255,7 +255,7 @@ trait HasRolesAndPermissions
                     'inventory.status_approval.request', 'inventory.maintenance',
                     'requests.create', 'requests.view_own', 'requests.approve', 'requests.inbox.view',
                     'requests.confirm', 'requests.fulfill', 'requests.handover', 'requests.returns',
-                    'requests.archive.view', 'karyawan.view', 'audit.view', 'notifications.manage'
+                    'requests.archive.view', 'karyawan.view', 'log.view', 'notifications.manage'
                 ]);
             }
             if (in_array('organizer_cfs', $roleNames, true) || in_array('organizer_ict', $roleNames, true)) {
@@ -263,14 +263,14 @@ trait HasRolesAndPermissions
                     'dashboard.admin.view', 'dashboard.user.view', 'master.view',
                     'inventory.view', 'inventory.manage',
                     'inventory.maintenance', 'requests.create', 'requests.view_own',
-                    'requests.approve', 'karyawan.view', 'audit.view', 'notifications.manage'
+                    'requests.approve', 'karyawan.view', 'log.view', 'notifications.manage'
                 ]);
             }
             if (in_array('ifs_manager', $roleNames, true)) {
                 $fallbackPerms = array_merge($fallbackPerms, [
                     'dashboard.admin.view', 'dashboard.user.view', 'inventory.view',
                     'inventory.status_approval.decide', 'requests.create', 'requests.view_own',
-                    'requests.approve', 'karyawan.view', 'audit.view', 'notifications.manage'
+                    'requests.approve', 'karyawan.view', 'log.view', 'notifications.manage'
                 ]);
             }
             if (in_array('manager', $roleNames, true)) {

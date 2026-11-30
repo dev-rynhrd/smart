@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Smart\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Services\Inventory\ConsumableMovementQueryService;
+use App\Services\Inventory\ConsumableLogQueryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,7 +18,7 @@ class DashboardController extends Controller
     /**
      * Display the admin dashboard overview page.
      */
-    public function index(Request $request, ConsumableMovementQueryService $movementQueryService): Response|RedirectResponse
+    public function index(Request $request, ConsumableLogQueryService $movementQueryService): Response|RedirectResponse
     {
         $user = $request->user();
         
@@ -78,7 +78,7 @@ class DashboardController extends Controller
             'category_id', 'type_id', 'model_id', 'year', 'month', 'utilization', 'department_id', 'project_id'
         ]);
 
-        $isStockMovement = $request->query('tab') === 'stock_movement';
+        $isStockLog = $request->query('tab') === 'stock_log';
 
         return Inertia::render('Smart/MultiRoles/Dashboard', [
             'user' => $user,
@@ -86,8 +86,8 @@ class DashboardController extends Controller
             'consumableSubcategoryStats' => $consumableTypeStats,
             'cfsCategoryStats' => $cfsCategoryStats,
             'ictCategoryStats' => $ictCategoryStats,
-            'stockMovementFilters' => fn () => $movementQueryService->getFilterOptions(),
-            'stockMovementData' => $isStockMovement
+            'stockLogFilters' => fn () => $movementQueryService->getFilterOptions(),
+            'stockLogData' => $isStockLog
                 ? fn () => $movementQueryService->getMovementMetrics($filters)
                 : Inertia::lazy(fn () => $movementQueryService->getMovementMetrics($filters)),
         ]);

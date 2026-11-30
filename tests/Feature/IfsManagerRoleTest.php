@@ -109,8 +109,8 @@ class IfsManagerRoleTest extends TestCase
             route('smart.inventory.consumables'),
             route('smart.inventory.non-consumables'),
             route('smart.employees.index'),
-            route('smart.audit'),
-            route('smart.inventory-audit'),
+            route('smart.asset-lifecycle'),
+            route('smart.inventory-log'),
         ];
 
         foreach ($sharedRoutes as $sharedRoute) {
@@ -131,10 +131,10 @@ class IfsManagerRoleTest extends TestCase
         }
 
         // 3. Test Audit Trail route returns proper component
-        $response = $this->actingAs($ifsManagerUser)->get(route('smart.audit'));
+        $response = $this->actingAs($ifsManagerUser)->get(route('smart.asset-lifecycle'));
         $response->assertStatus(200);
         $response->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page
-            ->component('Smart/Admin/AuditTrail')
+            ->component('Smart/Admin/AssetLifecycle')
             ->has('lifecycles')
         );
     }

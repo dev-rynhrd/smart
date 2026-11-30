@@ -16,6 +16,7 @@ use App\Models\Request\RequestFulfillment;
 use App\Models\TbProject;
 use App\Models\User;
 use App\Services\Inventory\AssetNumberService;
+use App\Services\Inventory\StockInventoryQueryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -684,6 +685,18 @@ class AssetController extends Controller
         }
 
         return redirect()->back()->with('success', __('inventory.asset_updated', [], null) ?: __('inventory.unit_updated'));
+    }
+
+    /**
+     * Return lazy-loaded dropdown options (locations, projects, users) for editing an asset.
+     */
+    public function editOptions(StockInventoryQueryService $queryService): \Illuminate\Http\JsonResponse
+    {
+        return response()->json([
+            'locations' => Location::allWithFullName(),
+            'projects' => TbProject::optionsForSelection(),
+            'users' => $queryService->getActiveUsersForSelection(),
+        ]);
     }
 
     /**

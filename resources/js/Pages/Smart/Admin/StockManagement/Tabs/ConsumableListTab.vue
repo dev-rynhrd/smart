@@ -32,7 +32,7 @@ import EditModelModal from '../Modals/EditModelModal.vue';
 import Tabs from '@/Components/Tabs.vue';
 import ModelDetailTab from './ModelDetailTab.vue';
 import LotListTab from './LotListTab.vue';
-import InventoryAuditCard from './components/InventoryAuditCard.vue';
+import InventoryLogCard from './components/InventoryLogCard.vue';
 import { usePermissions } from '@/composables/usePermissions';
 import { useModelCatalogTable } from '../composables/useModelCatalogTable';
 
@@ -75,7 +75,7 @@ const selectedBarang = ref<any | null>(null);
 const detailTabs = computed(() => [
   { id: 'Detail', label: t('inventory.typeDetail') },
   { id: 'Daftar LOT', label: t('inventory.lotList') },
-  { id: 'Audit Manajemen Stok', label: t('admin.inventoryAuditTitle') },
+  { id: 'Audit Manajemen Stok', label: t('admin.inventoryLogTitle') },
 ]);
 const activeDetailTab = ref('Detail');
 
@@ -364,7 +364,7 @@ onUnmounted(() => {
         :projects="props.projects"
       />
 
-      <InventoryAuditCard
+      <InventoryLogCard
         v-else-if="activeDetailTab === 'Audit Manajemen Stok'"
         :logs="props.inventoryLogs"
         :hide-barang-column="true"

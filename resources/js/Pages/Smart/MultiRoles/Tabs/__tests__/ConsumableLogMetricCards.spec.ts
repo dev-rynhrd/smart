@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { i18n } from '@/locales';
-import ConsumableMovementMetricCards from '../components/ConsumableMovementMetricCards.vue';
+import ConsumableLogMetricCards from '../components/ConsumableLogMetricCards.vue';
 
-describe('ConsumableMovementMetricCards.vue', () => {
+describe('ConsumableLogMetricCards.vue', () => {
   it('renders 5 summary metrics cleanly from left to right', () => {
     const summary = {
       total_in: 150,
@@ -14,7 +14,7 @@ describe('ConsumableMovementMetricCards.vue', () => {
       total_events: 20,
     };
 
-    const wrapper = mount(ConsumableMovementMetricCards, {
+    const wrapper = mount(ConsumableLogMetricCards, {
       props: {
         summary,
         isLoading: false,
@@ -44,7 +44,7 @@ describe('ConsumableMovementMetricCards.vue', () => {
   });
 
   it('renders skeleton loaders when isLoading is true', () => {
-    const wrapper = mount(ConsumableMovementMetricCards, {
+    const wrapper = mount(ConsumableLogMetricCards, {
       props: {
         isLoading: true,
       },

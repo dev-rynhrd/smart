@@ -33,7 +33,7 @@ import DeleteConfirmationModal from '@/Components/DeleteConfirmationModal.vue';
 import DeletionApprovalModal from './Modals/DeletionApprovalModal.vue';
 
 // --- Data Types & Helpers ---
-interface AuditTrail {
+interface AssetLifecycle {
   waktu: string;
   status: string;
   action_type: string;
@@ -62,7 +62,7 @@ interface UnitDetails {
   barang_code: string;
   barang_spec: string;
   barang_unit: string;
-  lifecycles: AuditTrail[];
+  lifecycles: AssetLifecycle[];
 }
 
 interface ApprovalItem {

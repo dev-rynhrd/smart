@@ -21,7 +21,7 @@ const defaultAdminAuth = {
     'requests.inbox.view',
     'requests.fulfill',
     'requests.archive.view',
-    'audit.view',
+    'log.view',
   ],
 };
 
@@ -111,18 +111,18 @@ describe('Sidebar.vue', () => {
     expect(wrapper.find('aside').exists()).toBe(false);
   });
 
-  it('renders inventory_audit in sidebar for Admin', () => {
+  it('renders inventory_log in sidebar for Admin', () => {
     const wrapper = mountSidebar({
       open: true,
       isMobile: false,
       collapsed: false,
     });
 
-    expect(wrapper.text()).toMatch(/Audit Manajemen Stok|Stock Management Audit/);
-    expect(wrapper.text()).toMatch(/Pergerakan Aset|Asset Movement/);
+    expect(wrapper.text()).toMatch(/Log Manajemen Stok|Stock Management Log/);
+    expect(wrapper.text()).toMatch(/Log Aset|Asset Log/);
   });
 
-  it('renders inventory_audit, audit_trail, and stock items in sidebar for IFS Manager, but no admin-exclusive items', () => {
+  it('renders inventory_log, asset_lifecycle, and stock items in sidebar for IFS Manager, but no admin-exclusive items', () => {
     vi.mocked(usePage).mockReturnValue({
       url: '/smart/dashboard',
       props: {
@@ -134,7 +134,7 @@ describe('Sidebar.vue', () => {
             'inventory.view',
             'karyawan.view',
             'inventory.status_approval.decide',
-            'audit.view',
+            'log.view',
           ],
         },
       },
@@ -152,8 +152,8 @@ describe('Sidebar.vue', () => {
     expect(wrapper.text()).toMatch(/Daftar Tidak Habis Pakai|Non-Consumable List/);
     expect(wrapper.text()).toMatch(/Daftar Karyawan|Employee List/);
     expect(wrapper.text()).toMatch(/Perlu Approval|Pending Approval/);
-    expect(wrapper.text()).toMatch(/Audit Manajemen Stok|Stock Management Audit/);
-    expect(wrapper.text()).toMatch(/Pergerakan Aset|Asset Movement/);
+    expect(wrapper.text()).toMatch(/Log Manajemen Stok|Stock Management Log/);
+    expect(wrapper.text()).toMatch(/Log Aset|Asset Log/);
 
     // Forbidden / Hidden items for IFS Manager
     expect(wrapper.find('a[href="/smart/stock-management"]').exists()).toBe(false);
@@ -186,8 +186,8 @@ describe('Sidebar.vue', () => {
       collapsed: false,
     });
 
-    expect(wrapper.text()).not.toMatch(/Audit Manajemen Stok|Stock Management Audit/);
-    expect(wrapper.text()).not.toMatch(/Pergerakan Aset|Asset Movement/);
+    expect(wrapper.text()).not.toMatch(/Log Manajemen Stok|Stock Management Log/);
+    expect(wrapper.text()).not.toMatch(/Log Aset|Asset Log/);
     expect(wrapper.find('a[href="/smart/approve-deletion"]').exists()).toBe(false);
     expect(wrapper.find('a[href="/smart/approve-activation"]').exists()).toBe(false);
   });

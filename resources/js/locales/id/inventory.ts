@@ -32,7 +32,7 @@ export default {
   activeBorrowSubtitle: 'Aset sedang dipinjam. Anda dapat memperbarui informasi atau menyelesaikan peminjaman.',
   newBorrowSubtitle: 'Pilih peminjam dan tanggal mulai untuk mencatat peminjaman aset ini.',
   borrowHistory: 'Peminjaman',
-  auditTrail: 'Pergerakan Aset',
+  assetLifecycle: 'Log Aset',
   manualRequest: 'Permintaan Manual',
   manualRequestForm: 'Formulir Permintaan Manual',
   manualRequestSubtitle: 'Catat pengeluaran stok habis pakai secara manual.',

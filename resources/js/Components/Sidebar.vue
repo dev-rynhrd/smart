@@ -56,8 +56,8 @@ const navigation = computed<NavSection[]>(() => {
     // - Dashboard (/smart/dashboard)
     // - Approval Deletion (/smart/approve-deletion)
     // - History Approval Deletion (/smart/approve-deletion?history=true)
-    // - Pergerakan Aset (/smart/audit-trail)
-    // - Audit Manajemen Stok (/smart/inventory-audit)
+    // - Log Aset (/smart/asset-lifecycle)
+    // - Log Manajemen Stok (/smart/inventory-log)
     sections = ifsNavigation;
   } else if (isAdmin.value) {
     // Admin:

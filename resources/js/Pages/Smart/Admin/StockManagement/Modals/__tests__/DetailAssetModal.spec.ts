@@ -52,7 +52,7 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
           Teleport: true,
           Transition: false,
           Tabs: { template: '<div><slot /></div>' },
-          AuditTrailTab: { template: '<div></div>' },
+          AssetLifecycleTab: { template: '<div></div>' },
         },
       },
     });
@@ -181,7 +181,7 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     const wrapper = mountModal(asset);
     expect(fetchSpy).not.toHaveBeenCalled();
 
-    (wrapper.vm as any).detailActiveTab = 'Jejak Audit';
+    (wrapper.vm as any).detailActiveTab = 'Asset Lifecycle';
     await new Promise((r) => setTimeout(r, 10));
 
     expect(fetchSpy).toHaveBeenCalledWith('/smart/stock-management/assets/42', {
@@ -599,22 +599,123 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       }
     });
 
-    it('emits update:open(false) and edit payload when clicking Edit button even when fetchedAssetPatch is null', async () => {
+    it('places Edit Detail Aset tab immediately after Detail Aset and removes the Edit footer button', async () => {
       setI18nLanguage('en');
       const asset = {
         id: 7,
-        number: 'AST-EDIT-CLICK-1',
+        number: 'AST-EDIT-TAB-1',
         status: 'Tersedia',
         condition: 'Bagus',
       };
       const wrapper = mountModal(asset);
+      const vm = wrapper.vm as any;
 
-      const editBtn = wrapper.findAll('button').find(b => b.text().includes('Edit'));
-      expect(editBtn).toBeDefined();
-      await editBtn!.trigger('click');
+      const tabIds = vm.tabs.map((t: any) => t.id);
+      expect(tabIds[0]).toBe('Detail Aset');
+      expect(tabIds[1]).toBe('Edit Detail Aset');
 
-      expect(wrapper.emitted('update:open')?.[0]).toEqual([false]);
-      expect(wrapper.emitted('edit')?.[0]).toEqual([asset]);
+      const footerEditBtn = wrapper.findAll('button').find(b => b.text().includes('Edit Asset Detail'));
+      expect(footerEditBtn).toBeUndefined();
+    });
+
+    it('lazy-loads edit options only when switching to Edit Detail Aset tab when props are missing', async () => {
+      const fetchSpy = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          locations: [{ id: 1, name: 'HQ' }],
+          projects: [{ id: 2, no_project: 'PRJ-1', project_name: 'Alpha' }],
+          users: [{ id: 3, name: 'Admin' }],
+        }),
+      });
+      vi.stubGlobal('fetch', fetchSpy);
+
+      try {
+        const asset = { id: 7, number: 'AST-LAZY-1', status: 'Tersedia', condition: 'Bagus' };
+        const wrapper = mountModal(asset);
+        const vm = wrapper.vm as any;
+
+        expect(fetchSpy).not.toHaveBeenCalled();
+
+        vm.detailActiveTab = 'Edit Detail Aset';
+        await wrapper.vm.$nextTick();
+        await Promise.resolve();
+        await Promise.resolve();
+
+        expect(wrapper.emitted('request-edit-options')).toBeTruthy();
+        expect(fetchSpy).toHaveBeenCalledWith(
+          '/smart/stock-management/assets/edit-options',
+          expect.objectContaining({ headers: expect.any(Object) })
+        );
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+
+    it('keeps modal open, refreshes asset data, and switches to Detail Aset after saving on Edit, Maintenance, or Follow-Up tabs', async () => {
+      const makeFetchFor = (updatedNumber: string, updatedCondition: string, updatedStatus: string) =>
+        vi.fn().mockResolvedValue({
+          ok: true,
+          json: async () => ({
+            id: 7,
+            number: updatedNumber,
+            status: updatedStatus,
+            condition: updatedCondition,
+            location: 'Ruang Baru',
+            lifecycles: [{ id: 99, action_type: 'Updated' }],
+          }),
+        });
+
+      // 1. Edit tab save
+      vi.stubGlobal('fetch', makeFetchFor('AST-UPDATED-1', 'Rusak', 'Tersedia'));
+      try {
+        const wrapper = mountModal({ id: 7, number: 'AST-OLD-1', status: 'Tersedia', condition: 'Bagus', location: 'Gudang' });
+        const vm = wrapper.vm as any;
+
+        vm.detailActiveTab = 'Edit Detail Aset';
+        await vm.handleEditSaved();
+        await wrapper.vm.$nextTick();
+
+        expect(wrapper.emitted('update:open')).toBeUndefined();
+        expect(vm.detailActiveTab).toBe('Detail Aset');
+        expect(wrapper.text()).toContain('AST-UPDATED-1');
+        expect(wrapper.text()).toContain('Ruang Baru');
+      } finally {
+        vi.unstubAllGlobals();
+      }
+
+      // 2. Maintenance tab save
+      vi.stubGlobal('fetch', makeFetchFor('AST-MAINT-1', 'Bagus', 'Tersedia'));
+      try {
+        const wrapper = mountModal({ id: 7, number: 'AST-MAINT-1', status: 'Tersedia', condition: 'Rusak', location: 'Gudang' });
+        const vm = wrapper.vm as any;
+
+        vm.detailActiveTab = 'Perawatan';
+        await vm.handleMaintenanceSaved({ maintenance: {}, assetCondition: 'Bagus' });
+        await wrapper.vm.$nextTick();
+
+        expect(wrapper.emitted('update:open')).toBeUndefined();
+        expect(vm.detailActiveTab).toBe('Detail Aset');
+        expect(wrapper.text()).toContain('Bagus');
+      } finally {
+        vi.unstubAllGlobals();
+      }
+
+      // 3. Invalid Assignment Follow-Up tab save
+      vi.stubGlobal('fetch', makeFetchFor('AST-FOLLOWUP-1', 'Bagus', 'Tersedia'));
+      try {
+        const wrapper = mountModal({ id: 7, number: 'AST-FOLLOWUP-1', status: 'Assignment Tak Valid', condition: 'Bagus' });
+        const vm = wrapper.vm as any;
+
+        vm.detailActiveTab = 'Tindak Lanjut';
+        await vm.handleFollowUpSaved();
+        await wrapper.vm.$nextTick();
+
+        expect(wrapper.emitted('update:open')).toBeUndefined();
+        expect(vm.detailActiveTab).toBe('Detail Aset');
+        expect(wrapper.text()).toContain('Tersedia');
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
   });
 });

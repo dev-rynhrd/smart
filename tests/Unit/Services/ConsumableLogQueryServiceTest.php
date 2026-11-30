@@ -13,16 +13,16 @@ use App\Models\Master\Uom;
 use App\Models\Request\Request as SmartRequest;
 use App\Models\TbProject;
 use App\Models\User;
-use App\Services\Inventory\ConsumableMovementQueryService;
+use App\Services\Inventory\ConsumableLogQueryService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ConsumableMovementQueryServiceTest extends TestCase
+class ConsumableLogQueryServiceTest extends TestCase
 {
     use RefreshDatabase;
 
-    private ConsumableMovementQueryService $service;
+    private ConsumableLogQueryService $service;
     private User $user;
     private Category $categoryConsumable;
     private Category $categoryNonConsumable;
@@ -36,7 +36,7 @@ class ConsumableMovementQueryServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new ConsumableMovementQueryService();
+        $this->service = new ConsumableLogQueryService();
 
         $this->user = User::factory()->create();
 

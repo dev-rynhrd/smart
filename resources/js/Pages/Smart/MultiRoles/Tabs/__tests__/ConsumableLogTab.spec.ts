@@ -1,21 +1,21 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { i18n } from '@/locales';
-import ConsumableMovementTab from '../ConsumableMovementTab.vue';
+import ConsumableLogTab from '../ConsumableLogTab.vue';
 
 const mockGet = vi.fn();
 
-vi.mock('../components/ConsumableMovementChart.vue', () => ({
+vi.mock('../components/ConsumableLogChart.vue', () => ({
   default: {
-    name: 'ConsumableMovementChart',
+    name: 'ConsumableLogChart',
     props: ['trends', 'isLoading'],
     template: '<div data-testid="movement-chart">Chart ({{ trends?.length || 0 }})</div>',
   },
 }));
 
-vi.mock('@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryAuditCard.vue', () => ({
+vi.mock('@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryLogCard.vue', () => ({
   default: {
-    name: 'InventoryAuditCard',
+    name: 'InventoryLogCard',
     props: ['logs', 'title', 'hideFilters', 'showHideStockInFilter'],
     template: '<div data-testid="audit-card" :data-hide-filters="hideFilters" :data-show-hide-stock-in="showHideStockInFilter">{{ title }} ({{ logs?.length || 0 }})</div>',
   },
@@ -30,13 +30,13 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
       reload: vi.fn(),
     },
     usePage: () => ({
-      url: '/smart/dashboard?tab=stock_movement',
+      url: '/smart/dashboard?tab=stock_log',
       props: {},
     }),
   };
 });
 
-describe('ConsumableMovementTab.vue', () => {
+describe('ConsumableLogTab.vue', () => {
   const filters = {
     categories: [{ id: 1, code: 'ATK', name: 'Alat Tulis Kantor' }],
     types: [{ id: 10, code: 'HVS', name: 'Kertas HVS', category_id: 1 }],
@@ -76,7 +76,7 @@ describe('ConsumableMovementTab.vue', () => {
   };
 
   it('renders all sections and passes hide-filters to audit card', () => {
-    const wrapper = mount(ConsumableMovementTab, {
+    const wrapper = mount(ConsumableLogTab, {
       props: {
         filters,
         movementData,
@@ -99,7 +99,7 @@ describe('ConsumableMovementTab.vue', () => {
   it('triggers Inertia partial reload with all nulls when filter reset is invoked', async () => {
     mockGet.mockClear();
 
-    const wrapper = mount(ConsumableMovementTab, {
+    const wrapper = mount(ConsumableLogTab, {
       props: {
         filters,
         movementData,
@@ -109,26 +109,26 @@ describe('ConsumableMovementTab.vue', () => {
       },
     });
 
-    const filterBar = wrapper.findComponent({ name: 'ConsumableMovementFilterBar' });
+    const filterBar = wrapper.findComponent({ name: 'ConsumableLogFilterBar' });
     filterBar.vm.$emit('reset');
     await new Promise((r) => setTimeout(r, 25));
 
     expect(mockGet).toHaveBeenCalledWith(
       '/smart/dashboard',
       expect.objectContaining({
-        tab: 'stock_movement',
+        tab: 'stock_log',
         decade: String(Math.floor(new Date().getFullYear() / 10) * 10),
         year: undefined,
         month: undefined,
       }),
-      expect.objectContaining({ only: ['stockMovementData'], preserveState: true })
+      expect.objectContaining({ only: ['stockLogData'], preserveState: true })
     );
   });
 
   it('sends year and decade when year filter is set', async () => {
     mockGet.mockClear();
 
-    const wrapper = mount(ConsumableMovementTab, {
+    const wrapper = mount(ConsumableLogTab, {
       props: {
         filters,
         movementData,
@@ -138,18 +138,18 @@ describe('ConsumableMovementTab.vue', () => {
       },
     });
 
-    const filterBar = wrapper.findComponent({ name: 'ConsumableMovementFilterBar' });
+    const filterBar = wrapper.findComponent({ name: 'ConsumableLogFilterBar' });
     filterBar.vm.$emit('update:selectedYear', '2026');
     await new Promise((r) => setTimeout(r, 25));
 
     expect(mockGet).toHaveBeenCalledWith(
       '/smart/dashboard',
       expect.objectContaining({
-        tab: 'stock_movement',
+        tab: 'stock_log',
         decade: String(Math.floor(new Date().getFullYear() / 10) * 10),
         year: '2026',
       }),
-      expect.objectContaining({ only: ['stockMovementData'], preserveState: true })
+      expect.objectContaining({ only: ['stockLogData'], preserveState: true })
     );
   });
 });

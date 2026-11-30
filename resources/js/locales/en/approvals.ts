@@ -41,11 +41,12 @@ export default {
   auditStatus: 'Status',
   auditCondition: 'Condition',
   auditAction: 'Action',
+  logAction: 'Action',
   auditActor: 'Actor',
   auditDuration: 'Duration',
   auditNotes: 'Notes',
   auditLink: 'Link',
-  auditSearchPlaceholder: 'Search actor name...',
+  logSearchPlaceholder: 'Search actor name...',
   allStatus: 'All statuses',
   allAction: 'All actions',
   allTime: 'All time ranges',
@@ -89,7 +90,7 @@ export default {
   openLostDoc: 'Open Certificate of Loss',
   openBodDoc: 'Open BoD/BoC Approval Form',
   assetDetail: 'Asset Details',
-  auditTrail: 'Asset Movement',
+  assetLifecycle: 'Asset Log',
 
   // Modal & Confirmation
   confirmApprovalTitle: 'Approval Confirmation',

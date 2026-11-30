@@ -7,13 +7,13 @@
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import ConsumableMovementFilterBar from './components/ConsumableMovementFilterBar.vue';
-import ConsumableMovementMetricCards from './components/ConsumableMovementMetricCards.vue';
-import ConsumableMovementChart from './components/ConsumableMovementChart.vue';
-import StockMovementRankingCard from './components/StockMovementRankingCard.vue';
-import type { RankingRow } from './components/StockMovementRankingCard.vue';
-import InventoryAuditCard from '@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryAuditCard.vue';
-import type { InventoryLogItem } from '@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryAuditCard.vue';
+import ConsumableLogFilterBar from './components/ConsumableLogFilterBar.vue';
+import ConsumableLogMetricCards from './components/ConsumableLogMetricCards.vue';
+import ConsumableLogChart from './components/ConsumableLogChart.vue';
+import StockLogRankingCard from './components/StockLogRankingCard.vue';
+import type { RankingRow } from './components/StockLogRankingCard.vue';
+import InventoryLogCard from '@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryLogCard.vue';
+import type { InventoryLogItem } from '@/Pages/Smart/Admin/StockManagement/Tabs/components/InventoryLogCard.vue';
 
 interface CategoryOption {
   id: number;
@@ -168,7 +168,7 @@ const triggerFetch = (isTimeFilter = false) => {
   router.get(
     '/smart/dashboard',
     {
-      tab: 'stock_movement',
+      tab: 'stock_log',
       category_id: selectedCategory.value !== 'all' ? selectedCategory.value : undefined,
       type_id: selectedType.value !== 'all' ? selectedType.value : undefined,
       model_id: selectedModel.value !== 'all' ? selectedModel.value : undefined,
@@ -182,7 +182,7 @@ const triggerFetch = (isTimeFilter = false) => {
     {
       preserveState: true,
       preserveScroll: true,
-      only: ['stockMovementData'],
+      only: ['stockLogData'],
       onFinish: () => {
         isLoading.value = false;
         isTimeFilterLoading.value = false;
@@ -247,7 +247,7 @@ const logs = computed(() => props.movementData?.logs || []);
 <template>
   <div class="p-6 bg-card rounded-xl border border-border shadow-sm overflow-hidden space-y-6">
     <!-- Filter Bar -->
-    <ConsumableMovementFilterBar
+    <ConsumableLogFilterBar
       :categories="filters.categories"
       :types="filters.types"
       :models="filters.models"
@@ -278,27 +278,27 @@ const logs = computed(() => props.movementData?.logs || []);
     />
 
     <!-- KPI Metric Cards -->
-    <ConsumableMovementMetricCards
+    <ConsumableLogMetricCards
       :summary="summary"
       :is-loading="isLoading"
     />
 
     <!-- Time Series Trend Chart -->
-    <ConsumableMovementChart
+    <ConsumableLogChart
       :trends="trends"
       :is-loading="isTimeFilterLoading"
     />
 
     <!-- Stock Movement Ranking Table -->
-    <StockMovementRankingCard
+    <StockLogRankingCard
       :ranking="ranking"
       :is-loading="isLoading"
     />
 
     <!-- Stock Management Audit Table -->
-    <InventoryAuditCard
+    <InventoryLogCard
       :logs="logs"
-      :title="t('admin.stockMovementAuditTitle')"
+      :title="t('admin.stockLogAuditTitle')"
       :hide-filters="true"
       :show-hide-stock-in-filter="true"
     />

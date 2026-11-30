@@ -41,11 +41,12 @@ export default {
   auditStatus: 'Status',
   auditCondition: 'Kondisi',
   auditAction: 'Aksi',
+  logAction: 'Aksi',
   auditActor: 'Aktor',
   auditDuration: 'Durasi',
   auditNotes: 'Catatan',
   auditLink: 'Tautan',
-  auditSearchPlaceholder: 'Cari nama aktor...',
+  logSearchPlaceholder: 'Cari nama aktor...',
   allStatus: 'Semua status',
   allAction: 'Semua aksi',
   allTime: 'Semua rentang',
@@ -89,7 +90,7 @@ export default {
   openLostDoc: 'Buka Surat Keterangan Kehilangan',
   openBodDoc: 'Buka Formulir Persetujuan BoD/BoC',
   assetDetail: 'Detail Aset',
-  auditTrail: 'Pergerakan Aset',
+  assetLifecycle: 'Log Aset',
 
   // Modal & Confirmation
   confirmApprovalTitle: 'Konfirmasi Approval',

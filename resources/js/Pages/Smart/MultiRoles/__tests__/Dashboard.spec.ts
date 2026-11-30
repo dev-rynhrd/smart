@@ -10,9 +10,9 @@ vi.mock('../Tabs/ClassicDashboardTab.vue', () => ({
   },
 }));
 
-vi.mock('../Tabs/ConsumableMovementTab.vue', () => ({
+vi.mock('../Tabs/ConsumableLogTab.vue', () => ({
   default: {
-    name: 'ConsumableMovementTab',
+    name: 'ConsumableLogTab',
     template: '<div data-testid="movement-tab">Movement Tab Content</div>',
   },
 }));
@@ -63,7 +63,7 @@ describe('Dashboard.vue', () => {
 
     // Find tabs button for stock movement
     const buttons = wrapper.findAll('button');
-    const movementButton = buttons.find((btn) => btn.text().includes('Stock Movement') || btn.text().includes('Pergerakan Stok'));
+    const movementButton = buttons.find((btn) => btn.text().includes('Stock Log') || btn.text().includes('Log Stok'));
     expect(movementButton).toBeDefined();
 
     if (movementButton) {

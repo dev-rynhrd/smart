@@ -88,22 +88,22 @@ describe('i18n Configuration and Dictionaries', () => {
     expect(i18n.global.t('approvals.statusPendingTitle')).toBe('Approval Penghapusan: Perlu Perhatian Anda');
   });
 
-  it('should localize auditActionTypes properly in both languages', () => {
+  it('should localize logActionTypes properly in both languages', () => {
     setI18nLanguage('en');
-    expect(i18n.global.t('admin.auditActionTypes.registrasi')).toBe('Registration');
-    expect(i18n.global.t('admin.auditActionTypes.perubahanStatus')).toBe('Status Change');
-    expect(i18n.global.t('admin.auditActionTypes.perubahanKondisi')).toBe('Condition Change');
-    expect(i18n.global.t('admin.auditActionTypes.pemindahan')).toBe('Relocation');
-    expect(i18n.global.t('admin.auditActionTypes.peminjaman')).toBe('Borrowing');
-    expect(i18n.global.t('admin.auditActionTypes.pengembalian')).toBe('Return');
+    expect(i18n.global.t('admin.logActionTypes.registrasi')).toBe('Registration');
+    expect(i18n.global.t('admin.logActionTypes.perubahanStatus')).toBe('Status Change');
+    expect(i18n.global.t('admin.logActionTypes.perubahanKondisi')).toBe('Condition Change');
+    expect(i18n.global.t('admin.logActionTypes.pemindahan')).toBe('Relocation');
+    expect(i18n.global.t('admin.logActionTypes.peminjaman')).toBe('Borrowing');
+    expect(i18n.global.t('admin.logActionTypes.pengembalian')).toBe('Return');
 
     setI18nLanguage('id');
-    expect(i18n.global.t('admin.auditActionTypes.registrasi')).toBe('Registrasi');
-    expect(i18n.global.t('admin.auditActionTypes.perubahanStatus')).toBe('Perubahan Status');
-    expect(i18n.global.t('admin.auditActionTypes.perubahanKondisi')).toBe('Perubahan Kondisi');
-    expect(i18n.global.t('admin.auditActionTypes.pemindahan')).toBe('Pemindahan');
-    expect(i18n.global.t('admin.auditActionTypes.peminjaman')).toBe('Peminjaman');
-    expect(i18n.global.t('admin.auditActionTypes.pengembalian')).toBe('Pengembalian');
+    expect(i18n.global.t('admin.logActionTypes.registrasi')).toBe('Registrasi');
+    expect(i18n.global.t('admin.logActionTypes.perubahanStatus')).toBe('Perubahan Status');
+    expect(i18n.global.t('admin.logActionTypes.perubahanKondisi')).toBe('Perubahan Kondisi');
+    expect(i18n.global.t('admin.logActionTypes.pemindahan')).toBe('Pemindahan');
+    expect(i18n.global.t('admin.logActionTypes.peminjaman')).toBe('Peminjaman');
+    expect(i18n.global.t('admin.logActionTypes.pengembalian')).toBe('Pengembalian');
   });
 
   it('should translate access management items correctly in both languages', () => {

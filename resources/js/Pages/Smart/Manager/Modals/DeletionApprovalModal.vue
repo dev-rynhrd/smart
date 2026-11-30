@@ -13,7 +13,7 @@ import { formatDate, formatLocation, isLocationActive, formatRupiah } from '@/li
 import { usePage } from '@inertiajs/vue3';
 import Tabs from '@/Components/Tabs.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
-import AuditTrailTab from '@/Pages/Smart/MultiRoles/Tabs/AuditTrailTab.vue';
+import AssetLifecycleTab from '@/Pages/Smart/MultiRoles/Tabs/AssetLifecycleTab.vue';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
 
 // --- Props & Emits ---
@@ -38,12 +38,12 @@ useModalLock(computed(() => props.open && !!props.approval));
 const activeTab = ref<'detail' | 'audit'>('detail');
 const showMoreInfo = ref(false);
 
-const tabList = computed(() => [t('approvals.assetDetail'), t('approvals.auditTrail')]);
+const tabList = computed(() => [t('approvals.assetDetail'), t('approvals.assetLifecycle')]);
 
 const currentTabLabel = computed({
-  get: () => activeTab.value === 'detail' ? t('approvals.assetDetail') : t('approvals.auditTrail'),
+  get: () => activeTab.value === 'detail' ? t('approvals.assetDetail') : t('approvals.assetLifecycle'),
   set: (val: string) => {
-    if (val === t('approvals.auditTrail')) {
+    if (val === t('approvals.assetLifecycle')) {
       activeTab.value = 'audit';
     } else {
       activeTab.value = 'detail';
@@ -423,7 +423,7 @@ const isApprovalLocationActive = computed(() => {
               </div>
 
               <!-- ── TAB 2: JEJAK AUDIT ── -->
-              <AuditTrailTab 
+              <AssetLifecycleTab 
                 v-if="activeTab === 'audit'"
                 :lifecycles="approval.asset_details?.lifecycles" 
               />

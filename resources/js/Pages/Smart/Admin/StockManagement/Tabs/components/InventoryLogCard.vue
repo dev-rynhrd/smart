@@ -19,7 +19,7 @@ import ResetFilterButton from '@/Components/ResetFilterButton.vue';
 import { Checkbox } from '@/Components/ui/checkbox';
 import type { ColumnDef } from '@tanstack/vue-table';
 import DataTable from '@/Components/DataTable.vue';
-import { getLocalizedAuditAction, renderAuditNote } from '@/lib/auditAction';
+import { getLocalizedLogAction, renderLogNote } from '@/lib/logAction';
 
 export interface InventoryLogItem {
   id: number;
@@ -63,7 +63,7 @@ const isStockInAction = (act?: string | null): boolean => {
   return STOCK_IN_ACTIONS.has(act.toLowerCase());
 };
 
-const effectiveTitle = computed(() => props.title ?? t('admin.inventoryAuditTitle'));
+const effectiveTitle = computed(() => props.title ?? t('admin.inventoryLogTitle'));
 
 const parseDateTime = (val: string) => {
   if (!val || val === '-') return 0;
@@ -97,7 +97,7 @@ const resetFilters = () => {
 const formatAction = (act: string) => {
   if (!act || act === '-') return '-';
   if (act === 'semua') return t('admin.allActions');
-  return getLocalizedAuditAction(act, t);
+  return getLocalizedLogAction(act, t);
 };
 
 const auditActionFilterLabel = computed(() => {
@@ -304,7 +304,7 @@ const auditColumns = computed<ColumnDef<InventoryLogItem>[]>(() => {
           onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
           class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
         }, () => [
-          t('admin.auditAction'),
+          t('admin.logAction'),
           h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
         ]);
       },
@@ -357,7 +357,7 @@ const auditColumns = computed<ColumnDef<InventoryLogItem>[]>(() => {
     {
       accessorKey: 'catatan',
       header: () => h('div', { class: 'font-semibold text-foreground justify-start' }, t('admin.auditNotes')),
-      cell: ({ row }) => renderAuditNote(
+      cell: ({ row }) => renderLogNote(
         row.getValue('catatan') || row.original.note,
         row.original.request_id,
         row.original.request_number
@@ -417,7 +417,7 @@ const auditColumns = computed<ColumnDef<InventoryLogItem>[]>(() => {
             <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ t('admin.filter') }}</label>
             <TableSearch 
               v-model="auditSearch"
-              :placeholder="t('admin.inventoryAuditSearchPlaceholder')" 
+              :placeholder="t('admin.inventoryLogSearchPlaceholder')" 
             />
           </div>
 

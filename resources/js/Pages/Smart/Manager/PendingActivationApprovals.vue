@@ -30,7 +30,7 @@ import DataTable from '@/Components/DataTable.vue';
 import DeleteConfirmationModal from '@/Components/DeleteConfirmationModal.vue';
 import ActivationApprovalModal from './Modals/ActivationApprovalModal.vue';
 
-interface AuditTrail {
+interface AssetLifecycle {
   waktu: string;
   status: string;
   action_type: string;
@@ -61,7 +61,7 @@ interface UnitDetails {
   barang_unit: string;
   model_spec?: string;
   comp_specification?: string;
-  lifecycles: AuditTrail[];
+  lifecycles: AssetLifecycle[];
 }
 
 interface ApprovalItem {

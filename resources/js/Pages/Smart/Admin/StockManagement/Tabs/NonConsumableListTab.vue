@@ -705,8 +705,10 @@ const totalAsetTerpilihCount = computed(() => {
     v-model:open="isViewAssetModalOpen"
     :asset="selectedAssetForView"
     :lot="props.lot"
+    :barang="props.barang"
     :locations="props.locations"
+    :projects="props.projects"
     :users="props.users"
-    @edit="openEditAssetModal"
+    @request-edit-options="() => { ensureProjectsLoaded(); ensureUsersLoaded(); }"
   />
 </template>

@@ -94,15 +94,15 @@ class PermissionMiddlewareTest extends TestCase
     public function test_custom_role_with_specific_permission_gains_access(): void
     {
         $auditorRole = Role::create(['name' => 'auditor', 'label' => 'Auditor']);
-        $auditPerm = Permission::where('name', 'audit.view')->firstOrFail();
+        $auditPerm = Permission::where('name', 'log.view')->firstOrFail();
         $auditorRole->givePermissionTo($auditPerm);
 
         $user = User::factory()->create();
         $user->assignRole($auditorRole);
 
         // Can access audit views
-        $this->actingAs($user)->get(route('smart.audit'))->assertStatus(200);
-        $this->actingAs($user)->get(route('smart.inventory-audit'))->assertStatus(200);
+        $this->actingAs($user)->get(route('smart.asset-lifecycle'))->assertStatus(200);
+        $this->actingAs($user)->get(route('smart.inventory-log'))->assertStatus(200);
 
         // Blocked on other views
         $this->actingAs($user)->get(route('smart.inventory'))->assertStatus(403);

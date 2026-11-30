@@ -32,7 +32,7 @@ export default {
   activeBorrowSubtitle: 'Asset is currently borrowed. You can update the information or complete the borrowing.',
   newBorrowSubtitle: 'Select a borrower and start date to record this asset borrowing.',
   borrowHistory: 'Borrowing',
-  auditTrail: 'Asset Movement',
+  assetLifecycle: 'Asset Log',
   manualRequest: 'Manual Request',
   manualRequestForm: 'Manual Request Form',
   manualRequestSubtitle: 'Record manual consumable stock deduction.',

@@ -17,7 +17,7 @@ import EditModelModal from './Modals/EditModelModal.vue';
 import ModelDetailTab from './Tabs/ModelDetailTab.vue';
 import NonConsumableListTab from './Tabs/NonConsumableListTab.vue';
 import LotListTab from './Tabs/LotListTab.vue';
-import InventoryAuditCard, { type InventoryLogItem } from './Tabs/components/InventoryAuditCard.vue';
+import InventoryLogCard, { type InventoryLogItem } from './Tabs/components/InventoryLogCard.vue';
 
 interface Props {
   itemId: string | number;
@@ -92,7 +92,7 @@ const tabs = computed(() => {
   ];
 
   if (props.barang.is_consumable) {
-    list.push({ id: 'Audit Manajemen Stok', label: t('admin.inventoryAuditTitle') });
+    list.push({ id: 'Audit Manajemen Stok', label: t('admin.inventoryLogTitle') });
   }
 
   return list;
@@ -306,7 +306,7 @@ onUnmounted(() => {
         status-scope="all"
       />
 
-      <InventoryAuditCard
+      <InventoryLogCard
         v-else-if="activeTab === 'Audit Manajemen Stok' && props.barang.is_consumable"
         :logs="props.inventoryLogs"
         :hide-barang-column="true"

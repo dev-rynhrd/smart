@@ -6,7 +6,7 @@ import { i18n, setI18nLanguage } from '@/locales';
 vi.mock('../Tabs/ModelDetailTab.vue', () => ({ default: { template: '<div></div>' } }));
 vi.mock('../Tabs/LotListTab.vue', () => ({ default: { template: '<div></div>' } }));
 vi.mock('../Tabs/NonConsumableListTab.vue', () => ({ default: { template: '<div></div>' } }));
-vi.mock('../Tabs/components/InventoryAuditCard.vue', () => ({ default: { name: 'InventoryAuditCard', template: '<div data-testid="inventory-audit-card"></div>' } }));
+vi.mock('../Tabs/components/InventoryLogCard.vue', () => ({ default: { name: 'InventoryLogCard', template: '<div data-testid="inventory-log-card"></div>' } }));
 vi.mock('../Modals/EditModelModal.vue', () => ({ default: { template: '<div></div>' } }));
 vi.mock('@/Components/DeleteConfirmationModal.vue', () => ({ default: { template: '<div></div>' } }));
 vi.mock('@/Components/DeleteErrorModal.vue', () => ({ default: { template: '<div></div>' } }));
@@ -24,7 +24,7 @@ vi.mock('@inertiajs/vue3', async (importOriginal: () => Promise<any>) => {
   };
 });
 
-describe('ModelDetail.vue - Audit Manajemen Stok Tab', () => {
+describe('ModelDetail.vue - Log Manajemen Stok Tab', () => {
   beforeEach(() => {
     setI18nLanguage('id');
   });
@@ -64,7 +64,7 @@ describe('ModelDetail.vue - Audit Manajemen Stok Tab', () => {
     },
   ];
 
-  it('includes "Audit Manajemen Stok" tab and renders InventoryAuditCard when active', async () => {
+  it('includes "Log Manajemen Stok" tab and renders InventoryLogCard when active', async () => {
     const wrapper = mount(ModelDetail, {
       props: {
         itemId: 'COMP-NB-001',
@@ -102,16 +102,16 @@ describe('ModelDetail.vue - Audit Manajemen Stok Tab', () => {
       },
     });
 
-    expect(wrapper.text()).toContain('Audit Manajemen Stok');
+    expect(wrapper.text()).toContain('Log Manajemen Stok');
 
-    const auditBtn = wrapper.findAll('.tabs-stub button').find(b => b.text().includes('Audit Manajemen Stok'));
+    const auditBtn = wrapper.findAll('.tabs-stub button').find(b => b.text().includes('Log Manajemen Stok'));
     expect(auditBtn).toBeDefined();
     await auditBtn!.trigger('click');
 
-    expect(wrapper.find('[data-testid="inventory-audit-card"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="inventory-log-card"]').exists()).toBe(true);
   });
 
-  it('does NOT include "Audit Manajemen Stok" tab for non-consumable models', () => {
+  it('does NOT include "Log Manajemen Stok" tab for non-consumable models', () => {
     const nonConsumableBarang = { ...sampleBarang, is_consumable: false };
     const wrapper = mount(ModelDetail, {
       props: {
@@ -150,6 +150,6 @@ describe('ModelDetail.vue - Audit Manajemen Stok Tab', () => {
       },
     });
 
-    expect(wrapper.text()).not.toContain('Audit Manajemen Stok');
+    expect(wrapper.text()).not.toContain('Log Manajemen Stok');
   });
 });

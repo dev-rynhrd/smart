@@ -10,21 +10,21 @@ use App\Models\Master\Type;
 use App\Models\Master\Uom;
 use App\Models\Request\Request as SmartRequest;
 use App\Models\User;
-use App\Services\Inventory\ConsumableMovementQueryService;
+use App\Services\Inventory\ConsumableLogQueryService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class ConsumableMovementRankingTest extends TestCase
+class ConsumableLogRankingTest extends TestCase
 {
     use RefreshDatabase;
 
-    private ConsumableMovementQueryService $service;
+    private ConsumableLogQueryService $service;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = app(ConsumableMovementQueryService::class);
+        $this->service = app(ConsumableLogQueryService::class);
     }
 
     public function test_ranking_returns_flattened_rows_with_correct_sorting_and_rowspans(): void

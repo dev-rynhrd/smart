@@ -17,11 +17,11 @@ vi.mock('../LotListTab.vue', () => ({
   },
 }));
 
-vi.mock('../components/InventoryAuditCard.vue', () => ({
+vi.mock('../components/InventoryLogCard.vue', () => ({
   default: {
-    name: 'InventoryAuditCard',
+    name: 'InventoryLogCard',
     props: ['logs', 'hideBarangColumn'],
-    template: '<div data-testid="inventory-audit-card">Audit Logs ({{ logs?.length || 0 }})</div>',
+    template: '<div data-testid="inventory-log-card">Audit Logs ({{ logs?.length || 0 }})</div>',
   },
 }));
 
@@ -75,7 +75,7 @@ describe('ConsumableListTab.vue', () => {
     },
   ];
 
-  it('renders "Audit Manajemen Stok" tab and switches to InventoryAuditCard when selected', async () => {
+  it('renders "Log Manajemen Stok" tab and switches to InventoryLogCard when selected', async () => {
     const wrapper = mount(ConsumableListTab, {
       props: {
         barangs: [sampleBarang],
@@ -87,16 +87,16 @@ describe('ConsumableListTab.vue', () => {
       },
     });
 
-    // The detailTabs should contain 'Audit Manajemen Stok'
-    expect(wrapper.text()).toContain('Audit Manajemen Stok');
+    // The detailTabs should contain 'Log Manajemen Stok'
+    expect(wrapper.text()).toContain('Log Manajemen Stok');
 
-    // Click on 'Audit Manajemen Stok' tab button
-    const auditTabBtn = wrapper.findAll('button').find((b) => b.text().includes('Audit Manajemen Stok'));
+    // Click on 'Log Manajemen Stok' tab button
+    const auditTabBtn = wrapper.findAll('button').find((b) => b.text().includes('Log Manajemen Stok'));
     expect(auditTabBtn).toBeDefined();
     await auditTabBtn!.trigger('click');
 
-    // Should display InventoryAuditCard
-    const auditCard = wrapper.find('[data-testid="inventory-audit-card"]');
+    // Should display InventoryLogCard
+    const auditCard = wrapper.find('[data-testid="inventory-log-card"]');
     expect(auditCard.exists()).toBe(true);
     expect(auditCard.text()).toContain('Audit Logs (1)');
   });

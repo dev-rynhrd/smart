@@ -27,7 +27,7 @@ import Combobox from '@/Components/Combobox.vue';
 import ActivationApprovalModal from './Modals/ActivationApprovalModal.vue';
 
 // --- Data Types & Props ---
-interface AuditTrail {
+interface AssetLifecycle {
   waktu: string;
   status: string;
   action_type: string;
@@ -56,7 +56,7 @@ interface UnitDetails {
   barang_code: string;
   barang_spec: string;
   barang_unit: string;
-  lifecycles: AuditTrail[];
+  lifecycles: AssetLifecycle[];
 }
 
 interface ApprovalItem {

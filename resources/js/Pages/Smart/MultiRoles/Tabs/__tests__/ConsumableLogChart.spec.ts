@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mount } from '@vue/test-utils';
 import { i18n } from '@/locales';
-import ConsumableMovementChart from '../components/ConsumableMovementChart.vue';
+import ConsumableLogChart from '../components/ConsumableLogChart.vue';
 
 vi.mock('@/Components/ui/chart', () => ({
   BarChart: {
@@ -11,14 +11,14 @@ vi.mock('@/Components/ui/chart', () => ({
   },
 }));
 
-describe('ConsumableMovementChart.vue', () => {
+describe('ConsumableLogChart.vue', () => {
   it('renders BarChart when all trend values are zero without displaying an empty card', () => {
     const zeroTrends = [
       { period: 2020, label: '2020', total_in: 0, total_out: 0 },
       { period: 2021, label: '2021', total_in: 0, total_out: 0 },
     ];
 
-    const wrapper = mount(ConsumableMovementChart, {
+    const wrapper = mount(ConsumableLogChart, {
       props: {
         trends: zeroTrends,
         isLoading: false,
@@ -34,11 +34,11 @@ describe('ConsumableMovementChart.vue', () => {
 
     // Must NOT contain empty card placeholder text
     expect(wrapper.text()).not.toContain('No stock movement records found');
-    expect(wrapper.text()).not.toContain('Tidak ada riwayat pergerakan stok');
+    expect(wrapper.text()).not.toContain('Tidak ada riwayat log stok');
   });
 
   it('renders fallback 12-month series when trends is empty or omitted', () => {
-    const wrapper = mount(ConsumableMovementChart, {
+    const wrapper = mount(ConsumableLogChart, {
       props: {
         trends: [],
         isLoading: false,
@@ -54,7 +54,7 @@ describe('ConsumableMovementChart.vue', () => {
   });
 
   it('renders skeleton loading elements when isLoading is true', () => {
-    const wrapper = mount(ConsumableMovementChart, {
+    const wrapper = mount(ConsumableLogChart, {
       props: {
         trends: [],
         isLoading: true,

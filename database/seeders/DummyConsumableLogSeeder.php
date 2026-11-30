@@ -16,7 +16,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
-class DummyConsumableMovementLogSeeder extends Seeder
+class DummyConsumableLogSeeder extends Seeder
 {
     public const DUMMY_MOVEMENT_REQ_NUMBERS = [
         '122025-0001',

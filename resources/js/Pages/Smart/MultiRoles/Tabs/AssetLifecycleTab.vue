@@ -16,9 +16,9 @@ import TableSearch from '@/Components/TableSearch.vue';
 import type { ColumnDef } from '@tanstack/vue-table';
 import DataTable from '@/Components/DataTable.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
-import { getLocalizedAuditAction, renderAuditNote } from '@/lib/auditAction';
+import { getLocalizedLogAction, renderLogNote } from '@/lib/logAction';
 
-interface AuditTrail {
+interface AssetLifecycle {
   waktu: string;
   status: string;
   condition?: string | null;
@@ -32,7 +32,7 @@ interface AuditTrail {
 }
 
 const props = defineProps<{
-  lifecycles: AuditTrail[];
+  lifecycles: AssetLifecycle[];
 }>();
 
 const { t, te } = useI18n();
@@ -100,7 +100,7 @@ const formatStatus = (st: string) => {
 const formatAction = (act: string) => {
   if (!act || act === '-') return '-';
   if (act === 'all' || act === 'semua') return t('approvals.allAction');
-  return getLocalizedAuditAction(act, t);
+  return getLocalizedLogAction(act, t);
 };
 
 const auditStatusFilterLabel = computed(() => {
@@ -169,8 +169,8 @@ const auditActionOptions = computed(() => {
   return Array.from(actions);
 });
 
-const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
-  const cols: ColumnDef<AuditTrail>[] = [
+const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
+  const cols: ColumnDef<AssetLifecycle>[] = [
     {
       accessorKey: 'waktu',
       size: 160,
@@ -244,7 +244,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
           onClick: () => column.toggleSorting(column.getIsSorted() === 'asc'),
           class: 'p-0 hover:bg-transparent font-semibold text-foreground justify-start'
         }, () => [
-          t('approvals.auditAction'),
+          t('approvals.logAction'),
           h(ArrowUpDown, { class: 'ml-2 h-3.5 w-3.5 text-muted-foreground no-print' }),
         ])
       },
@@ -272,7 +272,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
     {
       accessorKey: 'catatan',
       header: () => h('div', { class: 'font-semibold text-foreground justify-start' }, t('approvals.auditNotes')),
-      cell: ({ row }) => renderAuditNote(row.getValue('catatan'), row.original.request_id, row.original.request_number),
+      cell: ({ row }) => renderLogNote(row.getValue('catatan'), row.original.request_id, row.original.request_number),
     }
   ];
 
@@ -324,7 +324,7 @@ const auditColumns = computed<ColumnDef<AuditTrail>[]>(() => {
         <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ $t('common.filter') }}</label>
         <TableSearch 
           v-model="auditSearch"
-          :placeholder="t('approvals.auditSearchPlaceholder')" 
+          :placeholder="t('approvals.logSearchPlaceholder')" 
           bg-class="bg-white"
         />
       </div>

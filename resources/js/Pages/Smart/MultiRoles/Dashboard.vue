@@ -10,7 +10,7 @@ import AppLayout from '@/Layouts/AppLayout.vue';
 import Heading from '@/Components/Heading.vue';
 import Tabs from '@/Components/Tabs.vue';
 import ClassicDashboardTab from './Tabs/ClassicDashboardTab.vue';
-import ConsumableMovementTab from './Tabs/ConsumableMovementTab.vue';
+import ConsumableLogTab from './Tabs/ConsumableLogTab.vue';
 import { usePermissions } from '@/composables/usePermissions';
 import { QrCode, ChevronRight } from 'lucide-vue-next';
 
@@ -32,8 +32,8 @@ interface Props {
   consumableSubcategoryStats?: ConsumableStat[];
   cfsCategoryStats?: CategoryStat[];
   ictCategoryStats?: CategoryStat[];
-  stockMovementFilters?: any;
-  stockMovementData?: any;
+  stockLogFilters?: any;
+  stockLogData?: any;
 }
 
 const props = defineProps<Props>();
@@ -44,12 +44,12 @@ const page = usePage();
 
 const canScanBarcode = computed(() => can(['inventory.manage', 'inventory.borrow']));
 
-type TabId = 'classic' | 'stock_movement' | 'wip';
+type TabId = 'classic' | 'stock_log' | 'wip';
 const activeTab = ref<TabId>('classic');
 
 const tabItems = computed(() => [
   { id: 'classic', label: t('admin.classicTab') },
-  { id: 'stock_movement', label: t('admin.stockMovementTab') },
+  { id: 'stock_log', label: t('admin.stockLogTab') },
   { id: 'wip', label: t('admin.wipTab') },
 ]);
 
@@ -57,8 +57,8 @@ const tabItems = computed(() => [
 onMounted(() => {
   const url = new URL(page.url, window.location.origin);
   const tabParam = url.searchParams.get('tab');
-  if (tabParam === 'stock_movement' || tabParam === 'consumable_movement') {
-    activeTab.value = 'stock_movement';
+  if (tabParam === 'stock_log' || tabParam === 'consumable_movement') {
+    activeTab.value = 'stock_log';
   } else if (tabParam === 'wip') {
     activeTab.value = 'wip';
   }
@@ -120,10 +120,10 @@ const greeting = computed(() => {
       />
 
       <!-- Tab 2: Consumable Stock Movement Dashboard -->
-      <ConsumableMovementTab
-        v-else-if="activeTab === 'stock_movement'"
-        :filters="stockMovementFilters"
-        :movement-data="stockMovementData"
+      <ConsumableLogTab
+        v-else-if="activeTab === 'stock_log'"
+        :filters="stockLogFilters"
+        :movement-data="stockLogData"
       />
 
       <!-- Tab 3: WIP Notice -->

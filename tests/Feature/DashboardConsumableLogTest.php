@@ -14,7 +14,7 @@ use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
-class DashboardConsumableMovementTest extends TestCase
+class DashboardConsumableLogTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -63,34 +63,34 @@ class DashboardConsumableMovementTest extends TestCase
         ]);
     }
 
-    public function test_admin_dashboard_provides_stock_movement_filter_options(): void
+    public function test_admin_dashboard_provides_stock_log_filter_options(): void
     {
         $response = $this->actingAs($this->adminUser)->get(route('smart.dashboard'));
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
             ->component('Smart/MultiRoles/Dashboard')
-            ->has('stockMovementFilters.categories')
-            ->has('stockMovementFilters.types')
-            ->has('stockMovementFilters.models')
-            ->has('stockMovementFilters.availableYears')
+            ->has('stockLogFilters.categories')
+            ->has('stockLogFilters.types')
+            ->has('stockLogFilters.models')
+            ->has('stockLogFilters.availableYears')
         );
     }
 
-    public function test_admin_can_fetch_stock_movement_data_via_partial_reload(): void
+    public function test_admin_can_fetch_stock_log_data_via_partial_reload(): void
     {
         $version = app(\App\Http\Middleware\HandleInertiaRequests::class)->version(request());
 
         $response = $this->actingAs($this->adminUser)->get(
             route('smart.dashboard', [
-                'tab' => 'stock_movement',
+                'tab' => 'stock_log',
                 'year' => 2026,
                 'month' => 2,
             ]),
             [
                 'X-Inertia' => 'true',
                 'X-Inertia-Version' => $version,
-                'X-Inertia-Partial-Data' => 'stockMovementData',
+                'X-Inertia-Partial-Data' => 'stockLogData',
                 'X-Inertia-Partial-Component' => 'Smart/MultiRoles/Dashboard',
             ]
         );
@@ -100,48 +100,48 @@ class DashboardConsumableMovementTest extends TestCase
         $this->assertArrayHasKey('component', $json);
         $this->assertEquals('Smart/MultiRoles/Dashboard', $json['component']);
         $this->assertArrayHasKey('props', $json);
-        $this->assertArrayHasKey('stockMovementData', $json['props']);
-        $this->assertEquals(50, $json['props']['stockMovementData']['summary']['total_in']);
-        $this->assertEquals(10, $json['props']['stockMovementData']['summary']['total_out']);
-        $this->assertEquals(40, $json['props']['stockMovementData']['summary']['net_movement']);
-        $this->assertEquals(2, $json['props']['stockMovementData']['summary']['total_events']);
-        $this->assertArrayHasKey('ranking', $json['props']['stockMovementData']);
-        $this->assertCount(2, $json['props']['stockMovementData']['logs']);
+        $this->assertArrayHasKey('stockLogData', $json['props']);
+        $this->assertEquals(50, $json['props']['stockLogData']['summary']['total_in']);
+        $this->assertEquals(10, $json['props']['stockLogData']['summary']['total_out']);
+        $this->assertEquals(40, $json['props']['stockLogData']['summary']['net_movement']);
+        $this->assertEquals(2, $json['props']['stockLogData']['summary']['total_events']);
+        $this->assertArrayHasKey('ranking', $json['props']['stockLogData']);
+        $this->assertCount(2, $json['props']['stockLogData']['logs']);
     }
 
-    public function test_admin_receives_stock_movement_data_directly_when_on_stock_movement_tab(): void
+    public function test_admin_receives_stock_log_data_directly_when_on_stock_log_tab(): void
     {
         $response = $this->actingAs($this->adminUser)->get(
-            route('smart.dashboard', ['tab' => 'stock_movement', 'year' => 2026, 'month' => 2])
+            route('smart.dashboard', ['tab' => 'stock_log', 'year' => 2026, 'month' => 2])
         );
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
             ->component('Smart/MultiRoles/Dashboard')
-            ->has('stockMovementData.summary')
-            ->where('stockMovementData.summary.total_in', 50)
-            ->where('stockMovementData.summary.total_out', 10)
-            ->has('stockMovementData.ranking')
-            ->has('stockMovementData.logs', 2)
+            ->has('stockLogData.summary')
+            ->where('stockLogData.summary.total_in', 50)
+            ->where('stockLogData.summary.total_out', 10)
+            ->has('stockLogData.ranking')
+            ->has('stockLogData.logs', 2)
         );
     }
 
-    public function test_admin_receives_stock_movement_data_when_year_is_empty_or_decade_selected(): void
+    public function test_admin_receives_stock_log_data_when_year_is_empty_or_decade_selected(): void
     {
         $currentDecade = (string) (floor(now()->year / 10) * 10);
 
         $response = $this->actingAs($this->adminUser)->get(
-            route('smart.dashboard', ['tab' => 'stock_movement', 'decade' => $currentDecade])
+            route('smart.dashboard', ['tab' => 'stock_log', 'decade' => $currentDecade])
         );
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
             ->component('Smart/MultiRoles/Dashboard')
-            ->has('stockMovementData.summary')
-            ->where('stockMovementData.summary.total_in', 50)
-            ->where('stockMovementData.summary.total_out', 10)
-            ->where('stockMovementData.filters.year', '')
-            ->where('stockMovementData.filters.decade', $currentDecade)
+            ->has('stockLogData.summary')
+            ->where('stockLogData.summary.total_in', 50)
+            ->where('stockLogData.summary.total_out', 10)
+            ->where('stockLogData.filters.year', '')
+            ->where('stockLogData.filters.decade', $currentDecade)
         );
     }
 

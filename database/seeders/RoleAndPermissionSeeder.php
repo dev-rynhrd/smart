@@ -118,8 +118,8 @@ class RoleAndPermissionSeeder extends Seeder
             // Directory / Karyawan
             ['name' => 'karyawan.view', 'label' => 'View Employee Directory and Active Loans', 'group' => 'karyawan'],
 
-            // Audit
-            ['name' => 'audit.view', 'label' => 'View Inventory Activity Logs and Stock Audits', 'group' => 'audit'],
+            // Logs
+            ['name' => 'log.view', 'label' => 'View Inventory Activity Logs and Asset Logs', 'group' => 'log'],
 
             // Notifications
             ['name' => 'notifications.manage', 'label' => 'View and Manage Personal Notifications', 'group' => 'notifications'],
@@ -200,7 +200,7 @@ class RoleAndPermissionSeeder extends Seeder
                 'requests.view_own',
                 'requests.approve',
                 'karyawan.view',
-                'audit.view',
+                'log.view',
                 'notifications.manage',
             ];
             $roles['ifs_manager']->permissions()->sync(

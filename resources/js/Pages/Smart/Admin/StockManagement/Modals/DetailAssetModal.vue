@@ -15,23 +15,27 @@ import { isWarrantyActive, getWarrantyColorClass, formatWarrantyDate } from '@/l
 import { hasAssetStatus, isMaintenanceAllowed } from '@/lib/assetStatus';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import Tabs from '@/Components/Tabs.vue';
-import AuditTrailTab from '@/Pages/Smart/MultiRoles/Tabs/AuditTrailTab.vue';
+import AssetLifecycleTab from '@/Pages/Smart/MultiRoles/Tabs/AssetLifecycleTab.vue';
 import MaintenanceTab from './MaintenanceTab.vue';
 
 const InvalidAssignmentFollowUpTab = defineAsyncComponent(() => import('./InvalidAssignmentFollowUpTab.vue'));
+const EditAssetForm = defineAsyncComponent(() => import('./EditAsset/EditAssetForm.vue'));
 
 interface Props {
   open: boolean;
   asset: any;
   lot?: any;
+  barang?: any;
   locations?: any[];
-  users?: { id: number; name: string; employee_name?: string }[];
+  projects?: { id?: number; id_project?: number; no_project: string; project_name: string; client_id?: string }[];
+  users?: { id: number; name: string; employee_name?: string; employee_id?: string }[];
 }
 
 const props = defineProps<Props>();
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void;
-  (e: 'edit', asset: any): void;
+  (e: 'saved'): void;
+  (e: 'request-edit-options'): void;
 }>();
 
 import { usePermissions } from '@/composables/usePermissions';
@@ -47,21 +51,28 @@ const disapprovalFileInputRef = ref<HTMLInputElement | null>(null);
 const isUploading = ref(false);
 const fetchedLifecycles = ref<any[]>([]);
 const showMoreInfo = ref(false);
+const refreshedAsset = ref<Record<string, any> | null>(null);
+const fetchedEditOptions = ref<{ locations?: any[]; projects?: any[]; users?: any[] } | null>(null);
+
+const effectiveAsset = computed(() => {
+  if (!props.asset) return refreshedAsset.value;
+  return refreshedAsset.value ? { ...props.asset, ...refreshedAsset.value } : props.asset;
+});
 
 const effectiveLifecycles = computed(() => {
-  if (Array.isArray(props.asset?.lifecycles)) {
-    return props.asset.lifecycles;
+  if (Array.isArray(effectiveAsset.value?.lifecycles)) {
+    return effectiveAsset.value.lifecycles;
   }
   return fetchedLifecycles.value;
 });
 
 const isBorrowing = computed(() => {
-  const s = props.asset?.status || '';
+  const s = effectiveAsset.value?.status || '';
   return s === 'Dipinjam (ST)' || s === 'Dipinjam (sewa)' || s.toLowerCase().startsWith('dipinjam');
 });
 
 const isAssignment = computed(() => {
-  const s = props.asset?.status || '';
+  const s = effectiveAsset.value?.status || '';
   return s === 'Di-assign (LT)' || s.toLowerCase().startsWith('di-assign');
 });
 
@@ -71,17 +82,16 @@ const fetchedActiveBorrowing = ref<any>(undefined);
 const fetchedAssetPatch = ref<Record<string, any> | null>(null);
 const fetchedPendingOpname = ref<any>(undefined);
 
-const handleEditClick = () => {
-  emit('update:open', false);
-  emit('edit', fetchedAssetPatch.value ? { ...props.asset, ...fetchedAssetPatch.value } : props.asset);
-};
+const resolvedLocations = computed(() => (props.locations && props.locations.length > 0) ? props.locations : (fetchedEditOptions.value?.locations || []));
+const resolvedProjects = computed(() => (props.projects && props.projects.length > 0) ? props.projects : (fetchedEditOptions.value?.projects || []));
+const resolvedUsers = computed(() => (props.users && props.users.length > 0) ? props.users : (fetchedEditOptions.value?.users || []));
 
 const localLocationPicBorrowing = computed(() => {
-  if (!props.asset?.is_assigned_to_location || !props.asset?.location_pic_id || !Array.isArray(props.users)) {
+  if (!effectiveAsset.value?.is_assigned_to_location || !effectiveAsset.value?.location_pic_id || !Array.isArray(resolvedUsers.value)) {
     return undefined;
   }
-  const picId = Number(props.asset.location_pic_id);
-  const pic = props.users.find((u) => Number(u.id) === picId);
+  const picId = Number(effectiveAsset.value.location_pic_id);
+  const pic = resolvedUsers.value.find((u) => Number(u.id) === picId);
   if (!pic) return undefined;
 
   const userName = pic.employee_name?.trim() || pic.name.replace(/\s*\([^)]*\)\s*$/, '').trim() || '-';
@@ -96,11 +106,11 @@ const localLocationPicBorrowing = computed(() => {
 });
 
 const resolvedActiveBorrowing = computed(() => {
-  if (props.asset?.is_assigned_to_location) {
-    return localLocationPicBorrowing.value ?? props.asset?.active_borrowing ?? fetchedActiveBorrowing.value;
+  if (effectiveAsset.value?.is_assigned_to_location) {
+    return localLocationPicBorrowing.value ?? effectiveAsset.value?.active_borrowing ?? fetchedActiveBorrowing.value;
   }
-  if (props.asset?.active_borrowing !== undefined) {
-    return props.asset.active_borrowing;
+  if (effectiveAsset.value?.active_borrowing !== undefined) {
+    return effectiveAsset.value.active_borrowing;
   }
   if (fetchedActiveBorrowing.value !== undefined) {
     return fetchedActiveBorrowing.value;
@@ -109,14 +119,14 @@ const resolvedActiveBorrowing = computed(() => {
 });
 
 const activeRequestNumber = computed<string | null>(() => {
-  if (props.asset?.is_assigned_to_location) {
+  if (effectiveAsset.value?.is_assigned_to_location) {
     return null;
   }
   if (resolvedActiveBorrowing.value?.request_number) {
     return String(resolvedActiveBorrowing.value.request_number);
   }
-  if (props.asset?.request_number) {
-    return String(props.asset.request_number);
+  if (effectiveAsset.value?.request_number) {
+    return String(effectiveAsset.value.request_number);
   }
   const lifecycleWithReq = effectiveLifecycles.value?.find((l: any) => l.request_number);
   if (lifecycleWithReq?.request_number) {
@@ -133,27 +143,89 @@ const assignmentOrBorrowingUrl = computed<string | null>(() => {
 });
 
 const isInvalidAssignmentStatus = computed(() =>
-  hasAssetStatus(props.asset?.status, 'Assignment Tak Valid') || hasAssetStatus(props.asset?.status, 'Assignment Tidak Valid')
+  hasAssetStatus(effectiveAsset.value?.status, 'Assignment Tak Valid') || hasAssetStatus(effectiveAsset.value?.status, 'Assignment Tidak Valid')
 );
 
 const resolvedPendingOpname = computed(() => {
-  if (props.asset?.pending_invalid_opname !== undefined) {
-    return props.asset.pending_invalid_opname;
+  if (effectiveAsset.value?.pending_invalid_opname !== undefined) {
+    return effectiveAsset.value.pending_invalid_opname;
   }
   return fetchedPendingOpname.value ?? null;
 });
 
+const refreshAssetDetail = async () => {
+  if (!props.asset?.id || typeof fetch !== 'function') return;
+  try {
+    const res = await fetch(`/smart/stock-management/assets/${props.asset.id}`, {
+      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    });
+    if (res && res.ok) {
+      const data = await res.json();
+      if (data) {
+        refreshedAsset.value = data;
+        if (Array.isArray(data.lifecycles)) {
+          fetchedLifecycles.value = data.lifecycles;
+          if (props.asset) {
+            props.asset.lifecycles = data.lifecycles;
+          }
+        }
+        if (data.active_borrowing !== undefined) {
+          fetchedActiveBorrowing.value = data.active_borrowing;
+        }
+        if (data.pending_invalid_opname !== undefined) {
+          fetchedPendingOpname.value = data.pending_invalid_opname;
+        }
+        fetchedAssetPatch.value = {
+          ...(data.location_pic_id !== undefined ? { location_pic_id: data.location_pic_id } : {}),
+          ...(data.is_assigned_to_location !== undefined ? { is_assigned_to_location: data.is_assigned_to_location } : {}),
+        };
+      }
+    }
+  } catch {
+    // Gracefully ignore refresh errors in tests/offline
+  }
+};
+
+const ensureEditOptionsIfNeeded = async () => {
+  if (!props.open) return;
+  const missingLocations = !props.locations || props.locations.length === 0;
+  const missingProjects = !props.projects || props.projects.length === 0;
+  const missingUsers = !props.users || props.users.length === 0;
+
+  if (missingProjects || missingUsers) {
+    emit('request-edit-options');
+  }
+
+  if ((missingLocations || missingProjects || missingUsers) && !fetchedEditOptions.value && typeof fetch === 'function') {
+    try {
+      const res = await fetch('/smart/stock-management/assets/edit-options', {
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      });
+      if (res && res.ok) {
+        const data = await res.json();
+        fetchedEditOptions.value = {
+          locations: Array.isArray(data?.locations) ? data.locations : [],
+          projects: Array.isArray(data?.projects) ? data.projects : [],
+          users: Array.isArray(data?.users) ? data.users : [],
+        };
+      }
+    } catch {
+      // Gracefully ignore in tests/offline
+    }
+  }
+};
+
 const fetchAssetDetailsIfNeeded = async () => {
   if (!props.open || !props.asset?.id) return;
   // If Jejak Audit is open and lifecycles already exists, no need to fetch
-  const needsLifecycles = detailActiveTab.value === 'Jejak Audit' && !Array.isArray(props.asset.lifecycles);
+  const needsLifecycles = detailActiveTab.value === 'Asset Lifecycle' && !Array.isArray(props.asset.lifecycles);
   // If Perawatan is open or asset is borrowed/assigned, and active_borrowing is not yet resolved
   const needsBorrowing = (detailActiveTab.value === 'Perawatan' || isAssignmentOrBorrowing.value) && resolvedActiveBorrowing.value === undefined;
   // If Tindak Lanjut is open and pending_invalid_opname is not yet resolved
   const needsFollowUp = detailActiveTab.value === 'Tindak Lanjut' && props.asset?.pending_invalid_opname === undefined && fetchedPendingOpname.value === undefined;
 
   if (!needsLifecycles && !needsBorrowing && !needsFollowUp) {
-    if (detailActiveTab.value === 'Jejak Audit' && Array.isArray(props.asset.lifecycles)) {
+    if (detailActiveTab.value === 'Asset Lifecycle' && Array.isArray(props.asset.lifecycles)) {
       fetchedLifecycles.value = props.asset.lifecycles;
     }
     return;
@@ -196,15 +268,19 @@ const tabs = computed(() => {
     { id: 'Detail Aset', label: t('inventory.assetDetail') },
   ];
 
+  if (can('inventory.manage')) {
+    list.push({ id: 'Edit Detail Aset', label: t('inventory.editAssetDetail') });
+  }
+
   if (isInvalidAssignmentStatus.value && can('inventory.opname.perform')) {
     list.push({ id: 'Tindak Lanjut', label: t('inventory.opname.followUpTab') });
   }
 
-  if (can('inventory.maintenance') && isMaintenanceAllowed(props.asset?.status, props.asset?.approval_status, props.asset?.active_status)) {
+  if (can('inventory.maintenance') && isMaintenanceAllowed(effectiveAsset.value?.status, effectiveAsset.value?.approval_status, effectiveAsset.value?.active_status)) {
     list.push({ id: 'Perawatan', label: t('inventory.maintenanceTab') });
   }
 
-  list.push({ id: 'Jejak Audit', label: t('inventory.auditTrail') });
+  list.push({ id: 'Asset Lifecycle', label: t('inventory.assetLifecycle') });
 
   return list;
 });
@@ -216,6 +292,7 @@ watch(
       detailActiveTab.value = 'Detail Aset';
       showMoreInfo.value = false;
       isUploading.value = false;
+      refreshedAsset.value = null;
       fetchedActiveBorrowing.value = undefined;
       fetchedAssetPatch.value = null;
       fetchedPendingOpname.value = undefined;
@@ -235,7 +312,9 @@ watch(
 );
 
 watch(detailActiveTab, (tab) => {
-  if (tab === 'Jejak Audit' || tab === 'Perawatan' || tab === 'Tindak Lanjut') {
+  if (tab === 'Edit Detail Aset') {
+    void ensureEditOptionsIfNeeded();
+  } else if (tab === 'Asset Lifecycle' || tab === 'Perawatan' || tab === 'Tindak Lanjut') {
     void fetchAssetDetailsIfNeeded();
   }
 });
@@ -406,13 +485,56 @@ const handleBodBocDisapprovalUpload = (e: Event) => {
   );
 };
 
+const editFormRef = ref<any>(null);
+const isEditSubmitting = ref(false);
 const maintenanceTabRef = ref<any>(null);
 const isMaintenanceSubmitting = ref(false);
 const followUpTabRef = ref<any>(null);
 const isFollowUpSubmitting = ref(false);
 
-const handleFollowUpSaved = () => {
-  emit('update:open', false);
+const resolvedLotForEdit = computed(() => {
+  if (props.lot) return props.lot;
+  const item = effectiveAsset.value;
+  if (!item) return null;
+  return {
+    id: item.lot_id,
+    imageUrl: item.lot_imageUrl,
+    unitPrice: item.lot_unitPrice,
+    barang_category_code: item.barang_category_code || item.model_category_code,
+    model_category_code: item.model_category_code || item.barang_category_code,
+  };
+});
+
+const resolvedBarangForEdit = computed(() => {
+  if (props.barang) return props.barang;
+  const item = effectiveAsset.value;
+  if (!item) return null;
+  return {
+    id: item.barang_id || item.model_id,
+    name: item.barang_nama || item.model_name,
+    category: item.barang_category || item.model_category,
+    category_code: item.barang_category_code || item.model_category_code,
+  };
+});
+
+const completeActionAndReturnToDetail = async () => {
+  await refreshAssetDetail();
+  detailActiveTab.value = 'Detail Aset';
+  emit('saved');
+};
+
+const handleEditSaved = async () => {
+  await completeActionAndReturnToDetail();
+};
+
+const triggerEditSubmit = async () => {
+  if (editFormRef.value?.submitForm) {
+    await editFormRef.value.submitForm();
+  }
+};
+
+const handleFollowUpSaved = async () => {
+  await completeActionAndReturnToDetail();
 };
 
 const triggerFollowUpSubmit = async () => {
@@ -421,14 +543,15 @@ const triggerFollowUpSubmit = async () => {
   }
 };
 
-const handleMaintenanceSaved = (payload: { maintenance: any; assetCondition: string }) => {
-  if (props.asset && payload.assetCondition) {
-    props.asset.condition = payload.assetCondition;
+const handleMaintenanceSaved = async (payload: { maintenance: any; assetCondition: string }) => {
+  if (payload?.assetCondition) {
+    if (refreshedAsset.value) {
+      refreshedAsset.value.condition = payload.assetCondition;
+    } else if (props.asset) {
+      props.asset.condition = payload.assetCondition;
+    }
   }
-  // Re-fetch lifecycles so that Jejak Audit is up to date
-  void fetchAssetDetailsIfNeeded();
-  // Close modal immediately after successful maintenance submission
-  emit('update:open', false);
+  await completeActionAndReturnToDetail();
 };
 
 const triggerMaintenanceSubmit = async () => {
@@ -440,50 +563,50 @@ const triggerMaintenanceSubmit = async () => {
 // Dynamic attribute resolution
 const finalLotAge = computed(() => {
   if (props.lot?.age !== undefined && props.lot?.age !== null) return props.lot.age;
-  if (props.asset?.lot_age !== undefined && props.asset?.lot_age !== null) return props.asset.lot_age;
+  if (effectiveAsset.value?.lot_age !== undefined && effectiveAsset.value?.lot_age !== null) return effectiveAsset.value.lot_age;
   return getAge(finalLotDateOfReceipt.value);
 });
 
-const finalLotOrganizer = computed(() => props.lot?.organizer || props.asset?.lot_organizer || '');
-const finalLotDateOfReceipt = computed(() => props.lot?.date_of_receipt || props.asset?.lot_date_of_receipt || '');
+const finalLotOrganizer = computed(() => props.lot?.organizer || effectiveAsset.value?.lot_organizer || effectiveAsset.value?.organizer || '');
+const finalLotDateOfReceipt = computed(() => props.lot?.date_of_receipt || effectiveAsset.value?.lot_date_of_receipt || '');
 const isComp = computed(() => {
-  const catCode = props.asset?.barang_category_code || props.lot?.barang_category_code || '';
+  const catCode = effectiveAsset.value?.barang_category_code || props.lot?.barang_category_code || '';
   const cat = (finalBarangCategory.value || '').toLowerCase();
   return catCode === 'COMP' || cat === 'computer' || cat === 'comp';
 });
 
 const isSoft = computed(() => {
-  const catCode = props.asset?.barang_category_code || props.lot?.barang_category_code || props.asset?.model_category_code || props.lot?.model_category_code || '';
+  const catCode = effectiveAsset.value?.barang_category_code || props.lot?.barang_category_code || effectiveAsset.value?.model_category_code || props.lot?.model_category_code || '';
   const cat = (finalBarangCategory.value || '').toLowerCase();
   return catCode === 'SOFT' || cat === 'software' || cat === 'soft';
 });
 
 const finalLotVendor = computed(() => {
-  const vId = props.lot?.vendor_id ?? props.asset?.lot_vendor_id;
-  const vName = props.lot?.vendor || props.asset?.lot_vendor;
+  const vId = props.lot?.vendor_id ?? effectiveAsset.value?.lot_vendor_id;
+  const vName = props.lot?.vendor || effectiveAsset.value?.lot_vendor;
   if (!vId || vName === '-' || !vName || String(vName).trim().toLowerCase() === 'beragam') {
     return t('inventory.vendorMultiple');
   }
   return vName;
 });
 const isLotVendorMultiple = computed(() => {
-  const vName = props.lot?.vendor || props.asset?.lot_vendor;
-  return !props.lot?.vendor_id && !props.asset?.lot_vendor_id || String(vName).trim().toLowerCase() === 'beragam' || finalLotVendor.value === t('inventory.vendorMultiple');
+  const vName = props.lot?.vendor || effectiveAsset.value?.lot_vendor;
+  return !props.lot?.vendor_id && !effectiveAsset.value?.lot_vendor_id || String(vName).trim().toLowerCase() === 'beragam' || finalLotVendor.value === t('inventory.vendorMultiple');
 });
-const finalLotPoNumber = computed(() => props.lot?.po_number || props.asset?.lot_po_number || '');
+const finalLotPoNumber = computed(() => props.lot?.po_number || effectiveAsset.value?.lot_po_number || '');
 
-const finalBarangBrand = computed(() => props.lot?.barang_brand || props.asset?.barang_brand || '');
-const finalBarangNama = computed(() => props.lot?.barang_nama || props.asset?.barang_nama || '');
-const finalBarangSpecification = computed(() => props.lot?.barang_specification || props.asset?.barang_specification || '');
-const finalBarangCategory = computed(() => props.lot?.barang_category || props.asset?.barang_category || '');
-const finalBarangSubcategory = computed(() => props.lot?.barang_subcategory || props.asset?.barang_subcategory || '');
-const finalBarangUom = computed(() => props.lot?.barang_uom || props.asset?.barang_uom || '');
+const finalBarangBrand = computed(() => props.lot?.barang_brand || effectiveAsset.value?.barang_brand || '');
+const finalBarangNama = computed(() => props.lot?.barang_nama || effectiveAsset.value?.barang_nama || '');
+const finalBarangSpecification = computed(() => props.lot?.barang_specification || effectiveAsset.value?.barang_specification || '');
+const finalBarangCategory = computed(() => props.lot?.barang_category || effectiveAsset.value?.barang_category || '');
+const finalBarangSubcategory = computed(() => props.lot?.barang_subcategory || effectiveAsset.value?.barang_subcategory || '');
+const finalBarangUom = computed(() => props.lot?.barang_uom || effectiveAsset.value?.barang_uom || '');
 
 const modelDisplay = computed(() => {
   const brand = finalBarangBrand.value && finalBarangBrand.value !== '-' ? finalBarangBrand.value : '';
   const nama = finalBarangNama.value && finalBarangNama.value !== '-' ? finalBarangNama.value : '';
   const spec = isComp.value
-    ? (props.asset?.comp_specification || props.asset?.specification || '')
+    ? (effectiveAsset.value?.comp_specification || effectiveAsset.value?.specification || '')
     : (finalBarangSpecification.value && finalBarangSpecification.value !== '-' ? finalBarangSpecification.value : '');
   
   return [brand, nama, spec].filter(s => Boolean(s && String(s).trim() !== '' && String(s).trim() !== '-')).join(' ') || '-';
@@ -499,10 +622,10 @@ const categoryWithSubcategory = computed(() => {
 });
 
 const burdenDisplay = computed(() => {
-  if (!props.asset?.burden) return '-';
-  if (props.asset.burden === 'Project') {
-    const prjNo = props.asset.project_no;
-    const prjName = props.asset.project_name;
+  if (!effectiveAsset.value?.burden) return '-';
+  if (effectiveAsset.value.burden === 'Project') {
+    const prjNo = effectiveAsset.value.project_no;
+    const prjName = effectiveAsset.value.project_name;
     if (prjNo && prjName) {
       return `Project [${prjNo}] ${prjName}`;
     }
@@ -514,15 +637,15 @@ const burdenDisplay = computed(() => {
     }
     return 'Project';
   }
-  return props.asset.burden;
+  return effectiveAsset.value.burden;
 });
 
 const isAssetLocationActive = computed(() => {
-  if (props.asset?.location_is_active === false) return false;
-  const locId = props.asset?.location_id;
-  const locName = props.asset?.location;
-  if ((locId || locName) && props.locations) {
-    return isLocationActive(locId || locName, props.locations);
+  if (effectiveAsset.value?.location_is_active === false) return false;
+  const locId = effectiveAsset.value?.location_id;
+  const locName = effectiveAsset.value?.location;
+  if ((locId || locName) && resolvedLocations.value.length > 0) {
+    return isLocationActive(locId || locName, resolvedLocations.value);
   }
   return true;
 });
@@ -568,8 +691,8 @@ const isAssetLocationActive = computed(() => {
                   <!-- Image Column -->
                   <div class="w-48 h-48 rounded-xl bg-muted shrink-0 flex items-center justify-center overflow-hidden border border-border">
                     <img 
-                      v-if="asset && asset.image_url" 
-                      :src="'/media/' + asset.image_url" 
+                      v-if="effectiveAsset && effectiveAsset.image_url" 
+                      :src="'/media/' + effectiveAsset.image_url" 
                       class="w-full h-full object-cover" 
                     />
                     <img 
@@ -580,15 +703,15 @@ const isAssetLocationActive = computed(() => {
                   </div>
 
                   <!-- Details Single Column (takes full horizontal space) -->
-                  <div v-if="asset" class="flex-grow flex flex-col gap-1.5 text-foreground">
+                  <div v-if="effectiveAsset" class="flex-grow flex flex-col gap-1.5 text-foreground">
                     <!-- 1. Nomor Aset -->
                     <p class="font-bold text-foreground">
-                      <span class="text-foreground">{{ t('inventory.assetCode') }}:</span> {{ asset.number }}
+                      <span class="text-foreground">{{ t('inventory.assetCode') }}:</span> {{ effectiveAsset.number }}
                     </p>
 
                     <!-- 2. Nomor Aset Lama (only shown when legacy_number is different than number) -->
-                    <p v-if="asset.legacy_number && asset.legacy_number !== asset.number" class="text-foreground">
-                      <span class="text-foreground">{{ t('inventory.legacyNumber') }}:</span> {{ asset.legacy_number }}
+                    <p v-if="effectiveAsset.legacy_number && effectiveAsset.legacy_number !== effectiveAsset.number" class="text-foreground">
+                      <span class="text-foreground">{{ t('inventory.legacyNumber') }}:</span> {{ effectiveAsset.legacy_number }}
                     </p>
 
                     <!-- 3. Kategori (shows category + type) -->
@@ -603,29 +726,29 @@ const isAssetLocationActive = computed(() => {
 
                     <!-- 5. Nopol (only for vehicle category) -->
                     <p v-if="isVehicle" class="font-bold text-foreground">
-                      <span class="text-foreground">{{ t('inventory.nopol') }}:</span> {{ asset.vehicle_registration || '-' }}
+                      <span class="text-foreground">{{ t('inventory.nopol') }}:</span> {{ effectiveAsset.vehicle_registration || '-' }}
                     </p>
 
                     <!-- 6. Tanggal Kedaluwarsa Lisensi (only for Software) -->
                     <p v-if="isSoft" class="text-foreground">
                       <span class="text-foreground">{{ t('inventory.licenseExpDate') }}:</span>
-                      {{ asset.license_exp_date ? formatDate(asset.license_exp_date) : t('inventory.perpetual') }}
+                      {{ effectiveAsset.license_exp_date ? formatDate(effectiveAsset.license_exp_date) : t('inventory.perpetual') }}
                     </p>
 
                     <!-- 7. Pengingat Perpanjangan (only for Software) -->
-                    <p v-if="isSoft && asset.license_exp_date" class="text-foreground">
+                    <p v-if="isSoft && effectiveAsset.license_exp_date" class="text-foreground">
                       <span class="text-foreground">{{ t('inventory.renewalReminder') }}:</span>
-                      {{ asset.renewal_reminder === 0 ? t('inventory.renewalReminderDisabled') : (asset.renewal_reminder !== null && asset.renewal_reminder !== undefined ? `${asset.renewal_reminder} ${t('inventory.renewalReminderSuffix')}` : '-') }}
+                      {{ effectiveAsset.renewal_reminder === 0 ? t('inventory.renewalReminderDisabled') : (effectiveAsset.renewal_reminder !== null && effectiveAsset.renewal_reminder !== undefined ? `${effectiveAsset.renewal_reminder} ${t('inventory.renewalReminderSuffix')}` : '-') }}
                     </p>
 
                     <!-- 8. Status (if assignment or borrowing add a primary new tab icon on the right of the status badge) -->
                     <div class="text-foreground flex items-center gap-1.5 flex-wrap">
                       <span class="text-foreground">{{ t('inventory.status') }}:</span> 
                       <StatusBadge 
-                        :active-status="asset.active_status"
-                        :status="asset.status" 
-                        :approval-status="asset.approval_status"
-                        :proposed-status="asset.proposed_status" 
+                        :active-status="effectiveAsset.active_status"
+                        :status="effectiveAsset.status" 
+                        :approval-status="effectiveAsset.approval_status"
+                        :proposed-status="effectiveAsset.proposed_status" 
                       />
                       <a 
                         v-if="isAssignmentOrBorrowing && assignmentOrBorrowingUrl"
@@ -650,37 +773,37 @@ const isAssetLocationActive = computed(() => {
                       <span 
                         :class="[
                           'font-semibold',
-                          asset.condition === 'Bagus' ? 'text-emerald-600' : 'text-rose-600'
+                          effectiveAsset.condition === 'Bagus' ? 'text-emerald-600' : 'text-rose-600'
                         ]"
                       >
-                        {{ getConditionLabel(asset.condition) }}
+                        {{ getConditionLabel(effectiveAsset.condition) }}
                       </span>
                     </p>
 
                     <!-- 10. Quality Control -->
                     <p v-if="!isSoft" class="text-foreground">
                       {{ t('inventory.qualityControl') }}: 
-                      <span :class="getQcColorClass(asset.qc_pass)">
-                        {{ formatQcStatus(asset.qc_pass, asset.last_qc ?? asset.lq, t) }}
+                      <span :class="getQcColorClass(effectiveAsset.qc_pass)">
+                        {{ formatQcStatus(effectiveAsset.qc_pass, effectiveAsset.last_qc ?? effectiveAsset.lq, t) }}
                       </span>
                     </p>
 
                     <!-- Admin & DM Notes (kept between Condition/QC and Value for test contracts) -->
-                    <p v-if="asset.admin_note" class="text-foreground">
-                      {{ t('inventory.adminNote') }}: <span class="italic text-muted-foreground font-normal">"{{ asset.admin_note }}"</span>
+                    <p v-if="effectiveAsset.admin_note" class="text-foreground">
+                      {{ t('inventory.adminNote') }}: <span class="italic text-muted-foreground font-normal">"{{ effectiveAsset.admin_note }}"</span>
                     </p>
-                    <p v-if="asset.dm_note" class="text-foreground">
-                      {{ t('inventory.dmNote') }}: <span class="italic text-muted-foreground font-normal">"{{ asset.dm_note }}"</span>
+                    <p v-if="effectiveAsset.dm_note" class="text-foreground">
+                      {{ t('inventory.dmNote') }}: <span class="italic text-muted-foreground font-normal">"{{ effectiveAsset.dm_note }}"</span>
                     </p>
 
                     <!-- 11. Lokasi (not "Lokasi Penyimpanan") -->
                     <p v-if="!isSoft" class="text-foreground">
-                      {{ t('inventory.location') }}: <span :class="!isAssetLocationActive ? 'text-destructive font-semibold' : ''">{{ formatLocation(asset.location, asset.floor, asset.room) }}</span>
+                      {{ t('inventory.location') }}: <span :class="!isAssetLocationActive ? 'text-destructive font-semibold' : ''">{{ formatLocation(effectiveAsset.location, effectiveAsset.floor, effectiveAsset.room) }}</span>
                     </p>
 
                     <!-- Active Warranty End Date (primary info below location) -->
-                    <p v-if="isWarrantyActive(asset.warranty_date)" class="text-foreground">
-                      {{ t('inventory.warrantyDate') }}: <span :class="getWarrantyColorClass(asset.warranty_date)">{{ formatWarrantyDate(asset.warranty_date) }}</span>
+                    <p v-if="isWarrantyActive(effectiveAsset.warranty_date)" class="text-foreground">
+                      {{ t('inventory.warrantyDate') }}: <span :class="getWarrantyColorClass(effectiveAsset.warranty_date)">{{ formatWarrantyDate(effectiveAsset.warranty_date) }}</span>
                     </p>
 
                     <!-- 12. Umur (calculate from lot's date) -->
@@ -715,22 +838,22 @@ const isAssetLocationActive = computed(() => {
                       <div v-if="showMoreInfo" class="flex flex-col gap-1.5 pt-0.5">
                         <!-- 13. Nilai -->
                         <p class="text-foreground">
-                          {{ t('inventory.value') }}: {{ formatRupiah(asset.price) }}
+                          {{ t('inventory.value') }}: {{ formatRupiah(effectiveAsset.price) }}
                         </p>
 
                         <!-- 14. Jenis peminjaman (from "Jenis") -->
-                        <p v-if="asset.borrowing_type || asset.type" class="text-foreground">
-                          {{ t('inventory.borrowingType') }}: {{ asset.borrowing_type || asset.type }}
+                        <p v-if="effectiveAsset.borrowing_type || effectiveAsset.type" class="text-foreground">
+                          {{ t('inventory.borrowingType') }}: {{ effectiveAsset.borrowing_type || effectiveAsset.type }}
                         </p>
 
                         <!-- 15. Klasifikasi -->
-                        <p v-if="asset.classification" class="text-foreground">
-                          {{ t('inventory.classification') }}: {{ getClassificationLabel(asset.classification) }}
+                        <p v-if="effectiveAsset.classification" class="text-foreground">
+                          {{ t('inventory.classification') }}: {{ getClassificationLabel(effectiveAsset.classification) }}
                         </p>
 
                         <!-- Ownership (Kepemilikan) -->
                         <p class="text-foreground">
-                          {{ t('inventory.ownership') }}: {{ asset.is_non_owned ? t('inventory.managedOnly') : t('inventory.companyOwned') }}
+                          {{ t('inventory.ownership') }}: {{ effectiveAsset.is_non_owned ? t('inventory.managedOnly') : t('inventory.companyOwned') }}
                         </p>
 
                         <!-- 16. Organizer -->
@@ -745,17 +868,17 @@ const isAssetLocationActive = computed(() => {
 
                         <!-- Serial Number -->
                         <p class="text-foreground">
-                          {{ t('inventory.serialNumber') }}: {{ asset.serial_number || '-' }}
+                          {{ t('inventory.serialNumber') }}: {{ effectiveAsset.serial_number || '-' }}
                         </p>
 
                         <!-- Inactive or Null Warranty End Date -->
-                        <p v-if="!isWarrantyActive(asset.warranty_date)" class="text-foreground">
-                          {{ t('inventory.warrantyDate') }}: <span :class="getWarrantyColorClass(asset.warranty_date)">{{ formatWarrantyDate(asset.warranty_date) }}</span>
+                        <p v-if="!isWarrantyActive(effectiveAsset.warranty_date)" class="text-foreground">
+                          {{ t('inventory.warrantyDate') }}: <span :class="getWarrantyColorClass(effectiveAsset.warranty_date)">{{ formatWarrantyDate(effectiveAsset.warranty_date) }}</span>
                         </p>
 
                         <!-- 18. Pembaruan Terakhir -->
                         <p class="text-foreground">
-                          {{ t('inventory.lastUpdate') }}: {{ asset.updated_at || '-' }}
+                          {{ t('inventory.lastUpdate') }}: {{ effectiveAsset.updated_at || '-' }}
                         </p>
                       </div>
                     </Transition>
@@ -763,14 +886,29 @@ const isAssetLocationActive = computed(() => {
                 </div>
               </div>
 
+              <!-- ── TAB: EDIT DETAIL ASET ── -->
+              <EditAssetForm
+                ref="editFormRef"
+                v-if="detailActiveTab === 'Edit Detail Aset'"
+                :active="props.open && detailActiveTab === 'Edit Detail Aset'"
+                :items="effectiveAsset ? [effectiveAsset] : []"
+                :lot="resolvedLotForEdit"
+                :barang="resolvedBarangForEdit"
+                :locations="resolvedLocations"
+                :projects="resolvedProjects"
+                :users="resolvedUsers"
+                @saved="handleEditSaved"
+                @submitting="isEditSubmitting = $event"
+              />
+
               <!-- ── TAB: TINDAK LANJUT ASSIGNMENT TAK VALID ── -->
               <InvalidAssignmentFollowUpTab
                 ref="followUpTabRef"
                 v-if="detailActiveTab === 'Tindak Lanjut'"
-                :asset="props.asset"
+                :asset="effectiveAsset"
                 :pending-opname="resolvedPendingOpname"
-                :locations="props.locations"
-                :users="props.users"
+                :locations="resolvedLocations"
+                :users="resolvedUsers"
                 @saved="handleFollowUpSaved"
                 @submitting="isFollowUpSubmitting = $event"
               />
@@ -779,15 +917,15 @@ const isAssetLocationActive = computed(() => {
               <MaintenanceTab
                 ref="maintenanceTabRef"
                 v-if="detailActiveTab === 'Perawatan'"
-                :asset="props.asset"
-                :users="props.users"
+                :asset="effectiveAsset"
+                :users="resolvedUsers"
                 @saved="handleMaintenanceSaved"
                 @submitting="isMaintenanceSubmitting = $event"
               />
 
               <!-- ── TAB 3: JEJAK AUDIT ── -->
-              <AuditTrailTab 
-                v-if="detailActiveTab === 'Jejak Audit'"
+              <AssetLifecycleTab 
+                v-if="detailActiveTab === 'Asset Lifecycle'"
                 :lifecycles="effectiveLifecycles" 
               />
             </div>
@@ -795,15 +933,41 @@ const isAssetLocationActive = computed(() => {
             <!-- Modal Footer -->
             <div 
               class="py-3 px-4 border-t border-border flex items-center shrink-0 bg-muted/10"
-              :class="(detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut') ? 'justify-between' : 'justify-end gap-3'"
+              :class="(detailActiveTab === 'Edit Detail Aset' || detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut') ? 'justify-between' : 'justify-end gap-3'"
             >
-              <!-- Left side required marker on Perawatan / Tindak Lanjut tab -->
-              <p v-if="detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut'" class="text-sm text-rose-500 italic font-medium">
+              <!-- Left side required marker on Edit / Perawatan / Tindak Lanjut tab -->
+              <p v-if="detailActiveTab === 'Edit Detail Aset' || detailActiveTab === 'Perawatan' || detailActiveTab === 'Tindak Lanjut'" class="text-sm text-rose-500 italic font-medium">
                 {{ t('inventory.requiredMarker') }}
               </p>
 
+              <!-- Edit Detail Aset Tab Footer Buttons -->
+              <div v-if="detailActiveTab === 'Edit Detail Aset'" class="flex items-center gap-3">
+                <Button
+                  type="button"
+                  @click="emit('update:open', false)"
+                  :disabled="isEditSubmitting"
+                  variant="white"
+                  size="xl"
+                >
+                  {{ t('common.cancel') }}
+                </Button>
+                <Button
+                  type="button"
+                  @click="triggerEditSubmit"
+                  :disabled="isEditSubmitting"
+                  variant="primary"
+                  size="xl"
+                  class="relative inline-flex items-center gap-2"
+                >
+                  <Loader2 v-if="isEditSubmitting" class="h-5 w-5 animate-spin" />
+                  <span :class="{ 'opacity-0': isEditSubmitting }">
+                    {{ t('inventory.saveChanges') }}
+                  </span>
+                </Button>
+              </div>
+
               <!-- Tindak Lanjut Tab Footer Buttons -->
-              <div v-if="detailActiveTab === 'Tindak Lanjut'" class="flex items-center gap-3">
+              <div v-else-if="detailActiveTab === 'Tindak Lanjut'" class="flex items-center gap-3">
                 <Button
                   type="button"
                   @click="emit('update:open', false)"
@@ -858,9 +1022,9 @@ const isAssetLocationActive = computed(() => {
               <template v-else>
                 <template v-if="detailActiveTab === 'Detail Aset'">
                 <Button 
-                  v-if="can('inventory.view') && asset && !isSoft"
+                  v-if="can('inventory.view') && effectiveAsset && !isSoft"
                   as="a"
-                  :href="`/smart/stock-management/assets/${asset.id}/qr-code`" 
+                  :href="`/smart/stock-management/assets/${effectiveAsset.id}/qr-code`" 
                   download 
                   target="_blank"
                   variant="warning"
@@ -874,8 +1038,8 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="asset && asset.memo_url"
-                  @click="openMemoFile(asset.memo_url)"
+                  v-if="effectiveAsset && effectiveAsset.memo_url"
+                  @click="openMemoFile(effectiveAsset.memo_url)"
                   variant="warning"
                   size="lg"
                   class="inline-flex items-center gap-2"
@@ -885,8 +1049,8 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="asset && asset.lost_doc_url && (asset.proposed_status === 'Hilang' || asset.condition === 'Hilang')"
-                  @click="openMemoFile(asset.lost_doc_url)"
+                  v-if="effectiveAsset && effectiveAsset.lost_doc_url && (effectiveAsset.proposed_status === 'Hilang' || effectiveAsset.condition === 'Hilang')"
+                  @click="openMemoFile(effectiveAsset.lost_doc_url)"
                   variant="warning"
                   size="lg"
                   class="inline-flex items-center gap-2"
@@ -913,8 +1077,8 @@ const isAssetLocationActive = computed(() => {
 
                 <!-- BoD/BoC Approval Document Button -->
                 <Button 
-                  v-if="asset && asset.bod_boc_approval_url"
-                  @click="openMemoFile(asset.bod_boc_approval_url)"
+                  v-if="effectiveAsset && effectiveAsset.bod_boc_approval_url"
+                  @click="openMemoFile(effectiveAsset.bod_boc_approval_url)"
                   variant="success"
                   size="lg"
                   class="inline-flex items-center gap-2"
@@ -924,7 +1088,7 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && asset && hasAssetStatus(asset.status, 'Pending:BoD/BoC', asset.approval_status)"
+                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'Pending:BoD/BoC', effectiveAsset.approval_status)"
                   @click="triggerBodBocUpload"
                   :disabled="isUploading"
                   variant="success"
@@ -937,8 +1101,8 @@ const isAssetLocationActive = computed(() => {
 
                 <!-- BoD/BoC Disapproval Document Button -->
                 <Button 
-                  v-if="asset && asset.bod_boc_disapproval_url"
-                  @click="openMemoFile(asset.bod_boc_disapproval_url)"
+                  v-if="effectiveAsset && effectiveAsset.bod_boc_disapproval_url"
+                  @click="openMemoFile(effectiveAsset.bod_boc_disapproval_url)"
                   variant="destructive"
                   size="lg"
                   class="inline-flex items-center gap-2"
@@ -948,7 +1112,7 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && asset && hasAssetStatus(asset.status, 'Pending:BoD/BoC', asset.approval_status)"
+                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'Pending:BoD/BoC', effectiveAsset.approval_status)"
                   @click="triggerBodBocDisapprovalUpload"
                   :disabled="isUploading"
                   variant="destructive"
@@ -957,15 +1121,6 @@ const isAssetLocationActive = computed(() => {
                 >
                   <Upload class="w-4 h-4" />
                   {{ isUploading ? t('inventory.uploading') : t('inventory.uploadBodBocDisapprovalDoc') }}
-                </Button>
-
-                <Button 
-                  v-if="can('inventory.manage')"
-                  @click="handleEditClick"
-                  variant="primary"
-                  size="lg"
-                >
-                  {{ t('inventory.editAssetDetail') }}
                 </Button>
               </template>
 

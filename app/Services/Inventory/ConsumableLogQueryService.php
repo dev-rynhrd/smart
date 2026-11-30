@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
  * Computes high-performance aggregations of consumable stock-in and stock-out events
  * recorded in inventory_logs, supporting hierarchical catalog, date, utilization, and audit logs.
  */
-class ConsumableMovementQueryService
+class ConsumableLogQueryService
 {
     /**
      * Retrieve hierarchical master options for consumable filters.

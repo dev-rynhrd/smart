@@ -36,9 +36,9 @@ use App\Http\Controllers\Smart\Manager\ManagerRequestController;
 use App\Http\Controllers\Smart\Manager\ManagerApprovedRequestController;
 use App\Http\Controllers\Smart\Manager\ManagerRequestApprovalController;
 use App\Http\Controllers\Smart\Manager\ExternalApprovalController;
-use App\Http\Controllers\Smart\Admin\AuditTrailController;
+use App\Http\Controllers\Smart\Admin\AssetLifecycleController;
 use App\Http\Controllers\Smart\Admin\ArchiveController;
-use App\Http\Controllers\Smart\Admin\InventoryAuditController;
+use App\Http\Controllers\Smart\Admin\InventoryLogController;
 use App\Http\Controllers\Smart\Admin\Master\CategoryController;
 use App\Http\Controllers\Smart\Admin\Master\TypeController;
 use App\Http\Controllers\Smart\Admin\Master\UomController;
@@ -187,6 +187,7 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
             // Assets
             Route::post('assets/bulk-update', [BulkAssetController::class, 'update'])->name('assets.bulk-update');
             Route::post('assets/bulk', [BulkAssetController::class, 'store'])->name('assets.bulk-store');
+            Route::get('assets/edit-options', [AssetController::class, 'editOptions'])->name('assets.edit-options');
             Route::get('assets/by-code/{code}', [AssetController::class, 'showByCode'])->name('assets.by-code');
             Route::resource('assets', AssetController::class)->only(['store', 'update', 'show']);
 
@@ -232,10 +233,10 @@ Route::middleware(['auth'])->prefix('smart')->name('smart.')->group(function () 
         Route::get('/employee-list/{employee}/loans', [EmployeeLoanController::class, 'index'])->name('employees.loans');
     });
 
-    // Audit Trails
-    Route::middleware(['permission:audit.view'])->group(function () {
-        Route::get('/audit-trail', [AuditTrailController::class, 'index'])->name('audit');
-        Route::get('/inventory-audit', [InventoryAuditController::class, 'index'])->name('inventory-audit');
+    // Asset & Inventory Logs
+    Route::middleware(['permission:log.view'])->group(function () {
+        Route::get('/asset-lifecycle', [AssetLifecycleController::class, 'index'])->name('asset-lifecycle');
+        Route::get('/inventory-log', [InventoryLogController::class, 'index'])->name('inventory-log');
     });
 
     // Requests List Management
