@@ -50,8 +50,8 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 1,
       number: '00001-LP-PTRE-26',
-      status: 'Belum Diverifikasi',
-      condition: 'Bagus',
+      status: 'belum_diverifikasi',
+      condition: 'bagus',
       price: 1000000,
       image_url: '',
       vehicle_registration: null,
@@ -66,9 +66,9 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 2,
       number: '00002-LP-PTRE-26',
-      active_status: 'Aktif',
-      status: 'Tersedia,Pending:BoD/BoC',
-      condition: 'Rusak Total',
+      active_status: 'aktif',
+      status: 'tersedia,pending_bod_boc',
+      condition: 'rusak_total',
       price: 2000000,
       image_url: '',
       vehicle_registration: null,
@@ -83,9 +83,9 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 3,
       number: '00003-LP-PTRE-26',
-      active_status: 'Aktif',
-      status: 'Tersedia,Pending:DM',
-      condition: 'Rusak',
+      active_status: 'aktif',
+      status: 'tersedia,pending_dm',
+      condition: 'rusak',
       price: 3000000,
       image_url: '',
       vehicle_registration: null,
@@ -100,9 +100,9 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 4,
       number: '00004-LP-PTRE-26',
-      active_status: 'Aktif',
-      status: 'Tersedia',
-      condition: 'Bagus',
+      active_status: 'aktif',
+      status: 'tersedia',
+      condition: 'bagus',
       price: 4000000,
       image_url: '',
       vehicle_registration: null,
@@ -117,9 +117,9 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 5,
       number: '00005-LP-PTRE-26',
-      active_status: 'Tidak Aktif',
-      status: 'Dihapus',
-      condition: 'Lelang/Hibah',
+      active_status: 'tidak_aktif',
+      status: 'dihapus',
+      condition: 'rusak_total',
       price: 5000000,
       image_url: '',
       vehicle_registration: null,
@@ -134,8 +134,8 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     {
       id: 6,
       number: '00006-LP-PTRE-26',
-      status: 'Standby',
-      condition: 'Bagus',
+      status: 'di_assign_lt',
+      condition: 'bagus',
       price: 6000000,
       image_url: '',
       vehicle_registration: null,
@@ -184,18 +184,18 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
     const vm = wrapper.vm as any;
 
     const numbers = vm.filteredUnits.map((u: any) => u.number);
-    expect(numbers).toContain('00002-LP-PTRE-26'); // Tersedia,Pending:BoD/BoC
-    expect(numbers).toContain('00003-LP-PTRE-26'); // Tersedia,Pending:DM
-    expect(numbers).toContain('00004-LP-PTRE-26'); // Tersedia
-    expect(numbers).toContain('00006-LP-PTRE-26'); // Standby
-    expect(numbers).not.toContain('00005-LP-PTRE-26'); // active_status: Tidak Aktif (hidden by default)
-    expect(numbers).not.toContain('00001-LP-PTRE-26'); // Belum Diverifikasi
-    expect(vm.availableStatuses).not.toContain('Tidak Aktif');
+    expect(numbers).toContain('00002-LP-PTRE-26'); // tersedia,pending_bod_boc
+    expect(numbers).toContain('00003-LP-PTRE-26'); // tersedia,pending_dm
+    expect(numbers).toContain('00004-LP-PTRE-26'); // tersedia
+    expect(numbers).toContain('00006-LP-PTRE-26'); // di_assign_lt
+    expect(numbers).not.toContain('00005-LP-PTRE-26'); // active_status: tidak_aktif (hidden by default)
+    expect(numbers).not.toContain('00001-LP-PTRE-26'); // belum_diverifikasi
+    expect(vm.availableStatuses).not.toContain('tidak_aktif');
 
     vm.showInactiveAssets = true;
     const expandedNumbers = vm.filteredUnits.map((u: any) => u.number);
     expect(expandedNumbers).toContain('00005-LP-PTRE-26');
-    expect(vm.availableStatuses).toContain('Tidak Aktif');
+    expect(vm.availableStatuses).toContain('tidak_aktif');
   });
 
   it('filters to only unverified units when statusScope="unverified"', () => {
@@ -239,17 +239,17 @@ describe('NonConsumableListTab.vue - statusScope Flag', () => {
   it('populates availableStatuses accurately according to statusScope', () => {
     const standardWrapper = mountTab({ statusScope: 'standard' });
     const standardVm = standardWrapper.vm as any;
-    expect(standardVm.availableStatuses).not.toContain('Belum Diverifikasi');
-    expect(standardVm.availableStatuses).toContain('Pending:BoD/BoC');
-    expect(standardVm.availableStatuses).toContain('Pending:DM');
-    expect(standardVm.availableStatuses).toContain('Tersedia');
+    expect(standardVm.availableStatuses).not.toContain('belum_diverifikasi');
+    expect(standardVm.availableStatuses).toContain('pending_bod_boc');
+    expect(standardVm.availableStatuses).toContain('pending_dm');
+    expect(standardVm.availableStatuses).toContain('tersedia');
 
     const allWrapper = mountTab({ statusScope: 'all' });
     const allVm = allWrapper.vm as any;
-    expect(allVm.availableStatuses).toContain('Belum Diverifikasi');
-    expect(allVm.availableStatuses).toContain('Pending:BoD/BoC');
-    expect(allVm.availableStatuses).toContain('Pending:DM');
-    expect(allVm.availableStatuses).toContain('Tersedia');
+    expect(allVm.availableStatuses).toContain('belum_diverifikasi');
+    expect(allVm.availableStatuses).toContain('pending_bod_boc');
+    expect(allVm.availableStatuses).toContain('pending_dm');
+    expect(allVm.availableStatuses).toContain('tersedia');
   });
 
   describe('showErrorModal prop', () => {

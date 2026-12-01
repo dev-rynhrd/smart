@@ -35,13 +35,13 @@ class RequestCancellationController extends Controller
 
         DB::transaction(function () use ($request, $httpRequest, $validated, $userName) {
             $oldStatus = $request->status;
-            $request->update(['status' => 'cancel']);
+            $request->update(['status' => 'cancelled']);
             $request->items()->update(['status' => 'cancelled']);
 
             RequestStatusLog::create([
                 'request_id' => $request->id,
                 'status_from' => $oldStatus,
-                'status_to' => 'cancel',
+                'status_to' => 'cancelled',
                 'changed_by' => $httpRequest->user()->id,
                 'note' => !empty($validated['note']) ? $validated['note'] : "Permintaan dibatalkan oleh {$userName}.",
             ]);

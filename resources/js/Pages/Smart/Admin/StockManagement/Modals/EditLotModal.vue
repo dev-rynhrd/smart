@@ -72,7 +72,7 @@ const form = useForm({
   number: '',
   barang_id: '' as string | number,
   model_id: '' as string | number,
-  entry_type: 'Procurement' as 'Procurement' | 'Hibah',
+  entry_type: 'procurement' as 'procurement' | 'hibah',
   po_number: '',
   purchase_date: '',
   date_of_grant: '',
@@ -85,7 +85,7 @@ const form = useForm({
   // Consumable fields
   location_id: '' as string | number,
   unit_price: '' as string | number,
-  burden: 'Corporate' as string,
+  burden: 'corporate' as string,
   project_id: '' as string | number,
   image_url: null as File | null,
   image_url_name: '',
@@ -134,7 +134,7 @@ watch(() => form.memo_number, v => { if (v && errors.value.memo_number) errors.v
 watch(() => form.date_of_grant, v => { if (v && errors.value.date_of_grant) errors.value.date_of_grant = ''; });
 watch(() => form.burden, v => {
   if (v && errors.value.burden) errors.value.burden = '';
-  if (v !== 'Project') {
+  if (v !== 'project') {
     form.project_id = '';
     errors.value.project_id = '';
   }
@@ -151,7 +151,7 @@ const resetModalState = () => {
   form.number = '';
   form.barang_id = '';
   form.model_id = '';
-  form.entry_type = 'Procurement';
+  form.entry_type = 'procurement';
   form.po_number = '';
   form.purchase_date = '';
   form.date_of_grant = '';
@@ -163,7 +163,7 @@ const resetModalState = () => {
   form.vendor_id = '';
   form.location_id = '';
   form.unit_price = '';
-  form.burden = props.isConsumable ? 'Tidak berubah' : '';
+  form.burden = props.isConsumable ? 'tidak_berubah' : '';
   form.project_id = '';
   form.image_url = null;
   form.image_url_name = '';
@@ -189,7 +189,7 @@ watch(() => props.open, (val) => {
     form.number = item.number || '';
     form.barang_id = item.barang_id || item.model_id || '';
     form.model_id = item.model_id || item.barang_id || '';
-    form.entry_type = (item.entry_type === 'Hibah') ? 'Hibah' : 'Procurement';
+    form.entry_type = (item.entry_type === 'hibah') ? 'hibah' : 'procurement';
     form.po_number = item.po_number || '';
     form.organizer_id = item.organizer_id || '';
     form.vendor_id = item.vendor_id || item.legacy_vendor_id || '';
@@ -201,7 +201,7 @@ watch(() => props.open, (val) => {
         receiptDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
       }
     }
-    if (form.entry_type === 'Hibah') {
+    if (form.entry_type === 'hibah') {
       form.date_of_grant = receiptDate;
       form.purchase_date = '';
     } else {
@@ -217,7 +217,7 @@ watch(() => props.open, (val) => {
     if (props.isConsumable) {
       form.location_id = item.location_id || '';
       form.unit_price = item.unitPrice || item.unit_price || '';
-      form.burden = item.burden || 'Corporate';
+      form.burden = item.burden || 'corporate';
       form.project_id = item.project_id || '';
       form.image_url_name = (item.imageUrl || item.image_url || '').split('/').pop() || '';
     } else {
@@ -232,7 +232,7 @@ watch(() => props.open, (val) => {
     form.number = '';
     form.barang_id = '';
     form.model_id = '';
-    form.entry_type = 'Procurement';
+    form.entry_type = 'procurement';
     form.po_number = '';
     form.purchase_date = '';
     form.date_of_grant = '';
@@ -244,7 +244,7 @@ watch(() => props.open, (val) => {
     form.vendor_id = '';
     form.location_id = '';
     form.unit_price = '';
-    form.burden = props.isConsumable ? 'Tidak berubah' : '';
+    form.burden = props.isConsumable ? 'tidak_berubah' : '';
     form.project_id = '';
     form.image_url_name = '';
   }
@@ -286,7 +286,7 @@ const handleSubmit = () => {
 
   if (isSingle.value) {
     let isValid = true;
-    if (form.entry_type === 'Procurement') {
+    if (form.entry_type === 'procurement') {
       if (!form.po_number || !String(form.po_number).trim()) {
         errors.value.po_number = t('inventory.poNumberRequired');
         isValid = false;
@@ -300,7 +300,7 @@ const handleSubmit = () => {
         isValid = false;
       }
     } else {
-      // Hibah
+      // hibah
       if (!form.memo_number || !String(form.memo_number).trim()) {
         errors.value.memo_number = t('inventory.memoNumberRequired');
         isValid = false;
@@ -320,7 +320,7 @@ const handleSubmit = () => {
       if (!form.burden) {
         errors.value.burden = t('inventory.burdenRequired');
         isValid = false;
-      } else if (form.burden === 'Project' && !form.project_id) {
+      } else if (form.burden === 'project' && !form.project_id) {
         errors.value.project_id = t('inventory.projectRequired');
         isValid = false;
       }
@@ -344,15 +344,15 @@ const handleSubmit = () => {
         model_id: data.model_id || data.barang_id,
         entry_type: data.entry_type,
         organizer_id: data.organizer_id,
-        purchase_grant_date: data.entry_type === 'Procurement' ? data.purchase_date : data.date_of_grant,
+        purchase_grant_date: data.entry_type === 'procurement' ? data.purchase_date : data.date_of_grant,
         purchase_date: data.purchase_date,
         date_of_grant: data.date_of_grant,
-        po_number: data.entry_type === 'Procurement' ? data.po_number : null,
-        vendor_id: data.entry_type === 'Procurement' ? (data.vendor_id ? Number(data.vendor_id) : null) : null,
-        memo_number: data.entry_type === 'Hibah' ? data.memo_number : null,
+        po_number: data.entry_type === 'procurement' ? data.po_number : null,
+        vendor_id: data.entry_type === 'procurement' ? (data.vendor_id ? Number(data.vendor_id) : null) : null,
+        memo_number: data.entry_type === 'hibah' ? data.memo_number : null,
       };
 
-      if (data.entry_type === 'Hibah') {
+      if (data.entry_type === 'hibah') {
         if (data.memo_file) {
           fd.memo_file = data.memo_file;
         } else if (data.delete_memo) {
@@ -362,7 +362,7 @@ const handleSubmit = () => {
 
       if (props.isConsumable) {
         fd.burden = data.burden;
-        fd.project_id = data.burden === 'Project' ? data.project_id : null;
+        fd.project_id = data.burden === 'project' ? data.project_id : null;
         fd.location_id = data.location_id ? Number(data.location_id) : null;
         fd.unit_price = data.unit_price || null;
         if (data.image_url) {
@@ -391,7 +391,7 @@ const handleSubmit = () => {
   } else {
     // Bulk edit
     let isValid = true;
-    if (props.isConsumable && form.burden === 'Project' && !form.project_id) {
+    if (props.isConsumable && form.burden === 'project' && !form.project_id) {
       errors.value.project_id = t('inventory.projectRequired');
       isValid = false;
     }
@@ -404,7 +404,7 @@ const handleSubmit = () => {
       form.organizer_id || form.vendor_id || form.purchase_date ||
       (props.isConsumable && (
         form.location_id || form.unit_price || form.image_url ||
-        (form.burden && form.burden !== 'Tidak berubah')
+        (form.burden && form.burden !== 'tidak_berubah')
       ))
     );
     if (!hasField) {
@@ -424,9 +424,9 @@ const handleSubmit = () => {
         if (data.location_id) fd.location_id = data.location_id;
         if (data.unit_price) fd.unit_price = data.unit_price;
         if (data.image_url) fd.image_url = data.image_url;
-        if (data.burden && data.burden !== 'Tidak berubah') {
+        if (data.burden && data.burden !== 'tidak_berubah') {
           fd.burden = data.burden;
-          if (data.burden === 'Project') {
+          if (data.burden === 'project') {
             fd.project_id = data.project_id;
           }
         }

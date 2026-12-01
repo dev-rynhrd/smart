@@ -39,8 +39,8 @@ const canOpname = computed(() => {
 
 const isMaintenanceAllowed = computed(() => {
   if (!props.asset?.status) return true;
-  return props.asset.active_status !== 'Tidak Aktif' &&
-         !hasAssetStatus(props.asset.status, 'Dihapus', props.asset.approval_status);
+  return props.asset.active_status !== 'tidak_aktif' &&
+         !hasAssetStatus(props.asset.status, 'dihapus', props.asset.approval_status);
 });
 
 const canMaintain = computed(() => {

@@ -244,11 +244,11 @@ const timelineSteps = computed((): TimelineStep[] => {
             user: `<span class="font-bold text-foreground">${confirmer}</span>`
           });
         }
-      } else if (log.status_to === 'reject') {
+      } else if (log.status_to === 'rejected') {
         title = t('fulfillment.rejectedTimeline');
         status = 'rejected';
         description = t('fulfillment.rejectedDesc', { type: typeLabelTitle.value });
-      } else if (log.status_to === 'cancel') {
+      } else if (log.status_to === 'cancelled') {
         title = t('fulfillment.cancelledByUser');
         status = 'rejected';
       } else if (log.status_to === 'pending') {
@@ -275,7 +275,7 @@ const timelineSteps = computed((): TimelineStep[] => {
 
   // Step 3: Active step if waiting for return confirmation
   const currentStatus = r.raw_status || r.status;
-  const isFinalStatus = ['success', 'reject', 'cancel'].includes(currentStatus);
+  const isFinalStatus = ['success', 'rejected', 'cancelled'].includes(currentStatus);
   if (!isFinalStatus && currentStatus === 'return') {
     const returnDesc = `
       <div class="space-y-0.5 mt-1 text-xs">

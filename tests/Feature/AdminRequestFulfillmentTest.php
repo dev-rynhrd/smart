@@ -160,9 +160,9 @@ class AdminRequestFulfillmentTest extends TestCase
         $midLot = Lot::factory()->create(['barang_id' => $barang->id, 'purchase_grant_date' => now()->subDays(10)]);
         $newLot = Lot::factory()->create(['barang_id' => $barang->id, 'purchase_grant_date' => now()->subDays(2)]);
 
-        $oldUnit = Unit::factory()->create(['lot_id' => $oldLot->id, 'status' => 'Tersedia', 'number' => 'AST-OLD-01']);
-        $midUnit = Unit::factory()->create(['lot_id' => $midLot->id, 'status' => 'Tersedia', 'number' => 'AST-MID-02']);
-        $newUnit = Unit::factory()->create(['lot_id' => $newLot->id, 'status' => 'Tersedia', 'number' => 'AST-NEW-03']);
+        $oldUnit = Unit::factory()->create(['lot_id' => $oldLot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-OLD-01']);
+        $midUnit = Unit::factory()->create(['lot_id' => $midLot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-MID-02']);
+        $newUnit = Unit::factory()->create(['lot_id' => $newLot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-NEW-03']);
 
         $req = SmartRequest::create([
             'request_number' => '0926-0005',
@@ -299,9 +299,9 @@ class AdminRequestFulfillmentTest extends TestCase
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
 
-        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-U1']);
-        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-U2']);
-        $unit3 = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-U3']);
+        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-U1']);
+        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-U2']);
+        $unit3 = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-U3']);
 
         $req = SmartRequest::create([
             'request_number' => '0926-0007',
@@ -360,7 +360,7 @@ class AdminRequestFulfillmentTest extends TestCase
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
 
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-FULL-01']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-FULL-01']);
 
         $req = SmartRequest::create([
             'request_number' => '0926-0008',
@@ -422,7 +422,7 @@ class AdminRequestFulfillmentTest extends TestCase
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
 
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-PART-01']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-PART-01']);
 
         $req = SmartRequest::create([
             'request_number' => '0926-0009',
@@ -491,8 +491,8 @@ class AdminRequestFulfillmentTest extends TestCase
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
 
-        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-SUB-01']);
-        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-SUB-02']);
+        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-SUB-01']);
+        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-SUB-02']);
 
         $req = SmartRequest::create([
             'request_number' => '0926-SUB1',
@@ -557,7 +557,7 @@ class AdminRequestFulfillmentTest extends TestCase
         $sub = Subcategory::factory()->create(['category_id' => $cat->id, 'is_consumable' => false]);
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia']);
 
         // 1. Newly confirmed request (0 confirmed units) -> Perlu Alokasi ONLY
         $newlyConfirmed = SmartRequest::create([
@@ -679,7 +679,7 @@ class AdminRequestFulfillmentTest extends TestCase
         }
 
         // Requests that MUST NOT be counted (borrow is explicitly excluded, plus wait and archived statuses)
-        $excludedStatuses = ['borrow', 'wait', 'success', 'reject', 'cancel'];
+        $excludedStatuses = ['borrow', 'wait', 'success', 'rejected', 'cancelled'];
         foreach ($excludedStatuses as $idx => $status) {
             SmartRequest::create([
                 'request_number' => '0926-EXC-' . $idx,
@@ -821,7 +821,7 @@ class AdminRequestFulfillmentTest extends TestCase
             'specification' => 'Core i7 16GB',
         ]);
         $lotAsset = Lot::factory()->create(['barang_id' => $barangAsset->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lotAsset->id, 'status' => 'Tersedia', 'number' => 'AST-VAR-01']);
+        $unit = Unit::factory()->create(['lot_id' => $lotAsset->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-VAR-01']);
 
         // 2. Consumable item
         $catConsumable = Category::factory()->create();
@@ -890,7 +890,7 @@ class AdminRequestFulfillmentTest extends TestCase
         $sub = Subcategory::factory()->create(['category_id' => $cat->id, 'is_consumable' => false]);
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-SHARED-01']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-SHARED-01']);
 
         $req1 = SmartRequest::create([
             'request_number' => '0926-ST01',
@@ -960,7 +960,7 @@ class AdminRequestFulfillmentTest extends TestCase
         $sub = Subcategory::factory()->create(['category_id' => $cat->id, 'is_consumable' => false]);
         $barang = Barang::factory()->create(['subcategory_id' => $sub->id]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'number' => 'AST-EVICT-01']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'active_status' => 'aktif', 'status' => 'tersedia', 'number' => 'AST-EVICT-01']);
 
         $req1 = SmartRequest::create([
             'request_number' => '0926-EV01',

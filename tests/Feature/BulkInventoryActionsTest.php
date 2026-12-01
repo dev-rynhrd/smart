@@ -148,8 +148,8 @@ class BulkInventoryActionsTest extends TestCase
             'number' => 'AST-00001',
             'lot_id' => $lotWithUnit->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'price' => 100000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -187,13 +187,14 @@ class BulkInventoryActionsTest extends TestCase
             'number' => '00001-ELKT-IT-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 1500000,
             'use_lot_image' => '1',
             'bulk_quantity' => 3,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -212,8 +213,8 @@ class BulkInventoryActionsTest extends TestCase
             'number' => 'AST-001',
             'lot_id' => $lot->id,
             'location_id' => $location1->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'price' => 100000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -222,8 +223,8 @@ class BulkInventoryActionsTest extends TestCase
             'number' => 'AST-002',
             'lot_id' => $lot->id,
             'location_id' => $location1->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'price' => 100000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -231,14 +232,14 @@ class BulkInventoryActionsTest extends TestCase
         $response = $this->actingAs($user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$unit1->id, $unit2->id],
             'location_id' => $location2->id,
-            'condition' => 'Rusak',
+            'condition' => 'rusak',
         ]);
 
         $response->assertRedirect();
         $response->assertSessionHas('success');
 
-        $this->assertDatabaseHas('assets', ['id' => $unit1->id, 'location_id' => $location2->id, 'condition' => 'Rusak']);
-        $this->assertDatabaseHas('assets', ['id' => $unit2->id, 'location_id' => $location2->id, 'condition' => 'Rusak']);
+        $this->assertDatabaseHas('assets', ['id' => $unit1->id, 'location_id' => $location2->id, 'condition' => 'rusak']);
+        $this->assertDatabaseHas('assets', ['id' => $unit2->id, 'location_id' => $location2->id, 'condition' => 'rusak']);
     }
 
     public function test_can_view_consumable_lots_page(): void

@@ -6,6 +6,7 @@
  */
 import { ref, computed, watch, onMounted, onUnmounted, h } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { getConditionLabel } from '@/lib/assetStatus';
 import { useModalLock } from '@/composables/useModalLock';
 import { toast } from 'vue-sonner';
 import axios from 'axios';
@@ -25,7 +26,7 @@ import DetailAssetModal from '@/Pages/Smart/Admin/StockManagement/Modals/DetailA
 import type { ColumnDef } from '@tanstack/vue-table';
 import { X, ArrowUpDown, Loader2, ChevronDown, Eye } from 'lucide-vue-next';
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 
 export interface EmployeeData {
   id: number;
@@ -138,10 +139,10 @@ const currentTabName = computed({
 const renderConditionBadge = (condition: string) => {
   const cond = condition || '';
   let textClass = 'text-foreground text-sm';
-  if (cond === 'Bagus') textClass = 'text-emerald-600 font-semibold text-sm';
-  else if (cond === 'Rusak' || cond === 'Ditandai Rusak Total' || cond === 'Rusak Total' || cond === 'Hilang') textClass = 'text-rose-600 font-semibold text-sm';
+  if (cond === 'bagus') textClass = 'text-emerald-600 font-semibold text-sm';
+  else if (cond === 'rusak' || cond === 'ditandai_rusak_total' || cond === 'rusak_total' || cond === 'hilang') textClass = 'text-rose-600 font-semibold text-sm';
 
-  return h('span', { class: textClass }, cond || '-');
+  return h('span', { class: textClass }, getConditionLabel(cond, t, te) || '-');
 };
 
 // --- Active Tab Filtering ---
@@ -250,7 +251,7 @@ const filteredHistoricalLoans = computed(() => {
   return list;
 });
 
-const conditionOptions = ['Bagus', 'Rusak', 'Rusak Total', 'Hilang'];
+const conditionOptions = ['bagus', 'rusak', 'rusak_total', 'hilang'];
 
 // --- PIC Location Tabs Filtering (shared for pic_active & pic_history) ---
 const currentPicSource = computed(() =>
@@ -725,14 +726,14 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" :class="['w-[160px] justify-between rounded-[14px] font-normal', !activeConditionFilter ? 'text-muted-foreground' : 'text-foreground']">
-                          <span class="truncate">{{ activeConditionFilter || t('admin.allConditions') }}</span>
+                          <span class="truncate">{{ getConditionLabel(activeConditionFilter, t, te) || t('admin.allConditions') }}</span>
                           <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent class="w-[160px] rounded-[14px] max-h-60 overflow-y-auto" align="start" :side-offset="4">
                         <DropdownMenuItem @select="activeConditionFilter = ''">{{ t('admin.allConditions') }}</DropdownMenuItem>
                         <DropdownMenuItem v-for="cond in conditionOptions" :key="cond" @select="activeConditionFilter = cond">
-                          {{ cond }}
+                          {{ getConditionLabel(cond, t, te) }}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -828,14 +829,14 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" :class="['w-[160px] justify-between rounded-[14px] font-normal', !historyConditionFilter ? 'text-muted-foreground' : 'text-foreground']">
-                          <span class="truncate">{{ historyConditionFilter || t('admin.allConditions') }}</span>
+                          <span class="truncate">{{ getConditionLabel(historyConditionFilter, t, te) || t('admin.allConditions') }}</span>
                           <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent class="w-[160px] rounded-[14px] max-h-60 overflow-y-auto" align="start" :side-offset="4">
                         <DropdownMenuItem @select="historyConditionFilter = ''">{{ t('admin.allConditions') }}</DropdownMenuItem>
                         <DropdownMenuItem v-for="cond in conditionOptions" :key="cond" @select="historyConditionFilter = cond">
-                          {{ cond }}
+                          {{ getConditionLabel(cond, t, te) }}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -927,14 +928,14 @@ const activeAssignmentColumns = computed<ColumnDef<LoanItem>[]>(() =>
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="outline" :class="['w-[160px] justify-between rounded-[14px] font-normal', !picConditionFilter ? 'text-muted-foreground' : 'text-foreground']">
-                          <span class="truncate">{{ picConditionFilter || t('admin.allConditions') }}</span>
+                          <span class="truncate">{{ getConditionLabel(picConditionFilter, t, te) || t('admin.allConditions') }}</span>
                           <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent class="w-[160px] rounded-[14px] max-h-60 overflow-y-auto" align="start" :side-offset="4">
                         <DropdownMenuItem @select="picConditionFilter = ''">{{ t('admin.allConditions') }}</DropdownMenuItem>
                         <DropdownMenuItem v-for="cond in conditionOptions" :key="cond" @select="picConditionFilter = cond">
-                          {{ cond }}
+                          {{ getConditionLabel(cond, t, te) }}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>

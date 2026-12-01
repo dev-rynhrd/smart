@@ -118,7 +118,7 @@ class EmailTemplatesTest extends TestCase
             'end_date' => now()->addDays(5),
         ]);
 
-        $mail = new ManagerRequestApprovalMail($req, $manager, 'Peminjaman');
+        $mail = new ManagerRequestApprovalMail($req, $manager, 'peminjaman');
         $this->assertEquals('[SMART] Approval Request: New Borrowing [REQ-0000010]', $mail->envelope()->subject);
         $rendered = $mail->render();
 
@@ -172,7 +172,7 @@ class EmailTemplatesTest extends TestCase
             'utilization' => 'corporate',
             'org_id' => $requester->hrdEmployee->orgchart_id,
             'reasoning' => 'Monthly printing stock',
-            'status' => 'reject',
+            'status' => 'rejected',
         ]);
 
         RequestItem::create([
@@ -221,7 +221,7 @@ class EmailTemplatesTest extends TestCase
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
             'number' => '00001-LP-PTRE-26',
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -249,7 +249,7 @@ class EmailTemplatesTest extends TestCase
         $this->assertStringContainsString('Asset Location', $rendered);
         $this->assertStringContainsString('Condition', $rendered);
         $this->assertStringContainsString('Good', $rendered);
-        $this->assertStringNotContainsString('Bagus', $rendered);
+        $this->assertStringNotContainsString('bagus', $rendered);
         $this->assertStringNotContainsString('Initial Condition', $rendered);
         $this->assertStringNotContainsString('Proposed Condition', $rendered);
         $this->assertStringContainsString('Created By', $rendered);
@@ -270,7 +270,7 @@ class EmailTemplatesTest extends TestCase
             ['number' => 'AST-DEL-002', 'name' => 'Dell Monitor 27 inch', 'location' => 'Main Office - Floor 2'],
         ];
 
-        $mail = new DMBulkAssetDeletionRequest(5, 'Rusak Total', $sampleAssets, $requester, 'Jane Manager');
+        $mail = new DMBulkAssetDeletionRequest(5, 'rusak_total', $sampleAssets, $requester, 'Jane Manager');
         $this->assertEquals('[SMART] Asset Deletion Batch Approval Request: 5 Units (Rusak Total)', $mail->envelope()->subject);
         $rendered = $mail->render();
 

@@ -332,7 +332,7 @@ const columns = computed<ColumnDef<ApprovalItem>[]>(() => [
           h('span', { class: 'sr-only' }, t('approvals.openMemo'))
         ])
       ];
-      if (item.proposed_condition === 'Hilang' || item.proposed_status === 'Hilang') {
+      if (item.proposed_condition === 'hilang' || item.proposed_status === 'hilang') {
         buttons.push(
           h(Button, {
             variant: 'table-warning',

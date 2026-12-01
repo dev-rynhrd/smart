@@ -77,7 +77,7 @@ export function parseAndLocalizeTimelineNote(
   // - "Seluruh assignment diselesaikan secara manual oleh Admin Alice di Ruang IFS."
   // - "Seluruh assignment diselesaikan secara manual oleh Admin Alice." (migrated historical assignment)
   // - "Seluruh peminjaman diselesaikan secara manual oleh Admin di Ruang IFS. Seluruh aset berstatus Tersedia."
-  const finishAllRegex = /^Seluruh\s+(peminjaman|penugasan|assignment)\s+diselesaikan\s+secara\s+manual\s+oleh\s+Admin(?:\s+([^.\n]+?))?(?:\s+di\s+([^.\n]+?))?(?:\.\s*Seluruh aset berstatus Tersedia|\.|$)/i;
+  const finishAllRegex = /^Seluruh\s+(peminjaman|penugasan|assignment)\s+diselesaikan\s+secara\s+manual\s+oleh\s+Admin(?:\s+(?!di\s)([^.\n]+?))?(?:\s+di\s+([^.\n]+?))?(?:\.\s*Seluruh aset berstatus (?:tersedia|Tersedia)|\.|$)/i;
   const matchAll = trimmed.match(finishAllRegex);
   if (matchAll) {
     const actionWord = matchAll[1].toLowerCase();

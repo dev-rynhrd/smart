@@ -51,21 +51,21 @@ const previewObjectUrl = ref<string | null>(null);
 const isOpnameAllowed = computed(() => Boolean(props.asset?.is_opname_allowed ?? true));
 const isBorrowedStOrRent = computed(() => {
   const s = String(props.asset?.status || '').toLowerCase();
-  return s === 'dipinjam (st)' || s === 'dipinjam (sewa)';
+  return s === 'dipinjam_st' || s === 'dipinjam_sewa';
 });
-const isInvalidAssignment = computed(() => props.asset?.status === 'Assignment Tak Valid');
-const isTersedia = computed(() => props.asset?.status === 'Tersedia');
-const isLocationAssignedLt = computed(() => props.asset?.status === 'Di-assign (LT)' && Boolean(props.asset?.is_assigned_to_location));
-const isRequestLt = computed(() => props.asset?.status === 'Di-assign (LT)' && !props.asset?.is_assigned_to_location);
+const isInvalidAssignment = computed(() => props.asset?.status === 'assignment_tak_valid');
+const isTersedia = computed(() => props.asset?.status === 'tersedia');
+const isLocationAssignedLt = computed(() => props.asset?.status === 'di_assign_lt' && Boolean(props.asset?.is_assigned_to_location));
+const isRequestLt = computed(() => props.asset?.status === 'di_assign_lt' && !props.asset?.is_assigned_to_location);
 
 const isAssignmentOrBorrowing = computed(() => {
   const s = String(props.asset?.status || '').toLowerCase();
-  return s.includes('di-assign') || s.includes('dipinjam');
+  return s.includes('di_assign') || s.includes('dipinjam');
 });
 
 const isBorrowedOrAssigned = computed(() => {
   const s = String(props.asset?.status || '').toLowerCase();
-  return s.includes('dipinjam') || s.includes('di-assign');
+  return s.includes('dipinjam') || s.includes('di_assign');
 });
 
 const isRestrictedAsset = computed(() => {
@@ -112,9 +112,9 @@ const currentHolderId = computed<number | null>(() => {
 });
 
 const conditionOptions = [
-  { value: 'Bagus', label: () => t('inventory.conditionGood') },
-  { value: 'Rusak', label: () => t('inventory.conditionDamaged') },
-  { value: 'Ditandai Rusak Total', label: () => t('inventory.conditionMarkedTotalDamage') },
+  { value: 'bagus', label: () => t('inventory.conditionGood') },
+  { value: 'rusak', label: () => t('inventory.conditionDamaged') },
+  { value: 'ditandai_rusak_total', label: () => t('inventory.conditionMarkedTotalDamage') },
 ];
 
 type AssignmentAction =
@@ -130,7 +130,7 @@ type AssignmentAction =
 const form = useForm({
   asset_id: props.asset?.id || null,
   location_id: props.asset?.location_id || null,
-  condition: props.asset?.condition || 'Bagus',
+  condition: props.asset?.condition || 'bagus',
   qc_pass: null as boolean | null,
   image_url: null as File | null,
   image_url_name: props.asset?.image_url ? props.asset.image_url.split('/').pop() || '' : '',
@@ -140,11 +140,11 @@ const form = useForm({
   observed_holder_id: null as number | null,
   location_pic_id: props.asset?.location_pic_id ? Number(props.asset.location_pic_id) : (null as number | null),
   specification: props.asset?.specification || '',
-  borrowing_type: props.asset?.borrowing_type || props.asset?.type || 'LT',
+  borrowing_type: props.asset?.borrowing_type || props.asset?.type || 'lt',
   price: props.asset?.price !== null && props.asset?.price !== undefined ? props.asset.price : '',
-  classification: props.asset?.classification || 'Aset',
+  classification: props.asset?.classification || 'aset',
   is_non_owned: Boolean(props.asset?.is_non_owned),
-  burden: props.asset?.burden || 'Corporate',
+  burden: props.asset?.burden || 'corporate',
   project_id: props.asset?.project_id || '',
   serial_number: props.asset?.serial_number || '',
   warranty_date: props.asset?.warranty_date || null,
@@ -154,7 +154,7 @@ watch(() => props.asset, (next) => {
   if (!next) return;
   form.asset_id = next.id;
   form.location_id = next.location_id || null;
-  form.condition = next.condition || 'Bagus';
+  form.condition = next.condition || 'bagus';
   form.qc_pass = null;
   form.image_url = null;
   form.image_url_name = next.image_url ? next.image_url.split('/').pop() || '' : '';
@@ -164,11 +164,11 @@ watch(() => props.asset, (next) => {
   form.observed_holder_id = null;
   form.location_pic_id = next.location_pic_id ? Number(next.location_pic_id) : null;
   form.specification = next.specification || '';
-  form.borrowing_type = next.borrowing_type || next.type || 'LT';
+  form.borrowing_type = next.borrowing_type || next.type || 'lt';
   form.price = next.price !== null && next.price !== undefined ? next.price : '';
-  form.classification = next.classification || 'Aset';
+  form.classification = next.classification || 'aset';
   form.is_non_owned = Boolean(next.is_non_owned);
-  form.burden = next.burden || 'Corporate';
+  form.burden = next.burden || 'corporate';
   form.project_id = next.project_id || '';
   form.serial_number = next.serial_number || '';
   form.warranty_date = next.warranty_date || null;
@@ -214,13 +214,13 @@ const availableActions = computed<ActionOption[]>(() => {
         value: 'invalid_assignment',
         title: t('inventory.opname.invalidAssignmentTitle'),
         subtitlePrefix: t('inventory.opname.switchStatusPrefix'),
-        badgeStatus: 'Assignment Tak Valid',
+        badgeStatus: 'assignment_tak_valid',
       },
       {
         value: 'assign_to_location',
         title: t('inventory.opname.assignedToLocationTitle'),
         subtitlePrefix: t('inventory.opname.switchStatusPrefix'),
-        badgeStatus: 'Di-assign (LT)',
+        badgeStatus: 'di_assign_lt',
       },
     ];
   }
@@ -232,7 +232,7 @@ const availableActions = computed<ActionOption[]>(() => {
         value: 'unrecorded_return',
         title: t('inventory.opname.unrecordedReturnTitle'),
         subtitlePrefix: t('inventory.opname.switchStatusPrefix'),
-        badgeStatus: 'Tersedia',
+        badgeStatus: 'tersedia',
       },
       {
         value: 'transfer_to_another_location',
@@ -253,7 +253,7 @@ const availableActions = computed<ActionOption[]>(() => {
         value: 'unrecorded_return',
         title: t('inventory.opname.unrecordedReturnTitle'),
         subtitlePrefix: t('inventory.opname.switchStatusPrefix'),
-        badgeStatus: 'Tersedia',
+        badgeStatus: 'tersedia',
       },
       {
         value: 'transfer_to_location',
@@ -336,7 +336,7 @@ const handleSubmit = () => {
         qc_pass: data.qc_pass === null ? '' : (data.qc_pass ? '1' : '0'),
         delete_image: data.delete_image ? '1' : '0',
         is_non_owned: data.is_non_owned ? '1' : '0',
-        project_id: data.burden === 'Project' ? data.project_id : '',
+        project_id: data.burden === 'project' ? data.project_id : '',
       };
       if (!data.image_url) {
         delete payload.image_url;
@@ -399,7 +399,7 @@ const handleSubmit = () => {
           <span
             :class="[
               'font-semibold text-right',
-              asset?.condition === 'Bagus' ? 'text-emerald-600' :
+              asset?.condition === 'bagus' ? 'text-emerald-600' :
               asset?.condition === 'Lelang/Hibah' ? 'text-purple-600' :
               'text-rose-600'
             ]"

@@ -37,8 +37,8 @@ class BulkLotController extends Controller
             'organizer_id' => 'nullable|exists:organizers,id',
             'vendor_id' => 'nullable|exists:vendors,id',
             'purchase_grant_date' => 'nullable|date',
-            'burden' => 'nullable|string|in:Corporate,Project,Tidak berubah',
-            'project_id' => ['required_if:burden,Project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
+            'burden' => 'nullable|string|in:corporate,project,tidak_berubah',
+            'project_id' => ['required_if:burden,project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
             'location_id' => 'nullable|exists:locations,id',
             'unit_price' => 'nullable|numeric|min:0',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
@@ -73,9 +73,9 @@ class BulkLotController extends Controller
                 if ($bulkImage) {
                     $lotData['image_url'] = $bulkImage;
                 }
-                if ($request->filled('burden') && $request->input('burden') !== 'Tidak berubah') {
+                if ($request->filled('burden') && $request->input('burden') !== 'tidak_berubah') {
                     $lotData['burden'] = $request->input('burden');
-                    $lotData['project_id'] = ($request->input('burden') === 'Project') ? $request->input('project_id') : null;
+                    $lotData['project_id'] = ($request->input('burden') === 'project') ? $request->input('project_id') : null;
                 }
             } else {
                 $lotData['burden'] = null;

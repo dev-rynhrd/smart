@@ -120,8 +120,8 @@ describe('CreateAssetModal.vue', () => {
     await goodItem?.trigger('click');
 
     const vm = wrapper.vm as any;
-    expect(vm.form.condition).toBe('Bagus');
-    expect(vm.form.status).toBe('Belum Diverifikasi');
+    expect(vm.form.condition).toBe('bagus');
+    expect(vm.form.status).toBe('belum_diverifikasi');
   });
 
   it('renders Borrowing Type, Classification, Condition, Location, and Burden with required asterisk', () => {
@@ -146,20 +146,20 @@ describe('CreateAssetModal.vue', () => {
     const wrapper = mountModal();
     const vm = wrapper.vm as any;
 
-    expect(vm.form.burden).toBe('Corporate');
+    expect(vm.form.burden).toBe('corporate');
     expect(wrapper.find('[data-testid="project-combobox"]').exists()).toBe(false);
 
     const menuItems = wrapper.findAll('[role="menuitem"]');
     const projectItem = menuItems.find(item => item.text().trim() === 'Project');
     await projectItem?.trigger('click');
 
-    expect(vm.form.burden).toBe('Project');
+    expect(vm.form.burden).toBe('project');
     expect(wrapper.find('[data-testid="project-combobox"]').exists()).toBe(true);
 
     vm.form.location_id = 1;
-    vm.form.condition = 'Bagus';
-    vm.form.type = 'LT';
-    vm.form.classification = 'Aset';
+    vm.form.condition = 'bagus';
+    vm.form.type = 'lt';
+    vm.form.classification = 'aset';
     vm.form.project_id = '';
 
     vm.handleSubmit();
@@ -175,9 +175,9 @@ describe('CreateAssetModal.vue', () => {
     expect(wrapper.find('textarea#create-unit-specification').exists()).toBe(true);
 
     vm.form.location_id = 1;
-    vm.form.condition = 'Bagus';
-    vm.form.type = 'LT';
-    vm.form.classification = 'Aset';
+    vm.form.condition = 'bagus';
+    vm.form.type = 'lt';
+    vm.form.classification = 'aset';
     vm.form.specification = '';
 
     vm.handleSubmit();

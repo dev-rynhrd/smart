@@ -203,7 +203,7 @@ const filteredLots = computed(() => {
   }
 
   if (entryTypeFilter.value) {
-    list = list.filter((lot: any) => (lot.entry_type || 'Procurement') === entryTypeFilter.value);
+    list = list.filter((lot: any) => (lot.entry_type || 'procurement') === entryTypeFilter.value);
   }
 
   if (organizerFilter.value) {
@@ -382,14 +382,14 @@ onUnmounted(() => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" :class="['w-[200px] justify-between rounded-[14px] font-normal', !entryTypeFilter ? 'text-muted-foreground' : 'text-foreground']">
-                <span class="truncate">{{ entryTypeFilter ? (entryTypeFilter === 'Procurement' ? t('inventory.procurement') : t('inventory.grant')) : t('inventory.allEntryTypes') }}</span>
+                <span class="truncate">{{ entryTypeFilter ? (entryTypeFilter === 'procurement' ? t('inventory.procurement') : t('inventory.grant')) : t('inventory.allEntryTypes') }}</span>
                 <ChevronDown class="w-4 h-4 opacity-50 shrink-0" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent class="w-[200px] rounded-[14px]" align="start" :side-offset="4">
               <DropdownMenuItem @select="entryTypeFilter = ''">{{ t('inventory.allEntryTypes') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="entryTypeFilter = 'Procurement'">{{ t('inventory.procurement') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="entryTypeFilter = 'Hibah'">{{ t('inventory.grant') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="entryTypeFilter = 'procurement'">{{ t('inventory.procurement') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="entryTypeFilter = 'hibah'">{{ t('inventory.grant') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 

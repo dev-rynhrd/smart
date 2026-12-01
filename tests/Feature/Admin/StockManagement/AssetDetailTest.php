@@ -44,9 +44,9 @@ class AssetDetailTest extends TestCase
             'model_id' => $model->id,
             'organizer_id' => $organizer->id,
             'condition' => 'Baik',
-            'classification' => 'Aset',
-            'borrowing_type' => 'ST',
-            'burden' => 'Corporate',
+            'classification' => 'aset',
+            'borrowing_type' => 'st',
+            'burden' => 'corporate',
             'purchase_grant_date' => now(),
         ]);
 
@@ -54,16 +54,16 @@ class AssetDetailTest extends TestCase
             'number' => 'AST-00001-2026',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'ST',
-            'burden' => 'Corporate',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'st',
+            'burden' => 'corporate',
         ]);
 
         $asset->lifecycles()->create([
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'action_type' => 'Creation',
             'start_date' => now(),
             'actor_id' => $user->id,
@@ -76,15 +76,15 @@ class AssetDetailTest extends TestCase
         $response->assertJson([
             'id' => $asset->id,
             'number' => 'AST-00001-2026',
-            'condition' => 'Bagus',
-            'status' => 'Tersedia',
+            'condition' => 'bagus',
+            'status' => 'tersedia',
             'model_name' => 'ThinkPad T14',
             'barang_brand' => 'ThinkPad',
             'lifecycles' => [
                 [
-                    'status' => 'Tersedia',
-                    'condition' => 'Bagus',
-                    'action_type' => 'Registrasi',
+                    'status' => 'tersedia',
+                    'condition' => 'bagus',
+                    'action_type' => 'registrasi',
                 ]
             ],
         ]);

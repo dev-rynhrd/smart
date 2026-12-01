@@ -311,8 +311,8 @@ class AdminActiveRequestController extends Controller
                 'borrow' => 'Dipinjam',
                 'return' => 'Dipinjam',
                 'success' => 'Selesai',
-                'reject' => 'Ditolak',
-                'cancel' => 'Dibatalkan',
+                'rejected' => 'Ditolak',
+                'cancelled' => 'Dibatalkan',
                 'pending' => 'Pending',
                 default => $s,
             };

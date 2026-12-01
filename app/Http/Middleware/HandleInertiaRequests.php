@@ -86,7 +86,7 @@ class HandleInertiaRequests extends Middleware
                 'pendingRequestCount' => fn () => $getRequestBadgeCounts()['pendingRequest'],
                 'pendingAssetStatusCount' => fn () => $user && $user->hasPermission('inventory.status_approval.decide')
                     ? \App\Models\Inventory\AssetDeletionApproval::where('decision', 'pending')
-                        ->whereHas('asset', fn ($q) => $q->where('approval_status', 'Pending:DM'))
+                        ->whereHas('asset', fn ($q) => $q->where('approval_status', 'pending_dm'))
                         ->count()
                     : 0,
                 'pendingAssetActivationCount' => fn () => $user && $user->hasPermission('inventory.status_approval.decide')

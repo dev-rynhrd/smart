@@ -39,8 +39,8 @@ class LotController extends Controller
 
         $model = InventoryModel::with('type.category')->findOrFail($modelId);
         $isConsumable = (bool) $model->is_consumable;
-        $entryType = $request->input('entry_type', 'Procurement');
-        $isHibah = ($entryType === 'Hibah');
+        $entryType = $request->input('entry_type', 'procurement');
+        $isHibah = ($entryType === 'hibah');
 
         $rawDate = $request->input('purchase_grant_date', $request->input('purchase_date', $request->input('date_of_grant', $request->input('date_of_receipt'))));
         if ($rawDate) {
@@ -65,12 +65,12 @@ class LotController extends Controller
             'unit_price' => 'nullable|numeric|min:0',
             'po_number' => $isHibah ? 'nullable|string|max:255' : 'required|string|max:255',
             'purchase_grant_date' => 'required|date',
-            'entry_type' => 'nullable|string|in:Procurement,Hibah',
+            'entry_type' => 'nullable|string|in:procurement,hibah',
             'memo_number' => $isHibah ? 'required|string|max:255' : 'nullable|string|max:255',
             'memo_file' => 'nullable|file|mimes:pdf,jpeg,jpg,png,webp|max:2048',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
-            'burden' => 'nullable|string|in:Corporate,Project',
-            'project_id' => ['required_if:burden,Project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
+            'burden' => 'nullable|string|in:corporate,project',
+            'project_id' => ['required_if:burden,project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
         ], [
             'vendor_id.required' => 'Vendor wajib dipilih.',
             'vendor_id.required_without' => 'Vendor wajib dipilih.',
@@ -89,15 +89,15 @@ class LotController extends Controller
 
         if (!$isConsumable && $request->boolean('input_asset')) {
             $assetRules = [
-                'borrowing_type' => ['required', Rule::in(['LT', 'ST'])],
-                'condition' => $isSoft ? ['nullable', Rule::in(['Bagus', 'Rusak', 'Good', 'Damaged'])] : ['required', Rule::in(['Bagus', 'Rusak', 'Good', 'Damaged'])],
+                'borrowing_type' => ['required', Rule::in(['lt', 'st'])],
+                'condition' => $isSoft ? ['nullable', Rule::in(['bagus', 'rusak'])] : ['required', Rule::in(['bagus', 'rusak'])],
                 'location_id' => ['nullable', Rule::exists(Location::class, 'id')],
                 'price' => ['nullable', 'numeric', 'min:0', 'max:999999999999.99'],
-                'classification' => ['required', Rule::in(['Aset', 'Inventaris'])],
+                'classification' => ['required', Rule::in(['aset', 'inventaris'])],
                 'is_non_owned' => ['required', 'boolean'],
                 'photo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'],
-                'burden' => ['required', Rule::in(['Corporate', 'Project'])],
-                'project_id' => ['required_if:burden,Project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
+                'burden' => ['required', Rule::in(['corporate', 'project'])],
+                'project_id' => ['required_if:burden,project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
                 'qc_pass' => ['nullable', 'boolean'],
                 'serial_number' => ['nullable', 'string', 'max:255'],
                 'warranty_date' => ['nullable', 'date'],
@@ -148,8 +148,8 @@ class LotController extends Controller
             if ($isConsumable) {
                 $validated['initial_quantity'] = $validated['initial_quantity'] ?? 0;
                 $validated['current_quantity'] = $validated['initial_quantity'];
-                $validated['burden'] = $validated['burden'] ?? 'Corporate';
-                $validated['project_id'] = ($validated['burden'] === 'Project') ? ($validated['project_id'] ?? null) : null;
+                $validated['burden'] = $validated['burden'] ?? 'corporate';
+                $validated['project_id'] = ($validated['burden'] === 'project') ? ($validated['project_id'] ?? null) : null;
                 $validated['location_id'] = !empty($validated['location_id']) ? (int) $validated['location_id'] : null;
                 $validated['unit_price'] = isset($validated['unit_price']) && $validated['unit_price'] !== '' ? $validated['unit_price'] : null;
             } else {
@@ -159,8 +159,8 @@ class LotController extends Controller
                 $validated['unit_price'] = null;
 
                 if ($request->boolean('input_asset')) {
-                    $validated['burden'] = $request->input('burden', 'Corporate');
-                    $validated['project_id'] = ($validated['burden'] === 'Project') ? ($request->input('project_id') ?? null) : null;
+                    $validated['burden'] = $request->input('burden', 'corporate');
+                    $validated['project_id'] = ($validated['burden'] === 'project') ? ($request->input('project_id') ?? null) : null;
                 } else {
                     $validated['burden'] = null;
                     $validated['project_id'] = null;
@@ -179,12 +179,7 @@ class LotController extends Controller
             if (!$isConsumable && $request->boolean('input_asset')) {
                 $createdLot->loadMissing(['model.type.category', 'organizer']);
 
-                $rawCondition = $request->input('condition');
-                $condition = match ($rawCondition) {
-                    'Good' => 'Bagus',
-                    'Damaged' => 'Rusak',
-                    default => $rawCondition,
-                };
+                $condition = $request->input('condition');
 
                 $photoUrl = null;
                 if ($request->hasFile('photo')) {
@@ -206,14 +201,14 @@ class LotController extends Controller
                 $serialNumber = ($quantity === 1) ? ($request->input('serial_number') ?: null) : null;
                 $warrantyDate = $request->input('warranty_date') ?: null;
                 foreach ($assetNumbers as $assetNumber) {
-                    $assetBurden = $request->input('burden', 'Corporate');
+                    $assetBurden = $request->input('burden', 'corporate');
                     $asset = Asset::create([
                         'number' => $assetNumber,
                         'serial_number' => $serialNumber,
                         'lot_id' => $createdLot->id,
                         'location_id' => $isSoft ? null : ($request->input('location_id') ?: null),
-                        'active_status' => 'Belum Aktif',
-                        'status' => 'Belum Diverifikasi',
+                        'active_status' => 'belum_aktif',
+                        'status' => 'belum_diverifikasi',
                         'condition' => $isSoft ? null : $condition,
                         'borrowing_type' => $request->input('borrowing_type'),
                         'classification' => $request->input('classification'),
@@ -223,7 +218,7 @@ class LotController extends Controller
                         'image_url' => $photoUrl,
                         'vehicle_registration' => $isKend ? ($request->input('plate_number') ?? null) : null,
                         'burden' => $assetBurden,
-                        'project_id' => $assetBurden === 'Project' ? ($request->input('project_id') ?? null) : null,
+                        'project_id' => $assetBurden === 'project' ? ($request->input('project_id') ?? null) : null,
                         'license_exp_date' => $isSoft ? ($request->input('license_exp_date') ?: null) : null,
                         'renewal_reminder' => $isSoft ? ($request->input('renewal_reminder') !== null && $request->input('renewal_reminder') !== '' ? (int)$request->input('renewal_reminder') : null) : null,
                         'warranty_date' => $warrantyDate,
@@ -281,8 +276,8 @@ class LotController extends Controller
             $request->merge(['purchase_grant_date' => $rawDate]);
         }
 
-        $entryType = $request->input('entry_type', $lot->entry_type ?? 'Procurement');
-        $isHibah = ($entryType === 'Hibah');
+        $entryType = $request->input('entry_type', $lot->entry_type ?? 'procurement');
+        $isHibah = ($entryType === 'hibah');
         $vendorRule = ($isBeragam || $isHibah) ? 'nullable|integer' : 'required_without:legacy_vendor_id|nullable|integer';
 
         $rules = [
@@ -296,12 +291,12 @@ class LotController extends Controller
             'unit_price' => 'nullable|numeric|min:0',
             'po_number' => $isHibah ? 'nullable|string|max:255' : 'required|string|max:255',
             'purchase_grant_date' => 'required|date',
-            'entry_type' => 'nullable|string|in:Procurement,Hibah',
+            'entry_type' => 'nullable|string|in:procurement,hibah',
             'memo_number' => $isHibah ? 'required|string|max:255' : 'nullable|string|max:255',
             'memo_file' => 'nullable|file|mimes:pdf,jpeg,jpg,png,webp|max:2048',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
-            'burden' => 'nullable|string|in:Corporate,Project',
-            'project_id' => ['required_if:burden,Project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
+            'burden' => 'nullable|string|in:corporate,project',
+            'project_id' => ['required_if:burden,project', 'nullable', Rule::exists(TbProject::class, 'id_project')],
         ];
 
         $validated = $request->validate($rules, [
@@ -354,8 +349,8 @@ class LotController extends Controller
             if (!$request->has('initial_quantity')) {
                 unset($validated['initial_quantity']);
             }
-            $validated['burden'] = $validated['burden'] ?? $lot->burden ?? 'Corporate';
-            $validated['project_id'] = ($validated['burden'] === 'Project') ? ($validated['project_id'] ?? null) : null;
+            $validated['burden'] = $validated['burden'] ?? $lot->burden ?? 'corporate';
+            $validated['project_id'] = ($validated['burden'] === 'project') ? ($validated['project_id'] ?? null) : null;
             if ($request->has('location_id')) {
                 $validated['location_id'] = !empty($validated['location_id']) ? (int) $validated['location_id'] : null;
             }
@@ -478,7 +473,7 @@ class LotController extends Controller
                 'po_number' => $lot->po_number,
                 'purchase_grant_date' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
                 'date_of_receipt' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
-                'entry_type' => $lot->entry_type ?? 'Procurement',
+                'entry_type' => $lot->entry_type ?? 'procurement',
                 'memo_number' => $lot->memo_number,
                 'memo_url' => $lot->memo_url,
                 'image_url' => $lot->image_url,
@@ -564,7 +559,7 @@ class LotController extends Controller
                 'po_number' => $lot->po_number,
                 'date_of_receipt' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
                 'purchase_grant_date' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
-                'entry_type' => $lot->entry_type ?? 'Procurement',
+                'entry_type' => $lot->entry_type ?? 'procurement',
                 'memo_number' => $lot->memo_number,
                 'memo_url' => $lot->memo_url,
                 'image_url' => $lot->image_url,

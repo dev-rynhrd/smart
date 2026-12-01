@@ -358,13 +358,13 @@ class ProcessManualRequest
         ?int $opnameId = null,
         ?int $assetLocationId = null
     ): SmartRequest {
-        $expectedBorrowingType = $requestType === 'rent' ? null : strtoupper($requestType); // 'ST', 'LT', or null for Rent (both ST/LT)
+        $expectedBorrowingType = $requestType === 'rent' ? null : strtolower($requestType); // 'st', 'lt', or null for Rent (both ST/LT)
         $newAssetStatus = match ($requestType) {
-            'rent' => 'Dipinjam (sewa)',
-            'st' => 'Dipinjam (ST)',
-            default => 'Di-assign (LT)',
+            'rent' => 'dipinjam_sewa',
+            'st' => 'dipinjam_st',
+            default => 'di_assign_lt',
         };
-        $lifecycleActionType = in_array($requestType, ['st', 'rent'], true) ? 'Peminjaman' : 'Assignment';
+        $lifecycleActionType = in_array($requestType, ['st', 'rent'], true) ? 'peminjaman' : 'assignment';
 
         $assetIds = array_values(array_unique(array_map(fn($i) => (int) $i['asset_id'], $itemsPayload)));
 
@@ -400,7 +400,7 @@ class ProcessManualRequest
                 && (int) $lockedOpname->asset_id === $asset->id
                 && $asset->status === Asset::STATUS_INVALID_ASSIGNMENT;
 
-            if ((!$isResolvableInvalidAssignment && $asset->status !== 'Tersedia') || $asset->approval_status !== null) {
+            if ((!$isResolvableInvalidAssignment && $asset->status !== 'tersedia') || $asset->approval_status !== null) {
                 throw ValidationException::withMessages([
                     "items.{$index}.asset_id" => [
                         "Aset {$asset->number} tidak tersedia atau sedang menunggu persetujuan.",
@@ -408,10 +408,10 @@ class ProcessManualRequest
                 ]);
             }
 
-            if ($expectedBorrowingType !== null && strtoupper((string) $asset->borrowing_type) !== $expectedBorrowingType) {
+            if ($expectedBorrowingType !== null && strtolower((string) $asset->borrowing_type) !== $expectedBorrowingType) {
                 throw ValidationException::withMessages([
                     "items.{$index}.asset_id" => [
-                        "Aset {$asset->number} memiliki tipe peminjaman {$asset->borrowing_type} (bukan {$expectedBorrowingType}).",
+                        "Aset {$asset->number} memiliki tipe peminjaman " . strtoupper((string) $asset->borrowing_type) . " (bukan " . strtoupper($expectedBorrowingType) . ").",
                     ],
                 ]);
             }
@@ -503,7 +503,7 @@ class ProcessManualRequest
                 'fulfillment_id' => $fulfillment->id,
                 'action_type' => $lifecycleActionType,
                 'status' => $newAssetStatus,
-                'condition' => $asset->condition ?? 'Bagus',
+                'condition' => $asset->condition ?? 'bagus',
                 'location_id' => $asset->location_id,
                 'start_date' => $startDate,
                 'end_date' => null,
@@ -601,9 +601,9 @@ class ProcessManualRequest
 
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
-                'action_type' => 'Pemindahan',
+                'action_type' => 'pemindahan',
                 'status' => $newAssetStatus,
-                'condition' => $asset->condition ?? 'Bagus',
+                'condition' => $asset->condition ?? 'bagus',
                 'location_id' => $targetLocationId,
                 'start_date' => $moveNow,
                 'end_date' => null,

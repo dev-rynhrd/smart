@@ -93,17 +93,16 @@ const formatLocation = (lot: any) => {
 const getStatusLabel = (s: string) => {
   if (!s) return '';
   const map: Record<string, string> = {
-    'Belum Diverifikasi': t('status.belumDiverifikasi'),
-    'Verifikasi Ditolak': t('status.verifikasiDitolak'),
-    'Tersedia': t('status.tersedia'),
-    'Dipinjam (ST)': t('status.dipinjamSt'),
-    'Di-assign (LT)': t('status.diAssignLt'),
-    'Pending': t('status.pending'),
-    'Pending:BoD/BoC': t('status.pending'),
-    'Scrapped': t('status.scrapped'),
-    'Lost': t('status.lost'),
-    'Lisensi Kedaluwarsa': t('status.lisensiKedaluwarsa'),
-    'License Expired': t('status.lisensiKedaluwarsa'),
+    'belum_diverifikasi': t('status.belumDiverifikasi'),
+    'verifikasi_ditolak': t('status.verifikasiDitolak'),
+    'tersedia': t('status.tersedia'),
+    'dipinjam_st': t('status.dipinjamSt'),
+    'di_assign_lt': t('status.diAssignLt'),
+    'pending': t('status.pending'),
+    'pending_dm': t('status.pendingDm'),
+    'pending_bod_boc': t('status.pending'),
+    'dihapus': t('status.dihapus'),
+    'lisensi_kedaluwarsa': t('status.lisensiKedaluwarsa'),
   };
   return map[s] || s;
 };
@@ -111,18 +110,19 @@ const getStatusLabel = (s: string) => {
 const getConditionLabel = (c: string) => {
   if (!c || c === '-') return '';
   const map: Record<string, string> = {
-    'Bagus': t('inventory.conditionGood'),
-    'Rusak': t('inventory.conditionDamaged'),
-    'Rusak Total': t('inventory.conditionTotalDamage'),
-    'Hilang': t('inventory.conditionLost'),
+    'bagus': t('inventory.conditionGood'),
+    'rusak': t('inventory.conditionDamaged'),
+    'ditandai_rusak_total': t('inventory.conditionMarkedTotalDamage'),
+    'rusak_total': t('inventory.conditionTotalDamage'),
+    'hilang': t('inventory.conditionLost'),
   };
   return map[c] || c;
 };
 
 const getClassificationLabel = (c: string) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -270,7 +270,7 @@ const displayFields = computed(() => {
   if (isApprovalAction.value) {
     if (data.asset_code || data.number) fields.push({ label: t('inventory.assetCode'), value: data.asset_code || data.number });
     if (data.type || data.unit_details?.type) fields.push({ label: t('inventory.type'), value: data.type || data.unit_details?.type });
-    if (data.classification || data.unit_details?.classification) fields.push({ label: t('inventory.classification'), value: getClassificationLabel(data.classification || data.unit_details?.classification || 'Aset') });
+    if (data.classification || data.unit_details?.classification) fields.push({ label: t('inventory.classification'), value: getClassificationLabel(data.classification || data.unit_details?.classification || 'aset') });
     if (isActivationApproval.value) {
       if (data.unit_details?.status || data.status) {
         fields.push({
@@ -279,7 +279,7 @@ const displayFields = computed(() => {
           isStatus: true,
           activeStatusValue: data.unit_details?.active_status ?? data.asset_details?.active_status ?? data.active_status,
           statusValue: data.unit_details?.status || data.status,
-          approvalStatusValue: data.unit_details?.approval_status || data.approval_status || 'Pending:DM',
+          approvalStatusValue: data.unit_details?.approval_status || data.approval_status || 'pending_dm',
         });
       }
       const cond = data.unit_details?.condition || data.condition;
@@ -432,7 +432,7 @@ const displayFields = computed(() => {
     }
     if (data.price !== undefined && data.price !== null) fields.push({ label: t('inventory.unitPrice'), value: formatRupiah(data.price) });
     if (data.burden) fields.push({ label: t('inventory.burden'), value: data.burden });
-    if (data.burden === 'Project') {
+    if (data.burden === 'project') {
       const projVal = data.project_no ? `[${data.project_no}] ${data.project_name || '-'}` : (data.project_name || '-');
       fields.push({ label: t('inventory.project'), value: projVal });
     }
@@ -478,7 +478,7 @@ const displayFields = computed(() => {
     if (data.vendor) fields.push({ label: 'Vendor', value: data.vendor });
     if (data.is_consumable && data.burden) {
       fields.push({ label: 'Beban Biaya', value: data.burden });
-      if (data.burden === 'Project') {
+      if (data.burden === 'project') {
         const projVal = data.project_no ? `[${data.project_no}] ${data.project_name || '-'}` : (data.project_name || '-');
         fields.push({ label: 'Proyek', value: projVal });
       }
@@ -547,7 +547,7 @@ const bulkItemsFields = computed(() => {
             isStatus: true,
             activeStatusValue: data.unit_details?.active_status ?? data.asset_details?.active_status ?? data.active_status,
             statusValue: data.unit_details?.status || data.status,
-            approvalStatusValue: data.unit_details?.approval_status || data.approval_status || 'Pending:DM',
+            approvalStatusValue: data.unit_details?.approval_status || data.approval_status || 'pending_dm',
           });
         }
         const cond = data.unit_details?.condition || data.condition;

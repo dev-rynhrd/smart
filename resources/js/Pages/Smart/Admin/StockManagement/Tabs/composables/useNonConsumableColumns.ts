@@ -4,7 +4,7 @@ import { ArrowUpDown, Eye } from 'lucide-vue-next';
 import { Button } from '@/Components/ui/button';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import { cn, formatLocation, formatDate, isLocationActive } from '@/lib/utils';
-import { getAssetStatusLabel } from '@/lib/assetStatus';
+import { getAssetStatusLabel, CONDITION_KEY_MAP } from '@/lib/assetStatus';
 import { formatQcStatus, getQcColorClass } from '@/lib/qualityControl';
 
 export { formatLocation };
@@ -34,14 +34,6 @@ export function getSoftwareRowClass(row: any): string {
   }
   return '';
 }
-
-const CONDITION_KEY_MAP: Record<string, string> = {
-  'bagus': 'inventory.conditionGood',
-  'rusak': 'inventory.conditionDamaged',
-  'ditandai rusak total': 'inventory.conditionMarkedTotalDamage',
-  'rusak total': 'inventory.conditionTotalDamage',
-  'hilang': 'inventory.conditionLost',
-};
 
 export const buildLocationTargetSetMap = (allLocs: any[]): Map<number, Set<number>> => {
   const childrenByParent = new Map<number, number[]>();
@@ -358,8 +350,8 @@ export function useNonConsumableColumns(options: {
         cell: ({ row }) => {
           const cond = (row.getValue('condition') as string) || '';
           let textClass = 'text-foreground';
-          if (cond === 'Bagus') textClass = 'text-emerald-600 font-semibold';
-          else if (cond === 'Rusak' || cond === 'Ditandai Rusak Total' || cond === 'Rusak Total' || cond === 'Hilang') textClass = 'text-rose-600 font-semibold';
+          if (cond === 'bagus') textClass = 'text-emerald-600 font-semibold';
+          else if (cond === 'rusak' || cond === 'ditandai_rusak_total' || cond === 'rusak_total' || cond === 'hilang') textClass = 'text-rose-600 font-semibold';
 
           return h('span', { class: textClass }, getConditionLabel(cond));
         },

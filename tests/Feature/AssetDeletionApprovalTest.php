@@ -131,11 +131,11 @@ class AssetDeletionApprovalTest extends TestCase
             'number' => $unitNumber,
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => $lot->unit_price,
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
@@ -173,26 +173,26 @@ class AssetDeletionApprovalTest extends TestCase
         $unit1 = $this->createUnit();
         $unit2 = $this->createUnit();
 
-        $unit1->update(['condition' => 'Hilang', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit1->update(['condition' => 'hilang', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $app1 = AssetDeletionApproval::create([
             'asset_id' => $unit1->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Hilang',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'hilang',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
             'lost_doc_url' => 'lost_docs/placeholder.pdf',
         ]);
 
-        $unit2->update(['condition' => 'Rusak Total', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit2->update(['condition' => 'rusak_total', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $app2 = AssetDeletionApproval::create([
             'asset_id' => $unit2->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
@@ -231,37 +231,37 @@ class AssetDeletionApprovalTest extends TestCase
         $this->assertEquals('Bulk approval works', $app1->dm_note);
         $this->assertEquals('Bulk approval works', $app2->dm_note);
         
-        $this->assertEquals('Tersedia', $unit1->status);
-        $this->assertEquals('Aktif', $unit1->active_status);
-        $this->assertEquals('Pending:BoD/BoC', $unit1->approval_status);
-        $this->assertEquals('Hilang', $unit1->condition);
+        $this->assertEquals('tersedia', $unit1->status);
+        $this->assertEquals('aktif', $unit1->active_status);
+        $this->assertEquals('pending_bod_boc', $unit1->approval_status);
+        $this->assertEquals('hilang', $unit1->condition);
 
-        $this->assertEquals('Tersedia', $unit2->status);
-        $this->assertEquals('Aktif', $unit2->active_status);
-        $this->assertEquals('Pending:BoD/BoC', $unit2->approval_status);
-        $this->assertEquals('Rusak Total', $unit2->condition);
+        $this->assertEquals('tersedia', $unit2->status);
+        $this->assertEquals('aktif', $unit2->active_status);
+        $this->assertEquals('pending_bod_boc', $unit2->approval_status);
+        $this->assertEquals('rusak_total', $unit2->condition);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit1->id,
-            'condition' => 'Hilang',
+            'condition' => 'hilang',
             'actor_id' => $app1->requester_id,
         ]);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit1->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'actor_id' => $ifsManager->id,
         ]);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit2->id,
-            'condition' => 'Rusak Total',
+            'condition' => 'rusak_total',
             'actor_id' => $app2->requester_id,
         ]);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit2->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'actor_id' => $ifsManager->id,
         ]);
     }
@@ -272,26 +272,26 @@ class AssetDeletionApprovalTest extends TestCase
         $unit1 = $this->createUnit();
         $unit2 = $this->createUnit();
 
-        $unit1->update(['condition' => 'Hilang', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit1->update(['condition' => 'hilang', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $app1 = AssetDeletionApproval::create([
             'asset_id' => $unit1->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Hilang',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'hilang',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
             'lost_doc_url' => 'lost_docs/placeholder.pdf',
         ]);
 
-        $unit2->update(['condition' => 'Rusak Total', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit2->update(['condition' => 'rusak_total', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $app2 = AssetDeletionApproval::create([
             'asset_id' => $unit2->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
@@ -314,10 +314,10 @@ class AssetDeletionApprovalTest extends TestCase
         $this->assertEquals('rejected', $app1->decision);
         $this->assertEquals('rejected', $app2->decision);
         
-        $this->assertEquals('Tersedia', $unit1->status);
-        $this->assertEquals('Bagus', $unit1->condition);
-        $this->assertEquals('Tersedia', $unit2->status);
-        $this->assertEquals('Bagus', $unit2->condition);
+        $this->assertEquals('tersedia', $unit1->status);
+        $this->assertEquals('bagus', $unit1->condition);
+        $this->assertEquals('tersedia', $unit2->status);
+        $this->assertEquals('bagus', $unit2->condition);
 
         $this->assertDatabaseHas('asset_deletion_approvals', [
             'id' => $app1->id,
@@ -333,13 +333,13 @@ class AssetDeletionApprovalTest extends TestCase
         $ifsManager = $this->createIfsManager();
         $unit = $this->createUnit();
 
-        $unit->update(['condition' => 'Rusak Total', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit->update(['condition' => 'rusak_total', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $approval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
@@ -353,10 +353,10 @@ class AssetDeletionApprovalTest extends TestCase
         ])->assertRedirect();
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Aktif', $unit->active_status);
-        $this->assertEquals('Pending:BoD/BoC', $unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('aktif', $unit->active_status);
+        $this->assertEquals('pending_bod_boc', $unit->approval_status);
+        $this->assertEquals('rusak_total', $unit->condition);
 
         // Step 2: Admin uploads BoD/BoC approval form -> status becomes Dihapus, active_status becomes Tidak Aktif, condition stays Rusak Total
         $adminEmployee = HrdEmployee::factory()->create(['employee_id' => '255578']);
@@ -373,17 +373,17 @@ class AssetDeletionApprovalTest extends TestCase
         $unit->refresh();
         $approval->refresh();
 
-        $this->assertEquals('Dihapus', $unit->status);
-        $this->assertEquals('Tidak Aktif', $unit->active_status);
+        $this->assertEquals('dihapus', $unit->status);
+        $this->assertEquals('tidak_aktif', $unit->active_status);
         $this->assertNull($unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('rusak_total', $unit->condition);
         $this->assertNotNull($approval->bod_boc_approval_url);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Persetujuan',
-            'status' => 'Dihapus',
-            'condition' => 'Rusak Total',
+            'action_type' => 'persetujuan',
+            'status' => 'dihapus',
+            'condition' => 'rusak_total',
             'note' => 'BoD/BoC menyetujui penghapusan asset dengan kondisi Rusak Total',
         ]);
     }
@@ -394,13 +394,13 @@ class AssetDeletionApprovalTest extends TestCase
         $ifsManager = $this->createIfsManager();
         $unit = $this->createUnit();
 
-        $unit->update(['condition' => 'Hilang', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit->update(['condition' => 'hilang', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $approval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Hilang',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'hilang',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
@@ -414,9 +414,9 @@ class AssetDeletionApprovalTest extends TestCase
         ])->assertRedirect();
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Aktif', $unit->active_status);
-        $this->assertEquals('Pending:BoD/BoC', $unit->approval_status);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('aktif', $unit->active_status);
+        $this->assertEquals('pending_bod_boc', $unit->approval_status);
 
         // Step 2: Admin uploads BoD/BoC disapproval form -> status reverts to Tersedia, condition to Bagus
         $adminEmployee = HrdEmployee::factory()->create(['employee_id' => '255578']);
@@ -433,16 +433,16 @@ class AssetDeletionApprovalTest extends TestCase
         $unit->refresh();
         $approval->refresh();
 
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Bagus', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('bagus', $unit->condition);
         $this->assertNotNull($approval->bod_boc_disapproval_url);
         $this->assertEquals('rejected', $approval->decision);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Penolakan',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'action_type' => 'penolakan',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'note' => 'BoD/BoC menolak penghapusan asset dengan kondisi Hilang',
         ]);
     }
@@ -451,7 +451,7 @@ class AssetDeletionApprovalTest extends TestCase
     {
         Storage::fake('local');
         $unit = $this->createUnit();
-        $unit->update(['condition' => 'Rusak Total', 'status' => 'Tidak Aktif', 'approval_status' => 'Pending:BoD/BoC']);
+        $unit->update(['condition' => 'rusak_total', 'status' => 'tidak_aktif', 'approval_status' => 'pending_bod_boc']);
 
         $adminEmployee = HrdEmployee::factory()->create(['employee_id' => '255578']);
         $admin = User::factory()->create(['employee_id' => $adminEmployee->employee_id]);
@@ -474,18 +474,18 @@ class AssetDeletionApprovalTest extends TestCase
         $unit = $this->createUnit();
 
         // --- Cycle 1 ---
-        $unit->update(['condition' => 'Hilang', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit->update(['condition' => 'hilang', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $approval1 = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Hilang',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'hilang',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'approved',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder1.pdf',
         ]);
-        $unit->update(['status' => 'Tidak Aktif', 'approval_status' => 'Pending:BoD/BoC']);
+        $unit->update(['status' => 'tidak_aktif', 'approval_status' => 'pending_bod_boc']);
 
         $adminEmployee = HrdEmployee::factory()->create(['employee_id' => '255578']);
         $admin = User::factory()->create(['employee_id' => $adminEmployee->employee_id]);
@@ -498,7 +498,7 @@ class AssetDeletionApprovalTest extends TestCase
         $unit->refresh();
         $approval1->refresh();
 
-        $this->assertEquals('Tersedia', $unit->status);
+        $this->assertEquals('tersedia', $unit->status);
         $this->assertEquals('rejected', $approval1->decision);
         $file1Path = $approval1->bod_boc_disapproval_url;
         $this->assertNotNull($file1Path);
@@ -517,18 +517,18 @@ class AssetDeletionApprovalTest extends TestCase
         $this->assertEquals($file1Path, $disapprovalUrl);
 
         // --- Cycle 2 (Successive Disapproval) ---
-        $unit->update(['condition' => 'Rusak Total', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit->update(['condition' => 'rusak_total', 'status' => 'tersedia', 'approval_status' => 'pending_dm']);
         $approval2 = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'approved',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder2.pdf',
         ]);
-        $unit->update(['status' => 'Tidak Aktif', 'approval_status' => 'Pending:BoD/BoC']);
+        $unit->update(['status' => 'tidak_aktif', 'approval_status' => 'pending_bod_boc']);
 
         $file2 = \Illuminate\Http\UploadedFile::fake()->create('bod_boc_disapproval_2.pdf', 100, 'application/pdf');
 
@@ -540,7 +540,7 @@ class AssetDeletionApprovalTest extends TestCase
         $approval1->refresh();
         $approval2->refresh();
 
-        $this->assertEquals('Tersedia', $unit->status);
+        $this->assertEquals('tersedia', $unit->status);
         $this->assertEquals('rejected', $approval2->decision);
         $file2Path = $approval2->bod_boc_disapproval_url;
         $this->assertNotNull($file2Path);
@@ -578,9 +578,9 @@ class AssetDeletionApprovalTest extends TestCase
         $prevApproval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'rejected',
             'requested_at' => now()->subDays(2),
             'bod_boc_disapproval_url' => $disapprovalPath,
@@ -592,14 +592,14 @@ class AssetDeletionApprovalTest extends TestCase
         $newApproval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/memo.pdf',
         ]);
-        $unit->update(['status' => 'Tersedia', 'approval_status' => 'Pending:DM']);
+        $unit->update(['status' => 'tersedia', 'approval_status' => 'pending_dm']);
 
         // 3. IFS Manager approves the deletion
         $this->actingAs($ifsManager)->post(route('smart.approve-deletion.bulk-store'), [
@@ -617,23 +617,23 @@ class AssetDeletionApprovalTest extends TestCase
 
         // 6. Verify unit status stays Tersedia with Pending:BoD/BoC and active_status Aktif
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Aktif', $unit->active_status);
-        $this->assertEquals('Pending:BoD/BoC', $unit->approval_status);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('aktif', $unit->active_status);
+        $this->assertEquals('pending_bod_boc', $unit->approval_status);
     }
 
     public function test_approve_deletion_datatable_data_has_no_blank_fields(): void
     {
         $ifsManager = $this->createIfsManager();
         $unit = $this->createUnit();
-        $unit->update(['status' => 'Tersedia', 'approval_status' => 'Pending:DM', 'condition' => 'Rusak Total']);
+        $unit->update(['status' => 'tersedia', 'approval_status' => 'pending_dm', 'condition' => 'rusak_total']);
 
         $pendingApproval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $ifsManager->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/memo.pdf',
@@ -658,7 +658,7 @@ class AssetDeletionApprovalTest extends TestCase
         $this->assertNotEquals('-', $item['nama']);
         $this->assertNotEmpty($item['name']);
         $this->assertEquals($item['nama'], $item['name']);
-        $this->assertEquals('Rusak Total', $item['status_label']);
+        $this->assertEquals('rusak_total', $item['status_label']);
         $this->assertIsArray($item['asset_details']);
         $this->assertIsArray($item['unit_details']);
         $this->assertEquals($unit->number, $item['asset_details']['number']);

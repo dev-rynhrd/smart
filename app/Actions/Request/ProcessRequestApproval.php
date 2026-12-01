@@ -60,7 +60,7 @@ class ProcessRequestApproval
                 'decided_at' => now(),
             ]);
 
-            $newStatus = $decision === 'approve' ? 'approve' : 'reject';
+            $newStatus = $decision === 'approve' ? 'approve' : 'rejected';
             $lockedRequest->update(['status' => $newStatus]);
             $req->status = $newStatus;
 

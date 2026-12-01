@@ -2,6 +2,8 @@
 
 namespace App\Actions\Inventory;
 
+use App\Enums\AssetApprovalStatus;
+use App\Enums\AssetStatus;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetDeletionApproval;
 use Illuminate\Support\Facades\DB;
@@ -48,14 +50,14 @@ class ProcessAssetDeletionApproval
                     }
 
                     $asset->update([
-                        'status' => $approval->previous_status ?? $asset->status ?? 'Tersedia',
-                        'approval_status' => 'Pending:BoD/BoC',
+                        'status' => $approval->previous_status ?? $asset->status ?? AssetStatus::TERSEDIA->value,
+                        'approval_status' => AssetApprovalStatus::PENDING_BOD_BOC->value,
                     ]);
                 }
             } else {
                 if ($asset) {
                     $asset->update([
-                        'status' => $approval->previous_status ?? 'Tersedia',
+                        'status' => $approval->previous_status ?? AssetStatus::TERSEDIA->value,
                         'condition' => $approval->previous_condition ?? $asset->condition,
                         'approval_status' => null,
                     ]);

@@ -42,9 +42,9 @@ const hasMemoFile = computed(() => {
   return Boolean(props.form.memo_file || props.form.memo_file_name);
 });
 
-const onSelectEntryType = (type: 'Procurement' | 'Hibah') => {
+const onSelectEntryType = (type: 'procurement' | 'hibah') => {
   props.form.entry_type = type;
-  if (type === 'Procurement') {
+  if (type === 'procurement') {
     props.form.memo_number = '';
     props.form.date_of_grant = '';
     props.form.memo_file = null;
@@ -132,13 +132,13 @@ const viewMemoFileInNewTab = () => {
                 class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                 :class="[errors.entry_type ? 'border-destructive' : '']"
               >
-                {{ form.entry_type === 'Procurement' ? t('inventory.procurement') : t('inventory.grant') }}
+                {{ form.entry_type === 'procurement' ? t('inventory.procurement') : t('inventory.grant') }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem @select="onSelectEntryType('Procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="onSelectEntryType('Hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="onSelectEntryType('procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="onSelectEntryType('hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>
@@ -159,7 +159,7 @@ const viewMemoFileInNewTab = () => {
       </Field>
 
       <!-- Procurement: PO Number (Single Edit) -->
-      <Field v-if="isSingle && form.entry_type === 'Procurement'" :data-invalid="!!errors.po_number || undefined">
+      <Field v-if="isSingle && form.entry_type === 'procurement'" :data-invalid="!!errors.po_number || undefined">
         <FieldLabel for="edit-lot-po-number">
           <span>{{ t('inventory.poNumber') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>
@@ -178,7 +178,7 @@ const viewMemoFileInNewTab = () => {
       </Field>
 
       <!-- Hibah: Memo Number (Single Edit) -->
-      <Field v-else-if="isSingle && form.entry_type === 'Hibah'" :data-invalid="!!errors.memo_number || undefined">
+      <Field v-else-if="isSingle && form.entry_type === 'hibah'" :data-invalid="!!errors.memo_number || undefined">
         <FieldLabel for="edit-lot-memo-number">
           <span>{{ t('inventory.memoNumber') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>
@@ -200,7 +200,7 @@ const viewMemoFileInNewTab = () => {
     <!-- Right Column: Date, Documents/Vendor, Organizer -->
     <div class="space-y-6">
       <!-- Purchase Date (Single Edit, Procurement) -->
-      <Field v-if="isSingle && form.entry_type === 'Procurement'" :data-invalid="!!errors.purchase_date || undefined">
+      <Field v-if="isSingle && form.entry_type === 'procurement'" :data-invalid="!!errors.purchase_date || undefined">
         <FieldLabel for="edit-lot-purchase-date">
           <span>{{ t('inventory.purchaseDate') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>
@@ -234,7 +234,7 @@ const viewMemoFileInNewTab = () => {
       </Field>
 
       <!-- Date of Grant (Single Edit, Hibah) -->
-      <Field v-else-if="isSingle && form.entry_type === 'Hibah'" :data-invalid="!!errors.date_of_grant || undefined">
+      <Field v-else-if="isSingle && form.entry_type === 'hibah'" :data-invalid="!!errors.date_of_grant || undefined">
         <FieldLabel for="edit-lot-date-of-grant">
           <span>{{ t('inventory.dateOfGrant') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>
@@ -251,7 +251,7 @@ const viewMemoFileInNewTab = () => {
       </Field>
 
       <!-- Memo Document File Upload (Single Edit, Hibah) -->
-      <Field v-if="isSingle && form.entry_type === 'Hibah'" :data-invalid="!!errors.memo_file || undefined">
+      <Field v-if="isSingle && form.entry_type === 'hibah'" :data-invalid="!!errors.memo_file || undefined">
         <FieldLabel>
           <span>{{ t('inventory.memoDocument') }}</span>
         </FieldLabel>
@@ -303,7 +303,7 @@ const viewMemoFileInNewTab = () => {
 
       <!-- Vendor (Only if Procurement or mass edit) -->
       <Field
-        v-if="!isSingle || form.entry_type === 'Procurement'"
+        v-if="!isSingle || form.entry_type === 'procurement'"
         :data-invalid="(isSingle && !!errors.vendor_id) || undefined"
       >
         <FieldLabel for="edit-lot-vendor">

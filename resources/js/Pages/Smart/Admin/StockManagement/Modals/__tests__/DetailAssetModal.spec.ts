@@ -62,9 +62,9 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     const asset = {
       id: 1,
       number: 'AST-001',
-      status: 'Tidak Aktif',
-      approval_status: 'Pending:BoD/BoC',
-      condition: 'Rusak Total',
+      status: 'tidak_aktif',
+      approval_status: 'pending_bod_boc',
+      condition: 'rusak_total',
     };
 
     const wrapper = mountModal(asset);
@@ -79,9 +79,9 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     const asset = {
       id: 1,
       number: 'AST-001',
-      status: 'Tidak Aktif',
-      approval_status: 'Pending:BoD/BoC',
-      condition: 'Rusak Total',
+      status: 'tidak_aktif',
+      approval_status: 'pending_bod_boc',
+      condition: 'rusak_total',
       admin_note: 'Unit terbakar di generator room',
       price: 15000000,
     };
@@ -108,13 +108,13 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     expect(wrapper.text()).toContain('Unit terbakar di generator room');
   });
 
-  it('renders green and red BoD/BoC document upload buttons when approval_status is Pending:BoD/BoC', () => {
+  it('renders green and red BoD/BoC document upload buttons when approval_status is pending_bod_boc', () => {
     const asset = {
       id: 1,
       number: 'AST-001',
-      status: 'Tidak Aktif',
-      approval_status: 'Pending:BoD/BoC',
-      condition: 'Rusak Total',
+      status: 'tidak_aktif',
+      approval_status: 'pending_bod_boc',
+      condition: 'rusak_total',
     };
 
     const wrapper = mountModal(asset);
@@ -125,13 +125,13 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     expect(text).toContain('Penolakan BoD/C');
   });
 
-  it('does not render BoD/BoC upload buttons when asset is not Pending:BoD/BoC', () => {
+  it('does not render BoD/BoC upload buttons when asset is not pending_bod_boc', () => {
     const asset = {
       id: 1,
       number: 'AST-001',
-      status: 'Tersedia',
+      status: 'tersedia',
       approval_status: null,
-      condition: 'Bagus',
+      condition: 'bagus',
     };
 
     const wrapper = mountModal(asset);
@@ -192,15 +192,15 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     fetchSpy.mockRestore();
   });
 
-  it('hides Perawatan tab if asset status is Tidak Aktif, Belum Diverifikasi, Verifikasi Ditolak, or Lisensi Kedaluwarsa', () => {
-    const disallowed = ['Tidak Aktif', 'Belum Diverifikasi', 'Verifikasi Ditolak', 'Lisensi Kedaluwarsa'];
+  it('hides Perawatan tab if asset status is tidak_aktif, belum_diverifikasi, verifikasi_ditolak, or lisensi_kedaluwarsa', () => {
+    const disallowed = ['tidak_aktif', 'belum_diverifikasi', 'verifikasi_ditolak', 'lisensi_kedaluwarsa'];
 
     for (const status of disallowed) {
       const wrapper = mountModal({
         id: 1,
         number: 'AST-001',
         status,
-        condition: 'Bagus',
+        condition: 'bagus',
       });
       const tabIds = (wrapper.vm as any).tabs.map((t: any) => t.id);
       expect(tabIds).not.toContain('Perawatan');
@@ -210,8 +210,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
     const allowedWrapper = mountModal({
       id: 2,
       number: 'AST-002',
-      status: 'Tersedia',
-      condition: 'Bagus',
+      status: 'tersedia',
+      condition: 'bagus',
     });
     const allowedTabIds = (allowedWrapper.vm as any).tabs.map((t: any) => t.id);
     expect(allowedTabIds).toContain('Perawatan');
@@ -338,8 +338,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const assignedWrapper = mountModal({
         id: 2,
         number: 'AST-002',
-        status: 'Di-assign (LT)',
-        condition: 'Bagus',
+        status: 'di_assign_lt',
+        condition: 'bagus',
         active_borrowing: { user_id: 45, request_id: 200, request_number: 'REQ-0000200' },
       });
       const assignLink = assignedWrapper.find('a[href="/smart/requests/REQ-0000200"]');
@@ -350,10 +350,10 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const assignedWithLifecycleWrapper = mountModal({
         id: 4,
         number: 'AST-004',
-        status: 'Di-assign (LT)',
-        condition: 'Bagus',
+        status: 'di_assign_lt',
+        condition: 'bagus',
         lifecycles: [
-          { id: 10, request_id: 300, request_number: 'REQ-0000300', action_type: 'Assignment', status: 'Di-assign (LT)' }
+          { id: 10, request_id: 300, request_number: 'REQ-0000300', action_type: 'assignment', status: 'di_assign_lt' }
         ],
       });
       const lifecycleLink = assignedWithLifecycleWrapper.find('a[href="/smart/requests/REQ-0000300"]');
@@ -364,17 +364,17 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const invalidAssignedWrapper = mountModal({
         id: 5,
         number: 'AST-005',
-        status: 'Di-assign (LT)',
-        condition: 'Bagus',
+        status: 'di_assign_lt',
+        condition: 'bagus',
       });
       expect(invalidAssignedWrapper.find('a[title="Buka Halaman Peminjaman / Assignment"]').exists()).toBe(false);
 
-      // Tersedia -> No external link icon
+      // tersedia -> No external link icon
       const availableWrapper = mountModal({
         id: 3,
         number: 'AST-003',
-        status: 'Tersedia',
-        condition: 'Bagus',
+        status: 'tersedia',
+        condition: 'bagus',
       });
       expect(availableWrapper.find('a[title="Buka Halaman Peminjaman / Assignment"]').exists()).toBe(false);
     });
@@ -383,10 +383,10 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const wrapper = mountModal({
         id: 1,
         number: 'AST-001',
-        status: 'Tersedia',
-        condition: 'Bagus',
+        status: 'tersedia',
+        condition: 'bagus',
         location: 'Gd. Utama Lt. 2',
-        borrowing_type: 'LT',
+        borrowing_type: 'lt',
       });
 
       expect(wrapper.text()).toContain('Lokasi:');
@@ -408,9 +408,9 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const wrapper = mountModal({
         id: 1,
         number: 'AST-001',
-        status: 'Tersedia',
-        condition: 'Bagus',
-        burden: 'Project',
+        status: 'tersedia',
+        condition: 'bagus',
+        burden: 'project',
         project_no: 'PRJ-2026-001',
         project_name: 'Smart Office Implementation',
       });
@@ -522,8 +522,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
       const wrapper = mountModal({
         id: 4,
         number: 'AST-LOC-PIC-1',
-        status: 'Di-assign (LT)',
-        condition: 'Bagus',
+        status: 'di_assign_lt',
+        condition: 'bagus',
         is_assigned_to_location: true,
         location_pic_id: 10,
         active_borrowing: {
@@ -552,8 +552,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
             asset: {
               id: 5,
               number: 'AST-LOC-PIC-2',
-              status: 'Di-assign (LT)',
-              condition: 'Bagus',
+              status: 'di_assign_lt',
+              condition: 'bagus',
               is_assigned_to_location: true,
               location_pic_id: 10,
             },
@@ -595,8 +595,8 @@ describe('DetailAssetModal.vue - Status, BoD/BoC Buttons, and Deletion Note', ()
         const wrapper = mountModal({
           id: 6,
           number: 'AST-LOC-PIC-3',
-          status: 'Di-assign (LT)',
-          condition: 'Bagus',
+          status: 'di_assign_lt',
+          condition: 'bagus',
           is_assigned_to_location: true,
           location_pic_id: 11,
         });

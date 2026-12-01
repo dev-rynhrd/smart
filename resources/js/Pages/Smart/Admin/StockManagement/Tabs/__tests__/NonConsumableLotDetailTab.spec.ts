@@ -38,10 +38,10 @@ describe('NonConsumableLotDetailTab.vue', () => {
   };
 
   const sampleUnits = [
-    { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u1.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
-    { id: 2, number: 'AST-002', status: 'Dipinjam (ST)', condition: 'Bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u2.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
-    { id: 3, number: 'AST-003', status: 'Tersedia', condition: 'Bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u3.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
-    { id: 4, number: 'AST-004', status: 'Tersedia', condition: 'Bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u4.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
+    { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u1.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
+    { id: 2, number: 'AST-002', status: 'dipinjam_st', condition: 'bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u2.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
+    { id: 3, number: 'AST-003', status: 'tersedia', condition: 'bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u3.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
+    { id: 4, number: 'AST-004', status: 'tersedia', condition: 'bagus', location: 'Gd. IT', location_id: 1, floor: 'Lt. 2', floor_id: 2, room: 'Server Room', room_id: 3, price: 15000000, image_url: 'units/u4.jpg', vehicle_registration: null, updated_at: '15-01-2026' },
   ];
 
   it('renders non-consumable lot overview in single-column layout with 2x2 photo grid from units', () => {

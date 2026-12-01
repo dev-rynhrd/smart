@@ -60,7 +60,7 @@ class AssetLifecycleController extends Controller
             : [];
 
         $lifecycles = $rows->map(function ($row) use ($actorNames) {
-            $actorName = ($row->action_type === 'Approval' && str_contains($row->note ?? '', 'BoD/BoC'))
+            $actorName = ($row->action_type === 'approval' && str_contains($row->note ?? '', 'BoD/BoC'))
                 ? 'BoD/BoC'
                 : ($row->actor_id && isset($actorNames[(int) $row->actor_id]) ? $actorNames[(int) $row->actor_id] : '-');
 

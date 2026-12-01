@@ -80,18 +80,18 @@ class PendingDeletionControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'AST-PC-001',
-            'status' => 'Tersedia',
-            'approval_status' => 'Pending:DM',
-            'condition' => 'Rusak Total',
+            'status' => 'tersedia',
+            'approval_status' => 'pending_dm',
+            'condition' => 'rusak_total',
             'specification' => 'Intel Core i5, 16GB RAM, 512GB SSD',
         ]);
 
         AssetDeletionApproval::create([
             'asset_id' => $this->asset->id,
             'requester_id' => $this->admin->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/memo.pdf',
@@ -115,9 +115,9 @@ class PendingDeletionControllerTest extends TestCase
         $this->assertEquals('COMP', $unit['barang_category_code']);
         $this->assertEquals('Personal Computer', $unit['barang_subcategory']);
         $this->assertEquals('Intel Core i5, 16GB RAM, 512GB SSD', $unit['specification']);
-        $this->assertEquals('Tersedia', $unit['status']);
-        $this->assertEquals('Pending:DM', $unit['approval_status']);
-        $this->assertEquals('Rusak Total', $unit['condition']);
+        $this->assertEquals('tersedia', $unit['status']);
+        $this->assertEquals('pending_dm', $unit['approval_status']);
+        $this->assertEquals('rusak_total', $unit['condition']);
         $this->assertStringContainsString('Main Office', $unit['location']);
 
         // Lot parity

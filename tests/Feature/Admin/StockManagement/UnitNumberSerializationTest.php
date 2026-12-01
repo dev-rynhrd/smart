@@ -40,7 +40,7 @@ class UnitNumberSerializationTest extends TestCase
 
     private function createLot(Organizer $organizer, string $subcatCode, string $receiptDate = '2026-06-01'): Lot
     {
-        $category = Category::factory()->create(['name' => 'Aset']);
+        $category = Category::factory()->create(['name' => 'aset']);
         $subcategory = Subcategory::factory()->create([
             'category_id' => $category->id,
             'code' => $subcatCode,
@@ -67,7 +67,7 @@ class UnitNumberSerializationTest extends TestCase
             'current_quantity' => 10,
             'po_number' => 'PO-01',
             'purchase_grant_date' => Carbon::parse($receiptDate),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -79,12 +79,13 @@ class UnitNumberSerializationTest extends TestCase
         $response1 = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lotFur->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'use_lot_image' => '1',
             'price' => 250000,
+            'is_non_owned' => false,
         ]);
 
         $response1->assertRedirect();
@@ -100,12 +101,13 @@ class UnitNumberSerializationTest extends TestCase
         $response2 = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lotComp->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'use_lot_image' => '1',
             'price' => 500000,
+            'is_non_owned' => false,
         ]);
 
         $response2->assertRedirect();
@@ -127,10 +129,11 @@ class UnitNumberSerializationTest extends TestCase
             'number' => '00005-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lotCfs->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'image_url' => 'units/sample.jpg',
         ]);
 
@@ -138,12 +141,13 @@ class UnitNumberSerializationTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lotIct->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'use_lot_image' => '1',
             'price' => 500000,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -163,10 +167,11 @@ class UnitNumberSerializationTest extends TestCase
             'number' => '00002-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'image_url' => 'units/sample.jpg',
         ]);
 
@@ -174,12 +179,13 @@ class UnitNumberSerializationTest extends TestCase
             'number' => 'preview-placeholder',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'use_lot_image' => '1',
             'bulk_quantity' => 3,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();

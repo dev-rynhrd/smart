@@ -93,7 +93,7 @@ describe('CreateLotModal.vue', () => {
   it('submits procurement lot creation form successfully and closes modal', async () => {
     const wrapper = mountModal();
     const vm = wrapper.vm as any;
-    vm.lotForm.entry_type = 'Procurement';
+    vm.lotForm.entry_type = 'procurement';
     vm.lotForm.po_number = 'PO-0001';
     vm.lotForm.purchase_date = '2026-10-02';
     vm.lotForm.organizer_id = 1;
@@ -109,7 +109,7 @@ describe('CreateLotModal.vue', () => {
   it('submits hibah lot creation form with memo fields successfully', async () => {
     const wrapper = mountModal();
     const vm = wrapper.vm as any;
-    vm.onSelectEntryType('Hibah');
+    vm.onSelectEntryType('hibah');
     vm.lotForm.memo_number = 'MEMO-999';
     vm.lotForm.date_of_grant = '2026-10-03';
     vm.lotForm.organizer_id = 1;
@@ -151,14 +151,14 @@ describe('CreateLotModal.vue', () => {
     expect(buttons).not.toContain('Samakan');
 
     const vm = wrapper.vm as any;
-    vm.lotForm.entry_type = 'Procurement';
+    vm.lotForm.entry_type = 'procurement';
     vm.lotForm.po_number = 'PO-CS-01';
     vm.lotForm.purchase_date = '2026-10-02';
     vm.lotForm.organizer_id = 1;
     vm.lotForm.vendor_id = 1;
     vm.lotForm.initial_quantity = '';
     vm.lotForm.location_id = '';
-    vm.lotForm.burden = 'Project';
+    vm.lotForm.burden = 'project';
     vm.lotForm.project_id = '';
 
     vm.handleSubmit();
@@ -178,7 +178,7 @@ describe('CreateLotModal.vue', () => {
     });
 
     const vm = wrapper.vm as any;
-    vm.lotForm.entry_type = 'Procurement';
+    vm.lotForm.entry_type = 'procurement';
     vm.lotForm.po_number = 'PO-0002';
     vm.lotForm.purchase_date = '2026-10-02';
     vm.lotForm.organizer_id = 1;
@@ -187,11 +187,11 @@ describe('CreateLotModal.vue', () => {
     // Enable asset input
     vm.lotForm.input_asset = true;
     vm.lotForm.asset_specification = '16GB RAM';
-    vm.lotForm.borrowing_type = 'LT';
-    vm.lotForm.condition = 'Bagus';
+    vm.lotForm.borrowing_type = 'lt';
+    vm.lotForm.condition = 'bagus';
     vm.lotForm.location_id = 1;
-    vm.lotForm.classification = 'Aset';
-    vm.lotForm.burden = 'Corporate';
+    vm.lotForm.classification = 'aset';
+    vm.lotForm.burden = 'corporate';
 
     vm.handleSubmit();
 

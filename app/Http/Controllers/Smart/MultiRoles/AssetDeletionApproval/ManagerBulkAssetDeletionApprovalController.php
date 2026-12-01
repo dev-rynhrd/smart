@@ -39,7 +39,7 @@ class ManagerBulkAssetDeletionApprovalController extends Controller
             ->get();
 
         foreach ($approvals as $approval) {
-            if (!$approval->asset || !$approval->asset->hasStatus('Pending:DM')) {
+            if (!$approval->asset || !$approval->asset->hasStatus('pending_dm')) {
                 continue;
             }
 

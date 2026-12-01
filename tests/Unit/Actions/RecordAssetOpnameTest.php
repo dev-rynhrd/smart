@@ -62,7 +62,7 @@ class RecordAssetOpnameTest extends TestCase
         $this->organizer = Organizer::factory()->create(['name' => 'CFS']);
     }
 
-    private function createAsset(bool $allowDirectTransfer = true, string $status = 'Tersedia', string $borrowingType = 'LT', ?string $catCode = null): Asset
+    private function createAsset(bool $allowDirectTransfer = true, string $status = 'tersedia', string $borrowingType = 'lt', ?string $catCode = null): Asset
     {
         $category = Category::factory()->create([
             'code' => $catCode ?? ($allowDirectTransfer ? 'FUR' : 'COMP'),
@@ -74,9 +74,9 @@ class RecordAssetOpnameTest extends TestCase
         return Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->warehouse->id,
-            'active_status' => 'Aktif',
+            'active_status' => 'aktif',
             'status' => $status,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'borrowing_type' => $borrowingType,
         ]);
     }
@@ -124,11 +124,11 @@ class RecordAssetOpnameTest extends TestCase
 
     public function test_records_match_opname_and_logs_stock_opname_lifecycle(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->warehouse->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'serial_number' => $asset->serial_number,
             'assignment_action' => 'match',
             'note' => 'Sesuai kondisi gudang',
@@ -139,18 +139,18 @@ class RecordAssetOpnameTest extends TestCase
 
         $latestLifecycle = AssetLifecycle::where('asset_id', $asset->id)->latest('id')->first();
         $this->assertNotNull($latestLifecycle);
-        $this->assertEquals('Stock Opname', $latestLifecycle->action_type);
+        $this->assertEquals('stock_opname', $latestLifecycle->action_type);
         $this->assertEquals('Hasil opname: sesuai.', $latestLifecycle->note);
         $this->assertNull($latestLifecycle->end_date);
     }
 
     public function test_updates_physical_fields_including_ditandai_rusak_total(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Ditandai Rusak Total',
+            'condition' => 'ditandai_rusak_total',
             'qc_pass' => true,
             'serial_number' => 'SN-UPDATED-99',
             'assignment_action' => 'match',
@@ -160,43 +160,43 @@ class RecordAssetOpnameTest extends TestCase
         $asset->refresh();
         $this->assertEquals(AssetOpname::OUTCOME_PHYSICAL_UPDATE, $opname->outcome);
         $this->assertEquals($this->floor3->id, $asset->location_id);
-        $this->assertEquals('Ditandai Rusak Total', $asset->condition);
+        $this->assertEquals('ditandai_rusak_total', $asset->condition);
         $this->assertEquals('SN-UPDATED-99', $asset->serial_number);
 
         $latestLifecycle = AssetLifecycle::where('asset_id', $asset->id)->latest('id')->first();
         $this->assertNotNull($latestLifecycle);
-        $this->assertEquals('Stock Opname', $latestLifecycle->action_type);
+        $this->assertEquals('stock_opname', $latestLifecycle->action_type);
         $this->assertEquals('Hasil opname: perbedaan kondisi, quality control, lokasi, nomor seri.', $latestLifecycle->note);
 
         // Verify detailed Asset::updating logs are unsuppressed
         $actionTypes = AssetLifecycle::where('asset_id', $asset->id)->pluck('action_type')->all();
-        $this->assertContains('Perubahan kondisi', $actionTypes);
-        $this->assertContains('Quality Control', $actionTypes);
-        $this->assertContains('Pemindahan', $actionTypes);
+        $this->assertContains('perubahan_kondisi', $actionTypes);
+        $this->assertContains('quality_control', $actionTypes);
+        $this->assertContains('pemindahan', $actionTypes);
     }
 
     public function test_blocks_rusak_total_or_hilang_condition_during_opname(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $this->expectException(ValidationException::class);
 
         $this->action->execute($asset, [
             'location_id' => $this->warehouse->id,
-            'condition' => 'Rusak Total',
+            'condition' => 'rusak_total',
             'assignment_action' => 'match',
         ], $this->auditor);
     }
 
     public function test_blocks_holder_transfer_on_short_term_borrowing(): void
     {
-        $asset = $this->createAsset(true, 'Dipinjam (ST)', 'ST');
+        $asset = $this->createAsset(true, 'dipinjam_st', 'st');
 
         $this->expectException(ValidationException::class);
 
         $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer',
             'observed_holder_id' => $this->userB->id,
         ], $this->auditor);
@@ -204,11 +204,11 @@ class RecordAssetOpnameTest extends TestCase
 
     public function test_flags_tersedia_asset_held_by_user_as_assignment_tidak_valid(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'invalid_assignment',
             'observed_holder_id' => $this->userB->id,
             'note' => 'Dipakai tanpa pengajuan resmi',
@@ -221,14 +221,14 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertEquals($this->userB->id, $opname->observed_holder_id);
 
         $lifecycles = AssetLifecycle::where('asset_id', $asset->id)->orderBy('id')->get();
-        $invalidLifecycle = $lifecycles->firstWhere('action_type', 'Assignment Tak Valid');
+        $invalidLifecycle = $lifecycles->firstWhere('action_type', 'assignment_tak_valid');
         $this->assertNotNull($invalidLifecycle);
         $this->assertEquals($this->auditor->id, $invalidLifecycle->actor_id);
         $this->assertEquals(
             "Assignment ke {$this->userB->employee_name} ({$this->userB->employee_id}) ditemukan tidak valid saat stock opname. Periksa dan tentukan apakah assignment akan disahkan atau dibatalkan.",
             $invalidLifecycle->note
         );
-        $this->assertEquals('Stock Opname', $lifecycles->last()?->action_type);
+        $this->assertEquals('stock_opname', $lifecycles->last()?->action_type);
 
         Notification::assertNothingSent();
         Mail::assertNothingSent();
@@ -236,19 +236,19 @@ class RecordAssetOpnameTest extends TestCase
 
     public function test_resolves_unrecorded_return_on_lt_asset_immediately_without_notifications(): void
     {
-        $asset = $this->createAsset(true, 'Di-assign (LT)');
+        $asset = $this->createAsset(true, 'di_assign_lt');
         $fulfillment = $this->createActiveLtAssignment($asset, $this->userA);
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->warehouse->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'unrecorded_return',
             'note' => 'Sudah dikembalikan di gudang',
         ], $this->auditor);
 
         $asset->refresh();
         $fulfillment->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
         $this->assertNotNull($fulfillment->return_id);
         $this->assertEquals('opname', $fulfillment->return->method);
         $this->assertEquals($this->auditor->id, $fulfillment->return->admin_id);
@@ -273,16 +273,16 @@ class RecordAssetOpnameTest extends TestCase
         $assetA = Asset::factory()->create([
             'lot_id' => $lotA->id,
             'location_id' => $this->floor3->id,
-            'active_status' => 'Aktif',
-            'status' => 'Di-assign (LT)',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif',
+            'status' => 'di_assign_lt',
+            'condition' => 'bagus',
         ]);
         $assetB = Asset::factory()->create([
             'lot_id' => $lotB->id,
             'location_id' => $this->floor3->id,
-            'active_status' => 'Aktif',
-            'status' => 'Di-assign (LT)',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif',
+            'status' => 'di_assign_lt',
+            'condition' => 'bagus',
         ]);
 
         $fulfillmentA = $this->createActiveLtAssignment($assetA, $this->userA, '112026-0001');
@@ -291,7 +291,7 @@ class RecordAssetOpnameTest extends TestCase
         // Scan 1: assetA (modelA) found with User B
         $opname1 = $this->action->execute($assetA, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer',
             'observed_holder_id' => $this->userB->id,
         ], $this->auditor);
@@ -299,7 +299,7 @@ class RecordAssetOpnameTest extends TestCase
         // Scan 2: assetB (modelB) found with User A
         $opname2 = $this->action->execute($assetB, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer',
             'observed_holder_id' => $this->userA->id,
         ], $this->auditor);
@@ -330,12 +330,12 @@ class RecordAssetOpnameTest extends TestCase
 
     public function test_executes_direct_transfer_for_comp_category_without_dm_approval(): void
     {
-        $asset = $this->createAsset(false, 'Di-assign (LT)', 'LT', 'COMP');
+        $asset = $this->createAsset(false, 'di_assign_lt', 'lt', 'COMP');
         $fulfillment = $this->createActiveLtAssignment($asset, $this->userA);
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer',
             'observed_holder_id' => $this->userB->id,
             'note' => 'Laptop pindah tangan tanpa memo',
@@ -344,7 +344,7 @@ class RecordAssetOpnameTest extends TestCase
         $asset->refresh();
         $fulfillment->refresh();
 
-        $this->assertEquals('Di-assign (LT)', $asset->status);
+        $this->assertEquals('di_assign_lt', $asset->status);
         $this->assertNull($asset->approval_status);
         $this->assertNull($fulfillment->return_id);
         $this->assertNotNull($fulfillment->opname_transfer_from_at);
@@ -356,19 +356,19 @@ class RecordAssetOpnameTest extends TestCase
         $lifecycles = AssetLifecycle::where('asset_id', $asset->id)->orderBy('id')->get();
         $this->assertFalse($lifecycles->contains('action_type', 'Transfer Opname'));
 
-        $assignmentLifecycle = $lifecycles->firstWhere('action_type', 'Assignment');
+        $assignmentLifecycle = $lifecycles->firstWhere('action_type', 'assignment');
         $this->assertNotNull($assignmentLifecycle);
         $this->assertStringContainsString('Transfer Assignment (LT)', $assignmentLifecycle->note);
 
         $latestLifecycle = $lifecycles->last();
         $this->assertNotNull($latestLifecycle);
-        $this->assertEquals('Stock Opname', $latestLifecycle->action_type);
+        $this->assertEquals('stock_opname', $latestLifecycle->action_type);
         $this->assertEquals('Hasil opname: perbedaan lokasi, assignment.', $latestLifecycle->note);
     }
 
     public function test_updates_location_pic_directly_for_location_assigned_lt_asset(): void
     {
-        $asset = $this->createAsset(false, 'Di-assign (LT)');
+        $asset = $this->createAsset(false, 'di_assign_lt');
         $asset->update([
             'is_assigned_to_location' => true,
             'location_pic_id' => $this->userA->id,
@@ -376,7 +376,7 @@ class RecordAssetOpnameTest extends TestCase
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'location_pic_update',
             'location_pic_id' => $this->userB->id,
             'is_assigned_to_location' => true,
@@ -396,22 +396,22 @@ class RecordAssetOpnameTest extends TestCase
 
     public function test_assigns_tersedia_asset_to_location_and_updates_qc_and_additional_details(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'qc_pass' => true,
             'specification' => 'Updated Spec 16GB',
             'price' => 2500000,
-            'classification' => 'Inventaris',
+            'classification' => 'inventaris',
             'is_non_owned' => true,
             'assignment_action' => 'assign_to_location',
             'location_pic_id' => $this->userA->id,
         ], $this->auditor);
 
         $asset->refresh();
-        $this->assertEquals('Di-assign (LT)', $asset->status);
+        $this->assertEquals('di_assign_lt', $asset->status);
         $this->assertTrue((bool) $asset->is_assigned_to_location);
         $this->assertEquals($this->userA->id, $asset->location_pic_id);
         $this->assertEquals($this->floor3->id, $asset->location_id);
@@ -419,20 +419,20 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertNotNull($asset->last_qc);
         $this->assertEquals('Updated Spec 16GB', $asset->specification);
         $this->assertEquals(2500000.0, (float) $asset->price);
-        $this->assertEquals('Inventaris', $asset->classification);
+        $this->assertEquals('inventaris', $asset->classification);
         $this->assertTrue((bool) $asset->is_non_owned);
-        $this->assertEquals('Di-assign (LT)', $opname->observed_status);
+        $this->assertEquals('di_assign_lt', $opname->observed_status);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
     }
 
     public function test_transfers_user_lt_asset_to_location_assignment_immediately(): void
     {
-        $asset = $this->createAsset(false, 'Di-assign (LT)', 'LT', 'COMP');
+        $asset = $this->createAsset(false, 'di_assign_lt', 'lt', 'COMP');
         $fulfillment = $this->createActiveLtAssignment($asset, $this->userA);
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer_to_location',
             'location_pic_id' => $this->userB->id,
         ], $this->auditor);
@@ -440,7 +440,7 @@ class RecordAssetOpnameTest extends TestCase
         $asset->refresh();
         $fulfillment->refresh();
         $this->assertNotNull($fulfillment->return_id);
-        $this->assertEquals('Di-assign (LT)', $asset->status);
+        $this->assertEquals('di_assign_lt', $asset->status);
         $this->assertTrue((bool) $asset->is_assigned_to_location);
         $this->assertEquals($this->userB->id, $asset->location_pic_id);
         $this->assertEquals($this->floor3->id, $asset->location_id);
@@ -455,20 +455,20 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertTrue($activeBorrowing['is_location_assignment']);
 
         $lifecycles = AssetLifecycle::where('asset_id', $asset->id)->orderBy('id')->get();
-        $assignmentLifecycle = $lifecycles->where('action_type', 'Assignment')->last();
+        $assignmentLifecycle = $lifecycles->where('action_type', 'assignment')->last();
         $this->assertNotNull($assignmentLifecycle);
         $this->assertStringStartsWith('Transfer hasil Stock Opname dan di-assign ke lokasi ', $assignmentLifecycle->note);
         $this->assertStringContainsString("dengan PIC {$this->userB->employee_name}", $assignmentLifecycle->note);
 
         $latestLifecycle = $lifecycles->last();
         $this->assertNotNull($latestLifecycle);
-        $this->assertEquals('Stock Opname', $latestLifecycle->action_type);
+        $this->assertEquals('stock_opname', $latestLifecycle->action_type);
         $this->assertEquals('Hasil opname: perbedaan lokasi, assignment.', $latestLifecycle->note);
     }
 
     public function test_transfers_location_assigned_asset_to_another_location(): void
     {
-        $asset = $this->createAsset(false, 'Di-assign (LT)');
+        $asset = $this->createAsset(false, 'di_assign_lt');
         $asset->update([
             'location_id' => $this->warehouse->id,
             'is_assigned_to_location' => true,
@@ -477,7 +477,7 @@ class RecordAssetOpnameTest extends TestCase
 
         $opname = $this->action->execute($asset, [
             'location_id' => $this->floor3->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer_to_another_location',
             'location_pic_id' => $this->userB->id,
         ], $this->auditor);
@@ -491,18 +491,18 @@ class RecordAssetOpnameTest extends TestCase
 
         $latestLifecycle = AssetLifecycle::where('asset_id', $asset->id)->latest('id')->first();
         $this->assertNotNull($latestLifecycle);
-        $this->assertEquals('Stock Opname', $latestLifecycle->action_type);
+        $this->assertEquals('stock_opname', $latestLifecycle->action_type);
         $this->assertEquals('Hasil opname: perbedaan lokasi, assignment.', $latestLifecycle->note);
     }
 
     public function test_rejects_opname_on_software_asset(): void
     {
-        $softAsset = $this->createAsset(false, 'Tersedia', 'LT', 'SOFT');
+        $softAsset = $this->createAsset(false, 'tersedia', 'lt', 'SOFT');
 
         $this->expectException(ValidationException::class);
 
         $this->action->execute($softAsset, [
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'match',
         ], $this->auditor);
     }

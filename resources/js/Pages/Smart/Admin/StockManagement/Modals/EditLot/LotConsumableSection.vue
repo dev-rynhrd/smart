@@ -57,7 +57,7 @@ const hasImage = computed(() => {
 
 const onSelectBurden = (burden: string) => {
   props.form.burden = burden;
-  if (burden !== 'Project') {
+  if (burden !== 'project') {
     props.form.project_id = '';
   }
 };
@@ -216,22 +216,22 @@ const viewImageInNewTab = () => {
                 class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                 :class="[(isSingle && errors.burden) ? 'border-destructive' : '']"
               >
-                {{ form.burden === 'Project' ? t('inventory.project') : (form.burden === 'Corporate' ? t('inventory.corporate') : (!isSingle ? t('inventory.unchanged') : t('inventory.corporate'))) }}
+                {{ form.burden === 'project' ? t('inventory.project') : (form.burden === 'corporate' ? t('inventory.corporate') : (!isSingle ? t('inventory.unchanged') : t('inventory.corporate'))) }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem v-if="!isSingle" @select="onSelectBurden('Tidak berubah')">{{ t('inventory.unchanged') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="onSelectBurden('Corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="onSelectBurden('Project')">{{ t('inventory.project') }}</DropdownMenuItem>
+              <DropdownMenuItem v-if="!isSingle" @select="onSelectBurden('tidak_berubah')">{{ t('inventory.unchanged') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="onSelectBurden('corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="onSelectBurden('project')">{{ t('inventory.project') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>
         <FieldError v-if="isSingle && errors.burden">{{ errors.burden }}</FieldError>
       </Field>
 
-      <!-- Project Combobox (if Burden = Project) -->
-      <Field v-if="form.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+      <!-- Project Combobox (if Burden = project) -->
+      <Field v-if="form.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
         <FieldLabel for="edit-lot-project">
           <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>

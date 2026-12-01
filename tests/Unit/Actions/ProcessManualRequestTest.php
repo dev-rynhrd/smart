@@ -238,20 +238,20 @@ class ProcessManualRequestTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-ST-001',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
         ]);
 
         $asset2 = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-ST-002',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
         ]);
 
         $formFile = UploadedFile::fake()->create('borrow-st.pdf', 100, 'application/pdf');
@@ -277,8 +277,8 @@ class ProcessManualRequestTest extends TestCase
 
         $asset1->refresh();
         $asset2->refresh();
-        $this->assertEquals('Dipinjam (ST)', $asset1->status);
-        $this->assertEquals('Dipinjam (ST)', $asset2->status);
+        $this->assertEquals('dipinjam_st', $asset1->status);
+        $this->assertEquals('dipinjam_st', $asset2->status);
 
         $items = RequestItem::where('request_id', $smartRequest->id)->orderBy('id')->get();
         $this->assertCount(2, $items);
@@ -302,8 +302,8 @@ class ProcessManualRequestTest extends TestCase
 
         $openLifecycle = AssetLifecycle::where('asset_id', $asset1->id)->whereNull('end_date')->first();
         $this->assertNotNull($openLifecycle);
-        $this->assertEquals('Peminjaman', $openLifecycle->action_type);
-        $this->assertEquals('Dipinjam (ST)', $openLifecycle->status);
+        $this->assertEquals('peminjaman', $openLifecycle->action_type);
+        $this->assertEquals('dipinjam_st', $openLifecycle->status);
         $this->assertEquals($this->borrower->id, $openLifecycle->actor_id);
         $this->assertEquals('2026-10-27 ' . now()->format('H:i:s'), $openLifecycle->start_date->format('Y-m-d H:i:s'));
         $this->assertEquals($smartRequest->id, $openLifecycle->request_id);
@@ -348,10 +348,10 @@ class ProcessManualRequestTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-LT-001',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
         ]);
 
         $formFile = UploadedFile::fake()->create('assign-lt.pdf', 100, 'application/pdf');
@@ -373,7 +373,7 @@ class ProcessManualRequestTest extends TestCase
         $this->assertEquals('borrow', $smartRequest->status);
 
         $asset->refresh();
-        $this->assertEquals('Di-assign (LT)', $asset->status);
+        $this->assertEquals('di_assign_lt', $asset->status);
 
         $item = RequestItem::where('request_id', $smartRequest->id)->firstOrFail();
         $this->assertEquals('fulfilled', $item->status);
@@ -389,8 +389,8 @@ class ProcessManualRequestTest extends TestCase
 
         $openLifecycle = AssetLifecycle::where('asset_id', $asset->id)->whereNull('end_date')->first();
         $this->assertNotNull($openLifecycle);
-        $this->assertEquals('Assignment', $openLifecycle->action_type);
-        $this->assertEquals('Di-assign (LT)', $openLifecycle->status);
+        $this->assertEquals('assignment', $openLifecycle->action_type);
+        $this->assertEquals('di_assign_lt', $openLifecycle->status);
         $this->assertEquals($this->borrower->id, $openLifecycle->actor_id);
         $this->assertEquals('2026-10-27 ' . now()->format('H:i:s'), $openLifecycle->start_date->format('Y-m-d H:i:s'));
         $this->assertEquals($smartRequest->id, $openLifecycle->request_id);
@@ -432,20 +432,20 @@ class ProcessManualRequestTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-RENT-ST',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
         ]);
 
         $ltAsset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-RENT-LT',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
         ]);
 
         $formFile = UploadedFile::fake()->create('rent-form.pdf', 100, 'application/pdf');
@@ -470,8 +470,8 @@ class ProcessManualRequestTest extends TestCase
 
         $stAsset->refresh();
         $ltAsset->refresh();
-        $this->assertEquals('Dipinjam (sewa)', $stAsset->status);
-        $this->assertEquals('Dipinjam (sewa)', $ltAsset->status);
+        $this->assertEquals('dipinjam_sewa', $stAsset->status);
+        $this->assertEquals('dipinjam_sewa', $ltAsset->status);
 
         $items = RequestItem::where('request_id', $smartRequest->id)->orderBy('id')->get();
         $this->assertCount(2, $items);
@@ -484,8 +484,8 @@ class ProcessManualRequestTest extends TestCase
             ->get();
         $this->assertCount(2, $lifecycles);
         foreach ($lifecycles as $lc) {
-            $this->assertEquals('Peminjaman', $lc->action_type);
-            $this->assertEquals('Dipinjam (sewa)', $lc->status);
+            $this->assertEquals('peminjaman', $lc->action_type);
+            $this->assertEquals('dipinjam_sewa', $lc->status);
             $this->assertEquals($this->borrower->id, $lc->actor_id);
             $this->assertEquals('2026-11-01 ' . now()->format('H:i:s'), $lc->start_date->format('Y-m-d H:i:s'));
         }
@@ -519,10 +519,10 @@ class ProcessManualRequestTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-PND-001',
-            'status' => 'Tersedia',
-            'approval_status' => 'Pending:DM',
-            'condition' => 'Rusak Total',
-            'borrowing_type' => 'ST',
+            'status' => 'tersedia',
+            'approval_status' => 'pending_dm',
+            'condition' => 'rusak_total',
+            'borrowing_type' => 'st',
         ]);
 
         $formFile = UploadedFile::fake()->create('form.pdf', 100, 'application/pdf');
@@ -575,18 +575,18 @@ class ProcessManualRequestTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-MV-001',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
         ]);
 
         $asset2 = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $targetLocation->id, // Already at target location
             'number' => 'AST-MV-002',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
         ]);
 
         $formFile = UploadedFile::fake()->create('form.pdf', 100, 'application/pdf');
@@ -611,13 +611,13 @@ class ProcessManualRequestTest extends TestCase
         ], $formFile, $this->admin->id);
 
         $this->assertEquals($targetLocation->id, $asset1->fresh()->location_id);
-        $this->assertEquals('Dipinjam (ST)', $asset1->fresh()->status);
+        $this->assertEquals('dipinjam_st', $asset1->fresh()->status);
 
         $asset1Lifecycles = AssetLifecycle::where('asset_id', $asset1->id)->orderBy('id')->get();
         $this->assertCount(3, $asset1Lifecycles);
-        $this->assertEquals('Peminjaman', $asset1Lifecycles[1]->action_type);
-        $this->assertEquals('Pemindahan', $asset1Lifecycles[2]->action_type);
-        $this->assertEquals('Dipinjam (ST)', $asset1Lifecycles[2]->status);
+        $this->assertEquals('peminjaman', $asset1Lifecycles[1]->action_type);
+        $this->assertEquals('pemindahan', $asset1Lifecycles[2]->action_type);
+        $this->assertEquals('dipinjam_st', $asset1Lifecycles[2]->status);
         $this->assertEquals($targetLocation->id, $asset1Lifecycles[2]->location_id);
         $this->assertEquals(['location_id' => $this->location->id], $asset1Lifecycles[2]->previous_state);
         $this->assertEquals(['location_id' => $targetLocation->id], $asset1Lifecycles[2]->new_state);
@@ -625,6 +625,6 @@ class ProcessManualRequestTest extends TestCase
         // Asset 2 was already at targetLocation, so no Pemindahan lifecycle should be added
         $asset2Lifecycles = AssetLifecycle::where('asset_id', $asset2->id)->orderBy('id')->get();
         $this->assertCount(2, $asset2Lifecycles);
-        $this->assertEquals('Peminjaman', $asset2Lifecycles[1]->action_type);
+        $this->assertEquals('peminjaman', $asset2Lifecycles[1]->action_type);
     }
 }

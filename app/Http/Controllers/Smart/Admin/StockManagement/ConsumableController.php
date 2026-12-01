@@ -88,7 +88,7 @@ class ConsumableController extends Controller
                     'location' => $locInfo ? $locInfo['full_name'] : '-',
                     'location_id' => $locId,
                     'unitPrice' => $lot->unit_price ?? 0,
-                    'entry_type' => $lot->entry_type ?? 'Procurement',
+                    'entry_type' => $lot->entry_type ?? 'procurement',
                     'memo_number' => $lot->memo_number,
                     'memo_url' => $lot->memo_url,
                     'image_url' => $lot->image_url,

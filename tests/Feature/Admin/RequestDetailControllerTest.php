@@ -68,8 +68,8 @@ class RequestDetailControllerTest extends TestCase
         $stAsset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'number' => 'AST-BRW-01',
-            'status' => 'Dipinjam (ST)',
-            'borrowing_type' => 'ST',
+            'status' => 'dipinjam_st',
+            'borrowing_type' => 'st',
         ]);
 
         $department = HrdOrgchart::create([
@@ -147,8 +147,8 @@ class RequestDetailControllerTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'number' => 'AST-COMP-01',
-            'status' => 'Dipinjam (ST)',
-            'borrowing_type' => 'ST',
+            'status' => 'dipinjam_st',
+            'borrowing_type' => 'st',
             'specification' => $customSpec,
         ]);
 
@@ -209,8 +209,8 @@ class RequestDetailControllerTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'number' => 'AST-ARC-001',
-            'status' => 'Tersedia',
-            'borrowing_type' => 'ST',
+            'status' => 'tersedia',
+            'borrowing_type' => 'st',
             'specification' => 'Intel Core i7-1185G7, 16GB RAM, 512GB SSD',
         ]);
 
@@ -291,8 +291,8 @@ class RequestDetailControllerTest extends TestCase
         $model = InventoryModel::factory()->create(['type_id' => $type->id, 'brand_id' => $brand->id, 'uom_id' => $uom->id]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
 
-        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
-        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
+        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
+        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
 
         $req = SmartRequest::create([
             'request_number' => 'MAN-ALL-01',
@@ -319,8 +319,8 @@ class RequestDetailControllerTest extends TestCase
 
         $asset1->refresh();
         $asset2->refresh();
-        $this->assertEquals('Tersedia', $asset1->status);
-        $this->assertEquals('Tersedia', $asset2->status);
+        $this->assertEquals('tersedia', $asset1->status);
+        $this->assertEquals('tersedia', $asset2->status);
 
         $ful1->refresh();
         $ful2->refresh();
@@ -345,8 +345,8 @@ class RequestDetailControllerTest extends TestCase
         $model = InventoryModel::factory()->create(['type_id' => $type->id, 'brand_id' => $brand->id, 'uom_id' => $uom->id]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
 
-        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
-        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
+        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
+        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
 
         $req = SmartRequest::create([
             'request_number' => 'MAN-ONE-01',
@@ -373,8 +373,8 @@ class RequestDetailControllerTest extends TestCase
 
         $asset1->refresh();
         $asset2->refresh();
-        $this->assertEquals('Tersedia', $asset1->status);
-        $this->assertEquals('Dipinjam (ST)', $asset2->status);
+        $this->assertEquals('tersedia', $asset1->status);
+        $this->assertEquals('dipinjam_st', $asset2->status);
 
         $ful1->refresh();
         $ful2->refresh();
@@ -393,7 +393,7 @@ class RequestDetailControllerTest extends TestCase
         $model = InventoryModel::factory()->create(['type_id' => $type->id, 'brand_id' => $brand->id, 'uom_id' => $uom->id]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
 
-        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
+        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
 
         $req = SmartRequest::create([
             'request_number' => 'MAN-LST-01',
@@ -492,7 +492,7 @@ class RequestDetailControllerTest extends TestCase
         $uom = Uom::factory()->create();
         $model = InventoryModel::factory()->create(['type_id' => $type->id, 'brand_id' => $brand->id, 'uom_id' => $uom->id]);
         $lot = Lot::factory()->create(['model_id' => $model->id]);
-        $asset = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'borrowing_type' => 'lt']);
+        $asset = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'tersedia', 'borrowing_type' => 'lt']);
 
         $req = SmartRequest::create([
             'request_number' => 'MIG-LT-01',

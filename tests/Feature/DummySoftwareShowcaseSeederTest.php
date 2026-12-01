@@ -66,18 +66,18 @@ class DummySoftwareShowcaseSeederTest extends TestCase
         // Check Asset 1: JetBrains All Products Pack (Expiring in 7 days)
         $jbAsset = $assets->firstWhere('number', '00091-SOFT-GEN-ICT-PTRE-26');
         $this->assertNotNull($jbAsset);
-        $this->assertEquals('Tersedia', $jbAsset->status);
+        $this->assertEquals('tersedia', $jbAsset->status);
         $this->assertNotNull($jbAsset->license_exp_date);
         $this->assertEquals(30, $jbAsset->renewal_reminder);
         $this->assertEquals(7, (int) now()->startOfDay()->diffInDays($jbAsset->license_exp_date->startOfDay(), false));
 
         $jbLifecycles = \App\Models\Inventory\AssetLifecycle::where('asset_id', $jbAsset->id)->orderBy('id')->get();
         $this->assertCount(2, $jbLifecycles);
-        $this->assertEquals('Registrasi', $jbLifecycles[0]->action_type);
-        $this->assertEquals('Belum Diverifikasi', $jbLifecycles[0]->status);
+        $this->assertEquals('registrasi', $jbLifecycles[0]->action_type);
+        $this->assertEquals('belum_diverifikasi', $jbLifecycles[0]->status);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $jbLifecycles[0]->note);
-        $this->assertEquals('Approval', $jbLifecycles[1]->action_type);
-        $this->assertEquals('Tersedia', $jbLifecycles[1]->status);
+        $this->assertEquals('approval', $jbLifecycles[1]->action_type);
+        $this->assertEquals('tersedia', $jbLifecycles[1]->status);
         $this->assertEquals('Aktivasi aset disetujui oleh DM IFS.', $jbLifecycles[1]->note);
 
         $jbApproval = \App\Models\Inventory\AssetActivationApproval::where('asset_id', $jbAsset->id)->first();
@@ -87,37 +87,37 @@ class DummySoftwareShowcaseSeederTest extends TestCase
         // Check Asset 3: Figma Enterprise Organization (Expired - Lisensi Kedaluwarsa)
         $figmaAsset = $assets->firstWhere('number', '00093-SOFT-GEN-ICT-PTRE-26');
         $this->assertNotNull($figmaAsset);
-        $this->assertEquals('Lisensi Kedaluwarsa', $figmaAsset->status);
+        $this->assertEquals('lisensi_kedaluwarsa', $figmaAsset->status);
         $this->assertTrue($figmaAsset->license_exp_date->lt(now()->startOfDay()));
         $this->assertEquals(30, $figmaAsset->renewal_reminder);
 
         $figmaLifecycles = \App\Models\Inventory\AssetLifecycle::where('asset_id', $figmaAsset->id)->orderBy('id')->get();
         $this->assertCount(3, $figmaLifecycles);
-        $this->assertEquals('Registrasi', $figmaLifecycles[0]->action_type);
-        $this->assertEquals('Approval', $figmaLifecycles[1]->action_type);
-        $this->assertEquals('Perubahan status', $figmaLifecycles[2]->action_type);
-        $this->assertEquals('Lisensi Kedaluwarsa', $figmaLifecycles[2]->status);
+        $this->assertEquals('registrasi', $figmaLifecycles[0]->action_type);
+        $this->assertEquals('approval', $figmaLifecycles[1]->action_type);
+        $this->assertEquals('perubahan_status', $figmaLifecycles[2]->action_type);
+        $this->assertEquals('lisensi_kedaluwarsa', $figmaLifecycles[2]->status);
 
         // Check Asset 5: AutoCAD 2026 Civil 3D (Perpetual - null exp date)
         $cadAsset = $assets->firstWhere('number', '00095-SOFT-ENG-ICT-PTRE-26');
         $this->assertNotNull($cadAsset);
-        $this->assertEquals('Tersedia', $cadAsset->status);
+        $this->assertEquals('tersedia', $cadAsset->status);
         $this->assertNull($cadAsset->license_exp_date);
         $this->assertNull($cadAsset->renewal_reminder);
 
         // Check Asset 6: SketchUp Pro 2026 (Di-assign (LT))
         $suAsset = $assets->firstWhere('number', '00096-SOFT-ENG-ICT-PTRE-26');
         $this->assertNotNull($suAsset);
-        $this->assertEquals('Di-assign (LT)', $suAsset->status);
-        $this->assertEquals('LT', $suAsset->borrowing_type);
+        $this->assertEquals('di_assign_lt', $suAsset->status);
+        $this->assertEquals('lt', $suAsset->borrowing_type);
         $this->assertEquals(30, $suAsset->renewal_reminder);
 
         $suLifecycles = \App\Models\Inventory\AssetLifecycle::where('asset_id', $suAsset->id)->orderBy('id')->get();
         $this->assertCount(3, $suLifecycles);
-        $this->assertEquals('Registrasi', $suLifecycles[0]->action_type);
-        $this->assertEquals('Approval', $suLifecycles[1]->action_type);
-        $this->assertEquals('Assignment', $suLifecycles[2]->action_type);
-        $this->assertEquals('Di-assign (LT)', $suLifecycles[2]->status);
+        $this->assertEquals('registrasi', $suLifecycles[0]->action_type);
+        $this->assertEquals('approval', $suLifecycles[1]->action_type);
+        $this->assertEquals('assignment', $suLifecycles[2]->action_type);
+        $this->assertEquals('di_assign_lt', $suLifecycles[2]->status);
         $this->assertNotNull($suLifecycles[2]->request_id);
         $this->assertNotNull($suLifecycles[2]->fulfillment_id);
 

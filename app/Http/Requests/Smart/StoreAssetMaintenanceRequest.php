@@ -23,15 +23,15 @@ class StoreAssetMaintenanceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'source' => 'required|string|in:SMART,TiSu',
-            'reference' => 'nullable|required_if:source,TiSu|string|max:255',
-            'type' => 'required|string|in:Preventive,Corrective',
+            'source' => 'required|string|in:smart,tisu',
+            'reference' => 'nullable|required_if:source,tisu|string|max:255',
+            'type' => 'required|string|in:preventive,corrective',
             'user_id' => 'nullable|integer',
             'date' => 'required|date',
             'cost' => 'required|numeric|min:0|max:999999999999',
             'problem' => 'required|string',
             'solution' => 'required|string',
-            'condition' => 'required|string|in:Tidak Berubah,Bagus,Rusak,Ditandai Rusak Total',
+            'condition' => 'required|string|in:tidak_berubah,bagus,rusak,ditandai_rusak_total',
             'proof_file' => 'nullable|file|mimes:jpeg,jpg,png,webp,pdf|max:2048',
         ];
     }

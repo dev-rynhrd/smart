@@ -160,20 +160,21 @@ class UnitActivationApprovalControllerTest extends TestCase
         $response = $this->actingAs($admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 150000,
             'use_lot_image' => true,
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasNoErrors();
         $response->assertRedirect();
 
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
-        $this->assertEquals('Belum Diverifikasi', $unit->status);
-        $this->assertEquals('Bagus', $unit->condition);
+        $this->assertEquals('belum_diverifikasi', $unit->status);
+        $this->assertEquals('bagus', $unit->condition);
 
         $this->assertDatabaseHas('asset_activation_approvals', [
             'asset_id' => $unit->id,
@@ -185,9 +186,9 @@ class UnitActivationApprovalControllerTest extends TestCase
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Registrasi',
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'action_type' => 'registrasi',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
     }
 
@@ -201,12 +202,13 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->actingAs($admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 150000,
             'use_lot_image' => true,
+            'is_non_owned' => false,
         ]);
 
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
@@ -215,7 +217,7 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->assertNotEmpty($ifsManager->notifications);
 
         $notification = $ifsManager->notifications->first();
-        $this->assertStringContainsString('Approval Aset Baru', $notification->data['title']);
+        $this->assertStringContainsString('Approval Aktivasi Aset Baru', $notification->data['title']);
         $this->assertStringContainsString($unit->number, $notification->data['message']);
         $this->assertEquals('warning', $notification->data['type']);
     }
@@ -233,12 +235,13 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->actingAs($admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 150000,
             'use_lot_image' => true,
+            'is_non_owned' => false,
         ]);
 
         $unit = Unit::where('lot_id', $lot->id)->firstOrFail();
@@ -262,12 +265,13 @@ class UnitActivationApprovalControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'bulk_quantity' => 3,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 100000,
             'use_lot_image' => true,
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasNoErrors();
@@ -277,8 +281,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->assertCount(3, $units);
 
         foreach ($units as $unit) {
-            $this->assertEquals('Belum Diverifikasi', $unit->status);
-            $this->assertEquals('Bagus', $unit->condition);
+            $this->assertEquals('belum_diverifikasi', $unit->status);
+            $this->assertEquals('bagus', $unit->condition);
 
             $this->assertDatabaseHas('asset_activation_approvals', [
                 'asset_id' => $unit->id,
@@ -297,8 +301,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = $this->createLot();
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         UnitActivationApproval::create([
@@ -315,8 +319,8 @@ class UnitActivationApprovalControllerTest extends TestCase
             ->component('Smart/Admin/StockManagement/PendingActivationList')
             ->has('units')
             ->where('units.0.id', $unit->id)
-            ->where('units.0.status', 'Belum Diverifikasi')
-            ->where('units.0.condition', 'Bagus')
+            ->where('units.0.status', 'belum_diverifikasi')
+            ->where('units.0.condition', 'bagus')
         );
     }
 
@@ -327,8 +331,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = $this->createLot();
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -364,8 +368,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = Lot::factory()->create(['model_id' => $model->id]);
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
             'specification' => 'Intel Core i7 32GB 1TB SSD Custom',
         ]);
 
@@ -394,8 +398,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = $this->createLot();
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -453,8 +457,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = $this->createLot();
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -479,23 +483,23 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->assertNotNull($approval->decided_at);
 
         $unit->refresh();
-        $this->assertEquals('Aktif', $unit->active_status);
-        $this->assertEquals('Tersedia', $unit->status);
+        $this->assertEquals('aktif', $unit->active_status);
+        $this->assertEquals('tersedia', $unit->status);
         $this->assertNull($unit->approval_status);
-        $this->assertEquals('Bagus', $unit->condition);
+        $this->assertEquals('bagus', $unit->condition);
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Approval',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'action_type' => 'approval',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'actor_id' => $ifsManager->id,
         ]);
         $this->assertDatabaseMissing('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Perubahan status',
+            'action_type' => 'perubahan_status',
         ]);
-        $this->assertEquals(1, AssetLifecycle::where('asset_id', $unit->id)->where('action_type', 'Approval')->count());
+        $this->assertEquals(1, AssetLifecycle::where('asset_id', $unit->id)->where('action_type', 'approval')->count());
 
         $admin->refresh();
         $adminNotif = $admin->notifications->first();
@@ -511,8 +515,8 @@ class UnitActivationApprovalControllerTest extends TestCase
         $lot = $this->createLot();
         $unit = Unit::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Rusak',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'rusak',
         ]);
 
         $approval = UnitActivationApproval::create([
@@ -537,32 +541,32 @@ class UnitActivationApprovalControllerTest extends TestCase
         $this->assertNotNull($approval->decided_at);
 
         $unit->refresh();
-        $this->assertEquals('Tidak Aktif', $unit->active_status);
-        $this->assertEquals('Verifikasi Ditolak', $unit->status);
+        $this->assertEquals('tidak_aktif', $unit->active_status);
+        $this->assertEquals('verifikasi_ditolak', $unit->status);
         $this->assertNull($unit->approval_status);
-        $this->assertEquals('Rusak', $unit->condition);
+        $this->assertEquals('rusak', $unit->condition);
 
-        // Verify ManagerAssetActivationApprovalResource does not emit lingering 'Pending:DM' on rejected history
+        // Verify ManagerAssetActivationApprovalResource does not emit lingering 'pending_dm' on rejected history
         $historyResponse = $this->actingAs($ifsManager)->get(route('smart.approve-activation', ['history' => 1]));
         $historyResponse->assertOk();
         $historyResponse->assertInertia(fn ($page) => $page
-            ->where('approvals.0.unit_details.active_status', 'Tidak Aktif')
-            ->where('approvals.0.unit_details.status', 'Verifikasi Ditolak')
+            ->where('approvals.0.unit_details.active_status', 'tidak_aktif')
+            ->where('approvals.0.unit_details.status', 'verifikasi_ditolak')
             ->where('approvals.0.unit_details.approval_status', null)
         );
 
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Approval',
-            'status' => 'Verifikasi Ditolak',
-            'condition' => 'Rusak',
+            'action_type' => 'approval',
+            'status' => 'verifikasi_ditolak',
+            'condition' => 'rusak',
             'actor_id' => $ifsManager->id,
         ]);
         $this->assertDatabaseMissing('asset_lifecycles', [
             'asset_id' => $unit->id,
-            'action_type' => 'Perubahan status',
+            'action_type' => 'perubahan_status',
         ]);
-        $this->assertEquals(1, AssetLifecycle::where('asset_id', $unit->id)->where('action_type', 'Approval')->count());
+        $this->assertEquals(1, AssetLifecycle::where('asset_id', $unit->id)->where('action_type', 'approval')->count());
 
         $admin->refresh();
         $adminNotif = $admin->notifications->first();

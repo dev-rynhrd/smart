@@ -41,7 +41,7 @@ class AssetOpnameModelTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $expectedLoc->id,
-            'status' => 'Di-assign (LT)',
+            'status' => 'di_assign_lt',
         ]);
 
         $originalRequest = SmartRequest::create([
@@ -74,14 +74,14 @@ class AssetOpnameModelTest extends TestCase
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_DIRECT_TRANSFER,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Di-assign (LT)',
-            'observed_status' => 'Di-assign (LT)',
+            'expected_status' => 'di_assign_lt',
+            'observed_status' => 'di_assign_lt',
             'expected_holder_id' => $expectedHolder->id,
             'observed_holder_id' => $observedHolder->id,
             'expected_location_id' => $expectedLoc->id,
             'observed_location_id' => $observedLoc->id,
-            'expected_condition' => 'Bagus',
-            'observed_condition' => 'Bagus',
+            'expected_condition' => 'bagus',
+            'observed_condition' => 'bagus',
             'from_fulfillment_id' => $fulfillment->id,
             'note' => 'Tukar kursi antar staff',
             'audited_at' => now(),
@@ -159,6 +159,6 @@ class AssetOpnameModelTest extends TestCase
 
         $this->assertNull($return->proof_url);
         $this->assertEquals('opname', $return->method);
-        $this->assertEquals('Assignment Tak Valid', Asset::STATUS_INVALID_ASSIGNMENT);
+        $this->assertEquals('assignment_tak_valid', Asset::STATUS_INVALID_ASSIGNMENT);
     }
 }

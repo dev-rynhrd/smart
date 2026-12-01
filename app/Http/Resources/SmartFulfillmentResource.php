@@ -25,8 +25,8 @@ class SmartFulfillmentResource extends JsonResource
         'borrow' => 'Dipinjam',
         'return' => 'Dipinjam',
         'success' => 'Selesai',
-        'reject' => 'Ditolak',
-        'cancel' => 'Dibatalkan',
+        'rejected' => 'Ditolak',
+        'cancelled' => 'Dibatalkan',
         'pending' => 'Pending',
         'partial' => 'Parsial',
     ];

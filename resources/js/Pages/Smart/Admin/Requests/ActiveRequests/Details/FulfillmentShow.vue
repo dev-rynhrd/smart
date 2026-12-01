@@ -256,7 +256,7 @@ const timelineSteps = computed((): TimelineStep[] => {
       } else if (log.status_to === 'borrow') {
         title = isAssignment.value ? t('fulfillment.handoverCompletedAndAssigned') : t('fulfillment.handoverCompletedAndBorrowed');
         description = description || (isAssignment.value ? t('fulfillment.assetDeliveredAndAssigned') : t('fulfillment.assetDeliveredAndBorrowed'));
-      } else if (log.status_to === 'reject') {
+      } else if (log.status_to === 'rejected') {
         title = t('fulfillment.rejectedTimeline');
         status = 'rejected';
         description = t('fulfillment.rejectedDesc', { type: typeLabelTitle.value });

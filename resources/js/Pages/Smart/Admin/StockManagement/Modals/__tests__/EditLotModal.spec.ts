@@ -117,7 +117,7 @@ describe('EditLotModal.vue', () => {
       const wrapper = mountModal({
         items: [{
           ...sampleSingleItem,
-          entry_type: 'Hibah',
+          entry_type: 'hibah',
           memo_number: 'MEMO-555',
           purchase_grant_date: '2026-06-01',
         }],

@@ -46,7 +46,7 @@ class LotVendorSeparationTest extends TestCase
             'vendor_id' => null,
             'po_number' => 'PO-NEW-01',
             'purchase_grant_date' => '2026-10-01',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertSessionHasErrors(['vendor_id']);
@@ -63,7 +63,7 @@ class LotVendorSeparationTest extends TestCase
             'vendor_id' => $vendor->id,
             'po_number' => 'PO-NEW-02',
             'purchase_grant_date' => '2026-10-01',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -116,7 +116,7 @@ class LotVendorSeparationTest extends TestCase
             'vendor_id' => null,
             'po_number' => 'PO-UPDATED',
             'purchase_grant_date' => '2026-10-01',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertSessionHasErrors(['vendor_id']);
@@ -142,7 +142,7 @@ class LotVendorSeparationTest extends TestCase
             'vendor_id' => $otherVendor->id,
             'po_number' => 'PO-UPDATED',
             'purchase_grant_date' => '2026-10-01',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();

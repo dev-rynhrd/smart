@@ -96,17 +96,18 @@ class SoftwareLicenseTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-SOFT-001',
             'purchase_date' => now()->format('Y-m-d'),
             'input_asset' => true,
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'price' => '2500000',
             'license_exp_date' => '2027-12-31',
             'renewal_reminder' => 30,
@@ -135,17 +136,18 @@ class SoftwareLicenseTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-SOFT-PERP',
             'purchase_date' => now()->format('Y-m-d'),
             'input_asset' => true,
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'price' => '4000000',
             'license_exp_date' => null,
             'renewal_reminder' => null,
@@ -155,7 +157,7 @@ class SoftwareLicenseTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $this->assertDatabaseHas('assets', [
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'location_id' => null,
             'condition' => null,
             'license_exp_date' => null,
@@ -175,18 +177,19 @@ class SoftwareLicenseTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-COMP-001',
             'purchase_date' => now()->format('Y-m-d'),
             'input_asset' => true,
             'asset_specification' => 'RAM 32GB',
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'price' => '15000000',
             'license_exp_date' => '2027-12-31',
             'renewal_reminder' => 30,
@@ -198,7 +201,7 @@ class SoftwareLicenseTest extends TestCase
         $this->assertDatabaseHas('assets', [
             'specification' => 'RAM 32GB',
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'license_exp_date' => null,
             'renewal_reminder' => null,
         ]);
@@ -219,8 +222,8 @@ class SoftwareLicenseTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => '2026-12-31',
             'renewal_reminder' => 14,
         ]);
@@ -229,12 +232,12 @@ class SoftwareLicenseTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'price' => '1200000',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'license_exp_date' => '2027-06-30',
             'renewal_reminder' => 21,
         ]);
@@ -261,17 +264,18 @@ class SoftwareLicenseTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-FIGMA-001',
             'purchase_date' => now()->format('Y-m-d'),
             'input_asset' => true,
-            'borrowing_type' => 'LT',
+            'borrowing_type' => 'lt',
             'condition' => null,
             'location_id' => null,
-            'classification' => 'Aset',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'price' => '10000000',
             'license_exp_date' => '2028-01-01',
             'renewal_reminder' => 14,
@@ -310,8 +314,8 @@ class SoftwareLicenseTest extends TestCase
         $asset30 = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => $today->copy()->addDays(30)->format('Y-m-d'),
             'renewal_reminder' => 30,
         ]);
@@ -320,8 +324,8 @@ class SoftwareLicenseTest extends TestCase
         $asset7 = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => $today->copy()->addDays(7)->format('Y-m-d'),
             'renewal_reminder' => 14,
         ]);
@@ -330,8 +334,8 @@ class SoftwareLicenseTest extends TestCase
         $asset3 = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => $today->copy()->addDays(3)->format('Y-m-d'),
             'renewal_reminder' => 10,
         ]);
@@ -340,8 +344,8 @@ class SoftwareLicenseTest extends TestCase
         $assetDisabled = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => $today->copy()->addDays(7)->format('Y-m-d'),
             'renewal_reminder' => 0,
         ]);
@@ -350,8 +354,8 @@ class SoftwareLicenseTest extends TestCase
         $assetPerp = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'license_exp_date' => null,
             'renewal_reminder' => null,
         ]);
@@ -423,7 +427,7 @@ class SoftwareLicenseTest extends TestCase
         $yesterday = Carbon::yesterday();
         $expiredAsset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'license_exp_date' => $yesterday->format('Y-m-d'),
         ]);
 
@@ -431,12 +435,12 @@ class SoftwareLicenseTest extends TestCase
         $this->assertEquals(1, $count);
 
         $expiredAsset->refresh();
-        $this->assertEquals('Lisensi Kedaluwarsa', $expiredAsset->status);
+        $this->assertEquals('lisensi_kedaluwarsa', $expiredAsset->status);
 
         // Verify lifecycle record was automatically created by updating hook
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $expiredAsset->id,
-            'status' => 'Lisensi Kedaluwarsa',
+            'status' => 'lisensi_kedaluwarsa',
             'note' => "Lisensi software telah kedaluwarsa pada {$yesterday->format('d-m-Y')}.",
         ]);
 
@@ -472,26 +476,26 @@ class SoftwareLicenseTest extends TestCase
         $yesterday = Carbon::yesterday();
         $expiredAsset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'license_exp_date' => $yesterday->format('Y-m-d'),
         ]);
 
         // First run executes query and transitions
         $count1 = Asset::expireOverdueLicensesCached();
         $this->assertEquals(1, $count1);
-        $this->assertEquals('Lisensi Kedaluwarsa', $expiredAsset->fresh()->status);
+        $this->assertEquals('lisensi_kedaluwarsa', $expiredAsset->fresh()->status);
 
         // Create another overdue asset afterwards
         $anotherOverdue = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'license_exp_date' => $yesterday->format('Y-m-d'),
         ]);
 
         // Second run on the same day hits cache and returns 0 without running DB update
         $count2 = Asset::expireOverdueLicensesCached();
         $this->assertEquals(0, $count2);
-        $this->assertEquals('Tersedia', $anotherOverdue->fresh()->status);
+        $this->assertEquals('tersedia', $anotherOverdue->fresh()->status);
     }
 
     public function test_expired_software_asset_transitions_to_lisensi_kedaluwarsa_on_activation_approval(): void
@@ -519,7 +523,7 @@ class SoftwareLicenseTest extends TestCase
         $yesterday = Carbon::yesterday();
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
+            'status' => 'belum_diverifikasi',
             'license_exp_date' => $yesterday->format('Y-m-d'),
         ]);
 
@@ -540,17 +544,17 @@ class SoftwareLicenseTest extends TestCase
         $response->assertSessionHas('success');
 
         $asset->refresh();
-        $this->assertEquals('Lisensi Kedaluwarsa', $asset->status);
+        $this->assertEquals('lisensi_kedaluwarsa', $asset->status);
 
         // Verify lifecycle record has Lisensi Kedaluwarsa status and explanatory note
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $asset->id,
-            'action_type' => 'Approval',
-            'status' => 'Lisensi Kedaluwarsa',
+            'action_type' => 'approval',
+            'status' => 'lisensi_kedaluwarsa',
             'actor_id' => $manager->id,
         ]);
 
-        $lifecycle = AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'Approval')->first();
+        $lifecycle = AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'approval')->first();
         $this->assertStringContainsString('Lisensi software telah kedaluwarsa', $lifecycle->note);
     }
 
@@ -579,7 +583,7 @@ class SoftwareLicenseTest extends TestCase
         $future = Carbon::today()->addYear();
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Belum Diverifikasi',
+            'status' => 'belum_diverifikasi',
             'license_exp_date' => $future->format('Y-m-d'),
         ]);
 
@@ -598,7 +602,7 @@ class SoftwareLicenseTest extends TestCase
 
         $response->assertRedirect();
         $asset->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
     }
 
     public function test_editing_software_asset_to_expired_date_transitions_to_lisensi_kedaluwarsa(): void
@@ -617,8 +621,8 @@ class SoftwareLicenseTest extends TestCase
 
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
             'license_exp_date' => Carbon::today()->addMonths(6)->format('Y-m-d'),
         ]);
 
@@ -626,17 +630,17 @@ class SoftwareLicenseTest extends TestCase
         $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->number), [
             'number' => $asset->number,
             'lot_id' => $lot->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'license_exp_date' => $yesterday->format('Y-m-d'),
             'renewal_reminder' => 30,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
 
         $response->assertRedirect();
         $asset->refresh();
-        $this->assertEquals('Lisensi Kedaluwarsa', $asset->status);
+        $this->assertEquals('lisensi_kedaluwarsa', $asset->status);
     }
 
     public function test_extending_expired_software_asset_transitions_to_tersedia_and_logs_single_status_change(): void
@@ -656,8 +660,8 @@ class SoftwareLicenseTest extends TestCase
         $yesterday = Carbon::yesterday();
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'active_status' => 'Aktif',
-            'status' => 'Lisensi Kedaluwarsa',
+            'active_status' => 'aktif',
+            'status' => 'lisensi_kedaluwarsa',
             'license_exp_date' => $yesterday->format('Y-m-d'),
             'condition' => null,
             'location_id' => null,
@@ -669,19 +673,19 @@ class SoftwareLicenseTest extends TestCase
         $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->number), [
             'number' => $asset->number,
             'lot_id' => $lot->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'license_exp_date' => $nextYear->format('Y-m-d'),
             'renewal_reminder' => 30,
-            'status' => 'Lisensi Kedaluwarsa',
-            'condition' => 'Bagus',
+            'status' => 'lisensi_kedaluwarsa',
+            'condition' => 'bagus',
         ]);
 
         $response->assertRedirect();
         $response->assertSessionHasNoErrors();
 
         $asset->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
         $this->assertEquals($nextYear->format('Y-m-d'), $asset->license_exp_date->format('Y-m-d'));
 
         // Assert exactly one new lifecycle record was created
@@ -694,15 +698,15 @@ class SoftwareLicenseTest extends TestCase
         $log = $newLifecycles->first();
 
         $expectedDate = $nextYear->format('d-m-Y');
-        $this->assertEquals('Perubahan status', $log->action_type);
+        $this->assertEquals('perubahan_status', $log->action_type);
         $this->assertEquals("Lisensi software telah diperpanjang hingga {$expectedDate}.", $log->note);
-        $this->assertEquals('Tersedia', $log->status);
-        $this->assertEquals(['status' => 'Lisensi Kedaluwarsa'], $log->previous_state);
-        $this->assertEquals(['status' => 'Tersedia'], $log->new_state);
+        $this->assertEquals('tersedia', $log->status);
+        $this->assertEquals(['status' => 'lisensi_kedaluwarsa'], $log->previous_state);
+        $this->assertEquals(['status' => 'tersedia'], $log->new_state);
 
         // Ensure generic status change note was suppressed (not created)
         $genericLogCount = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('note', 'like', "%Status diubah dari 'Lisensi Kedaluwarsa' menjadi 'Tersedia'%")
+            ->where('note', 'like', "%Status diubah dari 'lisensi_kedaluwarsa' menjadi 'tersedia'%")
             ->count();
         $this->assertEquals(0, $genericLogCount);
     }
@@ -724,8 +728,8 @@ class SoftwareLicenseTest extends TestCase
         $currentExp = Carbon::today()->addMonth();
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
             'license_exp_date' => $currentExp->format('Y-m-d'),
             'condition' => null,
             'location_id' => null,
@@ -737,19 +741,19 @@ class SoftwareLicenseTest extends TestCase
         $response = $this->actingAs($this->admin)->put(route('smart.inventory.assets.update', $asset->number), [
             'number' => $asset->number,
             'lot_id' => $lot->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'license_exp_date' => $extendedExp->format('Y-m-d'),
             'renewal_reminder' => 30,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
 
         $response->assertRedirect();
         $response->assertSessionHasNoErrors();
 
         $asset->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
 
         $newLifecycles = AssetLifecycle::where('asset_id', $asset->id)
             ->orderBy('id', 'desc')
@@ -760,7 +764,7 @@ class SoftwareLicenseTest extends TestCase
         $log = $newLifecycles->first();
 
         $expectedDate = $extendedExp->format('d-m-Y');
-        $this->assertEquals('Perubahan status', $log->action_type);
+        $this->assertEquals('perubahan_status', $log->action_type);
         $this->assertEquals("Lisensi software telah diperpanjang hingga {$expectedDate}.", $log->note);
     }
 
@@ -796,7 +800,7 @@ class SoftwareLicenseTest extends TestCase
         $showcaseAsset = Asset::factory()->create([
             'number' => \Database\Seeders\DummySoftwareShowcaseSeeder::SHOWCASE_ASSET_NUMBERS[1],
             'lot_id' => $lot->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'license_exp_date' => Carbon::now()->startOfDay()->addDays(7)->format('Y-m-d'),
             'renewal_reminder' => 14,
         ]);

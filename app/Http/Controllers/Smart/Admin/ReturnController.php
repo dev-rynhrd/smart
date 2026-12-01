@@ -241,7 +241,7 @@ class ReturnController extends Controller
 
                 if ($assetIds->isNotEmpty()) {
                     Asset::whereIn('id', $assetIds)->update([
-                        'status' => 'Tersedia',
+                        'status' => 'tersedia',
                     ]);
                 }
 

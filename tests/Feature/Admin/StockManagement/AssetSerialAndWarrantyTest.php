@@ -60,10 +60,10 @@ class AssetSerialAndWarrantyTest extends TestCase
             'model_id' => $this->model->id,
             'organizer_id' => $this->organizer->id,
             'vendor_id' => $this->vendor->id,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'po_number' => 'PO-001',
             'purchase_grant_date' => now()->format('Y-m-d'),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -73,11 +73,11 @@ class AssetSerialAndWarrantyTest extends TestCase
             'number' => 'AST-SN-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'serial_number' => 'SN-DELL-12345',
             'warranty_date' => '2028-12-31',
         ]);
@@ -95,11 +95,11 @@ class AssetSerialAndWarrantyTest extends TestCase
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.bulk-store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'bulk_quantity' => 2,
             'serial_number' => 'SHOULD-BE-NULL',
             'warranty_date' => '2027-06-15',
@@ -116,11 +116,11 @@ class AssetSerialAndWarrantyTest extends TestCase
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.bulk-store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'bulk_quantity' => 1,
             'serial_number' => 'SN-SINGLE-BULK',
             'warranty_date' => '2029-01-01',
@@ -144,10 +144,10 @@ class AssetSerialAndWarrantyTest extends TestCase
             'create_new_lot' => false,
             'lot_id' => $this->lot->id,
             'input_asset' => true,
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'is_bulk' => false,
             'is_non_owned' => true,
             'serial_number' => 'SN-NEW-STOCK-1',
@@ -168,13 +168,13 @@ class AssetSerialAndWarrantyTest extends TestCase
             'warranty_date' => '2026-01-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $asset2 = Asset::create([
@@ -183,13 +183,13 @@ class AssetSerialAndWarrantyTest extends TestCase
             'warranty_date' => '2026-01-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         // Single update changes both serial_number and warranty_date
@@ -197,12 +197,12 @@ class AssetSerialAndWarrantyTest extends TestCase
             'number' => $asset1->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'serial_number' => 'NEW-SN-1',
             'warranty_date' => '2030-03-15',
         ])->assertRedirect();
@@ -234,13 +234,13 @@ class AssetSerialAndWarrantyTest extends TestCase
             'warranty_date' => '2029-08-10',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $this->actingAs($this->admin)
@@ -263,11 +263,11 @@ class AssetSerialAndWarrantyTest extends TestCase
         // 1. Single non-consumable asset creation without location_id succeeds
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'serial_number' => 'SN-NO-LOC-1',
         ])->assertSessionHasNoErrors()->assertRedirect();
 
@@ -277,11 +277,11 @@ class AssetSerialAndWarrantyTest extends TestCase
         // 2. Bulk non-consumable asset creation without location_id succeeds
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.bulk-store'), [
             'lot_id' => $this->lot->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'bulk_quantity' => 2,
         ])->assertSessionHasNoErrors()->assertRedirect();
 
@@ -305,12 +305,12 @@ class AssetSerialAndWarrantyTest extends TestCase
             'model_id' => $consumableModel->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-CON-001',
             'purchase_date' => now()->format('Y-m-d'),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'initial_quantity' => 10,
             'input_asset' => false,
         ])->assertSessionHasNoErrors()->assertRedirect();
@@ -320,11 +320,11 @@ class AssetSerialAndWarrantyTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'status' => $asset->status,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ])->assertSessionHasErrors(['location_id']);
     }
 
@@ -333,20 +333,20 @@ class AssetSerialAndWarrantyTest extends TestCase
         // Missing is_non_owned fails validation on asset creation
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
         ])->assertSessionHasErrors(['is_non_owned']);
 
         // Create managed-only asset
         $this->actingAs($this->admin)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => true,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'serial_number' => 'SN-MANAGED-1',
         ])->assertSessionHasNoErrors();
 

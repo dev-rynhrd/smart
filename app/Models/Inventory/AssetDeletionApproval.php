@@ -2,6 +2,7 @@
 
 namespace App\Models\Inventory;
 
+use App\Enums\AssetLifecycleAction;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -30,8 +31,8 @@ class AssetDeletionApproval extends Model
             // Create requester lifecycle entry
             AssetLifecycle::create([
                 'asset_id' => $approval->asset_id,
-                'action_type' => 'Perubahan kondisi',
-                'status' => $asset->status ?? 'Pending',
+                'action_type' => AssetLifecycleAction::PERUBAHAN_KONDISI->value,
+                'status' => $asset->status ?? 'pending_dm',
                 'condition' => $approval->proposed_condition,
                 'location_id' => $asset->location_id,
                 'start_date' => now(),

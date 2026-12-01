@@ -148,11 +148,11 @@ class RequestHistoryUuidRoutingTest extends TestCase
 
         $response->assertStatus(302);
         $req->refresh();
-        $this->assertEquals('cancel', $req->status);
+        $this->assertEquals('cancelled', $req->status);
         $this->assertDatabaseHas('request_status_logs', [
             'request_id' => $req->id,
             'status_from' => 'wait',
-            'status_to' => 'cancel',
+            'status_to' => 'cancelled',
             'changed_by' => $user->id,
             'note' => 'Batal karena salah order',
         ]);

@@ -20,7 +20,7 @@ class InventoryStockService
 
         if ($hasAnyAsset) {
             return (int) Asset::whereHas('lot', fn($q) => $q->where('model_id', $modelId))
-                ->where('status', 'Tersedia')
+                ->where('status', 'tersedia')
                 ->count();
         }
 
@@ -44,7 +44,7 @@ class InventoryStockService
 
         if ($hasAnyAsset) {
             return (int) Asset::whereHas('lot.model', fn($q) => $q->where('type_id', $typeId))
-                ->where('status', 'Tersedia')
+                ->where('status', 'tersedia')
                 ->count();
         }
 
@@ -103,7 +103,7 @@ class InventoryStockService
                 $assetCounts = DB::table('assets')
                     ->join('lots', 'assets.lot_id', '=', 'lots.id')
                     ->whereIn('lots.model_id', $modelsWithAssets)
-                    ->where('assets.status', 'Tersedia')
+                    ->where('assets.status', 'tersedia')
                     ->groupBy('lots.model_id')
                     ->select('lots.model_id', DB::raw('count(assets.id) as total'))
                     ->pluck('total', 'lots.model_id');
@@ -149,7 +149,7 @@ class InventoryStockService
                     ->join('lots', 'assets.lot_id', '=', 'lots.id')
                     ->join('models', 'lots.model_id', '=', 'models.id')
                     ->whereIn('models.type_id', $typesWithAssets)
-                    ->where('assets.status', 'Tersedia')
+                    ->where('assets.status', 'tersedia')
                     ->groupBy('models.type_id')
                     ->select('models.type_id', DB::raw('count(assets.id) as total'))
                     ->pluck('total', 'models.type_id');

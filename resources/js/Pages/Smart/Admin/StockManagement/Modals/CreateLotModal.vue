@@ -76,7 +76,7 @@ const lotForm = useForm({
   _method: 'POST',
   barang_id: props.barang.id,
   model_id: props.barang.id,
-  entry_type: 'Procurement' as 'Procurement' | 'Hibah',
+  entry_type: 'procurement' as 'procurement' | 'hibah',
   po_number: '',
   purchase_date: '',
   memo_number: '',
@@ -90,7 +90,7 @@ const lotForm = useForm({
   initial_quantity: '' as string | number,
   current_quantity: '' as string | number,
   unit_price: '' as string | number,
-  burden: 'Corporate' as 'Corporate' | 'Project',
+  burden: 'corporate' as 'corporate' | 'project',
   project_id: '' as string | number,
   lot_photo: null as File | null,
   lot_photo_name: '',
@@ -98,11 +98,11 @@ const lotForm = useForm({
   // Asset fields (for non-consumables)
   input_asset: false,
   asset_specification: '',
-  borrowing_type: 'LT' as 'LT' | 'ST',
-  condition: 'Bagus' as 'Bagus' | 'Rusak',
+  borrowing_type: 'lt' as 'lt' | 'st',
+  condition: 'bagus' as 'bagus' | 'rusak',
   qc_pass: null as boolean | null,
   price: '' as string | number,
-  classification: 'Aset' as 'Aset' | 'Inventaris',
+  classification: 'aset' as 'aset' | 'inventaris',
   is_non_owned: false,
   photo: null as File | null,
   photo_name: '',
@@ -190,15 +190,15 @@ watch(() => lotForm.date_of_grant, v => { if (v && errors.value.date_of_grant) e
 watch(() => lotForm.initial_quantity, v => { if ((v !== '' && v !== null) && errors.value.initial_quantity) errors.value.initial_quantity = ''; });
 watch(() => lotForm.project_id, v => { if (v && errors.value.project_id) errors.value.project_id = ''; });
 watch(() => lotForm.burden, v => {
-  if (v !== 'Project') {
+  if (v !== 'project') {
     lotForm.project_id = '';
     errors.value.project_id = '';
   }
 });
 
-const onSelectEntryType = (type: 'Procurement' | 'Hibah') => {
+const onSelectEntryType = (type: 'procurement' | 'hibah') => {
   lotForm.entry_type = type;
-  if (type === 'Procurement') {
+  if (type === 'procurement') {
     lotForm.memo_number = '';
     lotForm.date_of_grant = '';
     lotForm.memo_file = null;
@@ -210,9 +210,9 @@ const onSelectEntryType = (type: 'Procurement' | 'Hibah') => {
   }
 };
 
-const onSelectBurden = (burden: 'Corporate' | 'Project') => {
+const onSelectBurden = (burden: 'corporate' | 'project') => {
   lotForm.burden = burden;
-  if (burden !== 'Project') {
+  if (burden !== 'project') {
     lotForm.project_id = '';
   }
 };
@@ -323,7 +323,7 @@ watch(() => props.open, (val) => {
   lotForm.reset();
   lotForm.barang_id = props.barang.id;
   lotForm.model_id = props.barang.id;
-  lotForm.entry_type = 'Procurement';
+  lotForm.entry_type = 'procurement';
   lotForm.po_number = '';
   lotForm.purchase_date = '';
   lotForm.memo_number = '';
@@ -336,18 +336,18 @@ watch(() => props.open, (val) => {
   lotForm.initial_quantity = '';
   lotForm.current_quantity = '';
   lotForm.unit_price = '';
-  lotForm.burden = 'Corporate';
+  lotForm.burden = 'corporate';
   lotForm.project_id = '';
   lotForm.lot_photo = null;
   lotForm.lot_photo_name = '';
   lotForm.use_parent_image = false;
   lotForm.input_asset = false;
   lotForm.asset_specification = '';
-  lotForm.borrowing_type = 'LT';
-  lotForm.condition = 'Bagus';
+  lotForm.borrowing_type = 'lt';
+  lotForm.condition = 'bagus';
   lotForm.qc_pass = null;
   lotForm.price = '';
-  lotForm.classification = 'Aset';
+  lotForm.classification = 'aset';
   lotForm.is_non_owned = false;
   lotForm.photo = null;
   lotForm.photo_name = '';
@@ -372,7 +372,7 @@ const handleSubmit = () => {
   resetErrors();
   let isValid = true;
 
-  if (lotForm.entry_type === 'Procurement') {
+  if (lotForm.entry_type === 'procurement') {
     if (!lotForm.po_number || !String(lotForm.po_number).trim()) {
       errors.value.po_number = t('inventory.poNumberRequired');
       isValid = false;
@@ -409,7 +409,7 @@ const handleSubmit = () => {
     if (!lotForm.burden) {
       errors.value.burden = t('inventory.burdenRequired');
       isValid = false;
-    } else if (lotForm.burden === 'Project' && !lotForm.project_id) {
+    } else if (lotForm.burden === 'project' && !lotForm.project_id) {
       errors.value.project_id = t('inventory.projectRequired');
       isValid = false;
     }
@@ -438,7 +438,7 @@ const handleSubmit = () => {
     if (!lotForm.burden) {
       errors.value.burden = t('inventory.burdenRequired');
       isValid = false;
-    } else if (lotForm.burden === 'Project' && !lotForm.project_id) {
+    } else if (lotForm.burden === 'project' && !lotForm.project_id) {
       errors.value.project_id = t('inventory.projectRequired');
       isValid = false;
     }
@@ -477,15 +477,15 @@ const handleSubmit = () => {
       model_id: data.model_id,
       entry_type: data.entry_type,
       organizer_id: data.organizer_id,
-      po_number: data.entry_type === 'Procurement' ? data.po_number : null,
-      purchase_grant_date: data.entry_type === 'Procurement' ? data.purchase_date : data.date_of_grant,
+      po_number: data.entry_type === 'procurement' ? data.po_number : null,
+      purchase_grant_date: data.entry_type === 'procurement' ? data.purchase_date : data.date_of_grant,
       purchase_date: data.purchase_date,
       date_of_grant: data.date_of_grant,
-      vendor_id: data.entry_type === 'Procurement' ? (data.vendor_id ? Number(data.vendor_id) : null) : null,
-      memo_number: data.entry_type === 'Hibah' ? data.memo_number : null,
+      vendor_id: data.entry_type === 'procurement' ? (data.vendor_id ? Number(data.vendor_id) : null) : null,
+      memo_number: data.entry_type === 'hibah' ? data.memo_number : null,
     };
 
-    if (data.entry_type === 'Hibah' && data.memo_file) {
+    if (data.entry_type === 'hibah' && data.memo_file) {
       fd.memo_file = data.memo_file;
     }
 
@@ -494,7 +494,7 @@ const handleSubmit = () => {
       fd.current_quantity = data.initial_quantity;
       fd.unit_price = data.unit_price || null;
       fd.burden = data.burden;
-      fd.project_id = data.burden === 'Project' ? data.project_id : null;
+      fd.project_id = data.burden === 'project' ? data.project_id : null;
       fd.location_id = data.location_id ? Number(data.location_id) : null;
       if (data.lot_photo) fd.image_url = data.lot_photo;
       if (data.use_parent_image) fd.use_parent_image = data.use_parent_image;
@@ -502,7 +502,7 @@ const handleSubmit = () => {
       fd.input_asset = data.input_asset;
       if (data.input_asset) {
         fd.burden = data.burden;
-        fd.project_id = data.burden === 'Project' ? data.project_id : null;
+        fd.project_id = data.burden === 'project' ? data.project_id : null;
         fd.location_id = isSoft.value ? null : (data.location_id ? Number(data.location_id) : null);
         fd.borrowing_type = data.borrowing_type;
         fd.condition = isSoft.value ? null : data.condition;
@@ -578,13 +578,13 @@ const handleSubmit = () => {
                             class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                             :class="[errors.entry_type ? 'border-destructive' : '']"
                           >
-                            {{ lotForm.entry_type === 'Procurement' ? t('inventory.procurement') : t('inventory.grant') }}
+                            {{ lotForm.entry_type === 'procurement' ? t('inventory.procurement') : t('inventory.grant') }}
                             <ChevronDown class="w-4 h-4 opacity-50" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="onSelectEntryType('Procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
-                          <DropdownMenuItem @select="onSelectEntryType('Hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="onSelectEntryType('procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="onSelectEntryType('hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
@@ -592,7 +592,7 @@ const handleSubmit = () => {
                   </Field>
 
                   <!-- Procurement Fields -->
-                  <template v-if="lotForm.entry_type === 'Procurement'">
+                  <template v-if="lotForm.entry_type === 'procurement'">
                     <!-- PO Number -->
                     <Field :data-invalid="!!errors.po_number || undefined">
                       <FieldLabel for="new-lot-po-number">
@@ -631,7 +631,7 @@ const handleSubmit = () => {
                   </template>
 
                   <!-- Hibah Fields -->
-                  <template v-else-if="lotForm.entry_type === 'Hibah'">
+                  <template v-else-if="lotForm.entry_type === 'hibah'">
                     <!-- Memo Number -->
                     <Field :data-invalid="!!errors.memo_number || undefined">
                       <FieldLabel for="new-lot-memo-number">
@@ -759,7 +759,7 @@ const handleSubmit = () => {
                 <!-- Right Column -->
                 <div class="space-y-6">
                   <!-- Vendor (Procurement only) -->
-                  <Field v-if="lotForm.entry_type === 'Procurement'" :data-invalid="!!errors.vendor_id || undefined">
+                  <Field v-if="lotForm.entry_type === 'procurement'" :data-invalid="!!errors.vendor_id || undefined">
                     <FieldLabel for="new-lot-vendor">
                       <span>{{ t('inventory.vendor') }}<span class="text-rose-500">*</span></span>
                     </FieldLabel>
@@ -824,21 +824,21 @@ const handleSubmit = () => {
                               class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                               :class="[errors.burden ? 'border-destructive' : '']"
                             >
-                              {{ lotForm.burden === 'Project' ? t('inventory.project') : t('inventory.corporate') }}
+                              {{ lotForm.burden === 'project' ? t('inventory.project') : t('inventory.corporate') }}
                               <ChevronDown class="w-4 h-4 opacity-50" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                            <DropdownMenuItem @select="onSelectBurden('Corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
-                            <DropdownMenuItem @select="onSelectBurden('Project')">{{ t('inventory.project') }}</DropdownMenuItem>
+                            <DropdownMenuItem @select="onSelectBurden('corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
+                            <DropdownMenuItem @select="onSelectBurden('project')">{{ t('inventory.project') }}</DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </FieldContent>
                       <FieldError v-if="errors.burden">{{ errors.burden }}</FieldError>
                     </Field>
 
-                    <!-- Project Combobox (if Burden = Project) -->
-                    <Field v-if="lotForm.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+                    <!-- Project Combobox (if Burden = project) -->
+                    <Field v-if="lotForm.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
                       <FieldLabel for="new-lot-project">
                         <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
                       </FieldLabel>

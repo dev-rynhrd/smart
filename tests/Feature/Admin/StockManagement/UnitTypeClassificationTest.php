@@ -49,12 +49,13 @@ class UnitTypeClassificationTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 7500000,
             'use_lot_image' => '1',
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -62,10 +63,10 @@ class UnitTypeClassificationTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'lot_id' => $this->lot->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
     }
 
@@ -75,13 +76,14 @@ class UnitTypeClassificationTest extends TestCase
             'number' => '00001-PK01-IT-PTRE-26',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'ST',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'st',
+            'classification' => 'inventaris',
             'price' => 3000000,
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -90,8 +92,8 @@ class UnitTypeClassificationTest extends TestCase
         $units = Unit::where('lot_id', $this->lot->id)->get();
         $this->assertCount(2, $units);
         foreach ($units as $unit) {
-            $this->assertEquals('ST', $unit->type);
-            $this->assertEquals('Inventaris', $unit->classification);
+            $this->assertEquals('st', $unit->type);
+            $this->assertEquals('inventaris', $unit->classification);
         }
     }
 
@@ -101,10 +103,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -113,10 +115,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'ST',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'st',
+            'classification' => 'inventaris',
             'price' => 1200000,
             'use_lot_image' => '1',
         ]);
@@ -126,9 +128,9 @@ class UnitTypeClassificationTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'id' => $unit->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
-            'status' => 'Tersedia',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
+            'status' => 'tersedia',
         ]);
     }
 
@@ -138,10 +140,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-BULK-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -150,10 +152,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-BULK-02',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'ST',
-            'classification' => 'Inventaris',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'st',
+            'classification' => 'inventaris',
             'price' => 2000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -161,7 +163,7 @@ class UnitTypeClassificationTest extends TestCase
         // Bulk update condition only, leaving type and classification empty
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$unit1->id, $unit2->id],
-            'condition' => 'Rusak',
+            'condition' => 'rusak',
         ]);
 
         $response->assertRedirect();
@@ -170,17 +172,17 @@ class UnitTypeClassificationTest extends TestCase
         // Unit 1 should retain LT / Aset
         $this->assertDatabaseHas('assets', [
             'id' => $unit1->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'condition' => 'Rusak',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'condition' => 'rusak',
         ]);
 
         // Unit 2 should retain ST / Inventaris
         $this->assertDatabaseHas('assets', [
             'id' => $unit2->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
-            'condition' => 'Rusak',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
+            'condition' => 'rusak',
         ]);
     }
 
@@ -190,10 +192,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-BULK-03',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -202,18 +204,18 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-BULK-04',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 2000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
 
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$unit1->id, $unit2->id],
-            'type' => 'ST',
-            'classification' => 'Inventaris',
+            'type' => 'st',
+            'classification' => 'inventaris',
         ]);
 
         $response->assertRedirect();
@@ -221,14 +223,14 @@ class UnitTypeClassificationTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'id' => $unit1->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
         ]);
 
         $this->assertDatabaseHas('assets', [
             'id' => $unit2->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
         ]);
     }
 
@@ -237,11 +239,12 @@ class UnitTypeClassificationTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'type' => 'INVALID',
             'classification' => 'INVALID_CLASSIFICATION',
             'use_lot_image' => '1',
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasErrors(['type', 'classification']);
@@ -252,12 +255,13 @@ class UnitTypeClassificationTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'type' => null,
             'classification' => null,
             'price' => 7500000,
             'use_lot_image' => '1',
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasErrors(['type', 'classification']);
@@ -269,10 +273,10 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-REQ-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -281,8 +285,8 @@ class UnitTypeClassificationTest extends TestCase
             'number' => 'UNT-REQ-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'type' => null,
             'classification' => null,
             'price' => 1200000,
@@ -298,13 +302,14 @@ class UnitTypeClassificationTest extends TestCase
             'number' => '00001-PK01-IT-PTRE-26',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'type' => null,
             'classification' => null,
             'price' => 7500000,
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasErrors(['type', 'classification']);
@@ -316,13 +321,14 @@ class UnitTypeClassificationTest extends TestCase
             'number' => '00001-PK01-IT-PTRE-26',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'inventaris',
             'price' => 7500000,
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -331,8 +337,8 @@ class UnitTypeClassificationTest extends TestCase
         $units = Unit::where('lot_id', $this->lot->id)->get();
         $this->assertCount(2, $units);
         foreach ($units as $unit) {
-            $this->assertEquals('LT', $unit->type);
-            $this->assertEquals('Inventaris', $unit->classification);
+            $this->assertEquals('lt', $unit->type);
+            $this->assertEquals('inventaris', $unit->classification);
         }
     }
 }

@@ -325,7 +325,7 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Dell']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'Laptop Inspiron']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-DEL-001', 'active_status' => 'Aktif', 'status' => 'Tersedia', 'condition' => 'Bagus']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-DEL-001', 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus']);
 
         /** @var User $admin */
         $adminEmployee = HrdEmployee::factory()->create(['employee_id' => '255578']);
@@ -337,10 +337,10 @@ class NotificationFrameworkTest extends TestCase
             'number' => $unit->number,
             'lot_id' => $unit->lot_id,
             'location_id' => $unit->location_id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak Total',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'rusak_total',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 100000,
             'memo_file' => $file,
         ]);
@@ -349,9 +349,9 @@ class NotificationFrameworkTest extends TestCase
         $response->assertSessionHasNoErrors();
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Pending:DM', $unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('pending_dm', $unit->approval_status);
+        $this->assertEquals('rusak_total', $unit->condition);
 
         $ifsManager->refresh();
         $this->assertCount(1, $ifsManager->notifications);
@@ -380,14 +380,14 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Dell']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'Laptop XPS']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-XPS-001', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM', 'condition' => 'Rusak Total']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-XPS-001', 'status' => 'tersedia', 'approval_status' => 'pending_dm', 'condition' => 'rusak_total']);
 
         $approval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $admin->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/test.pdf',
@@ -431,14 +431,14 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Lenovo']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'ThinkPad']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-LNV-002', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM', 'condition' => 'Hilang']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-LNV-002', 'status' => 'tersedia', 'approval_status' => 'pending_dm', 'condition' => 'hilang']);
 
         $approval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $admin->id,
-            'proposed_condition' => 'Hilang',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'hilang',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/test.pdf',
@@ -454,8 +454,8 @@ class NotificationFrameworkTest extends TestCase
         $response->assertSessionHasNoErrors();
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Bagus', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('bagus', $unit->condition);
 
         $admin->refresh();
         $this->assertCount(1, $admin->notifications);
@@ -486,14 +486,14 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Dell']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'Latitude 5420']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-EN-001', 'status' => 'Tersedia', 'approval_status' => 'Pending:DM', 'condition' => 'Rusak Total']);
+        $unit = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-EN-001', 'status' => 'tersedia', 'approval_status' => 'pending_dm', 'condition' => 'rusak_total']);
 
         $approval = AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $admin->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/test.pdf',
@@ -544,15 +544,15 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Apple']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'MacBook Pro']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-001', 'active_status' => 'Aktif', 'status' => 'Tersedia', 'condition' => 'Bagus']);
-        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-002', 'active_status' => 'Aktif', 'status' => 'Tersedia', 'condition' => 'Bagus']);
-        $unit3 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-003', 'active_status' => 'Aktif', 'status' => 'Tersedia', 'condition' => 'Bagus']);
+        $unit1 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-001', 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus']);
+        $unit2 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-002', 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus']);
+        $unit3 = Unit::factory()->create(['lot_id' => $lot->id, 'number' => 'AST-MBP-003', 'active_status' => 'aktif', 'status' => 'tersedia', 'condition' => 'bagus']);
 
         $memoFile = UploadedFile::fake()->create('bulk_memo.pdf', 100, 'application/pdf');
 
         $response = $this->actingAs($admin)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$unit1->id, $unit2->id, $unit3->id],
-            'condition' => 'Rusak Total',
+            'condition' => 'rusak_total',
             'memo_file' => $memoFile,
         ]);
 
@@ -563,7 +563,7 @@ class NotificationFrameworkTest extends TestCase
         Mail::assertSent(DMBulkAssetDeletionRequest::class, function ($mail) {
             return $mail->hasTo('ifs.manager@example.com')
                 && $mail->count === 3
-                && $mail->proposedCondition === 'Rusak Total'
+                && $mail->proposedCondition === 'rusak_total'
                 && count($mail->sampleAssets) === 3;
         });
         Mail::assertNotSent(DMAssetDeletionRequest::class);
@@ -593,13 +593,13 @@ class NotificationFrameworkTest extends TestCase
         $brand = Brand::factory()->create(['name' => 'Dell']);
         $barang = Barang::factory()->create(['brand_id' => $brand->id, 'name' => 'Latitude']);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        $units = Unit::factory()->count(2)->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'condition' => 'Bagus']);
+        $units = Unit::factory()->count(2)->create(['lot_id' => $lot->id, 'status' => 'tersedia', 'condition' => 'bagus']);
 
         $originalLocale = app()->getLocale();
         try {
             app()->setLocale('en');
 
-            app(NotificationService::class)->notifyManagerBulkAssetDeletionChange($units, 'Rusak Total');
+            app(NotificationService::class)->notifyManagerBulkAssetDeletionChange($units, 'rusak_total');
 
             $ifsManager->refresh();
             $this->assertCount(1, $ifsManager->notifications);
@@ -631,9 +631,9 @@ class NotificationFrameworkTest extends TestCase
         $approval = AssetDeletionApproval::create([
             'asset_id' => $asset->id,
             'requester_id' => $admin->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'approved',
             'requested_at' => now(),
         ]);
@@ -766,7 +766,7 @@ class NotificationFrameworkTest extends TestCase
         $adminRole = Role::firstOrCreate(['name' => 'admin_cfs'], ['label' => 'Admin CFS']);
         $admin->roles()->attach($adminRole);
 
-        $asset = Unit::factory()->create(['status' => 'Lisensi Kedaluwarsa']);
+        $asset = Unit::factory()->create(['status' => 'lisensi_kedaluwarsa']);
         $approval = \App\Models\Inventory\AssetActivationApproval::create([
             'asset_id' => $asset->id,
             'requester_id' => $admin->id,

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Enums\AssetCondition;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -52,8 +53,10 @@ class DMBulkAssetDeletionRequest extends Mailable
      */
     public function envelope(): Envelope
     {
+        $conditionLabel = AssetCondition::tryFrom($this->proposedCondition)?->label() ?? $this->proposedCondition;
+
         return new Envelope(
-            subject: "[SMART] Asset Deletion Batch Approval Request: {$this->count} Units ({$this->proposedCondition})",
+            subject: "[SMART] Asset Deletion Batch Approval Request: {$this->count} Units ({$conditionLabel})",
         );
     }
 
@@ -62,8 +65,13 @@ class DMBulkAssetDeletionRequest extends Mailable
      */
     public function content(): Content
     {
+        $conditionLabel = AssetCondition::tryFrom($this->proposedCondition)?->label() ?? $this->proposedCondition;
+
         return new Content(
             view: 'emails.dm_bulk_asset_deletion_request',
+            with: [
+                'proposedConditionLabel' => $conditionLabel,
+            ],
         );
     }
 

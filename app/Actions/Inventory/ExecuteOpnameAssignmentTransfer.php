@@ -173,7 +173,7 @@ class ExecuteOpnameAssignmentTransfer
 
             Asset::withoutEvents(function () use ($lockedAsset, $targetLocationId) {
                 $lockedAsset->update([
-                    'status' => 'Di-assign (LT)',
+                    'status' => 'di_assign_lt',
                     'approval_status' => null,
                     'location_id' => $targetLocationId,
                 ]);
@@ -183,21 +183,21 @@ class ExecuteOpnameAssignmentTransfer
                 'asset_id' => $lockedAsset->id,
                 'request_id' => $newRequest->id,
                 'fulfillment_id' => $newFulfillment->id,
-                'action_type' => 'Assignment',
-                'status' => 'Di-assign (LT)',
-                'condition' => $lockedAsset->condition ?? 'Bagus',
+                'action_type' => 'assignment',
+                'status' => 'di_assign_lt',
+                'condition' => $lockedAsset->condition ?? 'bagus',
                 'location_id' => $targetLocationId,
                 'start_date' => $now,
                 'end_date' => null,
                 'actor_id' => $toUser->id,
                 'note' => "Transfer Assignment (LT) {$requestNumber} hasil Stock Opname dari {$fromUser->name} ({$fromUser->employee_id}) ke {$toUser->name} ({$toUser->employee_id}).",
                 'previous_state' => [
-                    'status' => 'Di-assign (LT)',
+                    'status' => 'di_assign_lt',
                     'holder_id' => $fromUser->id,
                     'request_id' => $oldRequest?->id,
                 ],
                 'new_state' => [
-                    'status' => 'Di-assign (LT)',
+                    'status' => 'di_assign_lt',
                     'holder_id' => $toUser->id,
                     'request_id' => $newRequest->id,
                     'opname_id' => $opname->id,

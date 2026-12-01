@@ -50,7 +50,7 @@ class CheckSoftwareLicenseExpirations extends Command
                 $query->whereNull('renewal_reminder')
                     ->orWhere('renewal_reminder', '>', 0);
             })
-            ->whereNotIn('status', ['Dihapus', 'Lisensi Kedaluwarsa'])
+            ->whereNotIn('status', ['dihapus', 'lisensi_kedaluwarsa'])
             ->whereHas('lot.model.type.category', function ($query) {
                 $query->where('code', 'SOFT')
                     ->orWhereRaw('LOWER(name) = ?', ['software']);

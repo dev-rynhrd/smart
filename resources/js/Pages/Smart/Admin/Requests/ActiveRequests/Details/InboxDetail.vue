@@ -155,11 +155,11 @@ const timeline = computed((): TimelineStep[] => {
         } else {
           statusName = t('fulfillment.handoverCompleted');
         }
-      } else if (log.status_to === 'reject') {
+      } else if (log.status_to === 'rejected') {
         statusName = t('fulfillment.rejectedTimeline');
         completed = false;
         rejected = true;
-      } else if (log.status_to === 'cancel') {
+      } else if (log.status_to === 'cancelled') {
         statusName = t('fulfillment.cancelledByUser');
         completed = true;
       } else if (log.status_to === 'pending') {
@@ -185,7 +185,7 @@ const timeline = computed((): TimelineStep[] => {
   }
 
   // Step 3: Active / Next steps
-  const isFinalStatus = ['success', 'reject', 'cancel'].includes(r.status);
+  const isFinalStatus = ['success', 'rejected', 'cancelled'].includes(r.status);
   if (!isFinalStatus) {
     if (r.status === 'wait') {
       steps.push({

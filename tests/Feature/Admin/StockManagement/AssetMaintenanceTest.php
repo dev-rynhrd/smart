@@ -67,10 +67,10 @@ class AssetMaintenanceTest extends TestCase
             'number' => 'LOT-2026-999',
             'model_id' => $model->id,
             'organizer_id' => $organizer->id,
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'ST',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'st',
+            'burden' => 'corporate',
             'purchase_grant_date' => now(),
         ]);
 
@@ -78,12 +78,12 @@ class AssetMaintenanceTest extends TestCase
             'number' => 'AST-TEST-00001',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'ST',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'st',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -101,14 +101,14 @@ class AssetMaintenanceTest extends TestCase
         $postResponse = $this->actingAs($this->regularUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'SMART',
-                'type' => 'Preventive',
+                'source' => 'smart',
+                'type' => 'preventive',
                 'user_id' => $this->regularUser->id,
                 'date' => now()->format('Y-m-d'),
                 'cost' => 50000,
                 'problem' => 'Routine cleaning',
                 'solution' => 'Dust removal and thermal paste reapplication',
-                'condition' => 'Tidak Berubah',
+                'condition' => 'tidak_berubah',
             ]
         );
         $postResponse->assertForbidden();
@@ -117,18 +117,18 @@ class AssetMaintenanceTest extends TestCase
     public function test_admin_can_submit_maintenance_with_source_smart_and_unchanged_condition(): void
     {
         $payload = [
-            'source' => 'SMART',
-            'type' => 'Preventive',
+            'source' => 'smart',
+            'type' => 'preventive',
             'user_id' => $this->regularUser->id,
             'date' => '2026-11-04',
             'cost' => 150000,
             'problem' => 'Pembersihan kipas berkala dan pengecekan baterai',
             'solution' => 'Kipas dibersihkan dan pasta prosesor diganti baru',
-            'condition' => 'Tidak Berubah',
+            'condition' => 'tidak_berubah',
         ];
 
         $initialConditionCount = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'Perubahan kondisi')
+            ->where('action_type', 'perubahan_kondisi')
             ->count();
 
         $response = $this->actingAs($this->adminUser)->postJson(
@@ -139,10 +139,10 @@ class AssetMaintenanceTest extends TestCase
         $response->assertStatus(201);
         $response->assertJson([
             'message' => 'Riwayat perawatan berhasil disimpan.',
-            'asset_condition' => 'Bagus',
+            'asset_condition' => 'bagus',
             'maintenance' => [
-                'type' => 'Preventive',
-                'source' => 'SMART',
+                'type' => 'preventive',
+                'source' => 'smart',
                 'reference' => null,
                 'cost' => 150000,
             ],
@@ -152,49 +152,49 @@ class AssetMaintenanceTest extends TestCase
             'asset_id' => $this->asset->id,
             'maintainer_id' => $this->adminUser->id,
             'user_id' => $this->regularUser->id,
-            'type' => 'Preventive',
-            'source' => 'SMART',
+            'type' => 'preventive',
+            'source' => 'smart',
             'cost' => 150000,
             'problem' => 'Pembersihan kipas berkala dan pengecekan baterai',
         ]);
 
-        // Condition after maintenance was 'Tidak Berubah', asset condition remains 'Bagus'
-        $this->assertEquals('Bagus', $this->asset->fresh()->condition);
+        // Condition after maintenance was 'Tidak Berubah', asset condition remains 'bagus'
+        $this->assertEquals('bagus', $this->asset->fresh()->condition);
 
         // Crucial requirement: No condition change log should be created
         $finalConditionCount = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'Perubahan kondisi')
+            ->where('action_type', 'perubahan_kondisi')
             ->count();
         $this->assertEquals($initialConditionCount, $finalConditionCount);
 
-        // A 'Pemeliharaan' lifecycle log must be created
+        // A 'pemeliharaan' lifecycle log must be created
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $this->asset->id,
-            'action_type' => 'Pemeliharaan',
+            'action_type' => 'pemeliharaan',
             'actor_id' => $this->adminUser->id,
         ]);
     }
 
     public function test_condition_unchanged_when_same_as_before_even_if_explicitly_selected(): void
     {
-        // Current condition is 'Bagus'. Admin explicitly selects 'Bagus'.
-        $this->assertEquals('Bagus', $this->asset->condition);
+        // Current condition is 'bagus'. Admin explicitly selects 'bagus'.
+        $this->assertEquals('bagus', $this->asset->condition);
 
         $initialConditionCount = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'Perubahan kondisi')
+            ->where('action_type', 'perubahan_kondisi')
             ->count();
 
         $response = $this->actingAs($this->adminUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'SMART',
-                'type' => 'Preventive',
+                'source' => 'smart',
+                'type' => 'preventive',
                 'user_id' => $this->regularUser->id,
                 'date' => '2026-11-04',
                 'cost' => 50000,
                 'problem' => 'Pengecekan rutin kabel adaptor',
                 'solution' => 'Kabel adaptor masih berfungsi dengan baik',
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
             ]
         );
 
@@ -202,51 +202,51 @@ class AssetMaintenanceTest extends TestCase
 
         // No condition change log should be created
         $finalConditionCount = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'Perubahan kondisi')
+            ->where('action_type', 'perubahan_kondisi')
             ->count();
         $this->assertEquals($initialConditionCount, $finalConditionCount);
     }
 
     public function test_condition_updates_and_logs_when_condition_changes_from_rusak_to_bagus(): void
     {
-        // Set asset condition to 'Rusak'
-        $this->asset->condition = 'Rusak';
+        // Set asset condition to 'rusak'
+        $this->asset->condition = 'rusak';
         $this->asset->save();
 
         $response = $this->actingAs($this->adminUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'TiSu',
+                'source' => 'tisu',
                 'reference' => 'TISU-2026-888',
-                'type' => 'Corrective',
+                'type' => 'corrective',
                 'user_id' => $this->regularUser->id,
                 'date' => '2026-11-04',
                 'cost' => 450000,
                 'problem' => 'Keyboard beberapa tombol tidak responsif',
                 'solution' => 'Penggantian modul keyboard dengan part original baru',
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
             ]
         );
 
         $response->assertStatus(201);
-        $this->assertEquals('Bagus', $this->asset->fresh()->condition);
+        $this->assertEquals('bagus', $this->asset->fresh()->condition);
 
-        // Separate 'Perubahan kondisi' log for 'Bagus' is suppressed; consolidated into 'Pemeliharaan' note
+        // Separate 'perubahan_kondisi' log for 'bagus' is suppressed; consolidated into 'pemeliharaan' note
         $this->assertDatabaseMissing('asset_lifecycles', [
             'asset_id' => $this->asset->id,
-            'action_type' => 'Perubahan kondisi',
-            'condition' => 'Bagus',
+            'action_type' => 'perubahan_kondisi',
+            'condition' => 'bagus',
         ]);
 
         // Pemeliharaan lifecycle was recorded with consolidated condition change note
         $this->assertDatabaseHas('asset_lifecycles', [
             'asset_id' => $this->asset->id,
-            'action_type' => 'Pemeliharaan',
-            'condition' => 'Bagus',
+            'action_type' => 'pemeliharaan',
+            'condition' => 'bagus',
         ]);
 
         $lifecycle = AssetLifecycle::where('asset_id', $this->asset->id)
-            ->where('action_type', 'Pemeliharaan')
+            ->where('action_type', 'pemeliharaan')
             ->latest('id')
             ->first();
         $this->assertStringContainsString('Kondisi setelah perawatan berubah dari Rusak menjadi Bagus.', $lifecycle->note);
@@ -257,15 +257,15 @@ class AssetMaintenanceTest extends TestCase
         $response = $this->actingAs($this->adminUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'TiSu',
+                'source' => 'tisu',
                 'reference' => '',
-                'type' => 'Preventive',
+                'type' => 'preventive',
                 'user_id' => $this->regularUser->id,
                 'date' => '2026-11-04',
                 'cost' => 10000,
                 'problem' => 'Test',
                 'solution' => 'Test',
-                'condition' => 'Tidak Berubah',
+                'condition' => 'tidak_berubah',
             ]
         );
 
@@ -282,14 +282,14 @@ class AssetMaintenanceTest extends TestCase
         $response = $this->actingAs($this->adminUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'SMART',
-                'type' => 'Corrective',
+                'source' => 'smart',
+                'type' => 'corrective',
                 'user_id' => $this->regularUser->id,
                 'date' => '2026-11-04',
                 'cost' => 200000,
                 'problem' => 'Ganti baterai CMOS',
                 'solution' => 'Baterai CMOS baru dipasang',
-                'condition' => 'Tidak Berubah',
+                'condition' => 'tidak_berubah',
                 'proof_file' => $file,
             ]
         );
@@ -306,8 +306,8 @@ class AssetMaintenanceTest extends TestCase
             'asset_id' => $this->asset->id,
             'maintainer_id' => $this->adminUser->id,
             'user_id' => $this->regularUser->id,
-            'type' => 'Preventive',
-            'source' => 'SMART',
+            'type' => 'preventive',
+            'source' => 'smart',
             'cost' => 10000,
             'problem' => 'P1',
             'solution' => 'S1',
@@ -318,8 +318,8 @@ class AssetMaintenanceTest extends TestCase
             'asset_id' => $this->asset->id,
             'maintainer_id' => $this->adminUser->id,
             'user_id' => $this->regularUser->id,
-            'type' => 'Corrective',
-            'source' => 'TiSu',
+            'type' => 'corrective',
+            'source' => 'tisu',
             'reference' => 'REF-02',
             'cost' => 20000,
             'problem' => 'P2',
@@ -348,14 +348,14 @@ class AssetMaintenanceTest extends TestCase
         $this->asset->update(['status' => $status]);
 
         $payload = [
-            'source' => 'SMART',
-            'type' => 'Preventive',
+            'source' => 'smart',
+            'type' => 'preventive',
             'user_id' => $this->regularUser->id,
             'date' => '2026-11-04',
             'cost' => 150000,
             'problem' => 'Kipas berisik',
             'solution' => 'Bersihkan kipas',
-            'condition' => 'Tidak Berubah',
+            'condition' => 'tidak_berubah',
         ];
 
         $response = $this->actingAs($this->adminUser)->postJson(
@@ -374,11 +374,11 @@ class AssetMaintenanceTest extends TestCase
     public static function disallowedStatusesProvider(): array
     {
         return [
-            'Dihapus' => ['Dihapus'],
-            'Belum Diverifikasi' => ['Belum Diverifikasi'],
-            'Verifikasi Ditolak' => ['Verifikasi Ditolak'],
-            'Lisensi Kedaluwarsa' => ['Lisensi Kedaluwarsa'],
-            'Comma-separated with disallowed status' => ['Dihapus, Pending:DM'],
+            'dihapus' => ['dihapus'],
+            'belum_diverifikasi' => ['belum_diverifikasi'],
+            'verifikasi_ditolak' => ['verifikasi_ditolak'],
+            'lisensi_kedaluwarsa' => ['lisensi_kedaluwarsa'],
+            'Comma-separated with disallowed status' => ['dihapus, pending_dm'],
         ];
     }
 
@@ -387,19 +387,19 @@ class AssetMaintenanceTest extends TestCase
         $response = $this->actingAs($this->adminUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $this->asset->id),
             [
-                'source' => 'SMART',
-                'type' => 'Corrective',
+                'source' => 'smart',
+                'type' => 'corrective',
                 'user_id' => $this->adminUser->id,
                 'date' => '2026-11-17',
                 'cost' => 150000,
                 'problem' => 'Motherboard mati total',
                 'solution' => 'Tidak dapat diperbaiki ekonomis',
-                'condition' => 'Ditandai Rusak Total',
+                'condition' => 'ditandai_rusak_total',
             ]
         );
 
         $response->assertStatus(201);
-        $this->assertEquals('Ditandai Rusak Total', $this->asset->fresh()->condition);
+        $this->assertEquals('ditandai_rusak_total', $this->asset->fresh()->condition);
         $this->assertNull($this->asset->fresh()->approval_status);
         $this->assertDatabaseMissing('asset_deletion_approvals', ['asset_id' => $this->asset->id]);
         $this->assertSame(0, $this->adminUser->notifications()->count());
@@ -423,10 +423,10 @@ class AssetMaintenanceTest extends TestCase
             'number' => 'LOT-2026-CFS',
             'model_id' => $this->asset->lot->model_id,
             'organizer_id' => $cfsOrganizer->id,
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'purchase_grant_date' => now(),
         ]);
 
@@ -434,30 +434,30 @@ class AssetMaintenanceTest extends TestCase
             'number' => 'AST-CFS-99999',
             'lot_id' => $lot->id,
             'location_id' => $this->asset->location_id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Rusak',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'rusak',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
         ]);
 
         $response = $this->actingAs($organizerUser)->postJson(
             route('smart.inventory.assets.maintenances.store', $cfsAsset->id),
             [
-                'source' => 'SMART',
-                'type' => 'Corrective',
+                'source' => 'smart',
+                'type' => 'corrective',
                 'user_id' => $organizerUser->id,
                 'date' => '2026-11-17',
                 'cost' => 0,
                 'problem' => 'Unit rusak berat',
                 'solution' => 'Tandai untuk penghapusan',
-                'condition' => 'Ditandai Rusak Total',
+                'condition' => 'ditandai_rusak_total',
             ]
         );
 
         $response->assertStatus(201);
-        $this->assertEquals('Ditandai Rusak Total', $cfsAsset->fresh()->condition);
+        $this->assertEquals('ditandai_rusak_total', $cfsAsset->fresh()->condition);
 
         $this->adminUser->refresh();
         $notif = $this->adminUser->notifications()->first();
@@ -482,28 +482,28 @@ class AssetMaintenanceTest extends TestCase
             'lot_id' => $this->asset->lot_id,
             'location_id' => $this->asset->location_id,
             'status' => $this->asset->status,
-            'condition' => 'Ditandai Rusak Total',
+            'condition' => 'ditandai_rusak_total',
             'borrowing_type' => $this->asset->borrowing_type,
             'classification' => $this->asset->classification,
         ]);
 
         $response->assertSessionHasErrors(['condition']);
-        $this->assertEquals('Bagus', $this->asset->fresh()->condition);
+        $this->assertEquals('bagus', $this->asset->fresh()->condition);
 
         // Once set via maintenance, editing other fields preserves it
-        $this->asset->update(['condition' => 'Ditandai Rusak Total']);
+        $this->asset->update(['condition' => 'ditandai_rusak_total']);
         $updateOther = $this->actingAs($this->adminUser)->put(route('smart.inventory.assets.update', $this->asset), [
             'number' => $this->asset->number,
             'lot_id' => $this->asset->lot_id,
             'location_id' => $this->asset->location_id,
             'status' => $this->asset->status,
-            'condition' => 'Ditandai Rusak Total',
+            'condition' => 'ditandai_rusak_total',
             'borrowing_type' => $this->asset->borrowing_type,
-            'classification' => 'Inventaris',
+            'classification' => 'inventaris',
         ]);
 
         $updateOther->assertSessionHasNoErrors();
-        $this->assertEquals('Inventaris', $this->asset->fresh()->classification);
-        $this->assertEquals('Ditandai Rusak Total', $this->asset->fresh()->condition);
+        $this->assertEquals('inventaris', $this->asset->fresh()->classification);
+        $this->assertEquals('ditandai_rusak_total', $this->asset->fresh()->condition);
     }
 }

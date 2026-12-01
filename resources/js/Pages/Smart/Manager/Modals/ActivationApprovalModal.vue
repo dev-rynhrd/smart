@@ -127,7 +127,7 @@ const burdenDisplay = computed(() => {
   const unit = props.approval?.unit_details;
   const burden = unit?.burden || props.approval?.burden;
   if (!burden) return '-';
-  if (burden === 'Project') {
+  if (burden === 'project') {
     const prjNo = unit?.project_no || props.approval?.project_no;
     const prjName = unit?.project_name || props.approval?.project_name;
     if (prjNo && prjName) return `Project [${prjNo}] ${prjName}`;
@@ -135,13 +135,13 @@ const burdenDisplay = computed(() => {
     if (prjName) return `Project ${prjName}`;
     return 'Project';
   }
-  return burden;
+  return burden === 'corporate' ? 'Corporate' : burden;
 });
 
 const getClassificationLabel = (c?: string | null) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -261,7 +261,7 @@ const isApprovalLocationActive = computed(() => {
                     <StatusBadge 
                       :active-status="approval.unit_details?.active_status ?? approval.active_status"
                       :status="approval.unit_details?.status ?? approval.status" 
-                      :approval-status="approval.unit_details?.approval_status ?? approval.approval_status ?? 'Pending:DM'" 
+                      :approval-status="approval.unit_details?.approval_status ?? approval.approval_status ?? 'pending_dm'" 
                     />
                     <span v-if="hasCondition(approval.unit_details?.condition ?? approval.condition) && !isSoft(approval)" :class="getConditionClass(approval.unit_details?.condition ?? approval.condition)">
                       {{ getConditionLabel(approval.unit_details?.condition ?? approval.condition) }}

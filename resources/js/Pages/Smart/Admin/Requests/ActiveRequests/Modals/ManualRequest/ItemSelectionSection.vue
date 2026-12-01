@@ -29,7 +29,7 @@ export interface CatalogModelItem {
 export interface CatalogAssetItem {
   id: number;
   number: string;
-  borrowing_type: 'ST' | 'LT';
+  borrowing_type: 'st' | 'lt';
   condition: string;
   specification: string;
   image_url: string | null;

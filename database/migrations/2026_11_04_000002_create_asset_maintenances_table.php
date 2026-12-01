@@ -15,8 +15,8 @@ return new class extends Migration {
             $table->foreignId('asset_id')->constrained('assets')->cascadeOnDelete();
             $table->unsignedBigInteger('maintainer_id')->index()->comment('Refers to new_portal:users.id (maintainer/admin)');
             $table->unsignedBigInteger('user_id')->nullable()->index()->comment('Refers to new_portal:users.id (requester/assigned user)');
-            $table->string('type', 50)->comment('Preventive | Corrective');
-            $table->string('source', 50)->comment('SMART | TiSu');
+            $table->string('type', 50)->comment('preventive | corrective');
+            $table->string('source', 50)->comment('smart | tisu');
             $table->string('reference')->nullable();
             $table->text('problem');
             $table->text('solution');

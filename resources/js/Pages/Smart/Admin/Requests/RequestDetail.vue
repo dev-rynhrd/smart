@@ -128,7 +128,7 @@ const typeKey = computed(() => {
 const typeLabelTitle = computed(() => getRequestTypeLabel(typeKey.value, t));
 const typeBadgeClass = computed(() => getRequestTypeBadgeClass(typeKey.value));
 const isAssignment = computed(() => isAssignmentType(typeKey.value));
-const isFinalStatus = computed(() => ['success', 'reject', 'cancel'].includes(props.request.raw_status || props.request.status));
+const isFinalStatus = computed(() => ['success', 'rejected', 'cancelled'].includes(props.request.raw_status || props.request.status));
 const pageTitle = computed(() => {
   if (isFinalStatus.value) {
     return t('fulfillment.archiveDetailTitle');
@@ -284,11 +284,11 @@ const timelineSteps = computed((): TimelineStep[] => {
             user: `<span class="font-bold text-foreground">${changerName}</span>`
           });
         }
-      } else if (log.status_to === 'reject') {
+      } else if (log.status_to === 'rejected') {
         title = t('fulfillment.rejectedTimeline');
         status = 'rejected';
         description = t('fulfillment.rejectedDesc', { type: typeLabelTitle.value });
-      } else if (log.status_to === 'cancel') {
+      } else if (log.status_to === 'cancelled') {
         title = t('fulfillment.cancelledByUser');
         status = 'rejected';
       } else if (log.status_to === 'pending') {

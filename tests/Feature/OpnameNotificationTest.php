@@ -95,9 +95,9 @@ class OpnameNotificationTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Di-assign (LT)',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif',
+            'status' => 'di_assign_lt',
+            'condition' => 'bagus',
         ]);
 
         $req = SmartRequest::create([
@@ -146,7 +146,7 @@ class OpnameNotificationTest extends TestCase
 
         app(RecordAssetOpname::class)->execute($asset, [
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'transfer',
             'observed_holder_id' => $this->userB->id,
         ], $this->auditor);

@@ -71,11 +71,11 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => 'AST-DMG-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $memoFile = UploadedFile::fake()->create('memo_rusak_total.pdf', 500, 'application/pdf');
@@ -84,10 +84,10 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak Total',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'rusak_total',
+            'type' => 'lt',
+            'classification' => 'aset',
             'memo_file' => $memoFile,
             'admin_note' => 'Kerusakan fisik parah',
         ]);
@@ -96,15 +96,15 @@ class AssetConditionDamageLostTest extends TestCase
         $response->assertRedirect();
 
         $fresh = $asset->fresh();
-        $this->assertSame('Tersedia', $fresh->status);
-        $this->assertSame('Pending:DM', $fresh->approval_status);
-        $this->assertSame('Rusak Total', $fresh->condition);
+        $this->assertSame('tersedia', $fresh->status);
+        $this->assertSame('pending_dm', $fresh->approval_status);
+        $this->assertSame('rusak_total', $fresh->condition);
 
         $approval = AssetDeletionApproval::where('asset_id', $asset->id)->first();
         $this->assertNotNull($approval);
-        $this->assertSame('Rusak Total', $approval->proposed_condition);
-        $this->assertSame('Bagus', $approval->previous_condition);
-        $this->assertSame('Tersedia', $approval->previous_status);
+        $this->assertSame('rusak_total', $approval->proposed_condition);
+        $this->assertSame('bagus', $approval->previous_condition);
+        $this->assertSame('tersedia', $approval->previous_status);
         $this->assertSame('pending', $approval->decision);
         $this->assertSame('Kerusakan fisik parah', $approval->admin_note);
         $this->assertNotNull($approval->memo_url);
@@ -117,21 +117,21 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => 'AST-DMG-02',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $response = $this->actingAs($this->user)->put("/smart/stock-management/assets/{$asset->id}", [
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak Total',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'rusak_total',
+            'type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $response->assertSessionHasErrors(['memo_file']);
@@ -144,11 +144,11 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => 'AST-LOST-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $memoFile = UploadedFile::fake()->create('memo_hilang.pdf', 500, 'application/pdf');
@@ -157,10 +157,10 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Hilang',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'hilang',
+            'type' => 'lt',
+            'classification' => 'aset',
             'memo_file' => $memoFile,
             // lost_doc_file missing
         ]);
@@ -175,11 +175,11 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => 'AST-LOST-02',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $memoFile = UploadedFile::fake()->create('memo_hilang.pdf', 500, 'application/pdf');
@@ -189,10 +189,10 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Hilang',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'hilang',
+            'type' => 'lt',
+            'classification' => 'aset',
             'memo_file' => $memoFile,
             'lost_doc_file' => $lostDocFile,
             'admin_note' => 'Aset hilang di site',
@@ -202,15 +202,15 @@ class AssetConditionDamageLostTest extends TestCase
         $response->assertRedirect();
 
         $fresh = $asset->fresh();
-        $this->assertSame('Tersedia', $fresh->status);
-        $this->assertSame('Pending:DM', $fresh->approval_status);
-        $this->assertSame('Hilang', $fresh->condition);
+        $this->assertSame('tersedia', $fresh->status);
+        $this->assertSame('pending_dm', $fresh->approval_status);
+        $this->assertSame('hilang', $fresh->condition);
 
         $approval = AssetDeletionApproval::where('asset_id', $asset->id)->first();
         $this->assertNotNull($approval);
-        $this->assertSame('Hilang', $approval->proposed_condition);
-        $this->assertSame('Bagus', $approval->previous_condition);
-        $this->assertSame('Tersedia', $approval->previous_status);
+        $this->assertSame('hilang', $approval->proposed_condition);
+        $this->assertSame('bagus', $approval->previous_condition);
+        $this->assertSame('tersedia', $approval->previous_status);
         $this->assertSame('pending', $approval->decision);
         $this->assertNotNull($approval->memo_url);
         $this->assertNotNull($approval->lost_doc_url);
@@ -222,22 +222,22 @@ class AssetConditionDamageLostTest extends TestCase
             'number' => 'AST-BULK-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $asset2 = Asset::factory()->create([
             'number' => 'AST-BULK-02',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Di-assign (LT)',
+            'active_status' => 'aktif', 'status' => 'di_assign_lt',
             'approval_status' => null,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'is_assigned_to_location' => true,
         ]);
 
@@ -245,7 +245,7 @@ class AssetConditionDamageLostTest extends TestCase
 
         $response = $this->actingAs($this->user)->post('/smart/stock-management/assets/bulk-update', [
             'ids' => [$asset1->id, $asset2->id],
-            'condition' => 'Rusak Total',
+            'condition' => 'rusak_total',
             'memo_file' => $memoFile,
             'admin_note' => 'Kerusakan massal',
         ]);
@@ -256,13 +256,13 @@ class AssetConditionDamageLostTest extends TestCase
         $fresh1 = $asset1->fresh();
         $fresh2 = $asset2->fresh();
 
-        $this->assertSame('Tersedia', $fresh1->status);
-        $this->assertSame('Pending:DM', $fresh1->approval_status);
-        $this->assertSame('Rusak Total', $fresh1->condition);
+        $this->assertSame('tersedia', $fresh1->status);
+        $this->assertSame('pending_dm', $fresh1->approval_status);
+        $this->assertSame('rusak_total', $fresh1->condition);
 
-        $this->assertSame('Di-assign (LT)', $fresh2->status);
-        $this->assertSame('Pending:DM', $fresh2->approval_status);
-        $this->assertSame('Rusak Total', $fresh2->condition);
+        $this->assertSame('di_assign_lt', $fresh2->status);
+        $this->assertSame('pending_dm', $fresh2->approval_status);
+        $this->assertSame('rusak_total', $fresh2->condition);
 
         $this->assertSame(2, AssetDeletionApproval::whereIn('asset_id', [$asset1->id, $asset2->id])->count());
     }

@@ -84,7 +84,7 @@ const { t } = useI18n();
         </Field>
 
         <!-- Lost Document Upload (Only if Condition is Hilang) -->
-        <Field v-if="form.condition === 'Hilang'" :data-invalid="!!errors.lost_doc_file || undefined" :data-disabled="isDocumentDisabled || undefined">
+        <Field v-if="form.condition === 'hilang'" :data-invalid="!!errors.lost_doc_file || undefined" :data-disabled="isDocumentDisabled || undefined">
           <FieldLabel>
             <span>{{ t('inventory.lostDocFile') }}<span v-if="!isDocumentDisabled" class="text-rose-500">*</span></span>
           </FieldLabel>

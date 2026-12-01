@@ -113,7 +113,7 @@ const form = useForm({
   input_lot: false,
   lot_id: null as number | null,
   create_new_lot: false,
-  entry_type: 'Procurement' as 'Procurement' | 'Hibah',
+  entry_type: 'procurement' as 'procurement' | 'hibah',
   po_number: '',
   purchase_date: '',
   memo_number: '',
@@ -122,7 +122,7 @@ const form = useForm({
   memo_file_name: '',
   organizer_id: null as number | null,
   vendor_id: null as number | null,
-  burden: 'Corporate' as 'Corporate' | 'Project',
+  burden: 'corporate' as 'corporate' | 'project',
   project_id: null as number | null,
   initial_quantity: '' as number | string,
   unit_price: '' as number | string,
@@ -132,12 +132,12 @@ const form = useForm({
 
   input_asset: false,
   asset_specification: '',
-  borrowing_type: 'LT' as 'LT' | 'ST',
-  condition: 'Bagus' as 'Bagus' | 'Rusak' | null,
+  borrowing_type: 'lt' as 'lt' | 'st',
+  condition: 'bagus' as 'bagus' | 'rusak' | null,
   qc_pass: null as boolean | null,
   location_id: null as number | null,
   price: '' as string | number,
-  classification: 'Aset' as 'Aset' | 'Inventaris',
+  classification: 'aset' as 'aset' | 'inventaris',
   is_non_owned: false,
   photo: null as File | null,
   photo_name: '',
@@ -290,7 +290,7 @@ watch(isKend, (val) => {
 });
 
 watch(() => form.entry_type, (type) => {
-  if (type === 'Hibah') {
+  if (type === 'hibah') {
     form.vendor_id = null;
     if (errors.value.vendor_id) {
       delete errors.value.vendor_id;
@@ -383,17 +383,17 @@ const handleSubmit = () => {
       if (!form.organizer_id) { errors.value.organizer_id = t('inventory.organizerRequired'); isValid = false; }
       if (isConsumable.value) {
         if (!form.burden) { errors.value.burden = t('inventory.burdenRequired'); isValid = false; }
-        if (form.burden === 'Project' && !form.project_id) {
+        if (form.burden === 'project' && !form.project_id) {
           errors.value.project_id = t('inventory.projectRequired');
           isValid = false;
         }
       }
 
-      if (form.entry_type === 'Procurement') {
+      if (form.entry_type === 'procurement') {
         if (!form.vendor_id) { errors.value.vendor_id = t('inventory.vendorRequired'); isValid = false; }
         if (!form.po_number) { errors.value.po_number = t('inventory.poNumberRequired'); isValid = false; }
         if (!form.purchase_date) { errors.value.purchase_date = t('inventory.purchaseDateRequired'); isValid = false; }
-      } else if (form.entry_type === 'Hibah') {
+      } else if (form.entry_type === 'hibah') {
         if (!form.memo_number) { errors.value.memo_number = t('inventory.memoNumberRequired'); isValid = false; }
         if (!form.date_of_grant) { errors.value.date_of_grant = t('inventory.dateOfGrantRequired'); isValid = false; }
       }
@@ -414,7 +414,7 @@ const handleSubmit = () => {
       }
       if (!form.classification) { errors.value.classification = t('inventory.classificationRequired'); isValid = false; }
       if (!form.burden) { errors.value.burden = t('inventory.burdenRequired'); isValid = false; }
-      if (form.burden === 'Project' && !form.project_id) {
+      if (form.burden === 'project' && !form.project_id) {
         errors.value.project_id = t('inventory.projectRequired');
         isValid = false;
       }

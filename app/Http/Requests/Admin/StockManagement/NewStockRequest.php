@@ -123,20 +123,20 @@ class NewStockRequest extends FormRequest
             if (!$this->boolean('create_new_lot')) {
                 $rules['lot_id'] = ['required', Rule::exists(Lot::class, 'id')];
             } else {
-                $rules['entry_type'] = ['required', Rule::in(['Procurement', 'Hibah'])];
+                $rules['entry_type'] = ['required', Rule::in(['procurement', 'hibah'])];
                 $rules['organizer_id'] = ['required', Rule::exists(Organizer::class, 'id')];
-                $rules['burden'] = ['required', Rule::in(['Corporate', 'Project'])];
+                $rules['burden'] = ['required', Rule::in(['corporate', 'project'])];
                 $rules['project_id'] = [
-                    'required_if:burden,Project',
+                    'required_if:burden,project',
                     'nullable',
                     Rule::exists(TbProject::class, 'id_project'),
                 ];
 
-                if ($this->input('entry_type') === 'Procurement') {
+                if ($this->input('entry_type') === 'procurement') {
                     $rules['po_number'] = ['required', 'string', 'max:255'];
                     $rules['purchase_date'] = ['required', 'date'];
                     $rules['vendor_id'] = ['required', Rule::exists(Vendor::class, 'id')];
-                } elseif ($this->input('entry_type') === 'Hibah') {
+                } elseif ($this->input('entry_type') === 'hibah') {
                     $rules['memo_number'] = ['required', 'string', 'max:255'];
                     $rules['date_of_grant'] = ['required', 'date'];
                     $rules['memo_file'] = ['nullable', 'file', 'mimes:pdf,jpeg,jpg,png,webp', 'max:2048'];
@@ -155,16 +155,16 @@ class NewStockRequest extends FormRequest
             // Asset validation (visible only when input_lot is true and category/type is not consumable)
             $rules['input_asset'] = ['required', 'boolean'];
             if ($this->boolean('input_asset')) {
-                $rules['borrowing_type'] = ['required', Rule::in(['LT', 'ST'])];
+                $rules['borrowing_type'] = ['required', Rule::in(['lt', 'st'])];
                 if ($isSoft) {
-                    $rules['condition'] = ['nullable', Rule::in(['Bagus', 'Rusak', 'Good', 'Damaged'])];
+                    $rules['condition'] = ['nullable', Rule::in(['bagus', 'rusak'])];
                     $rules['location_id'] = ['nullable', Rule::exists(Location::class, 'id')];
                 } else {
-                    $rules['condition'] = ['required', Rule::in(['Bagus', 'Rusak', 'Good', 'Damaged'])];
+                    $rules['condition'] = ['required', Rule::in(['bagus', 'rusak'])];
                     $rules['location_id'] = ['nullable', Rule::exists(Location::class, 'id')];
                 }
                 $rules['price'] = ['nullable', 'numeric', 'min:0', 'max:999999999999.99'];
-                $rules['classification'] = ['required', Rule::in(['Aset', 'Inventaris'])];
+                $rules['classification'] = ['required', Rule::in(['aset', 'inventaris'])];
                 $rules['is_non_owned'] = ['required', 'boolean'];
                 $rules['photo'] = ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:1024'];
                 $rules['qc_pass'] = ['nullable', 'boolean'];

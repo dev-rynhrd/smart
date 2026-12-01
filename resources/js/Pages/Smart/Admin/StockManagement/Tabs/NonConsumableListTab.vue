@@ -263,18 +263,17 @@ const scopedUnits = computed(() => {
   const units = resolvedUnits.value;
   switch (props.statusScope) {
     case 'unverified':
-      return units.filter((u: any) => hasAssetStatus(u?.status, 'Belum Diverifikasi', u?.approval_status));
+      return units.filter((u: any) => hasAssetStatus(u?.status, 'belum_diverifikasi', u?.approval_status));
     case 'pending:bod/boc':
       return units.filter(
         (u: any) =>
-          hasAssetStatus(u?.status, 'Pending:BoD/BoC', u?.approval_status) ||
+          hasAssetStatus(u?.status, 'pending_bod_boc', u?.approval_status) ||
           String(u?.status || '').trim().toLowerCase() === 'pending'
       );
     case 'pending:manager':
       return units.filter(
         (u: any) =>
-          hasAssetStatus(u?.status, 'Pending:DM', u?.approval_status) ||
-          hasAssetStatus(u?.status, 'Pending:Manager', u?.approval_status)
+          hasAssetStatus(u?.status, 'pending_dm', u?.approval_status)
       );
     case 'all':
       return units;
@@ -468,8 +467,8 @@ const availableStatuses = computed(() => {
       : unitsBundle.value.facets.activeStandardStatuses;
     if (std.length > 0) return std;
     return showInactiveAssets.value
-      ? ['Aktif', 'Tidak Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak']
-      : ['Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak'];
+      ? ['aktif', 'tidak_aktif', 'tersedia', 'dipinjam_st', 'di_assign_lt', 'assignment_tak_valid', 'dihapus', 'verifikasi_ditolak']
+      : ['aktif', 'tersedia', 'dipinjam_st', 'di_assign_lt', 'assignment_tak_valid', 'dihapus', 'verifikasi_ditolak'];
   }
   const statusSet = new Set<string>();
   const list = scopedUnits.value;
@@ -480,10 +479,10 @@ const availableStatuses = computed(() => {
     }
   }
   if (statusSet.size > 0) return Array.from(statusSet);
-  return ['Aktif', 'Belum Aktif', 'Tersedia', 'Dipinjam (ST)', 'Di-assign (LT)', 'Assignment Tak Valid', 'Dihapus', 'Verifikasi Ditolak'];
+  return ['aktif', 'belum_aktif', 'tersedia', 'dipinjam_st', 'di_assign_lt', 'assignment_tak_valid', 'dihapus', 'verifikasi_ditolak'];
 });
 
-const availableConditions = ['Bagus', 'Rusak', 'Ditandai Rusak Total', 'Rusak Total', 'Hilang'];
+const availableConditions = ['bagus', 'rusak', 'ditandai_rusak_total', 'rusak_total', 'hilang'];
 
 const { columns, getStatusLabel, getConditionLabel } = useNonConsumableColumns({
   props,

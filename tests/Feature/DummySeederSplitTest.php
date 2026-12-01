@@ -112,14 +112,14 @@ class DummySeederSplitTest extends TestCase
         // DGX Unit 1
         $dgx1 = $assets->firstWhere('number', '00001-COMP-SVR-ICT-PTRE-26');
         $this->assertNotNull($dgx1);
-        $this->assertEquals('Tersedia', $dgx1->status);
+        $this->assertEquals('tersedia', $dgx1->status);
         $this->assertNull($dgx1->approval_status);
         $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx1->specification);
 
         // DGX Unit 2 (Pending activation: Belum Diverifikasi)
         $dgx2 = $assets->firstWhere('number', '00002-COMP-SVR-ICT-PTRE-26');
         $this->assertNotNull($dgx2);
-        $this->assertEquals('Belum Diverifikasi', $dgx2->status);
+        $this->assertEquals('belum_diverifikasi', $dgx2->status);
         $this->assertNull($dgx2->approval_status);
         $this->assertEquals('AI Supercomputer Server, 8x NVIDIA H100 GPU', $dgx2->specification);
 
@@ -128,15 +128,15 @@ class DummySeederSplitTest extends TestCase
         $this->assertNotNull($chair2);
         $this->assertEquals('Warna Hitam', $chair2->specification);
         $this->assertNull($chairLot->model->specification, 'Non-consumable chair model specification must be null');
-        $this->assertEquals('Tersedia', $chair2->status);
-        $this->assertEquals('Rusak Total', $chair2->condition);
-        $this->assertEquals('Pending:DM', $chair2->approval_status);
+        $this->assertEquals('tersedia', $chair2->status);
+        $this->assertEquals('rusak_total', $chair2->condition);
+        $this->assertEquals('pending_dm', $chair2->approval_status);
 
         // Chair Unit 4 (Approved BoD/BoC deactivation: Dihapus, Rusak Total)
         $chair4 = $assets->firstWhere('number', '00104-FUR-KK-CFS-PTRE-26');
         $this->assertNotNull($chair4);
-        $this->assertEquals('Dihapus', $chair4->status);
-        $this->assertEquals('Rusak Total', $chair4->condition);
+        $this->assertEquals('dihapus', $chair4->status);
+        $this->assertEquals('rusak_total', $chair4->condition);
         $this->assertNull($chair4->approval_status);
 
         $activationApprovals = AssetActivationApproval::whereHas('asset', fn ($q) => $q->whereIn('number', DummyNonConsumableShowcaseSeeder::SHOWCASE_ASSET_NUMBERS))->get();
@@ -148,17 +148,17 @@ class DummySeederSplitTest extends TestCase
         // Verify proposed_condition on deletion approvals
         $chair2Da = $deactivationApprovals->firstWhere('asset_id', $chair2->id);
         $this->assertNotNull($chair2Da);
-        $this->assertEquals('Rusak Total', $chair2Da->proposed_condition);
+        $this->assertEquals('rusak_total', $chair2Da->proposed_condition);
 
         $chair4Da = $deactivationApprovals->firstWhere('asset_id', $chair4->id);
         $this->assertNotNull($chair4Da);
-        $this->assertEquals('Rusak Total', $chair4Da->proposed_condition);
+        $this->assertEquals('rusak_total', $chair4Da->proposed_condition);
 
         $chair5 = $assets->firstWhere('number', '00105-FUR-KK-CFS-PTRE-26');
         $this->assertNotNull($chair5);
         $chair5Da = $deactivationApprovals->firstWhere('asset_id', $chair5->id);
         $this->assertNotNull($chair5Da);
-        $this->assertEquals('Rusak Total', $chair5Da->proposed_condition);
+        $this->assertEquals('rusak_total', $chair5Da->proposed_condition);
 
         // Verify Input InventoryLog notes match actual feature format
         $dgxInboundLog = InventoryLog::where('lot_id', $dgxLot->id)->where('action_type', 'stock_in')->first();
@@ -172,16 +172,16 @@ class DummySeederSplitTest extends TestCase
         // Verify Asset Registration & Activation Lifecycle notes
         $dgx1Lifecycles = AssetLifecycle::where('asset_id', $dgx1->id)->orderBy('id')->get();
         $this->assertCount(2, $dgx1Lifecycles);
-        $this->assertEquals('Registrasi', $dgx1Lifecycles[0]->action_type);
+        $this->assertEquals('registrasi', $dgx1Lifecycles[0]->action_type);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $dgx1Lifecycles[0]->note);
         $this->assertNotNull($dgx1Lifecycles[0]->end_date);
-        $this->assertEquals('Approval', $dgx1Lifecycles[1]->action_type);
+        $this->assertEquals('approval', $dgx1Lifecycles[1]->action_type);
         $this->assertEquals('Aktivasi aset disetujui oleh DM IFS. Catatan: Disetujui untuk operasional AI Research', $dgx1Lifecycles[1]->note);
         $this->assertNull($dgx1Lifecycles[1]->end_date);
 
         $dgx2Lifecycles = AssetLifecycle::where('asset_id', $dgx2->id)->get();
         $this->assertCount(1, $dgx2Lifecycles);
-        $this->assertEquals('Registrasi', $dgx2Lifecycles[0]->action_type);
+        $this->assertEquals('registrasi', $dgx2Lifecycles[0]->action_type);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $dgx2Lifecycles[0]->note);
         $this->assertNull($dgx2Lifecycles[0]->end_date);
 
@@ -189,17 +189,17 @@ class DummySeederSplitTest extends TestCase
         $this->assertNotNull($chair1);
         $chair1Lifecycles = AssetLifecycle::where('asset_id', $chair1->id)->orderBy('id')->get();
         $this->assertCount(2, $chair1Lifecycles);
-        $this->assertEquals('Registrasi', $chair1Lifecycles[0]->action_type);
+        $this->assertEquals('registrasi', $chair1Lifecycles[0]->action_type);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $chair1Lifecycles[0]->note);
         $this->assertNotNull($chair1Lifecycles[0]->end_date);
-        $this->assertEquals('Approval', $chair1Lifecycles[1]->action_type);
+        $this->assertEquals('approval', $chair1Lifecycles[1]->action_type);
         $this->assertEquals('Aktivasi aset disetujui oleh DM IFS. Catatan: Disetujui untuk operasional kantor', $chair1Lifecycles[1]->note);
         $this->assertNull($chair1Lifecycles[1]->end_date);
 
         // Verify Deactivation Lifecycle notes
         $chair2Lifecycles = AssetLifecycle::where('asset_id', $chair2->id)->get();
         $this->assertCount(1, $chair2Lifecycles, 'Chair 2 should only have 1 lifecycle entry without duplicates');
-        $this->assertEquals('Perubahan kondisi', $chair2Lifecycles[0]->action_type);
+        $this->assertEquals('perubahan_kondisi', $chair2Lifecycles[0]->action_type);
         $this->assertEquals('Pengajuan deaktivasi kursi kerja rusak hidrolik dan patah kaki', $chair2Lifecycles[0]->note);
         $this->assertNull($chair2Lifecycles[0]->end_date);
 
@@ -207,22 +207,22 @@ class DummySeederSplitTest extends TestCase
         $this->assertNotNull($chair3);
         $chair3Lifecycles = AssetLifecycle::where('asset_id', $chair3->id)->orderBy('id')->get();
         $this->assertCount(2, $chair3Lifecycles);
-        $this->assertEquals('Perubahan kondisi', $chair3Lifecycles[0]->action_type);
+        $this->assertEquals('perubahan_kondisi', $chair3Lifecycles[0]->action_type);
         $this->assertEquals('Pengajuan penghapusan karena unit kursi hilang saat renovasi ruangan', $chair3Lifecycles[0]->note);
         $this->assertNotNull($chair3Lifecycles[0]->end_date);
-        $this->assertEquals('Persetujuan', $chair3Lifecycles[1]->action_type);
+        $this->assertEquals('persetujuan', $chair3Lifecycles[1]->action_type);
         $this->assertEquals('Disetujui untuk diteruskan ke BoD/BoC', $chair3Lifecycles[1]->note);
         $this->assertNull($chair3Lifecycles[1]->end_date);
 
         $chair4Lifecycles = AssetLifecycle::where('asset_id', $chair4->id)->get();
         $this->assertCount(1, $chair4Lifecycles);
-        $this->assertEquals('Persetujuan', $chair4Lifecycles[0]->action_type);
+        $this->assertEquals('persetujuan', $chair4Lifecycles[0]->action_type);
         $this->assertEquals('BoD/BoC menyetujui penghapusan asset dengan kondisi Rusak Total', $chair4Lifecycles[0]->note);
         $this->assertNull($chair4Lifecycles[0]->end_date);
 
         $chair5Lifecycles = AssetLifecycle::where('asset_id', $chair5->id)->get();
         $this->assertCount(1, $chair5Lifecycles);
-        $this->assertEquals('Penolakan', $chair5Lifecycles[0]->action_type);
+        $this->assertEquals('penolakan', $chair5Lifecycles[0]->action_type);
         $this->assertEquals('BoD/BoC menolak penghapusan asset dengan kondisi Rusak Total', $chair5Lifecycles[0]->note);
         $this->assertNull($chair5Lifecycles[0]->end_date);
 

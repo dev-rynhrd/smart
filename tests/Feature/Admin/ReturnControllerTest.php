@@ -66,8 +66,8 @@ class ReturnControllerTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'number' => 'AST-LAPT-001',
-            'status' => 'Dipinjam (ST)',
-            'borrowing_type' => 'ST',
+            'status' => 'dipinjam_st',
+            'borrowing_type' => 'st',
             'specification' => 'Intel Core i7, 32GB RAM, 1TB SSD',
         ]);
 
@@ -150,8 +150,8 @@ class ReturnControllerTest extends TestCase
         $assetModel = InventoryModel::factory()->create(['type_id' => $assetType->id]);
         $lot = Lot::factory()->create(['model_id' => $assetModel->id]);
 
-        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
-        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
+        $asset1 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
+        $asset2 = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
 
         $req = SmartRequest::create([
             'request_number' => 'RET-0002',
@@ -182,8 +182,8 @@ class ReturnControllerTest extends TestCase
         $this->assertEquals('success', $req->fresh()->status);
 
         // Verify batch updated assets
-        $this->assertEquals('Tersedia', $asset1->fresh()->status);
-        $this->assertEquals('Tersedia', $asset2->fresh()->status);
+        $this->assertEquals('tersedia', $asset1->fresh()->status);
+        $this->assertEquals('tersedia', $asset2->fresh()->status);
 
         // Verify fulfillment assignments linked to return
         $this->assertEquals($ret->id, $ful1->fresh()->return_id);

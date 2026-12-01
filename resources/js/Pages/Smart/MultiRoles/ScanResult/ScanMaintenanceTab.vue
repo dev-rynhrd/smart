@@ -102,15 +102,15 @@ const availableUsers = computed(() => {
 
 // Form state
 const form = ref({
-  source: 'SMART',
+  source: 'smart',
   reference: '',
-  type: 'Preventive',
+  type: 'preventive',
   user_id: '' as string | number,
   date: new Date().toISOString().split('T')[0],
   cost: 0 as number | '',
   problem: '',
   solution: '',
-  condition: 'Tidak Berubah',
+  condition: 'tidak_berubah',
   proof_file: null as File | null,
   proof_file_name: '',
 });
@@ -194,15 +194,15 @@ const viewProofFile = () => {
 
 const resetForm = () => {
   form.value = {
-    source: 'SMART',
+    source: 'smart',
     reference: '',
-    type: 'Preventive',
+    type: 'preventive',
     user_id: '',
     date: new Date().toISOString().split('T')[0],
     cost: 0,
     problem: '',
     solution: '',
-    condition: 'Tidak Berubah',
+    condition: 'tidak_berubah',
     proof_file: null,
     proof_file_name: '',
   };
@@ -214,7 +214,7 @@ const handleSubmit = () => {
   errors.value = {};
 
   if (!form.value.source) errors.value.source = t('common.required');
-  if (form.value.source === 'TiSu' && !form.value.reference.trim()) {
+  if (form.value.source === 'tisu' && !form.value.reference.trim()) {
     errors.value.reference = t('inventory.referenceRequired');
   }
   if (!form.value.type) errors.value.type = t('common.required');
@@ -244,7 +244,7 @@ const handleSubmit = () => {
     condition: form.value.condition,
   };
 
-  if (form.value.source === 'TiSu' && form.value.reference) {
+  if (form.value.source === 'tisu' && form.value.reference) {
     payload.reference = form.value.reference;
   }
   if (form.value.proof_file) {
@@ -256,7 +256,7 @@ const handleSubmit = () => {
     preserveState: true,
     onSuccess: () => {
       toast.success(t('inventory.maintenanceSavedSuccess'));
-      const newCondition = form.value.condition !== 'Tidak Berubah' ? form.value.condition : props.asset?.condition;
+      const newCondition = form.value.condition !== 'tidak_berubah' ? form.value.condition : props.asset?.condition;
       if (props.asset && newCondition) {
         props.asset.condition = newCondition;
       }
@@ -297,13 +297,13 @@ const handleSubmit = () => {
                 class="w-full justify-between rounded-xl font-normal h-10 px-4 text-foreground"
                 :class="[errors.source ? 'border-destructive' : '']"
               >
-                {{ form.source === 'SMART' ? t('inventory.sourceSmart') : t('inventory.sourceTisu') }}
+                {{ form.source === 'smart' ? t('inventory.sourceSmart') : t('inventory.sourceTisu') }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-              <DropdownMenuItem @select="form.source = 'SMART'">{{ t('inventory.sourceSmart') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.source = 'TiSu'">{{ t('inventory.sourceTisu') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.source = 'smart'">{{ t('inventory.sourceSmart') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.source = 'tisu'">{{ t('inventory.sourceTisu') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>
@@ -311,7 +311,7 @@ const handleSubmit = () => {
       </Field>
 
       <!-- 2. Referensi (if TiSu) -->
-      <Field v-if="form.source === 'TiSu'" :data-invalid="!!errors.reference || undefined">
+      <Field v-if="form.source === 'tisu'" :data-invalid="!!errors.reference || undefined">
         <FieldLabel>
           <span>{{ t('inventory.reference') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>
@@ -342,13 +342,13 @@ const handleSubmit = () => {
                 class="w-full justify-between rounded-xl font-normal h-10 px-4 text-foreground"
                 :class="[errors.type ? 'border-destructive' : '']"
               >
-                {{ form.type === 'Preventive' ? t('inventory.typePreventive') : t('inventory.typeCorrective') }}
+                {{ form.type === 'preventive' ? t('inventory.typePreventive') : t('inventory.typeCorrective') }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-              <DropdownMenuItem @select="form.type = 'Preventive'">{{ t('inventory.typePreventive') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.type = 'Corrective'">{{ t('inventory.typeCorrective') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.type = 'preventive'">{{ t('inventory.typePreventive') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.type = 'corrective'">{{ t('inventory.typeCorrective') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>
@@ -387,19 +387,19 @@ const handleSubmit = () => {
                 :class="[errors.condition ? 'border-destructive' : '']"
               >
                 {{ ({
-                  'Tidak Berubah': t('inventory.conditionUnchanged'),
-                  'Bagus': t('inventory.conditionGood'),
-                  'Rusak': t('inventory.conditionDamaged'),
-                  'Ditandai Rusak Total': t('inventory.conditionMarkedTotalDamage'),
+                  'tidak_berubah': t('inventory.conditionUnchanged'),
+                  'bagus': t('inventory.conditionGood'),
+                  'rusak': t('inventory.conditionDamaged'),
+                  'ditandai_rusak_total': t('inventory.conditionMarkedTotalDamage'),
                 } as Record<string, string>)[form.condition] ?? form.condition }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-              <DropdownMenuItem @select="form.condition = 'Tidak Berubah'">{{ t('inventory.conditionUnchanged') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.condition = 'Bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.condition = 'Rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.condition = 'Ditandai Rusak Total'">{{ t('inventory.conditionMarkedTotalDamage') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'tidak_berubah'">{{ t('inventory.conditionUnchanged') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'ditandai_rusak_total'">{{ t('inventory.conditionMarkedTotalDamage') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>

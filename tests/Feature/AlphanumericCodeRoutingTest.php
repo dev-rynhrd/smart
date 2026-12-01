@@ -48,8 +48,8 @@ class AlphanumericCodeRoutingTest extends TestCase
             'number' => '00001-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $lot->location_id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
 
@@ -117,8 +117,8 @@ class AlphanumericCodeRoutingTest extends TestCase
             'number' => '00001-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $lot->location_id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
 
@@ -149,8 +149,8 @@ class AlphanumericCodeRoutingTest extends TestCase
             'legacy_number' => '00002-FUR-GL-CFS-PTRE-14',
             'lot_id' => $lot->id,
             'location_id' => $lot->location_id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
 

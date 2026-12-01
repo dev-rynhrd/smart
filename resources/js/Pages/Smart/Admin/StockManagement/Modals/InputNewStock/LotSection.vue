@@ -107,9 +107,9 @@ const onToggleCreateNewLot = (checked: boolean | 'indeterminate' | null | undefi
   }
 };
 
-const onSelectEntryType = (type: 'Procurement' | 'Hibah') => {
+const onSelectEntryType = (type: 'procurement' | 'hibah') => {
   props.form.entry_type = type;
-  if (type === 'Procurement') {
+  if (type === 'procurement') {
     props.form.memo_number = '';
     props.form.date_of_grant = '';
     props.form.memo_file = null;
@@ -121,9 +121,9 @@ const onSelectEntryType = (type: 'Procurement' | 'Hibah') => {
   }
 };
 
-const onSelectBurden = (burden: 'Corporate' | 'Project') => {
+const onSelectBurden = (burden: 'corporate' | 'project') => {
   props.form.burden = burden;
-  if (burden !== 'Project') {
+  if (burden !== 'project') {
     props.form.project_id = null;
   }
 };
@@ -309,13 +309,13 @@ const viewMemoFileInNewTab = () => {
                       class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                       :class="[errors.entry_type ? 'border-destructive' : '']"
                     >
-                      {{ form.entry_type === 'Procurement' ? t('inventory.procurement') : t('inventory.grant') }}
+                      {{ form.entry_type === 'procurement' ? t('inventory.procurement') : t('inventory.grant') }}
                       <ChevronDown class="w-4 h-4 opacity-50" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                    <DropdownMenuItem @select="onSelectEntryType('Procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
-                    <DropdownMenuItem @select="onSelectEntryType('Hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
+                    <DropdownMenuItem @select="onSelectEntryType('procurement')">{{ t('inventory.procurement') }}</DropdownMenuItem>
+                    <DropdownMenuItem @select="onSelectEntryType('hibah')">{{ t('inventory.grant') }}</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               </FieldContent>
@@ -323,7 +323,7 @@ const viewMemoFileInNewTab = () => {
             </Field>
 
             <!-- Procurement: PO Number & Purchase Date -->
-            <template v-if="form.entry_type === 'Procurement'">
+            <template v-if="form.entry_type === 'procurement'">
               <!-- PO Number -->
               <Field :data-invalid="!!errors.po_number || undefined">
                 <FieldLabel for="new-lot-po-number">
@@ -362,7 +362,7 @@ const viewMemoFileInNewTab = () => {
             </template>
 
             <!-- Hibah: Memo Number, Date of Grant, Memo Document -->
-            <template v-else-if="form.entry_type === 'Hibah'">
+            <template v-else-if="form.entry_type === 'hibah'">
               <!-- Memo Number -->
               <Field :data-invalid="!!errors.memo_number || undefined">
                 <FieldLabel for="new-lot-memo-number">
@@ -499,7 +499,7 @@ const viewMemoFileInNewTab = () => {
           <!-- Right Column: Vendor (Procurement only), Organizer & Burden (& Project) -->
           <div class="space-y-6">
             <!-- Vendor Selection (Procurement only) -->
-            <Field v-if="form.entry_type === 'Procurement'" :data-invalid="!!errors.vendor_id || undefined">
+            <Field v-if="form.entry_type === 'procurement'" :data-invalid="!!errors.vendor_id || undefined">
               <FieldLabel for="new-lot-vendor">
                 <span>{{ t('inventory.vendor') }}<span class="text-rose-500">*</span></span>
               </FieldLabel>
@@ -564,21 +564,21 @@ const viewMemoFileInNewTab = () => {
                         class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                         :class="[errors.burden ? 'border-destructive' : '']"
                       >
-                        {{ form.burden === 'Project' ? t('inventory.project') : t('inventory.corporate') }}
+                        {{ form.burden === 'project' ? t('inventory.project') : t('inventory.corporate') }}
                         <ChevronDown class="w-4 h-4 opacity-50" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                      <DropdownMenuItem @select="onSelectBurden('Corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
-                      <DropdownMenuItem @select="onSelectBurden('Project')">{{ t('inventory.project') }}</DropdownMenuItem>
+                      <DropdownMenuItem @select="onSelectBurden('corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
+                      <DropdownMenuItem @select="onSelectBurden('project')">{{ t('inventory.project') }}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </FieldContent>
                 <FieldError v-if="errors.burden">{{ errors.burden }}</FieldError>
               </Field>
 
-              <!-- Project Combobox (if Burden = Project) -->
-              <Field v-if="form.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+              <!-- Project Combobox (if Burden = project) -->
+              <Field v-if="form.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
                 <FieldLabel for="new-lot-project">
                   <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
                 </FieldLabel>

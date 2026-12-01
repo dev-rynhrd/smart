@@ -29,13 +29,13 @@ class AssetFactory extends Factory
             'number' => 'AST-' . fake()->unique()->numerify('#####'),
             'lot_id' => Lot::factory(),
             'location_id' => \App\Models\Master\Location::factory(),
-            'active_status' => 'Belum Aktif',
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'belum_aktif',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'image_url' => 'assets/sample.jpg',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'project_id' => null,
             'legacy_vendor_id' => null,
             'specification' => null,
@@ -51,9 +51,9 @@ class AssetFactory extends Factory
     public function available(): static
     {
         return $this->state(fn (array $attributes) => [
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
     }
 

@@ -28,7 +28,7 @@ class ManualRequestCatalogController extends Controller
         }
 
         if (in_array($type, ['st', 'lt'], true)) {
-            $assets = $this->queryAvailableAssets(strtoupper($type), $search, $type === 'lt' ? $opnameId : null);
+            $assets = $this->queryAvailableAssets($type, $search, $type === 'lt' ? $opnameId : null);
             return response()->json([
                 'items' => $assets,
                 'assets' => $assets,
@@ -154,9 +154,9 @@ class ManualRequestCatalogController extends Controller
             ->when($borrowingType !== null, function ($q) use ($borrowingType) {
                 $q->where('a.borrowing_type', $borrowingType);
             })
-            ->where('a.active_status', 'Aktif')
+            ->where('a.active_status', 'aktif')
             ->where(function ($q) use ($opnameAssetId) {
-                $q->where('a.status', 'Tersedia');
+                $q->where('a.status', 'tersedia');
                 if ($opnameAssetId !== null) {
                     $q->orWhere(function ($oq) use ($opnameAssetId) {
                         $oq->where('a.id', (int) $opnameAssetId)

@@ -144,13 +144,13 @@ const qcLabel = computed(() => {
                 variant="outline"
                 :class="['w-full justify-between rounded-[14px] font-normal h-10 px-4', !form.type ? 'text-muted-foreground' : 'text-foreground', (isSingle && errors.type) ? 'border-destructive' : '']"
               >
-                {{ form.type || (isSingle ? t('inventory.selectBorrowingType') : t('inventory.unchanged')) }}
+                {{ form.type ? form.type.toUpperCase() : (isSingle ? t('inventory.selectBorrowingType') : t('inventory.unchanged')) }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem @select="form.type = 'LT'">LT</DropdownMenuItem>
-              <DropdownMenuItem @select="form.type = 'ST'">ST</DropdownMenuItem>
+              <DropdownMenuItem @select="form.type = 'lt'">LT</DropdownMenuItem>
+              <DropdownMenuItem @select="form.type = 'st'">ST</DropdownMenuItem>
               <DropdownMenuItem v-if="!isSingle" @select="form.type = ''">{{ t('inventory.unchanged') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -271,11 +271,11 @@ const qcLabel = computed(() => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem @select="form.condition = 'Bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.condition = 'Rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.condition = 'rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
               <template v-if="!isBorrowedUnit && can('inventory.status_approval.request')">
-                <DropdownMenuItem @select="form.condition = 'Rusak Total'">{{ t('inventory.conditionTotalDamage') }}</DropdownMenuItem>
-                <DropdownMenuItem @select="form.condition = 'Hilang'">{{ t('inventory.conditionLost') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.condition = 'rusak_total'">{{ t('inventory.conditionTotalDamage') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.condition = 'hilang'">{{ t('inventory.conditionLost') }}</DropdownMenuItem>
               </template>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -487,8 +487,8 @@ const qcLabel = computed(() => {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem @select="form.classification = 'Aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.classification = 'Inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.classification = 'aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.classification = 'inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
               <DropdownMenuItem v-if="!isSingle" @select="form.classification = ''">{{ t('inventory.unchanged') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -532,16 +532,16 @@ const qcLabel = computed(() => {
               <Button
                 variant="outline"
                 class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
-                :class="[(!form.burden || form.burden === 'Tidak berubah') ? 'text-muted-foreground' : 'text-foreground', (isSingle && errors.burden) ? 'border-destructive' : '']"
+                :class="[(!form.burden || form.burden === 'tidak_berubah') ? 'text-muted-foreground' : 'text-foreground', (isSingle && errors.burden) ? 'border-destructive' : '']"
               >
                 {{ getBurdenLabel(form.burden) }}
                 <ChevronDown class="w-4 h-4 opacity-50" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem v-if="!isSingle" @select="form.burden = 'Tidak berubah'">{{ t('inventory.unchanged') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.burden = 'Corporate'">{{ t('inventory.corporate') }}</DropdownMenuItem>
-              <DropdownMenuItem @select="form.burden = 'Project'">{{ t('inventory.project') }}</DropdownMenuItem>
+              <DropdownMenuItem v-if="!isSingle" @select="form.burden = 'tidak_berubah'">{{ t('inventory.unchanged') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.burden = 'corporate'">{{ t('inventory.corporate') }}</DropdownMenuItem>
+              <DropdownMenuItem @select="form.burden = 'project'">{{ t('inventory.project') }}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </FieldContent>
@@ -549,7 +549,7 @@ const qcLabel = computed(() => {
       </Field>
 
       <!-- Project -->
-      <Field v-if="form.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+      <Field v-if="form.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
         <FieldLabel>
           <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
         </FieldLabel>

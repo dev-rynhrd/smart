@@ -137,16 +137,16 @@ class BorrowingDeadlineNotificationTest extends TestCase
             ]);
 
             $assetStatus = match ($borrowingType) {
-                'RENT' => 'Dipinjam (sewa)',
-                'LT' => 'Di-assign (LT)',
-                default => 'Dipinjam (ST)',
+                'RENT' => 'dipinjam_sewa',
+                'lt' => 'di_assign_lt',
+                default => 'dipinjam_st',
             };
 
             $asset = Asset::create([
                 'lot_id' => $lot->id,
                 'location_id' => $this->location->id,
                 'number' => "{$requestNumber}-AST-{$idx}",
-                'borrowing_type' => $borrowingType === 'LT' ? 'LT' : 'ST',
+                'borrowing_type' => $borrowingType === 'lt' ? 'lt' : 'st',
                 'status' => $assetStatus,
                 'condition' => 'Baik',
                 'completeness' => 'Lengkap',
@@ -166,7 +166,7 @@ class BorrowingDeadlineNotificationTest extends TestCase
     {
         $milestones = [3, 1, 0, -1, -3, -7];
         foreach ($milestones as $i => $offset) {
-            $type = $i % 2 === 0 ? 'ST' : 'RENT';
+            $type = $i % 2 === 0 ? 'st' : 'RENT';
             $this->createBorrowedRequest(
                 "REQ-MS-000{$i}",
                 $type,
@@ -176,7 +176,7 @@ class BorrowingDeadlineNotificationTest extends TestCase
         }
 
         // Non-milestone days should be skipped
-        $this->createBorrowedRequest('REQ-SKP-001', 'ST', Carbon::today()->addDays(2)->setTime(23, 59, 59), [$this->orgCfs]);
+        $this->createBorrowedRequest('REQ-SKP-001', 'st', Carbon::today()->addDays(2)->setTime(23, 59, 59), [$this->orgCfs]);
         $this->createBorrowedRequest('REQ-SKP-002', 'RENT', Carbon::today()->subDays(2)->setTime(23, 59, 59), [$this->orgCfs]);
 
         Mail::fake();
@@ -208,9 +208,9 @@ class BorrowingDeadlineNotificationTest extends TestCase
 
     public function test_lt_assignments_and_non_borrow_statuses_are_excluded(): void
     {
-        $this->createBorrowedRequest('REQ-LT-01', 'LT', null, [$this->orgCfs]);
-        $this->createBorrowedRequest('REQ-WAIT-01', 'ST', Carbon::today()->addDays(1)->setTime(23, 59, 59), [$this->orgCfs], 'wait');
-        $this->createBorrowedRequest('REQ-DONE-01', 'ST', Carbon::today()->setTime(23, 59, 59), [$this->orgCfs], 'success');
+        $this->createBorrowedRequest('REQ-LT-01', 'lt', null, [$this->orgCfs]);
+        $this->createBorrowedRequest('REQ-WAIT-01', 'st', Carbon::today()->addDays(1)->setTime(23, 59, 59), [$this->orgCfs], 'wait');
+        $this->createBorrowedRequest('REQ-DONE-01', 'st', Carbon::today()->setTime(23, 59, 59), [$this->orgCfs], 'success');
 
         Mail::fake();
 
@@ -225,7 +225,7 @@ class BorrowingDeadlineNotificationTest extends TestCase
     {
         $this->createBorrowedRequest(
             'REQ-MIX-001',
-            'ST',
+            'st',
             Carbon::today()->addDays(3)->setTime(23, 59, 59),
             [$this->orgCfs, $this->orgIct]
         );
@@ -314,7 +314,7 @@ class BorrowingDeadlineNotificationTest extends TestCase
     {
         $req = $this->createBorrowedRequest(
             'REQ-AUTH-01',
-            'ST',
+            'st',
             Carbon::today()->addDays(1)->setTime(23, 59, 59),
             [$this->orgCfs]
         );

@@ -49,12 +49,12 @@ class LotFactory extends Factory
             'legacy_vendor_id' => $vendor->id,
             'initial_quantity' => 0,
             'current_quantity' => 0,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'po_number' => $this->faker->bothify('PO-##'),
             'purchase_grant_date' => $purchaseGrantDate,
             'memo_number' => null,
             'memo_url' => null,
-            'burden' => (bool) ($model->is_consumable ?? false) ? 'Corporate' : null,
+            'burden' => (bool) ($model->is_consumable ?? false) ? 'corporate' : null,
             'project_id' => null,
         ];
     }

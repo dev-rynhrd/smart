@@ -52,14 +52,14 @@ class AssetScanControllerTest extends TestCase
             'location_id' => $location->id,
             'number' => 'AST-2026-0001',
             'specification' => 'Core i7 16GB 512GB Asset',
-            'condition' => 'Bagus',
-            'status' => 'Tersedia',
+            'condition' => 'bagus',
+            'status' => 'tersedia',
             'qc_pass' => true,
             'last_qc' => now(),
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => $project->id_project,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $cleanNumber = preg_replace('/[^a-zA-Z0-9]/', '', (string)$asset->number);
@@ -73,7 +73,7 @@ class AssetScanControllerTest extends TestCase
             ->where('asset.number', 'AST-2026-0001')
             ->where('asset.specification', 'Core i7 16GB 512GB Asset')
             ->where('asset.qc_pass', true)
-            ->where('asset.burden', 'Project')
+            ->where('asset.burden', 'project')
             ->where('asset.project_id', $project->id_project)
             ->where('asset.project_no', 'PRJ-2026-001')
             ->where('asset.project_name', 'Project Alpha')

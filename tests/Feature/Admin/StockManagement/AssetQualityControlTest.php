@@ -52,9 +52,9 @@ class AssetQualityControlTest extends TestCase
             'model_id' => $model->id,
             'organizer_id' => $organizer->id,
             'condition' => 'Baik',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'purchase_grant_date' => now(),
         ]);
     }
@@ -64,11 +64,12 @@ class AssetQualityControlTest extends TestCase
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets', [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'is_non_owned' => false,
+            'burden' => 'corporate',
             'qc_pass' => true,
         ]);
 
@@ -82,7 +83,7 @@ class AssetQualityControlTest extends TestCase
 
         $log = AssetLifecycle::where('asset_id', $asset->id)->first();
         $this->assertNotNull($log);
-        $this->assertEquals('Registrasi', $log->action_type);
+        $this->assertEquals('registrasi', $log->action_type);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem. QC Dilakukan, hasil: QC Pass.', $log->note);
         $this->assertIsArray($log->new_state);
         $this->assertTrue($log->new_state['qc_pass']);
@@ -93,11 +94,12 @@ class AssetQualityControlTest extends TestCase
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets', [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'is_non_owned' => false,
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -109,7 +111,7 @@ class AssetQualityControlTest extends TestCase
 
         $log = AssetLifecycle::where('asset_id', $asset->id)->first();
         $this->assertNotNull($log);
-        $this->assertEquals('Registrasi', $log->action_type);
+        $this->assertEquals('registrasi', $log->action_type);
         $this->assertEquals('Aset berhasil diregistrasi ke dalam sistem.', $log->note);
     }
 
@@ -119,11 +121,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => null,
             'last_qc' => null,
         ]);
@@ -132,11 +134,11 @@ class AssetQualityControlTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
             'qc_pass' => false,
         ]);
 
@@ -148,7 +150,7 @@ class AssetQualityControlTest extends TestCase
         $this->assertEquals(now()->format('Y-m-d'), $asset->last_qc->format('Y-m-d'));
 
         $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Quality Control')
+            ->where('action_type', 'quality_control')
             ->first();
         $this->assertNotNull($qcLog);
         $this->assertEquals('QC Dilakukan, hasil: QC Fail', $qcLog->note);
@@ -163,11 +165,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0002',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => true,
             'last_qc' => $yesterday,
         ]);
@@ -177,11 +179,11 @@ class AssetQualityControlTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
             'qc_pass' => true,
         ]);
 
@@ -192,7 +194,7 @@ class AssetQualityControlTest extends TestCase
         $this->assertEquals(now()->format('Y-m-d'), $asset->last_qc->format('Y-m-d'));
 
         $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Quality Control')
+            ->where('action_type', 'quality_control')
             ->first();
         $this->assertNotNull($qcLog);
         $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Pass', $qcLog->note);
@@ -206,11 +208,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0003',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => true,
             'last_qc' => Carbon::yesterday(),
         ]);
@@ -219,11 +221,11 @@ class AssetQualityControlTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
             'qc_pass' => false,
         ]);
 
@@ -233,7 +235,7 @@ class AssetQualityControlTest extends TestCase
         $this->assertFalse($asset->qc_pass);
 
         $qcLog = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Quality Control')
+            ->where('action_type', 'quality_control')
             ->first();
         $this->assertNotNull($qcLog);
         $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Fail', $qcLog->note);
@@ -248,11 +250,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0004',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => true,
             'last_qc' => $yesterday,
         ]);
@@ -262,11 +264,11 @@ class AssetQualityControlTest extends TestCase
             'number' => $asset->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'status' => 'tersedia',
+            'condition' => 'rusak',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -276,8 +278,8 @@ class AssetQualityControlTest extends TestCase
         $this->assertEquals($yesterday->format('Y-m-d H:i:s'), $asset->last_qc->format('Y-m-d H:i:s'));
 
         // Only condition change was logged, zero QC lifecycles
-        $this->assertEquals(0, AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'Quality Control')->count());
-        $condLog = AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'Perubahan kondisi')->first();
+        $this->assertEquals(0, AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'quality_control')->count());
+        $condLog = AssetLifecycle::where('asset_id', $asset->id)->where('action_type', 'perubahan_kondisi')->first();
         $this->assertNotNull($condLog);
     }
 
@@ -287,11 +289,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0005',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => true,
             'last_qc' => now(),
         ]);
@@ -312,11 +314,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0006',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => null,
             'last_qc' => null,
         ]);
@@ -325,11 +327,11 @@ class AssetQualityControlTest extends TestCase
             'number' => 'AST-QC-0007',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'classification' => 'Aset',
-            'borrowing_type' => 'LT',
-            'burden' => 'Corporate',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'classification' => 'aset',
+            'borrowing_type' => 'lt',
+            'burden' => 'corporate',
             'qc_pass' => true,
             'last_qc' => Carbon::yesterday(),
         ]);
@@ -350,11 +352,11 @@ class AssetQualityControlTest extends TestCase
         $this->assertNotNull($asset2->last_qc);
 
         // Verify lifecycle logs
-        $log1 = AssetLifecycle::where('asset_id', $asset1->id)->where('action_type', 'Quality Control')->first();
+        $log1 = AssetLifecycle::where('asset_id', $asset1->id)->where('action_type', 'quality_control')->first();
         $this->assertNotNull($log1);
         $this->assertEquals('QC Dilakukan, hasil: QC Fail', $log1->note);
 
-        $log2 = AssetLifecycle::where('asset_id', $asset2->id)->where('action_type', 'Quality Control')->first();
+        $log2 = AssetLifecycle::where('asset_id', $asset2->id)->where('action_type', 'quality_control')->first();
         $this->assertNotNull($log2);
         $this->assertEquals('QC Dilakukan, sebelum: QC Pass, sesudah: QC Fail', $log2->note);
     }

@@ -41,10 +41,10 @@ class UnitQrCodeTest extends TestCase
             'number' => $unitNumber,
             'lot_id' => $lot->id,
             'location_id' => $lot->location_id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => $lot->unit_price,
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);

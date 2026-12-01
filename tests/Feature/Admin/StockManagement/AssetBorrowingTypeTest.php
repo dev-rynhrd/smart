@@ -50,12 +50,13 @@ class AssetBorrowingTypeTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'price' => 7500000,
             'use_lot_image' => '1',
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -63,10 +64,10 @@ class AssetBorrowingTypeTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'lot_id' => $this->lot->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
     }
 
@@ -76,13 +77,14 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => '00001-PK01-IT-PTRE-26',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
             'price' => 3000000,
             'use_lot_image' => '1',
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -91,8 +93,8 @@ class AssetBorrowingTypeTest extends TestCase
         $assets = Asset::where('lot_id', $this->lot->id)->get();
         $this->assertCount(2, $assets);
         foreach ($assets as $asset) {
-            $this->assertEquals('ST', $asset->borrowing_type);
-            $this->assertEquals('Inventaris', $asset->classification);
+            $this->assertEquals('st', $asset->borrowing_type);
+            $this->assertEquals('inventaris', $asset->classification);
         }
     }
 
@@ -102,10 +104,10 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => 'UNT-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -114,10 +116,10 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => 'UNT-001',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
             'price' => 1200000,
             'use_lot_image' => '1',
         ]);
@@ -127,9 +129,9 @@ class AssetBorrowingTypeTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'id' => $asset->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
-            'status' => 'Tersedia',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
+            'status' => 'tersedia',
         ]);
     }
 
@@ -139,10 +141,10 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => 'UNT-BULK-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'price' => 1000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -151,17 +153,17 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => 'UNT-BULK-02',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
             'price' => 2000000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
 
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$asset1->id, $asset2->id],
-            'condition' => 'Rusak',
+            'condition' => 'rusak',
         ]);
 
         $response->assertRedirect();
@@ -169,16 +171,16 @@ class AssetBorrowingTypeTest extends TestCase
 
         $this->assertDatabaseHas('assets', [
             'id' => $asset1->id,
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'condition' => 'Rusak',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'condition' => 'rusak',
         ]);
 
         $this->assertDatabaseHas('assets', [
             'id' => $asset2->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
-            'condition' => 'Rusak',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
+            'condition' => 'rusak',
         ]);
     }
 
@@ -188,17 +190,18 @@ class AssetBorrowingTypeTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Project',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'project',
             'project_id' => 42,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'lot_id' => $this->lot->id,
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => 42,
         ]);
 
@@ -206,17 +209,18 @@ class AssetBorrowingTypeTest extends TestCase
         $bulkResponse = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
+            'burden' => 'corporate',
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $bulkResponse->assertRedirect();
         $assets = Asset::where('lot_id', $this->lot->id)->orderBy('id')->get();
         $this->assertCount(3, $assets);
-        $this->assertEquals('Corporate', $assets[1]->burden);
+        $this->assertEquals('corporate', $assets[1]->burden);
         $this->assertNull($assets[1]->project_id);
 
         // 3. Single update switching from Project to Corporate clears project_id
@@ -226,33 +230,33 @@ class AssetBorrowingTypeTest extends TestCase
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
             'status' => $firstAsset->status,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
+            'burden' => 'corporate',
         ]);
         $updateResponse->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'id' => $firstAsset->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'project_id' => null,
         ]);
 
         // 4. Bulk update setting burden to Project and project_id
         $bulkUpdateResponse = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$assets[1]->id, $assets[2]->id],
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => 99,
         ]);
         $bulkUpdateResponse->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'id' => $assets[1]->id,
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => 99,
         ]);
         $this->assertDatabaseHas('assets', [
             'id' => $assets[2]->id,
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => 99,
         ]);
     }
@@ -263,42 +267,42 @@ class AssetBorrowingTypeTest extends TestCase
             'number' => 'UNT-BRW-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Dipinjam (ST)',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'ST',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'dipinjam_st',
+            'condition' => 'bagus',
+            'borrowing_type' => 'st',
+            'classification' => 'aset',
             'price' => 5000000,
         ]);
 
         $response = $this->actingAs($this->user)->put(route('smart.inventory.assets.update', $borrowedAsset->id), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Dipinjam (ST)',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'dipinjam_st',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $response->assertSessionHasErrors(['borrowing_type']);
-        $this->assertEquals('ST', $borrowedAsset->fresh()->borrowing_type);
+        $this->assertEquals('st', $borrowedAsset->fresh()->borrowing_type);
 
         $assignedAsset = Asset::create([
             'number' => 'UNT-ASN-01',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Di-assign (LT)',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'di_assign_lt',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
+            'classification' => 'aset',
             'price' => 5000000,
         ]);
 
         $responseBulk = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$assignedAsset->id],
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
         ]);
 
         $responseBulk->assertSessionHasErrors(['borrowing_type']);
-        $this->assertEquals('LT', $assignedAsset->fresh()->borrowing_type);
+        $this->assertEquals('lt', $assignedAsset->fresh()->borrowing_type);
     }
 }

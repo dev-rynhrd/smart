@@ -77,7 +77,7 @@ class SmartRequestPerformanceTest extends TestCase
                     'uom_id' => $uom->id,
                 ]);
                 $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-                Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia']);
+                Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'tersedia']);
 
                 RequestItem::create([
                     'request_id' => $req->id,
@@ -126,7 +126,7 @@ class SmartRequestPerformanceTest extends TestCase
             'uom_id' => $uom->id,
         ]);
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
-        Unit::factory()->count(5)->create(['lot_id' => $lot->id, 'status' => 'Tersedia']);
+        Unit::factory()->count(5)->create(['lot_id' => $lot->id, 'status' => 'tersedia']);
 
         RequestItem::create([
             'request_id' => $req->id,

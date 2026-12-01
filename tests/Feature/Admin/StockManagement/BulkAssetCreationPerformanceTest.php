@@ -78,7 +78,7 @@ class BulkAssetCreationPerformanceTest extends TestCase
             'current_quantity' => 100,
             'po_number' => 'PO-100',
             'purchase_grant_date' => now(),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -91,11 +91,11 @@ class BulkAssetCreationPerformanceTest extends TestCase
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets/bulk', [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'price' => 15000000,
             'specification' => 'Core i5-1235U, 16GB RAM, 512GB SSD',
             'bulk_quantity' => 50,
@@ -123,12 +123,12 @@ class BulkAssetCreationPerformanceTest extends TestCase
                 'number' => sprintf('000%02d-LPT-HO-PTRE-26', $i),
                 'lot_id' => $this->lot->id,
                 'location_id' => $this->location->id,
-                'status' => 'Tersedia',
-                'condition' => 'Bagus',
-                'borrowing_type' => 'LT',
-                'classification' => 'Aset',
+                'status' => 'tersedia',
+                'condition' => 'bagus',
+                'borrowing_type' => 'lt',
+                'classification' => 'aset',
                 'price' => 10000000,
-                'burden' => 'Corporate',
+                'burden' => 'corporate',
             ]);
         }
 
@@ -137,8 +137,8 @@ class BulkAssetCreationPerformanceTest extends TestCase
         $response = $this->actingAs($this->admin)->post('/smart/stock-management/assets/bulk-update', [
             'ids' => collect($assets)->pluck('id')->toArray(),
             'location_id' => $newLocation->id,
-            'borrowing_type' => 'ST',
-            'classification' => 'Inventaris',
+            'borrowing_type' => 'st',
+            'classification' => 'inventaris',
         ]);
 
         $response->assertSessionHasNoErrors();
@@ -148,8 +148,8 @@ class BulkAssetCreationPerformanceTest extends TestCase
         $this->assertCount(20, $updatedAssets);
         foreach ($updatedAssets as $asset) {
             $this->assertEquals($newLocation->id, $asset->location_id);
-            $this->assertEquals('ST', $asset->borrowing_type);
-            $this->assertEquals('Inventaris', $asset->classification);
+            $this->assertEquals('st', $asset->borrowing_type);
+            $this->assertEquals('inventaris', $asset->classification);
         }
     }
 }

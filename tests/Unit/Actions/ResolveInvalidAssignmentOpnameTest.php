@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
- * Unit tests for resolving 'Assignment Tidak Valid' opname follow-ups via reclaim or manual LT request.
+ * Unit tests for resolving 'assignment_tak_valid' opname follow-ups via reclaim or manual LT request.
  */
 class ResolveInvalidAssignmentOpnameTest extends TestCase
 {
@@ -72,10 +72,10 @@ class ResolveInvalidAssignmentOpnameTest extends TestCase
         $this->asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->warehouse->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
         ]);
     }
 
@@ -83,7 +83,7 @@ class ResolveInvalidAssignmentOpnameTest extends TestCase
     {
         $opname = $this->recordAction->execute($this->asset, [
             'location_id' => $this->floor2->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'invalid_assignment',
             'observed_holder_id' => $this->holder->id,
         ], $this->admin);
@@ -93,17 +93,17 @@ class ResolveInvalidAssignmentOpnameTest extends TestCase
         $this->asset->refresh();
         $opname->refresh();
 
-        $this->assertEquals('Tersedia', $this->asset->status);
+        $this->assertEquals('tersedia', $this->asset->status);
         $this->assertEquals($this->warehouse->id, $this->asset->location_id);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
         $this->assertEquals($this->admin->id, $opname->resolved_by);
 
         $lifecycles = \App\Models\Inventory\AssetLifecycle::where('asset_id', $this->asset->id)->orderBy('id')->get();
-        $pemindahanLifecycle = $lifecycles->where('action_type', 'Pemindahan')->last();
+        $pemindahanLifecycle = $lifecycles->where('action_type', 'pemindahan')->last();
         $this->assertNotNull($pemindahanLifecycle);
-        $this->assertEquals('Tersedia', $pemindahanLifecycle->status);
+        $this->assertEquals('tersedia', $pemindahanLifecycle->status);
 
-        $stockOpnameLifecycle = $lifecycles->where('action_type', 'Stock Opname')->last();
+        $stockOpnameLifecycle = $lifecycles->where('action_type', 'stock_opname')->last();
         $this->assertNotNull($stockOpnameLifecycle);
         $this->assertTrue($pemindahanLifecycle->id > $stockOpnameLifecycle->id);
         $this->assertStringStartsWith(
@@ -116,7 +116,7 @@ class ResolveInvalidAssignmentOpnameTest extends TestCase
     {
         $opname = $this->recordAction->execute($this->asset, [
             'location_id' => $this->floor2->id,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'assignment_action' => 'invalid_assignment',
             'observed_holder_id' => $this->holder->id,
         ], $this->admin);
@@ -143,7 +143,7 @@ class ResolveInvalidAssignmentOpnameTest extends TestCase
         $this->asset->refresh();
         $opname->refresh();
 
-        $this->assertEquals('Di-assign (LT)', $this->asset->status);
+        $this->assertEquals('di_assign_lt', $this->asset->status);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
         $this->assertEquals($smartRequest->id, $opname->to_request_id);
         $this->assertEquals($opname->id, $smartRequest->opname_id);

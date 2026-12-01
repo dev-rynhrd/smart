@@ -102,7 +102,8 @@ export function printManajemenStok(
 
     const activeSt = getStringVal(item.active_status);
     const st = getStringVal(item.status);
-    const statusText = activeSt || (st === 'Dihapus' || st === 'Verifikasi Ditolak' ? 'Tidak Aktif' : 'Aktif');
+    const activeLabel = activeSt === 'tidak_aktif' ? 'Tidak Aktif' : (activeSt === 'belum_aktif' ? 'Belum Aktif' : (activeSt === 'aktif' ? 'Aktif' : activeSt));
+    const statusText = activeLabel || (st === 'dihapus' || st === 'verifikasi_ditolak' ? 'Tidak Aktif' : 'Aktif');
 
     return `
       <tr>

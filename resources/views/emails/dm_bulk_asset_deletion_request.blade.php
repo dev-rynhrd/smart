@@ -206,7 +206,7 @@
                 </div>
 
                 <p class="message">
-                    A batch of <strong>{{ $count }} asset deletion requests</strong> has been submitted with proposed condition <strong class="info-highlight">{{ $proposedCondition }}</strong> (Inactive) and requires your <strong>approval</strong> before proceeding to BoD/BoC approval.
+                    A batch of <strong>{{ $count }} asset deletion requests</strong> has been submitted with proposed condition <strong class="info-highlight">{{ $proposedConditionLabel ?? $proposedCondition }}</strong> (Inactive) and requires your <strong>approval</strong> before proceeding to BoD/BoC approval.
                 </p>
 
                 <!-- Batch Asset Info Table -->
@@ -218,7 +218,7 @@
                         </tr>
                         <tr>
                             <td class="info-label">Proposed Condition</td>
-                            <td class="info-value info-highlight">{{ $proposedCondition }} (Inactive)</td>
+                            <td class="info-value info-highlight">{{ $proposedConditionLabel ?? $proposedCondition }} (Inactive)</td>
                         </tr>
                         @if($requesterName)
                         <tr>

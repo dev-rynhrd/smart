@@ -225,11 +225,11 @@ class ConsumableLogQueryServiceTest extends TestCase
     {
         $lotCorporate = Lot::factory()->create([
             'barang_id' => $this->modelHvs->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
         $lotProject = Lot::factory()->create([
             'barang_id' => $this->modelHvs->id,
-            'burden' => 'Project',
+            'burden' => 'project',
             'project_id' => 999,
         ]);
 

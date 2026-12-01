@@ -269,7 +269,7 @@ class RequestDetailController extends Controller
             $assetIds = $fulfillments->pluck('asset_id')->filter()->unique();
             if ($assetIds->isNotEmpty()) {
                 Asset::whereIn('id', $assetIds)->update([
-                    'status' => 'Tersedia',
+                    'status' => 'tersedia',
                     'location_id' => $location->id,
                 ]);
 
@@ -286,7 +286,7 @@ class RequestDetailController extends Controller
                     'rent' => 'Peminjaman (Sewa)',
                     default => 'Assignment (LT)',
                 };
-                $lifecycleActionType = in_array($req->specific_type_key, ['st', 'rent'], true) ? 'Pengembalian' : 'Pengembalian Assignment';
+                $lifecycleActionType = in_array($req->specific_type_key, ['st', 'rent'], true) ? 'pengembalian' : 'pengembalian_assignment';
 
                 foreach ($fulfillments as $f) {
                     if (!$f->asset_id) continue;
@@ -296,15 +296,15 @@ class RequestDetailController extends Controller
                         'request_id' => $req->id,
                         'fulfillment_id' => $f->id,
                         'action_type' => $lifecycleActionType,
-                        'status' => 'Tersedia',
-                        'condition' => $asset?->condition ?? 'Bagus',
+                        'status' => 'tersedia',
+                        'condition' => $asset?->condition ?? 'bagus',
                         'location_id' => $location->id,
                         'start_date' => $now,
                         'end_date' => null,
                         'actor_id' => $request->user()->id,
                         'note' => "Pengembalian {$actionLabel} {$req->request_number} dari {$userName} ({$userNpk}).",
-                        'previous_state' => ['status' => $asset?->status ?? 'Dipinjam'],
-                        'new_state' => ['status' => 'Tersedia'],
+                        'previous_state' => ['status' => $asset?->status ?? 'dipinjam_st'],
+                        'new_state' => ['status' => 'tersedia'],
                     ]);
                 }
             }
@@ -376,7 +376,7 @@ class RequestDetailController extends Controller
             if ($fulfillment->asset_id) {
                 $asset = Asset::findOrFail($fulfillment->asset_id);
                 $asset->update([
-                    'status' => 'Tersedia',
+                    'status' => 'tersedia',
                     'location_id' => $location->id,
                 ]);
 
@@ -393,22 +393,22 @@ class RequestDetailController extends Controller
                     'rent' => 'Peminjaman (Sewa)',
                     default => 'Assignment (LT)',
                 };
-                $lifecycleActionType = in_array($req->specific_type_key, ['st', 'rent'], true) ? 'Pengembalian' : 'Pengembalian Assignment';
+                $lifecycleActionType = in_array($req->specific_type_key, ['st', 'rent'], true) ? 'pengembalian' : 'pengembalian_assignment';
 
                 AssetLifecycle::create([
                     'asset_id' => $asset->id,
                     'request_id' => $req->id,
                     'fulfillment_id' => $fulfillment->id,
                     'action_type' => $lifecycleActionType,
-                    'status' => 'Tersedia',
-                    'condition' => $asset->condition ?? 'Bagus',
+                    'status' => 'tersedia',
+                    'condition' => $asset->condition ?? 'bagus',
                     'location_id' => $location->id,
                     'start_date' => $now,
                     'end_date' => null,
                     'actor_id' => $request->user()->id,
                     'note' => "Pengembalian unit {$asset->number} ({$actionLabel}) {$req->request_number} dari {$userName} ({$userNpk}).",
-                    'previous_state' => ['status' => $asset->status ?? 'Dipinjam'],
-                    'new_state' => ['status' => 'Tersedia'],
+                    'previous_state' => ['status' => $asset->status ?? 'dipinjam_st'],
+                    'new_state' => ['status' => 'tersedia'],
                 ]);
             }
 

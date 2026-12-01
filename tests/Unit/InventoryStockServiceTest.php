@@ -39,9 +39,9 @@ class InventoryStockServiceTest extends TestCase
 
         $lot = Lot::factory()->create(['barang_id' => $barang->id]);
 
-        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia']);
-        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia']);
-        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'Dipinjam (ST)']);
+        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'tersedia']);
+        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'tersedia']);
+        Unit::factory()->create(['lot_id' => $lot->id, 'status' => 'dipinjam_st']);
 
         $stock = $this->service->getAvailableStockForBarang($barang->id);
         $this->assertEquals(2, $stock);
@@ -80,7 +80,7 @@ class InventoryStockServiceTest extends TestCase
             'uom_id' => $uom->id,
         ]);
         $lot1 = Lot::factory()->create(['barang_id' => $barang1->id]);
-        Unit::factory()->create(['lot_id' => $lot1->id, 'status' => 'Tersedia']);
+        Unit::factory()->create(['lot_id' => $lot1->id, 'status' => 'tersedia']);
 
         // Barang 2: Consumable
         $barang2 = Barang::factory()->create([

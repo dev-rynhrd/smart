@@ -95,13 +95,13 @@ const projectOptions = computed(() => {
             <DropdownMenu v-else>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" type="button" class="w-full justify-between rounded-xl font-normal h-10 px-4 text-foreground">
-                  {{ form.borrowing_type }}
+                  {{ form.borrowing_type ? form.borrowing_type.toUpperCase() : '' }}
                   <ChevronDown class="w-4 h-4 opacity-50" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-                <DropdownMenuItem @select="form.borrowing_type = 'LT'">LT</DropdownMenuItem>
-                <DropdownMenuItem @select="form.borrowing_type = 'ST'">ST</DropdownMenuItem>
+                <DropdownMenuItem @select="form.borrowing_type = 'lt'">LT</DropdownMenuItem>
+                <DropdownMenuItem @select="form.borrowing_type = 'st'">ST</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FieldContent>
@@ -135,13 +135,13 @@ const projectOptions = computed(() => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" type="button" class="w-full justify-between rounded-xl font-normal h-10 px-4 text-foreground">
-                  {{ form.classification === 'Aset' ? t('inventory.classificationAsset') : t('inventory.classificationInventory') }}
+                  {{ form.classification === 'aset' ? t('inventory.classificationAsset') : t('inventory.classificationInventory') }}
                   <ChevronDown class="w-4 h-4 opacity-50" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-                <DropdownMenuItem @select="form.classification = 'Aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
-                <DropdownMenuItem @select="form.classification = 'Inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.classification = 'aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.classification = 'inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FieldContent>
@@ -179,21 +179,21 @@ const projectOptions = computed(() => {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" type="button" class="w-full justify-between rounded-xl font-normal h-10 px-4 text-foreground">
-                  {{ form.burden === 'Project' ? t('inventory.project') : t('inventory.corporate') }}
+                  {{ form.burden === 'project' ? t('inventory.project') : t('inventory.corporate') }}
                   <ChevronDown class="w-4 h-4 opacity-50" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-xl z-[1001]">
-                <DropdownMenuItem @select="form.burden = 'Corporate'">{{ t('inventory.corporate') }}</DropdownMenuItem>
-                <DropdownMenuItem @select="form.burden = 'Project'">{{ t('inventory.project') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.burden = 'corporate'">{{ t('inventory.corporate') }}</DropdownMenuItem>
+                <DropdownMenuItem @select="form.burden = 'project'">{{ t('inventory.project') }}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </FieldContent>
           <FieldError v-if="form.errors.burden">{{ form.errors.burden }}</FieldError>
         </Field>
 
-        <!-- Project selector (when Burden is Project) -->
-        <Field v-if="form.burden === 'Project'" :data-invalid="!!form.errors.project_id || undefined">
+        <!-- Project selector (when Burden is project) -->
+        <Field v-if="form.burden === 'project'" :data-invalid="!!form.errors.project_id || undefined">
           <FieldLabel>
             <span>{{ t('inventory.project') }}</span>
           </FieldLabel>

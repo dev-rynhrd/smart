@@ -91,9 +91,9 @@ class ManualRequestControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'AST-HTTP-ST1',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
         ]);
 
         $response = $this->actingAs($this->admin)
@@ -122,7 +122,7 @@ class ManualRequestControllerTest extends TestCase
         $response->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'id' => $stAsset->id,
-            'status' => 'Dipinjam (ST)',
+            'status' => 'dipinjam_st',
         ]);
         $this->assertDatabaseHas('request_items', [
             'model_id' => $model->id,
@@ -229,9 +229,9 @@ class ManualRequestControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $sourceLocation->id,
             'number' => 'AST-HTTP-LT1',
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'LT',
+            'borrowing_type' => 'lt',
         ]);
 
         $response = $this->actingAs($this->admin)
@@ -254,7 +254,7 @@ class ManualRequestControllerTest extends TestCase
         $response->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'id' => $ltAsset->id,
-            'status' => 'Di-assign (LT)',
+            'status' => 'di_assign_lt',
             'location_id' => $targetLocation->id,
         ]);
 
@@ -262,12 +262,12 @@ class ManualRequestControllerTest extends TestCase
             ->orderBy('id')
             ->get();
         $this->assertCount(3, $lifecycles);
-        $this->assertEquals('Assignment', $lifecycles[1]->action_type);
-        $this->assertEquals('Di-assign (LT)', $lifecycles[1]->status);
+        $this->assertEquals('assignment', $lifecycles[1]->action_type);
+        $this->assertEquals('di_assign_lt', $lifecycles[1]->status);
         $this->assertNotNull($lifecycles[1]->end_date);
 
-        $this->assertEquals('Pemindahan', $lifecycles[2]->action_type);
-        $this->assertEquals('Di-assign (LT)', $lifecycles[2]->status);
+        $this->assertEquals('pemindahan', $lifecycles[2]->action_type);
+        $this->assertEquals('di_assign_lt', $lifecycles[2]->status);
         $this->assertEquals($targetLocation->id, $lifecycles[2]->location_id);
         $this->assertNull($lifecycles[2]->end_date);
     }

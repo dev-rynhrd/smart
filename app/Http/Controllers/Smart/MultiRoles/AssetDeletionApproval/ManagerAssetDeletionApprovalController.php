@@ -43,7 +43,7 @@ class ManagerAssetDeletionApprovalController extends Controller
         } else {
             $query->where('decision', 'pending')
                   ->whereHas('asset', function ($q) {
-                      $q->where('approval_status', 'Pending:DM');
+                      $q->where('approval_status', 'pending_dm');
                   });
             $view = 'Smart/Manager/PendingDeletionApprovals';
         }

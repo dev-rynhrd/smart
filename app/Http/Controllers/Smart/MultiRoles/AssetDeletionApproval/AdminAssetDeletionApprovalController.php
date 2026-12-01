@@ -26,7 +26,7 @@ class AdminAssetDeletionApprovalController extends Controller
             'memo_file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:2048',
         ];
 
-        if ($proposedCondition === 'Hilang') {
+        if ($proposedCondition === 'hilang') {
             $rules['lost_doc_file'] = 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:2048';
         }
 
@@ -53,7 +53,7 @@ class AdminAssetDeletionApprovalController extends Controller
         }
 
         $lostDocUrl = null;
-        if ($proposedCondition === 'Hilang' && $request->hasFile('lost_doc_file')) {
+        if ($proposedCondition === 'hilang' && $request->hasFile('lost_doc_file')) {
             $lostDocUrl = $imageUploadService->storeImageOrFile($request->file('lost_doc_file'), 'lost_docs');
         }
 
@@ -63,7 +63,7 @@ class AdminAssetDeletionApprovalController extends Controller
         $asset->update([
             'condition' => $proposedCondition,
             'status' => $previousStatus,
-            'approval_status' => 'Pending:DM',
+            'approval_status' => 'pending_dm',
         ]);
 
         $approval = AssetDeletionApproval::create([

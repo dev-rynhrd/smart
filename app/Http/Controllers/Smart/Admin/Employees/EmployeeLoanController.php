@@ -237,7 +237,7 @@ class EmployeeLoanController extends Controller
         $location = $asset->location?->full_name ?? '-';
 
         $pendingApproval = $asset->deletionApprovals?->firstWhere('decision', 'pending');
-        $approvedApproval = ($asset->active_status === 'Tidak Aktif' || $asset->hasStatus('Pending:BoD/BoC') || $asset->hasStatus('Dihapus'))
+        $approvedApproval = ($asset->active_status === 'tidak_aktif' || $asset->hasStatus('pending_bod_boc') || $asset->hasStatus('dihapus'))
             ? $asset->deletionApprovals?->where('decision', 'approved')->sortByDesc('id')->first()
             : null;
         $rejectedApproval = (!$pendingApproval && !$approvedApproval)
@@ -312,7 +312,7 @@ class EmployeeLoanController extends Controller
                     'status' => $log->status,
                     'condition' => $log->condition ?? '-',
                     'action_type' => $log->action_type,
-                    'aktor' => ($log->action_type === 'Approval' && str_contains($log->note ?? '', 'BoD/BoC')) ? 'BoD/BoC' : ($log->actor->name ?? '-'),
+                    'aktor' => ($log->action_type === 'approval' && str_contains($log->note ?? '', 'BoD/BoC')) ? 'BoD/BoC' : ($log->actor->name ?? '-'),
                     'durasi' => $log->formatted_duration,
                     'catatan' => $log->note ?? '-',
                     'request_id' => $log->request_id,

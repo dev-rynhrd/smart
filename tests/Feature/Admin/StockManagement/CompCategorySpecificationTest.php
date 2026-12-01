@@ -173,8 +173,8 @@ class CompCategorySpecificationTest extends TestCase
             'number' => $longUnitNumber,
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
         ]);
         $this->assertSame($longUnitNumber, $unit->fresh()->number);
     }
@@ -219,8 +219,8 @@ class CompCategorySpecificationTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'legacy_vendor_id' => $this->vendor->id,
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $unitWithoutVendor = Unit::factory()->create([
@@ -228,8 +228,8 @@ class CompCategorySpecificationTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'legacy_vendor_id' => null,
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
         ]);
 
         $this->assertSame($this->vendor->id, $unitWithVendor->fresh()->legacy_vendor_id);
@@ -262,10 +262,10 @@ class CompCategorySpecificationTest extends TestCase
             'number' => 'UNIT-COMP-SPEC-01',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'specification' => 'Core i7-1185G7, 32GB RAM, 512GB SSD',
         ]);
@@ -279,10 +279,10 @@ class CompCategorySpecificationTest extends TestCase
             'number' => $unit->number,
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'specification' => 'Core i7-1185G7, 64GB RAM, 1TB SSD',
         ]);
@@ -312,10 +312,10 @@ class CompCategorySpecificationTest extends TestCase
             'number' => 'UNIT-ELEC-01',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'specification' => '55-inch 4K UHD Wall Mount',
         ]);
@@ -328,10 +328,10 @@ class CompCategorySpecificationTest extends TestCase
             'number' => 'UNIT-ELEC-02',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
         ]);
 
@@ -360,10 +360,10 @@ class CompCategorySpecificationTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'bulk_quantity' => 2,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'specification' => 'Core i5-1135G7, 8GB RAM, 256GB SSD',
         ]);

@@ -77,7 +77,7 @@ class AssetScanController extends Controller
 
         $pendingApproval = $asset->deletionApprovals->firstWhere('decision', 'pending');
         $latestOpname = $asset->latestOpname;
-        $approvedApproval = ($asset->active_status === 'Tidak Aktif' || $asset->hasStatus('Pending:BoD/BoC') || $asset->hasStatus('Dihapus'))
+        $approvedApproval = ($asset->active_status === 'tidak_aktif' || $asset->hasStatus('pending_bod_boc') || $asset->hasStatus('dihapus'))
             ? $asset->deletionApprovals->where('decision', 'approved')->sortByDesc('id')->first()
             : null;
         $rejectedApproval = (!$pendingApproval && !$approvedApproval)
@@ -115,7 +115,7 @@ class AssetScanController extends Controller
             'condition' => $asset->condition,
             'qc_pass' => $asset->qc_pass,
             'last_qc' => $asset->last_qc ? $asset->last_qc->format('Y-m-d H:i') : null,
-            'burden' => $asset->burden ?? 'Corporate',
+            'burden' => $asset->burden ?? 'corporate',
             'project_id' => $asset->project_id,
             'project_no' => $asset->project?->no_project,
             'project_name' => $asset->project?->project_name,
@@ -134,7 +134,7 @@ class AssetScanController extends Controller
             'is_assigned_to_location' => (bool) $asset->is_assigned_to_location,
             'location_pic_id' => $asset->location_pic_id,
             'is_opname_allowed' => !$asset->is_software
-                && !in_array($asset->active_status, ['Tidak Aktif', 'Belum Aktif'], true)
+                && !in_array($asset->active_status, ['tidak_aktif', 'belum_aktif'], true)
                 && !in_array($asset->status, \App\Actions\Inventory\RecordAssetOpname::DISALLOWED_ASSET_STATUSES, true)
                 && empty($asset->approval_status),
             'latest_opname' => $latestOpname ? [

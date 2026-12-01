@@ -39,7 +39,7 @@ class DummyMaintenanceQcSeeder extends Seeder
         // 2. Select eligible non-consumable assets
         $assets = Asset::with('lot.model')
             ->whereHas('lot.model.type', fn ($q) => $q->where('is_consumable', false))
-            ->where('status', 'Tersedia')
+            ->where('status', 'tersedia')
             ->take(4)
             ->get();
 
@@ -54,7 +54,7 @@ class DummyMaintenanceQcSeeder extends Seeder
         $asset4 = $assets[3] ?? $assets[0];
 
         // Clean up prior showcase QC lifecycles for these assets
-        AssetLifecycle::where('action_type', 'Quality Control')
+        AssetLifecycle::where('action_type', 'quality_control')
             ->whereIn('asset_id', [$asset1->id, $asset2->id, $asset4->id])
             ->delete();
 
@@ -64,8 +64,8 @@ class DummyMaintenanceQcSeeder extends Seeder
             'asset_id' => $asset1->id,
             'maintainer_id' => $adminUser->id,
             'user_id' => null,
-            'type' => 'Perawatan Berkala',
-            'source' => 'Internal',
+            'type' => 'preventive',
+            'source' => 'smart',
             'reference' => 'SHOWCASE-MAINT-001',
             'problem' => 'Pembersihan debu saluran pendingin fan dan evaluasi suhu CPU',
             'solution' => 'Pembersihan heatsink komprehensif dan penggantian thermal paste Arctic MX-4',
@@ -79,8 +79,8 @@ class DummyMaintenanceQcSeeder extends Seeder
             'asset_id' => $asset2->id,
             'maintainer_id' => $adminUser->id,
             'user_id' => null,
-            'type' => 'Perbaikan',
-            'source' => 'Eksternal',
+            'type' => 'corrective',
+            'source' => 'tisu',
             'reference' => 'SHOWCASE-MAINT-002',
             'problem' => 'Layar berkedip (flickering) dan muncul garis horizontal pada display',
             'solution' => 'Penggantian modul display panel LCD baru melalui servis resmi vendor',
@@ -94,8 +94,8 @@ class DummyMaintenanceQcSeeder extends Seeder
             'asset_id' => $asset3->id,
             'maintainer_id' => $adminUser->id,
             'user_id' => null,
-            'type' => 'Penggantian Komponen',
-            'source' => 'Eksternal',
+            'type' => 'corrective',
+            'source' => 'tisu',
             'reference' => 'SHOWCASE-MAINT-003',
             'problem' => 'Lampu proyektor telah mencapai batas umur pemakaian (hours limit) dan redup',
             'solution' => 'Pemasangan unit lampu bohlam OEM baru serta kalibrasi fokus optik',
@@ -111,14 +111,14 @@ class DummyMaintenanceQcSeeder extends Seeder
             $asset1->update([
                 'qc_pass' => true,
                 'last_qc' => $qcDate1,
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
             ]);
         });
         AssetLifecycle::create([
             'asset_id' => $asset1->id,
-            'action_type' => 'Quality Control',
+            'action_type' => 'quality_control',
             'status' => $asset1->status,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'location_id' => $asset1->location_id,
             'start_date' => $qcDate1,
             'end_date' => null,
@@ -134,14 +134,14 @@ class DummyMaintenanceQcSeeder extends Seeder
             $asset2->update([
                 'qc_pass' => true,
                 'last_qc' => $qcDate2,
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
             ]);
         });
         AssetLifecycle::create([
             'asset_id' => $asset2->id,
-            'action_type' => 'Quality Control',
+            'action_type' => 'quality_control',
             'status' => $asset2->status,
-            'condition' => 'Bagus',
+            'condition' => 'bagus',
             'location_id' => $asset2->location_id,
             'start_date' => $qcDate2,
             'end_date' => null,
@@ -157,21 +157,21 @@ class DummyMaintenanceQcSeeder extends Seeder
             $asset4->update([
                 'qc_pass' => false,
                 'last_qc' => $qcDate3,
-                'condition' => 'Rusak',
+                'condition' => 'rusak',
             ]);
         });
         AssetLifecycle::create([
             'asset_id' => $asset4->id,
-            'action_type' => 'Quality Control',
+            'action_type' => 'quality_control',
             'status' => $asset4->status,
-            'condition' => 'Rusak',
+            'condition' => 'rusak',
             'location_id' => $asset4->location_id,
             'start_date' => $qcDate3,
             'end_date' => null,
             'actor_id' => $adminUser->id,
             'note' => 'QC Dilakukan, hasil: QC Fail',
-            'previous_state' => ['qc_pass' => null, 'condition' => 'Bagus'],
-            'new_state' => ['qc_pass' => false, 'condition' => 'Rusak', 'last_qc' => $qcDate3->toISOString()],
+            'previous_state' => ['qc_pass' => null, 'condition' => 'bagus'],
+            'new_state' => ['qc_pass' => false, 'condition' => 'rusak', 'last_qc' => $qcDate3->toISOString()],
         ]);
     }
 }

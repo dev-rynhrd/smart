@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Smart\Admin\StockManagement;
 
+use App\Enums\AssetCondition;
 use App\Http\Controllers\Controller;
 use App\Models\Inventory\Model as InventoryModel;
 use App\Models\Inventory\Lot;
@@ -53,15 +54,15 @@ class AssetController extends Controller
             'location_id' => 'nullable|exists:locations,id',
             'status' => 'nullable|string|max:255',
             'condition' => 'required|string|max:255',
-            'borrowing_type' => 'required|string|in:LT,ST',
-            'classification' => 'required|string|in:Aset,Inventaris',
+            'borrowing_type' => 'required|string|in:lt,st',
+            'classification' => 'required|string|in:aset,inventaris',
             'is_non_owned' => 'required|boolean',
             'specification' => $isComp ? 'required|string|max:255' : 'nullable|string|max:255',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
             'use_lot_image' => 'nullable',
-            'burden' => 'nullable|string|in:Corporate,Project',
-            'project_id' => 'required_if:burden,Project|nullable|integer',
+            'burden' => 'nullable|string|in:corporate,project',
+            'project_id' => 'required_if:burden,project|nullable|integer',
             'qc_pass' => 'nullable|boolean',
             'serial_number' => 'nullable|string|max:255',
             'warranty_date' => 'nullable|date',
@@ -90,9 +91,9 @@ class AssetController extends Controller
             $rules['vehicle_registration'] = 'nullable|string|max:15';
         }
  
-        $arrNeedApproval = ['Rusak Total', 'Hilang'];
+        $arrNeedApproval = ['rusak_total', 'hilang'];
         $proposedCondition = $request->input('condition');
-        if ($proposedCondition === 'Ditandai Rusak Total') {
+        if ($proposedCondition === 'ditandai_rusak_total') {
             return redirect()->back()->withErrors(['condition' => 'Kondisi Ditandai Rusak Total hanya dapat dipilih melalui menu Perawatan.']);
         }
         $needApproval = in_array($proposedCondition, $arrNeedApproval);
@@ -100,7 +101,7 @@ class AssetController extends Controller
         if ($needApproval) {
             $rules['memo_file'] = 'required|file|mimes:pdf,jpeg,jpg,png,webp|max:2048';
             $rules['admin_note'] = 'nullable|string';
-            if ($proposedCondition === 'Hilang') {
+            if ($proposedCondition === 'hilang') {
                 $rules['lost_doc_file'] = 'required|file|mimes:pdf,jpeg,jpg,png,webp|max:2048';
             }
         }
@@ -117,12 +118,12 @@ class AssetController extends Controller
         $validated['specification'] = ($validated['specification'] ?? null) ?: null;
 
         if ($needApproval) {
-            $validated['active_status'] = 'Aktif';
-            $validated['status'] = 'Tersedia';
-            $validated['approval_status'] = 'Pending:DM';
+            $validated['active_status'] = 'aktif';
+            $validated['status'] = 'tersedia';
+            $validated['approval_status'] = 'pending_dm';
         } else {
-            $validated['active_status'] = 'Belum Aktif';
-            $validated['status'] = 'Belum Diverifikasi';
+            $validated['active_status'] = 'belum_aktif';
+            $validated['status'] = 'belum_diverifikasi';
             $validated['approval_status'] = null;
         }
 
@@ -149,8 +150,8 @@ class AssetController extends Controller
             $validated['is_assigned_to_location'] = false;
             $validated['condition'] = null;
         }
-        $validated['burden'] = $validated['burden'] ?? 'Corporate';
-        $validated['project_id'] = $validated['burden'] === 'Project' ? ($validated['project_id'] ?? null) : null;
+        $validated['burden'] = $validated['burden'] ?? 'corporate';
+        $validated['project_id'] = $validated['burden'] === 'project' ? ($validated['project_id'] ?? null) : null;
         $validated['license_exp_date'] = $isSoft ? ($request->input('license_exp_date') ?: null) : null;
         $validated['renewal_reminder'] = $isSoft ? ($request->input('renewal_reminder') !== null && $request->input('renewal_reminder') !== '' ? (int)$request->input('renewal_reminder') : null) : null;
         $validated['serial_number'] = $request->input('serial_number') ?: null;
@@ -173,15 +174,15 @@ class AssetController extends Controller
                 $memoUrl = $imageUploadService->storeImageOrFile($request->file('memo_file'), 'memos');
             }
             $lostDocUrl = null;
-            if ($proposedCondition === 'Hilang' && $request->hasFile('lost_doc_file')) {
+            if ($proposedCondition === 'hilang' && $request->hasFile('lost_doc_file')) {
                 $lostDocUrl = $imageUploadService->storeImageOrFile($request->file('lost_doc_file'), 'lost_docs');
             }
             $approval = AssetDeletionApproval::create([
                 'asset_id' => $asset->id,
                 'requester_id' => $request->user()->id,
                 'proposed_condition' => $proposedCondition,
-                'previous_condition' => 'Bagus',
-                'previous_status' => 'Tersedia',
+                'previous_condition' => 'bagus',
+                'previous_status' => 'tersedia',
                 'decision' => 'pending',
                 'admin_note' => $request->input('admin_note'),
                 'dm_note' => null,
@@ -194,7 +195,7 @@ class AssetController extends Controller
             dispatch(function () use ($asset, $approval) {
                 app(\App\Services\NotificationService::class)->notifyManagerAssetDeletionChange($asset, $approval);
             })->afterResponse();
-        } elseif ($asset->status === 'Belum Diverifikasi') {
+        } elseif ($asset->status === 'belum_diverifikasi') {
             $approval = AssetActivationApproval::create([
                 'asset_id' => $asset->id,
                 'requester_id' => $request->user()->id,
@@ -215,7 +216,7 @@ class AssetController extends Controller
      */
     public function update(Request $request, Asset $asset)
     {
-        if ($asset->hasStatus('Pending:BoD/BoC') && ($request->hasFile('bod_boc_approval_file') || $request->hasFile('bod_boc_disapproval_file'))) {
+        if ($asset->hasStatus('pending_bod_boc') && ($request->hasFile('bod_boc_approval_file') || $request->hasFile('bod_boc_disapproval_file'))) {
             if ($request->hasFile('bod_boc_approval_file') && $request->hasFile('bod_boc_disapproval_file')) {
                 return redirect()->back()->withErrors([
                     'bod_boc_approval_file' => 'Tidak dapat mengunggah dokumen approval dan disapproval secara bersamaan.',
@@ -282,10 +283,11 @@ class AssetController extends Controller
                 }
 
                 $proposedCondition = $approval?->proposed_condition ?? $asset->condition;
+                $proposedConditionLabel = AssetCondition::tryFrom((string) $proposedCondition)?->label() ?? $proposedCondition;
 
                 if ($isDisapproval) {
-                    $targetStatus = $approval?->previous_status ?? 'Tersedia';
-                    $targetCondition = $approval?->previous_condition ?? 'Bagus';
+                    $targetStatus = $approval?->previous_status ?? 'tersedia';
+                    $targetCondition = $approval?->previous_condition ?? 'bagus';
 
                     Asset::withoutEvents(fn () => $asset->update([
                         'status' => $targetStatus,
@@ -299,19 +301,19 @@ class AssetController extends Controller
 
                     AssetLifecycle::create([
                         'asset_id' => $asset->id,
-                        'action_type' => 'Penolakan',
+                        'action_type' => 'penolakan',
                         'status' => $targetStatus,
                         'condition' => $targetCondition,
                         'location_id' => $asset->location_id,
                         'start_date' => now(),
                         'end_date' => null,
                         'actor_id' => $request->user()->id,
-                        'note' => "BoD/BoC menolak penghapusan asset dengan kondisi {$proposedCondition}",
+                        'note' => "BoD/BoC menolak penghapusan asset dengan kondisi {$proposedConditionLabel}",
                     ]);
                 } else {
                     Asset::withoutEvents(fn () => $asset->update([
-                        'active_status' => 'Tidak Aktif',
-                        'status' => 'Dihapus',
+                        'active_status' => 'tidak_aktif',
+                        'status' => 'dihapus',
                         'approval_status' => null,
                     ]));
 
@@ -321,14 +323,14 @@ class AssetController extends Controller
 
                     AssetLifecycle::create([
                         'asset_id' => $asset->id,
-                        'action_type' => 'Persetujuan',
-                        'status' => 'Dihapus',
+                        'action_type' => 'persetujuan',
+                        'status' => 'dihapus',
                         'condition' => $asset->condition,
                         'location_id' => $asset->location_id,
                         'start_date' => now(),
                         'end_date' => null,
                         'actor_id' => $request->user()->id,
-                        'note' => "BoD/BoC menyetujui penghapusan asset dengan kondisi {$proposedCondition}",
+                        'note' => "BoD/BoC menyetujui penghapusan asset dengan kondisi {$proposedConditionLabel}",
                     ]);
                 }
             });
@@ -340,12 +342,12 @@ class AssetController extends Controller
             return redirect()->back()->with('success', $successMsg);
         }
 
-        $arrInactiveConditions = ['Rusak Total', 'Hilang'];
-        $arrNeedApproval = ['Rusak Total', 'Hilang'];
+        $arrInactiveConditions = ['rusak_total', 'hilang'];
+        $arrNeedApproval = ['rusak_total', 'hilang'];
 
         $currentStatusLower = strtolower(trim($asset->status ?? ''));
-        $isRestricted = in_array($asset->active_status, ['Tidak Aktif', 'Belum Aktif'], true)
-            || collect($asset->statuses)->contains(fn ($s) => in_array(strtolower($s), ['dihapus', 'pending', 'pending:dm', 'pending:bod/boc', 'belum diverifikasi', 'verifikasi ditolak', 'assignment tak valid']) || str_starts_with(strtolower($s), 'pending'))
+        $isRestricted = in_array($asset->active_status, ['tidak_aktif', 'belum_aktif'], true)
+            || collect($asset->statuses)->contains(fn ($s) => in_array(strtolower($s), ['dihapus', 'pending', 'pending_dm', 'pending_bod_boc', 'belum_diverifikasi', 'verifikasi_ditolak', 'assignment_tak_valid']) || str_starts_with(strtolower($s), 'pending'))
             || in_array($asset->condition, $arrInactiveConditions);
 
         $borrowingType = $request->input('borrowing_type', $request->input('type'));
@@ -361,31 +363,31 @@ class AssetController extends Controller
                 'required',
                 'string',
                 Rule::in([
-                    'Tersedia',
-                    'Dipinjam (ST)',
-                    'Dipinjam (sewa)',
-                    'Dihapus',
-                    'Pending',
-                    'Pending:DM',
-                    'Pending:BoD/BoC',
-                    'Belum Diverifikasi',
-                    'Verifikasi Ditolak',
-                    'Di-assign (LT)',
-                    'Assignment Tak Valid',
-                    'Lisensi Kedaluwarsa',
+                    'tersedia',
+                    'dipinjam_st',
+                    'dipinjam_sewa',
+                    'dihapus',
+                    'pending',
+                    'pending_dm',
+                    'pending_bod_boc',
+                    'belum_diverifikasi',
+                    'verifikasi_ditolak',
+                    'di_assign_lt',
+                    'assignment_tak_valid',
+                    'lisensi_kedaluwarsa',
                 ]),
             ],
-            'condition' => ['required', 'string', 'in:Bagus,Rusak,Ditandai Rusak Total,Rusak Total,Hilang'],
-            'borrowing_type' => ['required', 'string', 'in:LT,ST'],
-            'classification' => ['required', 'string', 'in:Aset,Inventaris'],
+            'condition' => ['required', 'string', 'in:bagus,rusak,ditandai_rusak_total,rusak_total,hilang'],
+            'borrowing_type' => ['required', 'string', 'in:lt,st'],
+            'classification' => ['required', 'string', 'in:aset,inventaris'],
             'is_non_owned' => ['nullable', 'boolean'],
             'specification' => 'nullable|string|max:255',
             'price' => 'nullable|numeric|min:0|max:999999999.99',
             'image_url' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:1024',
             'delete_image' => 'nullable|boolean',
             'use_lot_image' => 'nullable',
-            'burden' => 'nullable|string|in:Corporate,Project',
-            'project_id' => 'required_if:burden,Project|nullable|integer',
+            'burden' => 'nullable|string|in:corporate,project',
+            'project_id' => 'required_if:burden,project|nullable|integer',
             'is_assigned_to_location' => 'nullable|boolean',
             'location_pic_id' => ['nullable'],
             'qc_pass' => 'nullable|boolean',
@@ -396,13 +398,13 @@ class AssetController extends Controller
         if ($request->has('is_assigned_to_location') && $request->input('is_assigned_to_location') !== null) {
             $isAssigned = $request->boolean('is_assigned_to_location');
             if ($isAssigned) {
-                if (!in_array($currentStatusLower, ['tersedia', 'di-assign (lt)'], true)) {
+                if (!in_array($currentStatusLower, ['tersedia', 'di_assign_lt'], true)) {
                     return redirect()->back()->withErrors(['is_assigned_to_location' => 'Aset hanya dapat di-assign ke lokasi jika berstatus Tersedia.']);
                 }
-                $request->merge(['status' => 'Di-assign (LT)']);
+                $request->merge(['status' => 'di_assign_lt']);
             } else {
-                if ($currentStatusLower === 'di-assign (lt)') {
-                    $request->merge(['status' => 'Tersedia']);
+                if ($currentStatusLower === 'di_assign_lt') {
+                    $request->merge(['status' => 'tersedia']);
                 }
             }
         }
@@ -447,25 +449,25 @@ class AssetController extends Controller
         }
 
         $proposedCondition = $request->input('condition');
-        if ($proposedCondition === 'Ditandai Rusak Total' && $asset->condition !== 'Ditandai Rusak Total') {
+        if ($proposedCondition === 'ditandai_rusak_total' && $asset->condition !== 'ditandai_rusak_total') {
             return redirect()->back()->withErrors(['condition' => 'Kondisi Ditandai Rusak Total hanya dapat dipilih melalui menu Perawatan.']);
         }
         $needApproval = in_array($proposedCondition, $arrNeedApproval);
 
-        $isBorrowedOrAssigned = in_array($currentStatusLower, ['dipinjam (st)', 'dipinjam (sewa)', 'di-assign (lt)'], true);
+        $isBorrowedOrAssigned = in_array($currentStatusLower, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt'], true);
         if ($isBorrowedOrAssigned && $request->filled('borrowing_type') && $request->input('borrowing_type') !== $asset->borrowing_type) {
             return redirect()->back()->withErrors(['borrowing_type' => 'Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign.']);
         }
 
-        if (in_array($currentStatusLower, ['dipinjam (st)', 'dipinjam (sewa)'], true)) {
-            $statusLabel = $currentStatusLower === 'dipinjam (sewa)' ? 'Dipinjam (sewa)' : 'Dipinjam (ST)';
+        if (in_array($currentStatusLower, ['dipinjam_st', 'dipinjam_sewa'], true)) {
+            $statusLabel = $currentStatusLower === 'dipinjam_sewa' ? 'Dipinjam (sewa)' : 'Dipinjam (ST)';
             if ($request->filled('status') && strtolower(trim($request->input('status'))) !== $currentStatusLower) {
                 return redirect()->back()->withErrors(['status' => "Status untuk aset yang sedang {$statusLabel} hanya dapat diubah melalui peminjaman."]);
             }
             if (in_array($proposedCondition, $arrInactiveConditions)) {
                 return redirect()->back()->withErrors(['condition' => "Kondisi Rusak Total atau Hilang tidak dapat dipilih saat aset berstatus {$statusLabel}."]);
             }
-            $request->merge(['status' => $statusLabel]);
+            $request->merge(['status' => $asset->status]);
         } else if ($isRestricted) {
             if ($request->filled('status') && strtolower(trim($request->input('status'))) !== $currentStatusLower) {
                 return redirect()->back()->withErrors(['status' => 'Status untuk aset yang Tidak Aktif atau Pending tidak dapat diubah.']);
@@ -479,7 +481,7 @@ class AssetController extends Controller
             ]);
         } else {
             if ($request->filled('status') && strtolower(trim($request->input('status'))) !== $currentStatusLower) {
-                if ($currentStatusLower !== 'tersedia' && $currentStatusLower !== 'di-assign (lt)' && $currentStatusLower !== 'lisensi kedaluwarsa') {
+                if ($currentStatusLower !== 'tersedia' && $currentStatusLower !== 'di_assign_lt' && $currentStatusLower !== 'lisensi_kedaluwarsa') {
                     return redirect()->back()->withErrors(['status' => 'Status hanya dapat diubah jika aset berstatus Tersedia.']);
                 }
             }
@@ -492,7 +494,7 @@ class AssetController extends Controller
             if (!$existing) {
                 $rules['memo_file'] = 'required|file|mimes:pdf,jpeg,jpg,png,webp|max:2048';
                 $rules['admin_note'] = 'nullable|string';
-                if ($proposedCondition === 'Hilang') {
+                if ($proposedCondition === 'hilang') {
                     $rules['lost_doc_file'] = 'required|file|mimes:pdf,jpeg,jpg,png,webp|max:2048';
                 }
             }
@@ -569,7 +571,7 @@ class AssetController extends Controller
         unset($validated['delete_image']);
         unset($validated['type']);
         if (!empty($validated['burden'])) {
-            $validated['project_id'] = $validated['burden'] === 'Project' ? ($validated['project_id'] ?? null) : null;
+            $validated['project_id'] = $validated['burden'] === 'project' ? ($validated['project_id'] ?? null) : null;
         } else {
             unset($validated['burden'], $validated['project_id']);
         }
@@ -580,14 +582,14 @@ class AssetController extends Controller
         if ($request->has('is_assigned_to_location') && $request->input('is_assigned_to_location') !== null) {
             $isAssigned = $request->boolean('is_assigned_to_location');
             if ($isAssigned && !$isSoft) {
-                $previousStatus = 'Di-assign (LT)';
-                $validated['status'] = 'Di-assign (LT)';
+                $previousStatus = 'di_assign_lt';
+                $validated['status'] = 'di_assign_lt';
                 $validated['is_assigned_to_location'] = true;
                 $validated['location_pic_id'] = $request->filled('location_pic_id') ? (int) $request->input('location_pic_id') : null;
             } else {
-                if ($asset->is_assigned_to_location || $asset->status === 'Di-assign (LT)') {
-                    $previousStatus = 'Tersedia';
-                    $validated['status'] = 'Tersedia';
+                if ($asset->is_assigned_to_location || $asset->status === 'di_assign_lt') {
+                    $previousStatus = 'tersedia';
+                    $validated['status'] = 'tersedia';
                 }
                 $validated['is_assigned_to_location'] = false;
                 $validated['location_pic_id'] = null;
@@ -596,7 +598,7 @@ class AssetController extends Controller
 
         if ($needApproval) {
             $validated['status'] = $previousStatus;
-            $validated['approval_status'] = 'Pending:DM';
+            $validated['approval_status'] = 'pending_dm';
         }
 
         if ($request->has('specification')) {
@@ -619,11 +621,11 @@ class AssetController extends Controller
                 $oldExp = $asset->license_exp_date ? Carbon::parse($asset->license_exp_date)->startOfDay() : null;
 
                 if ($oldExp && $newExp->gt($oldExp)) {
-                    $validated['status'] = 'Tersedia';
+                    $validated['status'] = 'tersedia';
                 } elseif (!$oldExp && $newExp->gte(Carbon::today())) {
-                    $validated['status'] = 'Tersedia';
-                } elseif ($newExp->lt(Carbon::today()) && $asset->status === 'Tersedia') {
-                    $validated['status'] = 'Lisensi Kedaluwarsa';
+                    $validated['status'] = 'tersedia';
+                } elseif ($newExp->lt(Carbon::today()) && $asset->status === 'tersedia') {
+                    $validated['status'] = 'lisensi_kedaluwarsa';
                 }
             }
         } else {
@@ -658,7 +660,7 @@ class AssetController extends Controller
                     $memoUrl = app(\App\Services\ImageUploadService::class)->storeImageOrFile($request->file('memo_file'), 'memos');
                 }
                 $lostDocUrl = null;
-                if ($proposedCondition === 'Hilang' && $request->hasFile('lost_doc_file')) {
+                if ($proposedCondition === 'hilang' && $request->hasFile('lost_doc_file')) {
                     $lostDocUrl = app(\App\Services\ImageUploadService::class)->storeImageOrFile($request->file('lost_doc_file'), 'lost_docs');
                 }
                 $approval = AssetDeletionApproval::create([
@@ -744,7 +746,7 @@ class AssetController extends Controller
         ]);
 
         $pendingApproval = $asset->deletionApprovals->firstWhere('decision', 'pending');
-        $approvedApproval = ($asset->active_status === 'Tidak Aktif' || $asset->hasStatus('Pending:BoD/BoC') || $asset->hasStatus('Dihapus'))
+        $approvedApproval = ($asset->active_status === 'tidak_aktif' || $asset->hasStatus('pending_bod_boc') || $asset->hasStatus('dihapus'))
             ? $asset->deletionApprovals->where('decision', 'approved')->sortByDesc('id')->first()
             : null;
         $rejectedApproval = (!$pendingApproval && !$approvedApproval)
@@ -871,7 +873,7 @@ class AssetController extends Controller
                     'status' => $log->status,
                     'condition' => $log->condition ?? '-',
                     'action_type' => $log->action_type,
-                    'aktor' => ($log->action_type === 'Approval' && str_contains($log->note ?? '', 'BoD/BoC')) ? 'BoD/BoC' : ($log->actor->name ?? '-'),
+                    'aktor' => ($log->action_type === 'approval' && str_contains($log->note ?? '', 'BoD/BoC')) ? 'BoD/BoC' : ($log->actor->name ?? '-'),
                     'kondisi_awal' => $log->initial_condition ?? '-',
                     'kondisi_terakhir' => $log->final_condition ?? '-',
                     'status_awal' => $log->initial_status ?? '-',

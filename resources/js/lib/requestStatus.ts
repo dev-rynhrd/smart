@@ -21,16 +21,17 @@ export type RequestStatus =
 export type RawRequestStatus = 
   | 'wait' 
   | 'approve' 
-  | 'reject' 
+  | 'rejected' 
   | 'confirm' 
   | 'menunggu_serah_terima'
   | 'handover' 
   | 'borrow' 
   | 'return' 
   | 'success' 
-  | 'cancel' 
+  | 'cancelled' 
   | 'pending' 
-  | 'partial';
+  | 'partial'
+  | 'draft';
 
 /**
  * Standard pill badge base styling (one step larger than xs: text-sm, px-3 py-1).
@@ -38,50 +39,54 @@ export type RawRequestStatus =
 export const REQUEST_STATUS_PILL_BASE = 'inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold';
 
 /**
- * Normalizes raw or legacy status keys to standard Indonesian display labels.
+ * Maps canonical snake_case request status keys to Indonesian display labels.
  *
- * @param rawOrStatus - Raw database status key or localized status string
+ * @param rawOrStatus - Canonical database status key or display label
  * @returns Standardized label
  */
 export function getRequestStatusLabel(rawOrStatus: string | null | undefined): string {
   if (!rawOrStatus) return '-';
   const s = rawOrStatus.trim().toLowerCase();
 
-  if (s === 'wait' || s === 'menunggu approval' || s === 'menunggu persetujuan') {
-    return 'Menunggu approval';
+  switch (s) {
+    case 'wait':
+    case 'menunggu approval':
+      return 'Menunggu approval';
+    case 'approve':
+    case 'di-approve':
+      return 'Di-approve';
+    case 'rejected':
+    case 'ditolak':
+      return 'Ditolak';
+    case 'confirm':
+    case 'dikonfirmasi admin':
+      return 'Dikonfirmasi Admin';
+    case 'menunggu_serah_terima':
+    case 'menunggu serah terima':
+      return 'Menunggu Serah Terima';
+    case 'handover':
+    case 'serah terima':
+      return 'Serah Terima';
+    case 'borrow':
+    case 'return':
+    case 'dipinjam':
+      return 'Dipinjam';
+    case 'success':
+    case 'selesai':
+      return 'Selesai';
+    case 'cancelled':
+    case 'dibatalkan':
+      return 'Dibatalkan';
+    case 'pending':
+      return 'Pending';
+    case 'partial':
+    case 'parsial':
+      return 'Parsial';
+    case 'draft':
+      return 'Draft';
+    default:
+      return rawOrStatus;
   }
-  if (s === 'approve' || s === 'approved' || s === 'disetujui' || s === 'di-approve' || s === 'diapprove' || s === 'di-approve manager') {
-    return 'Di-approve';
-  }
-  if (s === 'reject' || s === 'rejected' || s === 'ditolak') {
-    return 'Ditolak';
-  }
-  if (s === 'confirm' || s === 'dikonfirmasi' || s === 'dikonfirmasi admin') {
-    return 'Dikonfirmasi Admin';
-  }
-  if (s === 'menunggu_serah_terima' || s === 'menunggu serah terima') {
-    return 'Menunggu Serah Terima';
-  }
-  if (s === 'handover' || s === 'serah terima') {
-    return 'Serah Terima';
-  }
-  if (s === 'borrow' || s === 'return' || s === 'dipinjam' || s === 'sedang dipinjam') {
-    return 'Dipinjam';
-  }
-  if (s === 'success' || s === 'selesai' || s === 'sukses') {
-    return 'Selesai';
-  }
-  if (s === 'cancel' || s === 'dibatalkan') {
-    return 'Dibatalkan';
-  }
-  if (s === 'pending') {
-    return 'Pending';
-  }
-  if (s === 'partial' || s === 'parsial' || s === 'disetujui sebagian (partial)') {
-    return 'Parsial';
-  }
-
-  return rawOrStatus;
 }
 
 /**

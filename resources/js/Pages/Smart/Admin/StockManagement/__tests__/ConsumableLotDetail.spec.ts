@@ -34,13 +34,13 @@ describe('ConsumableLotDetail.vue', () => {
     location: 'Gudang Logistik',
     floor: 'Lt. 1',
     room: 'Ruang A',
-    entry_type: 'Procurement',
+    entry_type: 'procurement',
     po_number: 'PO-2026-0099',
     date_of_receipt: '2026-03-01',
     organizer: 'PT Mitra Sukses',
     vendor: 'PT Kertas Nusantara',
     vendor_id: 5,
-    burden: 'Corporate',
+    burden: 'corporate',
     updated_at: '01-04-2026 10:00',
     imageUrl: null,
   };
@@ -81,10 +81,10 @@ describe('ConsumableLotDetail.vue', () => {
     expect(text).toContain('Corporate');
   });
 
-  it('renders dynamic memo link and grant date when entry_type is Hibah', async () => {
+  it('renders dynamic memo link and grant date when entry_type is hibah', async () => {
     const hibahLot = {
       ...sampleLot,
-      entry_type: 'Hibah',
+      entry_type: 'hibah',
       memo_number: 'MEMO-HIBAH-01',
       memo_url: 'memos/hibah_atk.pdf',
       date_of_grant: '2026-04-01',

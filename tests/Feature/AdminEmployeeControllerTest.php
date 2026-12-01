@@ -112,8 +112,8 @@ class AdminEmployeeControllerTest extends TestCase
         return Unit::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Dipinjam (ST)',
-            'condition' => 'Bagus',
+            'status' => 'dipinjam_st',
+            'condition' => 'bagus',
             'number' => $number,
         ]);
     }
@@ -344,7 +344,7 @@ class AdminEmployeeControllerTest extends TestCase
         $this->assertEquals('MacBook Pro', $data['active'][0]['barang_nama']);
         $this->assertEquals('Apple', $data['active'][0]['brand']);
         $this->assertEquals('AST-MULTI-01', $data['active'][0]['asset']['number']);
-        $this->assertEquals('Bagus', $data['active'][0]['asset']['condition']);
+        $this->assertEquals('bagus', $data['active'][0]['asset']['condition']);
 
         $this->assertCount(1, $data['history']);
         $this->assertEquals('AST-MULTI-02', $data['history'][0]['unit_number']);

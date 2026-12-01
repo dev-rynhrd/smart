@@ -26,16 +26,16 @@ class DummyRequestShowcaseSeederTest extends TestCase
         // 2. Create sample LT and ST assets
         $firstLt = Asset::factory()->create([
             'number' => '01621-ACC-AM-CFS-PTRE-26',
-            'borrowing_type' => 'LT',
-            'status' => 'Tersedia',
+            'borrowing_type' => 'lt',
+            'status' => 'tersedia',
             'approval_status' => null,
         ]);
 
         for ($i = 2; $i <= 4; $i++) {
             Asset::factory()->create([
                 'number' => "AST-LT-{$i}",
-                'borrowing_type' => 'LT',
-                'status' => 'Tersedia',
+                'borrowing_type' => 'lt',
+                'status' => 'tersedia',
                 'approval_status' => null,
             ]);
         }
@@ -43,8 +43,8 @@ class DummyRequestShowcaseSeederTest extends TestCase
         for ($i = 1; $i <= 5; $i++) {
             Asset::factory()->create([
                 'number' => "AST-ST-{$i}",
-                'borrowing_type' => 'ST',
-                'status' => 'Tersedia',
+                'borrowing_type' => 'st',
+                'status' => 'tersedia',
                 'approval_status' => null,
             ]);
         }
@@ -131,9 +131,9 @@ class DummyRequestShowcaseSeederTest extends TestCase
         $this->assertCount(6, $allocatedAssetIds);
         $this->assertCount(6, array_unique($allocatedAssetIds));
 
-        // Verify that generic 'Perubahan status' logs are completely suppressed
+        // Verify that generic 'perubahan_status' logs are completely suppressed
         $perubahanStatusLogs = \App\Models\Inventory\AssetLifecycle::whereIn('asset_id', $allocatedAssetIds)
-            ->where('action_type', 'Perubahan status')
+            ->where('action_type', 'perubahan_status')
             ->count();
         $this->assertEquals(0, $perubahanStatusLogs, 'Redundant "Perubahan status" logs must be suppressed');
 
@@ -144,7 +144,7 @@ class DummyRequestShowcaseSeederTest extends TestCase
             $aid = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $r->id))->value('asset_id');
             $latestLifecycle = \App\Models\Inventory\AssetLifecycle::where('asset_id', $aid)->latest('id')->first();
             $this->assertNotNull($latestLifecycle);
-            $this->assertContains($latestLifecycle->action_type, ['Assignment', 'Peminjaman']);
+            $this->assertContains($latestLifecycle->action_type, ['assignment', 'peminjaman']);
             $this->assertNull($latestLifecycle->end_date, "Active request {$num} latest lifecycle should have null end_date");
         }
 
@@ -155,8 +155,8 @@ class DummyRequestShowcaseSeederTest extends TestCase
             $aid = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $r->id))->value('asset_id');
             $latestLifecycle = \App\Models\Inventory\AssetLifecycle::where('asset_id', $aid)->latest('id')->first();
             $this->assertNotNull($latestLifecycle);
-            $this->assertEquals('Pengembalian', $latestLifecycle->action_type);
-            $this->assertEquals('Tersedia', $latestLifecycle->status);
+            $this->assertEquals('pengembalian', $latestLifecycle->action_type);
+            $this->assertEquals('tersedia', $latestLifecycle->status);
             $this->assertNull($latestLifecycle->end_date, "Returned request {$num} latest lifecycle should have null end_date");
         }
     }
@@ -171,8 +171,8 @@ class DummyRequestShowcaseSeederTest extends TestCase
 
         for ($i = 1; $i <= 6; $i++) {
             Asset::factory()->create([
-                'borrowing_type' => 'LT',
-                'status' => 'Tersedia',
+                'borrowing_type' => 'lt',
+                'status' => 'tersedia',
                 'approval_status' => null,
             ]);
         }

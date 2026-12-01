@@ -98,7 +98,7 @@ export function useLotTableColumns(options: {
         ? [
             {
               id: 'entry_type',
-              accessorFn: (row: any) => row.entry_type || 'Procurement',
+              accessorFn: (row: any) => row.entry_type || 'procurement',
               header: ({ column }: any) =>
                 h(
                   Button,
@@ -113,8 +113,7 @@ export function useLotTableColumns(options: {
                   ]
                 ),
               cell: ({ row }: any) => {
-                const type = row.original.entry_type;
-                const isGrant = type === 'Hibah' || type === 'Grant';
+                const isGrant = row.original.entry_type === 'hibah';
                 return h('div', { class: 'pl-0 font-medium' }, isGrant ? t('inventory.grant') : t('inventory.procurement'));
               },
             },
@@ -122,7 +121,7 @@ export function useLotTableColumns(options: {
         : []),
       {
         id: 'po_number',
-        accessorFn: (row) => (row.entry_type === 'Hibah' || row.entry_type === 'Grant')
+        accessorFn: (row) => row.entry_type === 'hibah'
           ? (row.memo_number || row.po_number || '-')
           : (row.po_number || row.memo_number || '-'),
         header: ({ column }) =>
@@ -139,7 +138,7 @@ export function useLotTableColumns(options: {
             ]
           ),
         cell: ({ row }) => {
-          const val = (row.original.entry_type === 'Hibah' || row.original.entry_type === 'Grant')
+          const val = row.original.entry_type === 'hibah'
             ? (row.original.memo_number || row.original.po_number || '-')
             : (row.original.po_number || row.original.memo_number || '-');
           return h('div', { class: 'pl-0 font-medium' }, val);
@@ -290,10 +289,10 @@ export function useLotTableColumns(options: {
       const isConsumable = b.is_consumable;
       const availableStock = isConsumable ? (data.current_quantity ?? 0) : (data.availableAssetCount ?? 0);
       const initialStock = isConsumable ? (data.initial_quantity ?? 0) : (data.assetCount ?? 0);
-      const entryNumber = (data.entry_type === 'Hibah' || data.entry_type === 'Grant')
+      const entryNumber = data.entry_type === 'hibah'
         ? (data.memo_number || data.po_number || '-')
         : (data.po_number || data.memo_number || '-');
-      const entryTypeLabel = (data.entry_type === 'Hibah' || data.entry_type === 'Grant')
+      const entryTypeLabel = data.entry_type === 'hibah'
         ? t('inventory.grant')
         : t('inventory.procurement');
 

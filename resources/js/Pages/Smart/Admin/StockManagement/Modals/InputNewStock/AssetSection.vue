@@ -84,9 +84,9 @@ defineExpose({
   licenseType,
 });
 
-const onSelectBurden = (burden: 'Corporate' | 'Project') => {
+const onSelectBurden = (burden: 'corporate' | 'project') => {
   props.form.burden = burden;
-  if (burden !== 'Project') {
+  if (burden !== 'project') {
     props.form.project_id = null;
   }
 };
@@ -95,13 +95,13 @@ const onToggleInputAsset = (checked: boolean | 'indeterminate' | null | undefine
   props.form.input_asset = checked === true;
   if (!props.form.input_asset) {
     props.form.asset_specification = '';
-    props.form.borrowing_type = 'LT';
-    props.form.condition = 'Bagus';
+    props.form.borrowing_type = 'lt';
+    props.form.condition = 'bagus';
     props.form.location_id = null;
     props.form.price = '';
-    props.form.classification = 'Aset';
+    props.form.classification = 'aset';
     props.form.is_non_owned = false;
-    props.form.burden = 'Corporate';
+    props.form.burden = 'corporate';
     props.form.project_id = null;
     props.form.photo = null;
     props.form.photo_name = '';
@@ -178,14 +178,14 @@ const viewPhotoInNewTab = () => {
 };
 
 const getConditionLabel = (cond: string) => {
-  if (cond === 'Bagus' || cond === 'Good') return t('inventory.conditionGood');
-  if (cond === 'Rusak' || cond === 'Damaged') return t('inventory.conditionDamaged');
+  if (cond === 'bagus') return t('inventory.conditionGood');
+  if (cond === 'rusak') return t('inventory.conditionDamaged');
   return cond || '';
 };
 
 const getClassificationLabel = (cls: string) => {
-  if (cls === 'Aset') return t('inventory.classificationAsset');
-  if (cls === 'Inventaris') return t('inventory.classificationInventory');
+  if (cls === 'aset') return t('inventory.classificationAsset');
+  if (cls === 'inventaris') return t('inventory.classificationInventory');
   return cls || '';
 };
 </script>
@@ -244,20 +244,20 @@ const getClassificationLabel = (cls: string) => {
                     class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                     :class="[!form.borrowing_type ? 'text-muted-foreground' : 'text-foreground', errors.borrowing_type ? 'border-destructive' : '']"
                   >
-                    {{ form.borrowing_type || t('inventory.selectBorrowingType') }}
+                    {{ form.borrowing_type ? form.borrowing_type.toUpperCase() : t('inventory.selectBorrowingType') }}
                     <ChevronDown class="w-4 h-4 opacity-50" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                  <DropdownMenuItem @select="form.borrowing_type = 'LT'">LT</DropdownMenuItem>
-                  <DropdownMenuItem @select="form.borrowing_type = 'ST'">ST</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.borrowing_type = 'lt'">LT</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.borrowing_type = 'st'">ST</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </FieldContent>
             <FieldError v-if="errors.borrowing_type">{{ errors.borrowing_type }}</FieldError>
           </Field>
 
-          <!-- Condition (Good/Bagus, Damaged/Rusak) -->
+          <!-- Condition (bagus, rusak) -->
           <Field v-if="!isSoft" :data-invalid="!!errors.condition || undefined">
             <FieldLabel>
               <span>{{ t('inventory.condition') }}<span class="text-rose-500">*</span></span>
@@ -275,8 +275,8 @@ const getClassificationLabel = (cls: string) => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                  <DropdownMenuItem @select="form.condition = 'Bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
-                  <DropdownMenuItem @select="form.condition = 'Rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.condition = 'bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.condition = 'rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </FieldContent>
@@ -506,8 +506,8 @@ const getClassificationLabel = (cls: string) => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                  <DropdownMenuItem @select="form.classification = 'Aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
-                  <DropdownMenuItem @select="form.classification = 'Inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.classification = 'aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="form.classification = 'inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </FieldContent>
@@ -551,21 +551,21 @@ const getClassificationLabel = (cls: string) => {
                     class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                     :class="[errors.burden ? 'border-destructive' : '']"
                   >
-                    {{ form.burden === 'Project' ? t('inventory.project') : t('inventory.corporate') }}
+                    {{ form.burden === 'project' ? t('inventory.project') : t('inventory.corporate') }}
                     <ChevronDown class="w-4 h-4 opacity-50" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                  <DropdownMenuItem @select="onSelectBurden('Corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
-                  <DropdownMenuItem @select="onSelectBurden('Project')">{{ t('inventory.project') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="onSelectBurden('corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
+                  <DropdownMenuItem @select="onSelectBurden('project')">{{ t('inventory.project') }}</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </FieldContent>
             <FieldError v-if="errors.burden">{{ errors.burden }}</FieldError>
           </Field>
 
-          <!-- Project Combobox (if Burden = Project) -->
-          <Field v-if="form.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+          <!-- Project Combobox (if Burden = project) -->
+          <Field v-if="form.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
             <FieldLabel for="new-asset-project">
               <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
             </FieldLabel>

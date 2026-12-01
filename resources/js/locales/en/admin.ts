@@ -79,6 +79,7 @@ export default {
     registrasi: 'Registration',
     perubahanStatus: 'Status Change',
     perubahanKondisi: 'Condition Change',
+    perubahanGaransi: 'Warranty Change',
     pemindahan: 'Relocation',
     peminjaman: 'Borrowing',
     pengembalian: 'Return',

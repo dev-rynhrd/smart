@@ -47,7 +47,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'date_of_receipt' => '01/03/2026',
                 'unit_price' => 60000,
                 'image_url' => '/database/seeders/assets/sidu.jpg',
-                'burden' => 'Corporate',
+                'burden' => 'corporate',
                 'project_id' => null,
             ],
             [
@@ -62,7 +62,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'date_of_receipt' => '02/04/2026',
                 'unit_price' => 60000,
                 'image_url' => '/database/seeders/assets/sidu.jpg',
-                'burden' => 'Project',
+                'burden' => 'project',
                 'project_id' => TbProject::where('no_project', '25-1323033')->value('id_project') ?? TbProject::first()?->id,
             ],
             [
@@ -77,7 +77,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'date_of_receipt' => '15/04/2026',
                 'unit_price' => 45000,
                 'image_url' => '/database/seeders/assets/snowman.jpg',
-                'burden' => 'Corporate',
+                'burden' => 'corporate',
                 'project_id' => null,
             ],
             [
@@ -92,7 +92,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'date_of_receipt' => '20/04/2026',
                 'unit_price' => 20000,
                 'image_url' => '/database/seeders/assets/standard.jpg',
-                'burden' => 'Corporate',
+                'burden' => 'corporate',
                 'project_id' => null,
             ],
         ];
@@ -133,7 +133,7 @@ class DummyConsumableLotSeeder extends Seeder
                     'initial_quantity' => $data['initial_quantity'],
                     'current_quantity' => $data['current_quantity'],
                     'image_url' => $destinationPath,
-                    'entry_type' => 'Procurement',
+                    'entry_type' => 'procurement',
                     'po_number' => $data['po_number'],
                     'purchase_grant_date' => Carbon::createFromFormat('d/m/Y', $data['date_of_receipt']),
                     'burden' => $data['burden'],

@@ -430,7 +430,7 @@ describe('InputNewStockModal.vue', () => {
         form: {
           input_lot: true,
           create_new_lot: true,
-          burden: 'Project',
+          burden: 'project',
           project_id: null,
         },
         errors: {},
@@ -495,8 +495,8 @@ describe('InputNewStockModal.vue', () => {
       props: {
         form: {
           input_asset: true,
-          classification: 'Aset',
-          burden: 'Project',
+          classification: 'aset',
+          burden: 'project',
           project_id: null,
           photo: null,
         },

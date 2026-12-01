@@ -9,10 +9,11 @@ import {
 describe('requestStatus utility', () => {
   it('normalizes raw statuses to Indonesian display labels', () => {
     expect(getRequestStatusLabel('borrow')).toBe('Dipinjam');
-    expect(getRequestStatusLabel('sedang dipinjam')).toBe('Dipinjam');
+    expect(getRequestStatusLabel('dipinjam')).toBe('Dipinjam');
     expect(getRequestStatusLabel('wait')).toBe('Menunggu approval');
     expect(getRequestStatusLabel('approve')).toBe('Di-approve');
-    expect(getRequestStatusLabel('reject')).toBe('Ditolak');
+    expect(getRequestStatusLabel('rejected')).toBe('Ditolak');
+    expect(getRequestStatusLabel('cancelled')).toBe('Dibatalkan');
   });
 
   it('assigns unique orange styling to Dipinjam status', () => {

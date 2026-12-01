@@ -2,6 +2,9 @@
 
 namespace App\Actions\Inventory;
 
+use App\Enums\AssetActiveStatus;
+use App\Enums\AssetLifecycleAction;
+use App\Enums\AssetStatus;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetActivationApproval;
 use App\Models\Inventory\AssetLifecycle;
@@ -48,18 +51,18 @@ class ProcessAssetActivationApproval
             $previousActiveStatus = $asset->active_status;
             $isLicenseExpired = $asset->isLicenseExpired();
 
-            // Suppress duplicate "Perubahan status" lifecycle created by Asset::updating hook
+            // Suppress duplicate "perubahan_status" lifecycle created by Asset::updating hook
             Asset::withoutLifecycleLogging(function () use ($asset, $decision, $isLicenseExpired) {
                 if ($decision === 'approved') {
                     $asset->update([
-                        'status' => $isLicenseExpired ? 'Lisensi Kedaluwarsa' : 'Tersedia',
-                        'active_status' => 'Aktif',
+                        'status' => $isLicenseExpired ? AssetStatus::LISENSI_KEDALUWARSA->value : AssetStatus::TERSEDIA->value,
+                        'active_status' => AssetActiveStatus::AKTIF->value,
                         'approval_status' => null,
                     ]);
                 } else {
                     $asset->update([
-                        'status' => 'Verifikasi Ditolak',
-                        'active_status' => 'Tidak Aktif',
+                        'status' => AssetStatus::VERIFIKASI_DITOLAK->value,
+                        'active_status' => AssetActiveStatus::TIDAK_AKTIF->value,
                         'approval_status' => null,
                     ]);
                 }
@@ -77,7 +80,7 @@ class ProcessAssetActivationApproval
 
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
-                'action_type' => 'Approval',
+                'action_type' => AssetLifecycleAction::APPROVAL->value,
                 'status' => $asset->status,
                 'condition' => $asset->condition,
                 'location_id' => $asset->location_id,

@@ -54,8 +54,8 @@ class ScanBarcodeTest extends TestCase
         $softAsset = Asset::factory()->create([
             'lot_id' => $softLot->id,
             'number' => 'AST-SOFT-001',
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
         ]);
 
         $lookupResp = $this->actingAs($user)->getJson(route('smart.scan.lookup', ['code' => 'ASTSOFT001']));

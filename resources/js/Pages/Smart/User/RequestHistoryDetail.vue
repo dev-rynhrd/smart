@@ -483,7 +483,7 @@ const timelineSteps = computed((): TimelineStep[] => {
           title = t('requests.timeline.handoverDone');
           description = description || t('requests.timeline.handoverDoneDesc');
         }
-      } else if (log.status_to === 'reject') {
+      } else if (log.status_to === 'rejected') {
         const approverName = log.user || r.approval_by || r.approver_name || '-';
         title = t('requests.timeline.rejected');
         status = 'rejected';
@@ -493,7 +493,7 @@ const timelineSteps = computed((): TimelineStep[] => {
         }).replace(approverName, `<span class="font-bold text-foreground">${approverName}</span>`);
         const reasonText = r.approval?.note ? `<br>${t('requests.timeline.reason', { note: r.approval.note })}` : '';
         description = `${rejectedText}${reasonText}`;
-      } else if (log.status_to === 'cancel') {
+      } else if (log.status_to === 'cancelled') {
         title = t('requests.timeline.cancelled');
         status = 'rejected';
         description = description || t('requests.timeline.cancelledDesc', { type: typeLabelTitle.value });
@@ -521,7 +521,7 @@ const timelineSteps = computed((): TimelineStep[] => {
   }
 
   // Step 3: Active / Next steps
-  const isFinalStatus = ['success', 'reject', 'cancel'].includes(r.raw_status);
+  const isFinalStatus = ['success', 'rejected', 'cancelled'].includes(r.raw_status);
   if (!isFinalStatus) {
     if (r.raw_status === 'wait') {
       steps.push({

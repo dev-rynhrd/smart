@@ -217,7 +217,7 @@ const columns = computed<ColumnDef<any>[]>(() => [
     <!-- Filters Row -->
     <div class="space-y-4 mb-6">
       <div class="flex flex-wrap items-end gap-4">
-        <div class="space-y-1.5 w-[310px]">
+        <div class="space-y-1.5 w-full sm:w-[380px]">
           <label class="text-xs text-muted-foreground font-medium block ml-0.5">{{ t('fulfillment.filter') }}</label>
           <TableSearch 
             v-model="searchQuery"

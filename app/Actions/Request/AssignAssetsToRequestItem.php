@@ -42,7 +42,7 @@ class AssignAssetsToRequestItem
                     $q->whereNotNull('handover_id')
                       ->orWhereNotNull('opname_transfer_to_at')
                       ->orWhereNotNull('assigned_at')
-                      ->orWhereHas('asset', fn($uq) => $uq->whereIn('status', ['Dipinjam (ST)', 'Di-assign (LT)', 'Dipinjam (sewa)']));
+                      ->orWhereHas('asset', fn($uq) => $uq->whereIn('status', ['dipinjam_st', 'di_assign_lt', 'dipinjam_sewa']));
                 })
                 ->get();
 

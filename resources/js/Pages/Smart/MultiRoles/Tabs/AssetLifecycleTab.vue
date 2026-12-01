@@ -229,9 +229,9 @@ const auditColumns = computed<ColumnDef<AssetLifecycle>[]>(() => {
         const cond = (row.getValue('condition') as string) || '';
         if (!cond || cond === '-') return h('span', { class: 'text-muted-foreground' }, '-');
         let textClass = 'text-foreground';
-        if (cond === 'Bagus') textClass = 'text-emerald-600 font-semibold';
-        else if (cond === 'Rusak' || cond === 'Ditandai Rusak Total' || cond === 'Rusak Total' || cond === 'Hilang') textClass = 'text-rose-600 font-semibold';
-        const key = 'inventory.condition' + (cond === 'Bagus' ? 'Good' : cond === 'Rusak' ? 'Damaged' : cond === 'Ditandai Rusak Total' ? 'MarkedTotalDamage' : cond === 'Rusak Total' ? 'TotalDamage' : 'Lost');
+        if (cond === 'bagus') textClass = 'text-emerald-600 font-semibold';
+        else if (cond === 'rusak' || cond === 'ditandai_rusak_total' || cond === 'rusak_total' || cond === 'hilang') textClass = 'text-rose-600 font-semibold';
+        const key = 'inventory.condition' + (cond === 'bagus' ? 'Good' : cond === 'rusak' ? 'Damaged' : cond === 'ditandai_rusak_total' ? 'MarkedTotalDamage' : cond === 'rusak_total' ? 'TotalDamage' : 'Lost');
         const label = te(key) ? t(key) : cond;
         return h('span', { class: textClass }, label);
       }

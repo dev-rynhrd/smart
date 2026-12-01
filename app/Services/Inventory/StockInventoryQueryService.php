@@ -255,16 +255,16 @@ class StockInventoryQueryService
         ]);
 
         if (!empty($filters['exclude_unverified'])) {
-            $query->where('a.status', '!=', 'Belum Diverifikasi')
-                ->where('a.status', 'not like', '%,Belum Diverifikasi%')
-                ->where('a.status', 'not like', 'Belum Diverifikasi,%');
+            $query->where('a.status', '!=', 'belum_diverifikasi')
+                ->where('a.status', 'not like', '%,belum_diverifikasi%')
+                ->where('a.status', 'not like', 'belum_diverifikasi,%');
         }
 
         if (!empty($filters['only_unverified'])) {
             $query->where(function ($q) {
-                $q->where('a.status', 'Belum Diverifikasi')
-                    ->orWhere('a.status', 'like', '%,Belum Diverifikasi%')
-                    ->orWhere('a.status', 'like', 'Belum Diverifikasi,%');
+                $q->where('a.status', 'belum_diverifikasi')
+                    ->orWhere('a.status', 'like', '%,belum_diverifikasi%')
+                    ->orWhere('a.status', 'like', 'belum_diverifikasi,%');
             });
         }
 
@@ -332,7 +332,7 @@ class StockInventoryQueryService
 
             $imageUrl = $row->image_url ?: ($lotInfo?->lot_image_url ?: 'inventory/lots/placeholder.jpg');
             $price = $row->price ?? ($lotInfo?->lot_unit_price ?? 0);
-            $borrowingType = $row->borrowing_type ?: 'LT';
+            $borrowingType = $row->borrowing_type ?: 'lt';
 
             // Fast string-based date formatting ('Y-m-d H:i:s' -> 'd-m-Y H:i') without strtotime() overhead on 6,500+ rows
             $uStr = (string) ($row->updated_at ?? '');
@@ -352,7 +352,7 @@ class StockInventoryQueryService
                 'last_qc' => $row->last_qc ? substr((string) $row->last_qc, 0, 10) : null,
                 'type' => $borrowingType,
                 'borrowing_type' => $borrowingType,
-                'classification' => $row->classification ?? 'Aset',
+                'classification' => $row->classification ?? 'aset',
                 'specification' => $specValue,
                 'location' => $locInfo ? $locInfo['full_name'] : '-',
                 'location_id' => $locId,
@@ -361,7 +361,7 @@ class StockInventoryQueryService
                 'is_assigned_to_location' => (bool) ($row->is_assigned_to_location ?? false),
                 'location_pic_id' => $row->location_pic_id ? (int) $row->location_pic_id : null,
                 'is_software' => $isSwCategory,
-                'burden' => $row->burden ?? $lotInfo?->lot_burden ?? 'Corporate',
+                'burden' => $row->burden ?? $lotInfo?->lot_burden ?? 'corporate',
                 'vendor_id' => $effectiveVendorId ? (int) $effectiveVendorId : null,
                 'vendor' => $effectiveVendorName,
                 'lot_vendor' => $effectiveVendorName,
@@ -506,7 +506,7 @@ class StockInventoryQueryService
                 'unit_price' => $lRow->lot_unit_price !== null ? (float) $lRow->lot_unit_price : null,
                 'image_url' => $lRow->lot_image_url,
                 'grant_date' => $lRow->lot_purchase_grant_date ? substr((string) $lRow->lot_purchase_grant_date, 0, 10) : null,
-                'burden' => $lRow->lot_burden ?? 'Corporate',
+                'burden' => $lRow->lot_burden ?? 'corporate',
                 'project_id' => $lotPid,
                 'barang_id' => $lRow->model_id ? (int) $lRow->model_id : null,
                 'barang_code' => $lRow->model_number ?? '-',
@@ -612,16 +612,16 @@ class StockInventoryQueryService
         ]);
 
         if (!empty($filters['exclude_unverified'])) {
-            $query->where('a.status', '!=', 'Belum Diverifikasi')
-                ->where('a.status', 'not like', '%,Belum Diverifikasi%')
-                ->where('a.status', 'not like', 'Belum Diverifikasi,%');
+            $query->where('a.status', '!=', 'belum_diverifikasi')
+                ->where('a.status', 'not like', '%,belum_diverifikasi%')
+                ->where('a.status', 'not like', 'belum_diverifikasi,%');
         }
 
         if (!empty($filters['only_unverified'])) {
             $query->where(function ($q) {
-                $q->where('a.status', 'Belum Diverifikasi')
-                    ->orWhere('a.status', 'like', '%,Belum Diverifikasi%')
-                    ->orWhere('a.status', 'like', 'Belum Diverifikasi,%');
+                $q->where('a.status', 'belum_diverifikasi')
+                    ->orWhere('a.status', 'like', '%,belum_diverifikasi%')
+                    ->orWhere('a.status', 'like', 'belum_diverifikasi,%');
             });
         }
 
@@ -679,8 +679,8 @@ class StockInventoryQueryService
 
             $sparse = [];
             if ($r[6] !== null && $r[6] !== '') $sparse['as'] = $r[6];
-            if ($r[8] !== null && $r[8] !== '' && $r[8] !== 'LT') $sparse['bt'] = $r[8];
-            if ($r[9] !== null && $r[9] !== '' && $r[9] !== 'Aset') $sparse['cl'] = $r[9];
+            if ($r[8] !== null && $r[8] !== '' && $r[8] !== 'lt') $sparse['bt'] = $r[8];
+            if ($r[9] !== null && $r[9] !== '' && $r[9] !== 'aset') $sparse['cl'] = $r[9];
             if ($r[10] !== null && $r[10] !== '') $sparse['sp'] = $r[10];
             if ($r[11] !== null && (float) $r[11] > 0) $sparse['pr'] = (float) $r[11];
             if ($r[12] !== null && $r[12] !== '') $sparse['im'] = $r[12];
@@ -688,7 +688,7 @@ class StockInventoryQueryService
             if ($r[14]) $sparse['al'] = 1;
             if ($r[15] !== null && $r[15] !== '') $sparse['le'] = substr((string) $r[15], 0, 10);
             if ($r[16] !== null) $sparse['rr'] = (int) $r[16];
-            if ($r[17] !== null && $r[17] !== '' && $r[17] !== 'Corporate') $sparse['bu'] = $r[17];
+            if ($r[17] !== null && $r[17] !== '' && $r[17] !== 'corporate') $sparse['bu'] = $r[17];
             if ($r[18] !== null) {
                 $pid = (int) $r[18];
                 $sparse['pi'] = $pid;
@@ -703,7 +703,7 @@ class StockInventoryQueryService
             if ($r[22] !== null) {
                 $sparse['lq'] = substr((string) $r[22], 0, 10);
             }
-            if ($r[23] !== null && $r[23] !== '' && $r[23] !== 'Aktif') {
+            if ($r[23] !== null && $r[23] !== '' && $r[23] !== 'aktif') {
                 $sparse['act'] = $r[23];
             }
             if ($r[24] !== null && $r[24] !== '') {

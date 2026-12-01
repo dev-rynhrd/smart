@@ -70,7 +70,7 @@ class OpnameControllerTest extends TestCase
         parent::tearDown();
     }
 
-    private function createAsset(bool $allowDirectTransfer = true, string $status = 'Tersedia'): Asset
+    private function createAsset(bool $allowDirectTransfer = true, string $status = 'tersedia'): Asset
     {
         $category = Category::factory()->create([
             'code' => $allowDirectTransfer ? 'FUR' : 'COMP',
@@ -82,10 +82,10 @@ class OpnameControllerTest extends TestCase
         return Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->warehouse->id,
-            'active_status' => 'Aktif',
+            'active_status' => 'aktif',
             'status' => $status,
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
         ]);
     }
 
@@ -97,7 +97,7 @@ class OpnameControllerTest extends TestCase
             ->post('/smart/opname', [
                 'asset_id' => $asset->id,
                 'location_id' => $this->warehouse->id,
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
                 'assignment_action' => 'match',
             ])
             ->assertForbidden();
@@ -105,13 +105,13 @@ class OpnameControllerTest extends TestCase
 
     public function test_admin_can_record_invalid_assignment_and_reclaim_it(): void
     {
-        $asset = $this->createAsset(true, 'Tersedia');
+        $asset = $this->createAsset(true, 'tersedia');
 
         $this->actingAs($this->admin)
             ->post('/smart/opname', [
                 'asset_id' => $asset->id,
                 'location_id' => $this->floor2->id,
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
                 'assignment_action' => 'invalid_assignment',
                 'observed_holder_id' => $this->userB->id,
                 'note' => 'Dipakai di Lantai 2',
@@ -149,13 +149,13 @@ class OpnameControllerTest extends TestCase
 
         $asset->refresh();
         $opname->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
     }
 
     public function test_opname_transferred_lt_request_can_be_returned_via_request_detail(): void
     {
-        $asset = $this->createAsset(true, 'Di-assign (LT)');
+        $asset = $this->createAsset(true, 'di_assign_lt');
 
         $req = SmartRequest::create([
             'request_number' => '112026-0300',
@@ -196,7 +196,7 @@ class OpnameControllerTest extends TestCase
             ->post('/smart/opname', [
                 'asset_id' => $asset->id,
                 'location_id' => $this->floor2->id,
-                'condition' => 'Bagus',
+                'condition' => 'bagus',
                 'assignment_action' => 'transfer',
                 'observed_holder_id' => $this->userB->id,
             ])
@@ -226,7 +226,7 @@ class OpnameControllerTest extends TestCase
 
         $asset->refresh();
         $newReq->refresh();
-        $this->assertEquals('Tersedia', $asset->status);
+        $this->assertEquals('tersedia', $asset->status);
         $this->assertEquals('success', $newReq->status);
     }
 }

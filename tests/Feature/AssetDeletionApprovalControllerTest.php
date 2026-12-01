@@ -60,10 +60,10 @@ class AssetDeletionApprovalControllerTest extends TestCase
             'number' => $unitNumber,
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => $lot->unit_price,
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
@@ -76,7 +76,7 @@ class AssetDeletionApprovalControllerTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('smart.inventory.asset-deletion-approvals.store'), [
             'asset_id' => $unit->id,
-            'proposed_condition' => 'Rusak Total',
+            'proposed_condition' => 'rusak_total',
             'admin_note' => 'Butuh penggantian unit',
             'memo_file' => \Illuminate\Http\UploadedFile::fake()->create('memo.pdf', 100),
         ]);
@@ -87,17 +87,17 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $this->assertDatabaseHas('asset_deletion_approvals', [
             'asset_id' => $unit->id,
             'requester_id' => $user->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'admin_note' => 'Butuh penggantian unit',
         ]);
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Pending:DM', $unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('pending_dm', $unit->approval_status);
+        $this->assertEquals('rusak_total', $unit->condition);
     }
 
     public function test_cannot_store_duplicate_pending_request(): void
@@ -108,9 +108,9 @@ class AssetDeletionApprovalControllerTest extends TestCase
         AssetDeletionApproval::create([
             'asset_id' => $unit->id,
             'requester_id' => $user->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'requested_at' => now(),
             'memo_url' => 'memos/placeholder.pdf',
@@ -119,7 +119,7 @@ class AssetDeletionApprovalControllerTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('smart.inventory.asset-deletion-approvals.store'), [
             'asset_id' => $unit->id,
-            'proposed_condition' => 'Hilang',
+            'proposed_condition' => 'hilang',
             'memo_file' => \Illuminate\Http\UploadedFile::fake()->create('memo.pdf', 100),
             'lost_doc_file' => \Illuminate\Http\UploadedFile::fake()->create('lost.pdf', 100),
         ]);
@@ -149,31 +149,33 @@ class AssetDeletionApprovalControllerTest extends TestCase
             'number' => $unitNumber,
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak Total',
+            'status' => 'tersedia',
+            'condition' => 'rusak_total',
             'admin_note' => 'Kerusakan fisik parah',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
+            'is_non_owned' => false,
             'price' => 50000,
             'image_url' => $file,
             'use_lot_image' => false,
             'memo_file' => \Illuminate\Http\UploadedFile::fake()->create('memo.pdf', 100),
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasNoErrors();
         $response->assertRedirect();
         
         $unit = Asset::where('lot_id', $lot->id)->firstOrFail();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Pending:DM', $unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('pending_dm', $unit->approval_status);
+        $this->assertEquals('rusak_total', $unit->condition);
 
         $this->assertDatabaseHas('asset_deletion_approvals', [
             'asset_id' => $unit->id,
             'requester_id' => $user->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'approver_id' => null,
             'admin_note' => 'Kerusakan fisik parah',
@@ -189,11 +191,11 @@ class AssetDeletionApprovalControllerTest extends TestCase
             'number' => $unit->number,
             'lot_id' => $unit->lot_id,
             'location_id' => $unit->location_id,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak Total',
+            'status' => 'tersedia',
+            'condition' => 'rusak_total',
             'admin_note' => 'Unit rusak terbakar',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => $unit->price,
             'memo_file' => \Illuminate\Http\UploadedFile::fake()->create('memo.pdf', 100),
         ]);
@@ -201,16 +203,16 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $response->assertRedirect();
         
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('Pending:DM', $unit->approval_status);
-        $this->assertEquals('Rusak Total', $unit->condition);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('pending_dm', $unit->approval_status);
+        $this->assertEquals('rusak_total', $unit->condition);
 
         $this->assertDatabaseHas('asset_deletion_approvals', [
             'asset_id' => $unit->id,
             'requester_id' => $user->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'pending',
             'approver_id' => null,
             'admin_note' => 'Unit rusak terbakar',
@@ -223,21 +225,21 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $newLocation = \App\Models\Master\Location::factory()->create();
 
         $unit->update([
-            'status' => 'Dipinjam (ST)',
-            'condition' => 'Rusak',
+            'status' => 'dipinjam_st',
+            'condition' => 'rusak',
             'location_id' => $newLocation->id,
         ]);
 
         $lifecycles = AssetLifecycle::where('asset_id', $unit->id)
-            ->where('action_type', '!=', 'Registrasi')
+            ->where('action_type', '!=', 'registrasi')
             ->get();
 
         $this->assertCount(3, $lifecycles);
 
         $actionTypes = $lifecycles->pluck('action_type')->toArray();
-        $this->assertContains('Perubahan status', $actionTypes);
-        $this->assertContains('Perubahan kondisi', $actionTypes);
-        $this->assertContains('Pemindahan', $actionTypes);
+        $this->assertContains('perubahan_status', $actionTypes);
+        $this->assertContains('perubahan_kondisi', $actionTypes);
+        $this->assertContains('pemindahan', $actionTypes);
     }
 
     public function test_deletion_approval_resource_resolves_asset_specification(): void
@@ -263,8 +265,8 @@ class AssetDeletionApprovalControllerTest extends TestCase
         $lot = Lot::factory()->create(['model_id' => $model->id]);
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
-            'status' => 'Rusak',
-            'approval_status' => 'Pending:DM',
+            'status' => 'rusak',
+            'approval_status' => 'pending_dm',
             'specification' => 'Intel i9-13900 64GB RAM 2TB NVMe',
         ]);
 
@@ -272,10 +274,10 @@ class AssetDeletionApprovalControllerTest extends TestCase
             'asset_id' => $asset->id,
             'requester_id' => $admin->id,
             'decision' => 'pending',
-            'previous_status' => 'Tersedia',
-            'proposed_status' => 'Rusak',
-            'previous_condition' => 'Bagus',
-            'proposed_condition' => 'Rusak',
+            'previous_status' => 'tersedia',
+            'proposed_status' => 'rusak',
+            'previous_condition' => 'bagus',
+            'proposed_condition' => 'rusak',
             'requested_at' => now(),
         ]);
 

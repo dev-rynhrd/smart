@@ -118,10 +118,10 @@ class ManualRequestCatalogControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-ST-100',
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
             'specification' => 'i7 32GB Asset Spec',
         ]);
 
@@ -130,10 +130,10 @@ class ManualRequestCatalogControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-ST-101',
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'approval_status' => 'Pending:DM',
-            'borrowing_type' => 'ST',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'approval_status' => 'pending_dm',
+            'borrowing_type' => 'st',
         ]);
 
         // Borrowed ST asset (must be excluded)
@@ -141,20 +141,20 @@ class ManualRequestCatalogControllerTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-ST-102',
-            'active_status' => 'Aktif',
-            'status' => 'Dipinjam (ST)',
+            'active_status' => 'aktif',
+            'status' => 'dipinjam_st',
             'approval_status' => null,
-            'borrowing_type' => 'ST',
+            'borrowing_type' => 'st',
         ]);
 
         $ltAvailable = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
             'number' => 'AST-LT-200',
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
             'approval_status' => null,
-            'borrowing_type' => 'LT',
+            'borrowing_type' => 'lt',
         ]);
 
         $stResponse = $this->actingAs($this->admin)

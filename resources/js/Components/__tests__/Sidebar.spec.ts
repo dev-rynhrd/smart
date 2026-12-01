@@ -162,6 +162,32 @@ describe('Sidebar.vue', () => {
     expect(wrapper.find('a[href="/smart/stock-management/pending-deletion"]').exists()).toBe(false);
     expect(wrapper.find('a[href="/smart/requests"]').exists()).toBe(false);
     expect(wrapper.find('a[href="/smart/archive"]').exists()).toBe(false);
+
+    // Employee List should be inside the Requests section (not Stock) for IFS Manager
+    const navHtml = wrapper.html();
+    expect(navHtml.indexOf('/smart/stock-management/non-consumables')).toBeLessThan(navHtml.indexOf('/smart/employee-list'));
+    expect(wrapper.text()).toMatch(/Permintaan|Requests/);
+  });
+
+  it('places employees link inside the requests section below requests_list for Admin', () => {
+    const wrapper = mountSidebar({
+      open: true,
+      isMobile: false,
+      collapsed: false,
+    });
+
+    const requestsLink = wrapper.find('a[href="/smart/requests"]');
+    const employeesLink = wrapper.find('a[href="/smart/employee-list"]');
+    expect(requestsLink.exists()).toBe(true);
+    expect(employeesLink.exists()).toBe(true);
+
+    // Both share the same section items container inside the Permintaan/Requests block
+    const requestsSectionItems = requestsLink.element.closest('div.space-y-1');
+    const employeesSectionItems = employeesLink.element.closest('div.space-y-1');
+    expect(requestsSectionItems).not.toBeNull();
+    expect(requestsSectionItems).toBe(employeesSectionItems);
+    const sectionItems = Array.from(requestsSectionItems!.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(sectionItems).toEqual(['/smart/requests', '/smart/employee-list']);
   });
 
   it('does NOT render audit section in sidebar for regular User', () => {

@@ -220,12 +220,12 @@ class Request extends Model
             foreach ($fulfillments as $f) {
                 if ($f->asset) {
                     $astatus = strtolower((string) $f->asset->status);
-                    $btype = strtoupper((string) $f->asset->borrowing_type);
+                    $btype = strtolower((string) $f->asset->borrowing_type);
                     if (str_contains($astatus, 'sewa')) {
                         $hasRent = true;
-                    } elseif ($btype === 'ST') {
+                    } elseif ($btype === 'st') {
                         $hasSt = true;
-                    } elseif ($btype === 'LT') {
+                    } elseif ($btype === 'lt') {
                         $hasLt = true;
                     }
                 }

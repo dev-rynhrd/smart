@@ -113,16 +113,16 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
     expect(disabledDiv.text()).toContain('Belum Diverifikasi');
   });
 
-  it('disallows edit of status when unit status is Tidak Aktif and displays localized status', () => {
+  it('disallows edit of status when unit status is tidak_aktif and displays localized status', () => {
     setI18nLanguage('id');
-    const wrapperId = mountModal([{ id: 1, number: 'AST-001', status: 'Tidak Aktif', condition: 'Rusak Total' }]);
+    const wrapperId = mountModal([{ id: 1, number: 'AST-001', status: 'tidak_aktif', condition: 'rusak_total' }]);
     const disabledDivId = wrapperId.find('.cursor-not-allowed.select-none');
     expect(disabledDivId.exists()).toBe(true);
     expect(disabledDivId.text()).toContain('Tidak Aktif');
     expect(disabledDivId.text()).not.toContain('Pending');
 
     setI18nLanguage('en');
-    const wrapperEn = mountModal([{ id: 1, number: 'AST-001', status: 'Tidak Aktif', condition: 'Rusak Total' }]);
+    const wrapperEn = mountModal([{ id: 1, number: 'AST-001', status: 'tidak_aktif', condition: 'rusak_total' }]);
     const disabledDivEn = wrapperEn.find('.cursor-not-allowed.select-none');
     expect(disabledDivEn.exists()).toBe(true);
     expect(disabledDivEn.text()).toContain('Inactive');
@@ -131,33 +131,33 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
 
   it('renders disabled status for mass edit too', () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
-      { id: 2, number: 'AST-002', status: 'Tersedia', condition: 'Bagus' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
     ]);
     const disabledDiv = wrapper.find('.cursor-not-allowed.select-none');
     expect(disabledDiv.exists()).toBe(true);
   });
 
-  it('populates burden dropdown on single edit and validates project when burden is Project', async () => {
+  it('populates burden dropdown on single edit and validates project when burden is project', async () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', burden: 'Corporate' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', burden: 'corporate' },
     ]);
     const vm = wrapper.vm as any;
-    expect(vm.form.burden).toBe('Corporate');
+    expect(vm.form.burden).toBe('corporate');
 
     // Select Project from Burden dropdown
     const menuItems = wrapper.findAll('[role="menuitem"]');
     const projectItem = menuItems.find(item => item.text().trim() === 'Project');
     await projectItem?.trigger('click');
 
-    expect(vm.form.burden).toBe('Project');
+    expect(vm.form.burden).toBe('project');
     expect(wrapper.find('[data-testid="project-combobox"]').exists()).toBe(true);
 
     vm.form.location_id = 1;
-    vm.form.status = 'Tersedia';
-    vm.form.condition = 'Bagus';
-    vm.form.type = 'LT';
-    vm.form.classification = 'Aset';
+    vm.form.status = 'tersedia';
+    vm.form.condition = 'bagus';
+    vm.form.type = 'lt';
+    vm.form.classification = 'aset';
     vm.form.project_id = '';
 
     vm.handleSubmit();
@@ -166,12 +166,12 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
 
   it('validates type and classification on single edit', () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', burden: 'Corporate', type: 'LT', classification: 'Aset' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', burden: 'corporate', type: 'lt', classification: 'aset' },
     ]);
     const vm = wrapper.vm as any;
     vm.form.location_id = 1;
-    vm.form.status = 'Tersedia';
-    vm.form.condition = 'Bagus';
+    vm.form.status = 'tersedia';
+    vm.form.condition = 'bagus';
     vm.form.type = '';
     vm.form.classification = '';
 
@@ -180,15 +180,15 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
     expect(vm.errors.classification).toBeTruthy();
   });
 
-  it('defaults burden to Tidak berubah on bulk edit and validates project if changed to Project', () => {
+  it('defaults burden to tidak_berubah on bulk edit and validates project if changed to project', () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
-      { id: 2, number: 'AST-002', status: 'Tersedia', condition: 'Bagus' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
     ]);
     const vm = wrapper.vm as any;
-    expect(vm.form.burden).toBe('Tidak berubah');
+    expect(vm.form.burden).toBe('tidak_berubah');
 
-    vm.form.burden = 'Project';
+    vm.form.burden = 'project';
     vm.form.project_id = '';
 
     vm.handleSubmit();
@@ -197,12 +197,12 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
 
   it('resets form state and clears errors when modal is closed or submitted', () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
-      { id: 2, number: 'AST-002', status: 'Tersedia', condition: 'Bagus' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
     ]);
     const vm = wrapper.vm as any;
-    vm.form.condition = 'Rusak';
-    vm.form.type = 'LT';
+    vm.form.condition = 'rusak';
+    vm.form.type = 'lt';
     vm.errors.condition = 'Some error';
 
     vm.closeModal();
@@ -210,84 +210,84 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
     expect(vm.form.condition).toBe('');
     expect(vm.form.type).toBe('');
     expect(vm.errors.condition).toBe('');
-    expect(vm.form.burden).toBe('Tidak berubah');
+    expect(vm.form.burden).toBe('tidak_berubah');
   });
 
-  it('preserves clean base status and sets approval_status to Pending:DM when condition is switched to Rusak Total or Hilang', async () => {
+  it('preserves clean base status and sets approval_status to pending_dm when condition is switched to rusak_total or hilang', async () => {
     const wrapper = mountModal([
-      { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
     ]);
     const vm = wrapper.vm as any;
-    expect(vm.form.status).toBe('Tersedia');
+    expect(vm.form.status).toBe('tersedia');
     expect(vm.form.approval_status).toBe('');
 
-    vm.form.condition = 'Rusak Total';
+    vm.form.condition = 'rusak_total';
     await wrapper.vm.$nextTick();
 
-    expect(vm.form.status).toBe('Tersedia');
-    expect(vm.form.approval_status).toBe('Pending:DM');
+    expect(vm.form.status).toBe('tersedia');
+    expect(vm.form.approval_status).toBe('pending_dm');
   });
 
   describe('is_assigned_to_location behavior', () => {
-    it('shows the Assign to Location dropdown when unit status is Tersedia', () => {
+    it('shows the Assign to Location dropdown when unit status is tersedia', () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', is_assigned_to_location: false },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', is_assigned_to_location: false },
       ]);
       expect(wrapper.text()).toContain('Assign ke Lokasi');
     });
 
-    it('shows the Assign to Location dropdown when unit status is Di-assign (LT) and is_assigned_to_location is true', () => {
+    it('shows the Assign to Location dropdown when unit status is di_assign_lt and is_assigned_to_location is true', () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Di-assign (LT)', condition: 'Bagus', is_assigned_to_location: true },
+        { id: 1, number: 'AST-001', status: 'di_assign_lt', condition: 'bagus', is_assigned_to_location: true },
       ]);
       expect(wrapper.text()).toContain('Assign ke Lokasi');
     });
 
-    it('hides the Assign to Location dropdown when unit status is not Tersedia (e.g. Dipinjam (ST) or Rusak Total)', () => {
+    it('hides the Assign to Location dropdown when unit status is not tersedia (e.g. dipinjam_st or rusak_total)', () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Dipinjam (ST)', condition: 'Bagus', is_assigned_to_location: false },
+        { id: 1, number: 'AST-001', status: 'dipinjam_st', condition: 'bagus', is_assigned_to_location: false },
       ]);
       expect(wrapper.text()).not.toContain('Assign ke Lokasi');
     });
 
-    it('in mass edit, shows the Assign to Location dropdown only if all items are Tersedia', () => {
+    it('in mass edit, shows the Assign to Location dropdown only if all items are tersedia', () => {
       setI18nLanguage('id');
       const wrapperAllTersedia = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
-        { id: 2, number: 'AST-002', status: 'Tersedia', condition: 'Bagus' },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+        { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
       ]);
       expect(wrapperAllTersedia.text()).toContain('Assign ke Lokasi');
 
       const wrapperMixed = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' },
-        { id: 2, number: 'AST-002', status: 'Dipinjam (ST)', condition: 'Bagus' },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+        { id: 2, number: 'AST-002', status: 'dipinjam_st', condition: 'bagus' },
       ]);
       expect(wrapperMixed.text()).not.toContain('Assign ke Lokasi');
     });
 
-    it('automatically updates form.status to Di-assign (LT) and locks it when selecting true', async () => {
+    it('automatically updates form.status to di_assign_lt and locks it when selecting true', async () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', is_assigned_to_location: false },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', is_assigned_to_location: false },
       ]);
       const vm = wrapper.vm as any;
-      expect(vm.form.status).toBe('Tersedia');
+      expect(vm.form.status).toBe('tersedia');
 
       vm.handleAssignToLocationSelect(true);
       await wrapper.vm.$nextTick();
 
       expect(vm.form.is_assigned_to_location).toBe(true);
-      expect(vm.form.status).toBe('Di-assign (LT)');
+      expect(vm.form.status).toBe('di_assign_lt');
       expect(wrapper.text()).toContain('Di-assign (LT)');
     });
 
-    it('restores form.status to Tersedia when selecting false', async () => {
+    it('restores form.status to tersedia when selecting false', async () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Di-assign (LT)', condition: 'Bagus', is_assigned_to_location: true },
+        { id: 1, number: 'AST-001', status: 'di_assign_lt', condition: 'bagus', is_assigned_to_location: true },
       ]);
       const vm = wrapper.vm as any;
       expect(vm.form.is_assigned_to_location).toBe(true);
@@ -296,13 +296,13 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
       await wrapper.vm.$nextTick();
 
       expect(vm.form.is_assigned_to_location).toBe(false);
-      expect(vm.form.status).toBe('Tersedia');
+      expect(vm.form.status).toBe('tersedia');
       expect(wrapper.text()).toContain('Tersedia');
     });
 
     it('disables location input when is_assigned_to_location is true, and enables it when false', async () => {
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', location_id: 10, is_assigned_to_location: false },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', location_id: 10, is_assigned_to_location: false },
       ]);
       const vm = wrapper.vm as any;
 
@@ -325,7 +325,7 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
     it('shows PIC Assignment Lokasi only when is_assigned_to_location is true, clears it on false, and validates on submit', async () => {
       setI18nLanguage('id');
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', location_id: 10, type: 'LT', classification: 'Aset', burden: 'Corporate', is_assigned_to_location: false },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', location_id: 10, type: 'lt', classification: 'aset', burden: 'corporate', is_assigned_to_location: false },
       ]);
       const vm = wrapper.vm as any;
 
@@ -359,8 +359,8 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
             {
               id: 1,
               number: 'AST-001',
-              status: 'Di-assign (LT)',
-              condition: 'Bagus',
+              status: 'di_assign_lt',
+              condition: 'bagus',
               location_id: 1,
               is_assigned_to_location: true,
               location_pic_id: 10,
@@ -387,7 +387,7 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
   describe('BoD/BoC Approval and Disapproval Mutual Exclusivity', () => {
     it('allows toggling between BoD Approval and BoD Disapproval, clearing the other', async () => {
       const wrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tidak Aktif,Pending:BoD/BoC', condition: 'Rusak Total' },
+        { id: 1, number: 'AST-001', status: 'tidak_aktif,pending_bod_boc', condition: 'rusak_total' },
       ]);
       const vm = wrapper.vm as any;
 
@@ -455,15 +455,15 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
   });
 
   describe('Borrowing Type Disabled when Borrowed or Assigned', () => {
-    it('disables borrowing type when status is Dipinjam (ST) or Di-assign (LT)', () => {
+    it('disables borrowing type when status is dipinjam_st or di_assign_lt', () => {
       setI18nLanguage('id');
-      const borrowedWrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Dipinjam (ST)', condition: 'Bagus', type: 'ST' }]);
+      const borrowedWrapper = mountModal([{ id: 1, number: 'AST-001', status: 'dipinjam_st', condition: 'bagus', type: 'st' }]);
       expect(borrowedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
 
-      const assignedWrapper = mountModal([{ id: 2, number: 'AST-002', status: 'Di-assign (LT)', condition: 'Bagus', type: 'LT' }]);
+      const assignedWrapper = mountModal([{ id: 2, number: 'AST-002', status: 'di_assign_lt', condition: 'bagus', type: 'lt' }]);
       expect(assignedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
 
-      const availableWrapper = mountModal([{ id: 3, number: 'AST-003', status: 'Tersedia', condition: 'Bagus', type: 'LT' }]);
+      const availableWrapper = mountModal([{ id: 3, number: 'AST-003', status: 'tersedia', condition: 'bagus', type: 'lt' }]);
       expect(availableWrapper.text()).not.toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
     });
   });
@@ -472,7 +472,7 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
     it('shows serial_number only in single edit and warranty_date in both single and mass edit', () => {
       setI18nLanguage('en');
       const singleWrapper = mountModal([
-        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', type: 'LT', serial_number: 'SN-111', warranty_date: '2028-01-01' },
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', type: 'lt', serial_number: 'SN-111', warranty_date: '2028-01-01' },
       ]);
       expect(singleWrapper.find('#edit-asset-serial-number').exists()).toBe(true);
       expect((singleWrapper.find('#edit-asset-serial-number').element as HTMLInputElement).value).toBe('SN-111');

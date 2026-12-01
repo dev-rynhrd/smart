@@ -422,7 +422,7 @@ defineExpose({ submitForm });
                 {{ t('inventory.opname.followUpManualLtOption') }}
               </span>
             </div>
-            <StatusBadge status="Di-assign (LT)" />
+            <StatusBadge status="di_assign_lt" />
           </button>
 
           <button
@@ -448,7 +448,7 @@ defineExpose({ submitForm });
                 {{ t('inventory.opname.followUpReclaimOption') }}
               </span>
             </div>
-            <StatusBadge status="Tersedia" />
+            <StatusBadge status="tersedia" />
           </button>
         </div>
       </FieldContent>

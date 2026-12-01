@@ -68,12 +68,12 @@ const effectiveLifecycles = computed(() => {
 
 const isBorrowing = computed(() => {
   const s = effectiveAsset.value?.status || '';
-  return s === 'Dipinjam (ST)' || s === 'Dipinjam (sewa)' || s.toLowerCase().startsWith('dipinjam');
+  return s === 'dipinjam_st' || s === 'dipinjam_sewa' || s.toLowerCase().startsWith('dipinjam');
 });
 
 const isAssignment = computed(() => {
   const s = effectiveAsset.value?.status || '';
-  return s === 'Di-assign (LT)' || s.toLowerCase().startsWith('di-assign');
+  return s === 'di_assign_lt' || s.toLowerCase().startsWith('di_assign');
 });
 
 const isAssignmentOrBorrowing = computed(() => isBorrowing.value || isAssignment.value);
@@ -143,7 +143,7 @@ const assignmentOrBorrowingUrl = computed<string | null>(() => {
 });
 
 const isInvalidAssignmentStatus = computed(() =>
-  hasAssetStatus(effectiveAsset.value?.status, 'Assignment Tak Valid') || hasAssetStatus(effectiveAsset.value?.status, 'Assignment Tidak Valid')
+  hasAssetStatus(effectiveAsset.value?.status, 'assignment_tak_valid')
 );
 
 const resolvedPendingOpname = computed(() => {
@@ -341,19 +341,19 @@ const formatRupiah = (val: number | string | null | undefined) => {
 const getConditionLabel = (cond: string) => {
   if (!cond) return '';
   const map: Record<string, string> = {
-    'Bagus': t('inventory.conditionGood'),
-    'Rusak': t('inventory.conditionDamaged'),
-    'Ditandai Rusak Total': t('inventory.conditionMarkedTotalDamage'),
-    'Rusak Total': t('inventory.conditionTotalDamage'),
-    'Hilang': t('inventory.conditionLost'),
+    'bagus': t('inventory.conditionGood'),
+    'rusak': t('inventory.conditionDamaged'),
+    'ditandai_rusak_total': t('inventory.conditionMarkedTotalDamage'),
+    'rusak_total': t('inventory.conditionTotalDamage'),
+    'hilang': t('inventory.conditionLost'),
   };
   return map[cond] || cond;
 };
 
 const getClassificationLabel = (c: string) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -411,7 +411,7 @@ const handleBodBocUpload = (e: Event) => {
         isUploading.value = false;
         target.value = '';
         if (props.asset) {
-          props.asset.status = 'Dihapus';
+          props.asset.status = 'dihapus';
           props.asset.approval_status = null;
         }
         emit('update:open', false);
@@ -463,7 +463,7 @@ const handleBodBocDisapprovalUpload = (e: Event) => {
         isUploading.value = false;
         target.value = '';
         if (props.asset) {
-          props.asset.status = 'Tersedia';
+          props.asset.status = 'tersedia';
           props.asset.approval_status = null;
         }
         emit('update:open', false);
@@ -617,7 +617,7 @@ const categoryWithSubcategory = computed(() => {
 
 const burdenDisplay = computed(() => {
   if (!effectiveAsset.value?.burden) return '-';
-  if (effectiveAsset.value.burden === 'Project') {
+  if (effectiveAsset.value.burden === 'project') {
     const prjNo = effectiveAsset.value.project_no;
     const prjName = effectiveAsset.value.project_name;
     if (prjNo && prjName) {
@@ -631,7 +631,7 @@ const burdenDisplay = computed(() => {
     }
     return 'Project';
   }
-  return effectiveAsset.value.burden;
+  return effectiveAsset.value.burden === 'corporate' ? 'Corporate' : effectiveAsset.value.burden;
 });
 
 const isAssetLocationActive = computed(() => {
@@ -767,7 +767,7 @@ const isAssetLocationActive = computed(() => {
                       <span 
                         :class="[
                           'font-semibold',
-                          effectiveAsset.condition === 'Bagus' ? 'text-emerald-600' : 'text-rose-600'
+                          effectiveAsset.condition === 'bagus' ? 'text-emerald-600' : 'text-rose-600'
                         ]"
                       >
                         {{ getConditionLabel(effectiveAsset.condition) }}
@@ -837,7 +837,7 @@ const isAssetLocationActive = computed(() => {
 
                         <!-- 14. Jenis peminjaman (from "Jenis") -->
                         <p v-if="effectiveAsset.borrowing_type || effectiveAsset.type" class="text-foreground">
-                          {{ t('inventory.borrowingType') }}: {{ effectiveAsset.borrowing_type || effectiveAsset.type }}
+                          {{ t('inventory.borrowingType') }}: {{ String(effectiveAsset.borrowing_type || effectiveAsset.type).toUpperCase() }}
                         </p>
 
                         <!-- 15. Klasifikasi -->
@@ -1043,7 +1043,7 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="effectiveAsset && effectiveAsset.lost_doc_url && (effectiveAsset.proposed_status === 'Hilang' || effectiveAsset.condition === 'Hilang')"
+                  v-if="effectiveAsset && effectiveAsset.lost_doc_url && (effectiveAsset.proposed_status === 'hilang' || effectiveAsset.condition === 'hilang')"
                   @click="openMemoFile(effectiveAsset.lost_doc_url)"
                   variant="warning"
                   size="lg"
@@ -1082,7 +1082,7 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'Pending:BoD/BoC', effectiveAsset.approval_status)"
+                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'pending_bod_boc', effectiveAsset.approval_status)"
                   @click="triggerBodBocUpload"
                   :disabled="isUploading"
                   variant="success"
@@ -1106,7 +1106,7 @@ const isAssetLocationActive = computed(() => {
                 </Button>
 
                 <Button 
-                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'Pending:BoD/BoC', effectiveAsset.approval_status)"
+                  v-if="(can('inventory.status_approval.request') || can('inventory.manage')) && effectiveAsset && hasAssetStatus(effectiveAsset.status, 'pending_bod_boc', effectiveAsset.approval_status)"
                   @click="triggerBodBocDisapprovalUpload"
                   :disabled="isUploading"
                   variant="destructive"

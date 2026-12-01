@@ -192,7 +192,7 @@ class RequestApprovalTest extends TestCase
 
         $response->assertStatus(302);
         $req->refresh();
-        $this->assertEquals('reject', $req->status);
+        $this->assertEquals('rejected', $req->status);
         $this->assertDatabaseHas('request_items', [
             'request_id' => $req->id,
             'status' => 'rejected',
@@ -291,8 +291,8 @@ class RequestApprovalTest extends TestCase
         $response->assertStatus(302);
         $req1->refresh();
         $req2->refresh();
-        $this->assertEquals('reject', $req1->status);
-        $this->assertEquals('reject', $req2->status);
+        $this->assertEquals('rejected', $req1->status);
+        $this->assertEquals('rejected', $req2->status);
 
         // 2 rejection emails sent for the 2 requests
         Mail::assertSent(RequesterRequestRejectedMail::class, 2);
@@ -325,7 +325,7 @@ class RequestApprovalTest extends TestCase
 
         $response->assertStatus(302);
         $req->refresh();
-        $this->assertEquals('cancel', $req->status);
+        $this->assertEquals('cancelled', $req->status);
 
         $this->assertDatabaseHas('request_items', [
             'id' => $item->id,
@@ -336,7 +336,7 @@ class RequestApprovalTest extends TestCase
         $this->assertDatabaseHas('request_status_logs', [
             'request_id' => $req->id,
             'status_from' => 'wait',
-            'status_to' => 'cancel',
+            'status_to' => 'cancelled',
             'changed_by' => $requester->id,
         ]);
     }
@@ -373,7 +373,7 @@ class RequestApprovalTest extends TestCase
 
         $response->assertStatus(302);
         $req->refresh();
-        $this->assertEquals('reject', $req->status);
+        $this->assertEquals('rejected', $req->status);
 
         $this->assertDatabaseHas('request_items', [
             'id' => $item->id,

@@ -104,7 +104,7 @@ class ManagerRequestEmailApprovalTest extends TestCase
         $requester = $this->createRequester();
         $req = $this->createSmartRequestRecord($requester, $manager);
 
-        app(NotificationService::class)->notifyManagerNewRequest($req, $manager, 'Peminjaman');
+        app(NotificationService::class)->notifyManagerNewRequest($req, $manager, 'peminjaman');
 
         Mail::assertSent(ManagerRequestApprovalMail::class, function ($mail) use ($manager, $req) {
             $this->assertEquals($manager->email, $mail->to[0]['address']);
@@ -228,7 +228,7 @@ class ManagerRequestEmailApprovalTest extends TestCase
         $req = $this->createSmartRequestRecord($requester, $manager);
 
         // Send initial in-app notification to manager as happens on submission
-        app(NotificationService::class)->notifyManagerNewRequest($req, $manager, 'Peminjaman');
+        app(NotificationService::class)->notifyManagerNewRequest($req, $manager, 'peminjaman');
         $this->assertEquals(1, $manager->notifications()->count());
 
         $signedUrl = URL::temporarySignedRoute(
@@ -247,7 +247,7 @@ class ManagerRequestEmailApprovalTest extends TestCase
         $response->assertRedirect($signedUrl);
 
         $req->refresh();
-        $this->assertEquals('reject', $req->status);
+        $this->assertEquals('rejected', $req->status);
 
         // Manager's pending request in-app notification must be automatically removed
         $this->assertEquals(0, $manager->notifications()->count());

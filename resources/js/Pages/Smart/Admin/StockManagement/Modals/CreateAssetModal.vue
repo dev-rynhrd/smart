@@ -74,16 +74,16 @@ const projectOptions = computed(() => {
 const getConditionLabel = (c: string) => {
   if (!c) return t('inventory.selectCondition');
   const map: Record<string, string> = {
-    'Bagus': t('inventory.conditionGood'),
-    'Rusak': t('inventory.conditionDamaged'),
+    'bagus': t('inventory.conditionGood'),
+    'rusak': t('inventory.conditionDamaged'),
   };
   return map[c] || c;
 };
 
 const getClassificationLabel = (c: string) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -91,13 +91,13 @@ const form = useForm({
   _method: 'POST',
   lot_id: props.lot?.id,
   location_id: '' as string | number,
-  status: 'Belum Diverifikasi',
+  status: 'belum_diverifikasi',
   condition: '',
   qc_pass: null as boolean | null,
   type: '',
   classification: '',
   is_non_owned: false,
-  burden: 'Corporate' as 'Corporate' | 'Project',
+  burden: 'corporate' as 'corporate' | 'project',
   project_id: '' as string | number,
   price: '' as string | number,
   specification: '',
@@ -171,7 +171,7 @@ watch(() => form.type, v => { if (v && errors.value.type) errors.value.type = ''
 watch(() => form.classification, v => { if (v && errors.value.classification) errors.value.classification = ''; });
 watch(() => form.burden, v => {
   if (v && errors.value.burden) errors.value.burden = '';
-  if (v !== 'Project') {
+  if (v !== 'project') {
     form.project_id = '';
     errors.value.project_id = '';
   }
@@ -190,9 +190,9 @@ watch(isBulkMultiple, (multiple) => {
   }
 });
 
-const onSelectBurden = (burden: 'Corporate' | 'Project') => {
+const onSelectBurden = (burden: 'corporate' | 'project') => {
   form.burden = burden;
-  if (burden !== 'Project') {
+  if (burden !== 'project') {
     form.project_id = '';
     errors.value.project_id = '';
   }
@@ -205,13 +205,13 @@ watch(() => props.open, (val) => {
   form.clearErrors();
   resetErrors();
   form.lot_id = props.lot?.id;
-  form.status = 'Belum Diverifikasi';
+  form.status = 'belum_diverifikasi';
   form.condition = '';
   form.qc_pass = null;
   form.type = '';
   form.classification = '';
   form.is_non_owned = false;
-  form.burden = 'Corporate';
+  form.burden = 'corporate';
   form.project_id = '';
   form.specification = '';
   form.image_url = null;
@@ -311,7 +311,7 @@ const handleSubmit = () => {
   }
   if (!form.classification) { errors.value.classification = t('inventory.classificationRequired'); isValid = false; }
   if (!form.burden) { errors.value.burden = t('inventory.burdenRequired'); isValid = false; }
-  if (form.burden === 'Project' && !form.project_id) { errors.value.project_id = t('inventory.projectRequired'); isValid = false; }
+  if (form.burden === 'project' && !form.project_id) { errors.value.project_id = t('inventory.projectRequired'); isValid = false; }
   if (isVehicle.value && !form.vehicle_registration) { errors.value.vehicle_registration = t('inventory.nopolRequired'); isValid = false; }
   if (form.is_bulk && (form.bulk_quantity === '' || form.bulk_quantity === null)) { errors.value.bulk_quantity = t('inventory.assetCountRequired'); isValid = false; }
   if (isSoft.value) {
@@ -343,7 +343,7 @@ const handleSubmit = () => {
       classification: data.classification,
       is_non_owned: Boolean(data.is_non_owned),
       burden: data.burden,
-      project_id: data.burden === 'Project' ? data.project_id : null,
+      project_id: data.burden === 'project' ? data.project_id : null,
       price: data.price !== '' && data.price !== null ? parseCurrencyToNumber(data.price) : null,
       serial_number: isBulkMultiple.value ? null : (data.serial_number || null),
       warranty_date: data.warranty_date || null,
@@ -433,20 +433,20 @@ const handleSubmit = () => {
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="outline" :class="['w-full justify-between rounded-[14px] font-normal h-10 px-4', !form.type ? 'text-muted-foreground' : 'text-foreground', errors.type ? 'border-destructive' : '']">
-                            {{ form.type || t('inventory.selectBorrowingType') }}
+                            {{ form.type ? form.type.toUpperCase() : t('inventory.selectBorrowingType') }}
                             <ChevronDown class="w-4 h-4 opacity-50" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="form.type = 'LT'">LT</DropdownMenuItem>
-                          <DropdownMenuItem @select="form.type = 'ST'">ST</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.type = 'lt'">LT</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.type = 'st'">ST</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
                     <FieldError v-if="errors.type">{{ errors.type }}</FieldError>
                   </Field>
 
-                  <!-- Condition (Bagus, Rusak) -->
+                  <!-- Condition (bagus, rusak) -->
                   <Field v-if="!isSoft" :data-invalid="!!errors.condition || undefined">
                     <FieldLabel>
                       <span>{{ t('inventory.condition') }}<span class="text-rose-500">*</span></span>
@@ -460,8 +460,8 @@ const handleSubmit = () => {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="form.condition = 'Bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
-                          <DropdownMenuItem @select="form.condition = 'Rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.condition = 'bagus'">{{ t('inventory.conditionGood') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.condition = 'rusak'">{{ t('inventory.conditionDamaged') }}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
@@ -674,8 +674,8 @@ const handleSubmit = () => {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="form.classification = 'Aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
-                          <DropdownMenuItem @select="form.classification = 'Inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.classification = 'aset'">{{ t('inventory.classificationAsset') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="form.classification = 'inventaris'">{{ t('inventory.classificationInventory') }}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
@@ -716,21 +716,21 @@ const handleSubmit = () => {
                             class="w-full justify-between rounded-[14px] font-normal h-10 px-4"
                             :class="[errors.burden ? 'border-destructive' : '']"
                           >
-                            {{ form.burden === 'Project' ? t('inventory.project') : t('inventory.corporate') }}
+                            {{ form.burden === 'project' ? t('inventory.project') : t('inventory.corporate') }}
                             <ChevronDown class="w-4 h-4 opacity-50" />
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-                          <DropdownMenuItem @select="onSelectBurden('Corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
-                          <DropdownMenuItem @select="onSelectBurden('Project')">{{ t('inventory.project') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="onSelectBurden('corporate')">{{ t('inventory.corporate') }}</DropdownMenuItem>
+                          <DropdownMenuItem @select="onSelectBurden('project')">{{ t('inventory.project') }}</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </FieldContent>
                     <FieldError v-if="errors.burden">{{ errors.burden }}</FieldError>
                   </Field>
 
-                  <!-- Project Combobox (if Burden = Project) -->
-                  <Field v-if="form.burden === 'Project'" :data-invalid="!!errors.project_id || undefined">
+                  <!-- Project Combobox (if Burden = project) -->
+                  <Field v-if="form.burden === 'project'" :data-invalid="!!errors.project_id || undefined">
                     <FieldLabel>
                       <span>{{ t('inventory.project') }}<span class="text-rose-500">*</span></span>
                     </FieldLabel>

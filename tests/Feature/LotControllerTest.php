@@ -41,7 +41,7 @@ class LotControllerTest extends TestCase
             'vendor_id' => $vendor->id,
             'po_number' => 'PO-01',
             'purchase_grant_date' => '2026-05-22',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -67,19 +67,20 @@ class LotControllerTest extends TestCase
             'number' => 'LOT-2026-ATK-KER-0001-0001-U01',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 60000,
             'bulk_quantity' => 3,
+            'is_non_owned' => false,
         ]);
         $bulkResponse->assertRedirect();
 
         $this->assertEquals(3, $lot->units()->count());
         $unit = $lot->units()->first();
         $this->assertMatchesRegularExpression('/^\d{5}-.+-PTRE-\d{2}$/', $unit->number);
-        $this->assertEquals('Belum Diverifikasi', $unit->status);
+        $this->assertEquals('belum_diverifikasi', $unit->status);
         $this->assertEquals(60000, $unit->price);
     }
 
@@ -97,7 +98,7 @@ class LotControllerTest extends TestCase
             'vendor_id' => $lot->vendor_id,
             'po_number' => 'PO-UPDATED',
             'purchase_grant_date' => $lot->purchase_grant_date->format('Y-m-d'),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -142,10 +143,10 @@ class LotControllerTest extends TestCase
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'vendor_id' => $vendor->id,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'po_number' => '', // blank input
             'purchase_grant_date' => '2026-05-22',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertSessionHasErrors('po_number');
@@ -162,11 +163,11 @@ class LotControllerTest extends TestCase
             'number' => 'LOT-2026-0002-ATK-KER-0002',
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
-            'entry_type' => 'Hibah',
+            'entry_type' => 'hibah',
             'memo_number' => 'MEMO-001',
             'po_number' => '',
             'purchase_grant_date' => '2026-05-22',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -174,7 +175,7 @@ class LotControllerTest extends TestCase
         $this->assertDatabaseHas('lots', [
             'number' => 'LOT-2026-0002-ATK-KER-0002',
             'model_id' => $barang->id,
-            'entry_type' => 'Hibah',
+            'entry_type' => 'hibah',
             'memo_number' => 'MEMO-001',
             'po_number' => null,
         ]);
@@ -184,17 +185,17 @@ class LotControllerTest extends TestCase
     {
         Storage::fake('local');
         $user = User::factory()->create();
-        $lot = Lot::factory()->create(['po_number' => 'PO-INITIAL', 'entry_type' => 'Procurement']);
+        $lot = Lot::factory()->create(['po_number' => 'PO-INITIAL', 'entry_type' => 'procurement']);
 
         $response = $this->actingAs($user)->put(route('smart.inventory.lots.update', $lot), [
             'number' => $lot->number,
             'barang_id' => $lot->barang_id,
             'organizer_id' => $lot->organizer_id,
             'vendor_id' => $lot->vendor_id,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'po_number' => '', // cleared to blank
             'purchase_grant_date' => $lot->purchase_grant_date->format('Y-m-d'),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertSessionHasErrors('po_number');
@@ -204,17 +205,17 @@ class LotControllerTest extends TestCase
     {
         Storage::fake('local');
         $user = User::factory()->create();
-        $lot = Lot::factory()->create(['po_number' => null, 'entry_type' => 'Hibah', 'memo_number' => 'MEMO-INITIAL']);
+        $lot = Lot::factory()->create(['po_number' => null, 'entry_type' => 'hibah', 'memo_number' => 'MEMO-INITIAL']);
 
         $response = $this->actingAs($user)->put(route('smart.inventory.lots.update', $lot), [
             'number' => $lot->number,
             'barang_id' => $lot->barang_id,
             'organizer_id' => $lot->organizer_id,
-            'entry_type' => 'Hibah',
+            'entry_type' => 'hibah',
             'memo_number' => 'MEMO-UPDATED',
             'po_number' => '',
             'purchase_grant_date' => $lot->purchase_grant_date->format('Y-m-d'),
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -314,10 +315,10 @@ class LotControllerTest extends TestCase
             'number' => $unitNumber,
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 0,
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
@@ -398,10 +399,10 @@ class LotControllerTest extends TestCase
             'number' => substr($lotWithUnits->number, 0, 20) . '-U01',
             'lot_id' => $lotWithUnits->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
+            'active_status' => 'aktif', 'status' => 'tersedia',
             'condition' => 'Baik',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 0,
             'image_url' => 'inventory/lots/placeholder.jpg',
         ]);
@@ -433,11 +434,11 @@ class LotControllerTest extends TestCase
                 'number' => substr($lot->number, 0, 20) . '-U0' . ($i + 1),
                 'lot_id' => $lot->id,
                 'location_id' => $location->id,
-                'active_status' => 'Aktif',
-                'status' => 'Tersedia',
-                'condition' => 'Bagus',
-                'type' => 'LT',
-                'classification' => 'Aset',
+                'active_status' => 'aktif',
+                'status' => 'tersedia',
+                'condition' => 'bagus',
+                'type' => 'lt',
+                'classification' => 'aset',
                 'price' => 0,
                 'image_url' => 'inventory/lots/placeholder.jpg',
             ]);
@@ -446,8 +447,8 @@ class LotControllerTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => $ids,
-            'status' => 'Tersedia',
-            'condition' => 'Rusak',
+            'status' => 'tersedia',
+            'condition' => 'rusak',
             'location_id' => (string) $location->id,
         ]);
 
@@ -457,8 +458,8 @@ class LotControllerTest extends TestCase
         foreach ($ids as $id) {
             $this->assertDatabaseHas('assets', [
                 'id' => $id,
-                'status' => 'Tersedia',
-                'condition' => 'Rusak',
+                'status' => 'tersedia',
+                'condition' => 'rusak',
                 'location_id' => $location->id,
             ]);
         }
@@ -507,15 +508,17 @@ class LotControllerTest extends TestCase
             'po_number' => 'PO-COMP-01',
             'purchase_date' => '2026-10-10',
             'input_asset' => true,
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $location->id,
             'price' => 12500000,
-            'classification' => 'Aset',
-            'burden' => 'Corporate',
+            'classification' => 'aset',
+            'is_non_owned' => false,
+            'burden' => 'corporate',
             'asset_specification' => 'Core i7, 16GB RAM',
             'is_bulk' => true,
             'bulk_quantity' => 2,
+            'is_non_owned' => false,
         ]);
 
         $response->assertSessionHasNoErrors();
@@ -523,13 +526,13 @@ class LotControllerTest extends TestCase
 
         $lot = Lot::where('model_id', $barang->id)->first();
         $this->assertNotNull($lot);
-        $this->assertEquals('Corporate', $lot->burden);
+        $this->assertEquals('corporate', $lot->burden);
         $this->assertCount(2, $lot->assets);
 
         $firstAsset = $lot->assets->first();
-        $this->assertEquals('Belum Diverifikasi', $firstAsset->status);
-        $this->assertEquals('Bagus', $firstAsset->condition);
-        $this->assertEquals('LT', $firstAsset->borrowing_type);
+        $this->assertEquals('belum_diverifikasi', $firstAsset->status);
+        $this->assertEquals('bagus', $firstAsset->condition);
+        $this->assertEquals('lt', $firstAsset->borrowing_type);
         $this->assertEquals(12500000, $firstAsset->price);
         $this->assertDatabaseHas('asset_activation_approvals', [
             'asset_id' => $firstAsset->id,

@@ -32,7 +32,7 @@ class PendingDeletionController extends Controller
         $projectNoMap = TbProject::projectNumberMap($projects);
 
         $units = $this->queryService->getFlatUnits(
-            ['approval_statuses' => ['Pending:DM', 'Pending:BoD/BoC']],
+            ['approval_statuses' => ['pending_dm', 'pending_bod_boc']],
             $locationHierarchyMap,
             $projectNoMap
         );

@@ -36,8 +36,8 @@ describe('ScanOpnameTab', () => {
         asset: {
           id: 1,
           number: 'AST-001',
-          status: 'Dipinjam (ST)',
-          condition: 'Bagus',
+          status: 'dipinjam_st',
+          condition: 'bagus',
           location_id: 1,
           is_opname_allowed: true,
           active_borrowing: { user_id: 2, user_name: 'Borrower ST' },
@@ -59,8 +59,8 @@ describe('ScanOpnameTab', () => {
         asset: {
           id: 2,
           number: 'AST-002',
-          status: 'Di-assign (LT)',
-          condition: 'Bagus',
+          status: 'di_assign_lt',
+          condition: 'bagus',
           location: 'Gudang Utama',
           floor: 'Lantai 1',
           room: 'Ruang A',
@@ -93,8 +93,8 @@ describe('ScanOpnameTab', () => {
         asset: {
           id: 4,
           number: 'AST-004',
-          status: 'Tersedia',
-          condition: 'Bagus',
+          status: 'tersedia',
+          condition: 'bagus',
           qc_pass: true,
           last_qc: '2026-11-10 09:00',
           location_id: 1,
@@ -132,8 +132,8 @@ describe('ScanOpnameTab', () => {
         asset: {
           id: 5,
           number: 'AST-005',
-          status: 'Di-assign (LT)',
-          condition: 'Bagus',
+          status: 'di_assign_lt',
+          condition: 'bagus',
           location_id: 1,
           is_opname_allowed: true,
           is_assigned_to_location: true,

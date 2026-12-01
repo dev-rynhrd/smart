@@ -10,61 +10,61 @@ describe('logAction utility', () => {
 
   it('translates all core audit actions to Indonesian when active locale is id', () => {
     setI18nLanguage('id');
-    expect(getLocalizedLogAction('Registrasi')).toBe('Registrasi');
-    expect(getLocalizedLogAction('Perubahan status')).toBe('Perubahan Status');
-    expect(getLocalizedLogAction('Perubahan kondisi')).toBe('Perubahan Kondisi');
-    expect(getLocalizedLogAction('Pemindahan')).toBe('Pemindahan');
-    expect(getLocalizedLogAction('Peminjaman')).toBe('Peminjaman');
-    expect(getLocalizedLogAction('Pengembalian')).toBe('Pengembalian');
-    expect(getLocalizedLogAction('Pemeliharaan')).toBe('Pemeliharaan');
-    expect(getLocalizedLogAction('Approval')).toBe('Persetujuan');
-    expect(getLocalizedLogAction('Persetujuan')).toBe('Persetujuan');
-    expect(getLocalizedLogAction('Penghapusan')).toBe('Penghapusan');
-    expect(getLocalizedLogAction('Deaktivasi')).toBe('Penghapusan');
-    expect(getLocalizedLogAction('Adjustment')).toBe('Penyesuaian');
-    expect(getLocalizedLogAction('Assignment')).toBe('Assignment');
-    expect(getLocalizedLogAction('Disapproval')).toBe('Penolakan');
-    expect(getLocalizedLogAction('Penolakan')).toBe('Penolakan');
-    expect(getLocalizedLogAction('Quality Control')).toBe('Quality Control');
-    expect(getLocalizedLogAction('Pemeriksaan QC')).toBe('Quality Control');
-    expect(getLocalizedLogAction('Perubahan QC')).toBe('Quality Control');
+    expect(getLocalizedLogAction('registrasi')).toBe('Registrasi');
+    expect(getLocalizedLogAction('perubahan_status')).toBe('Perubahan Status');
+    expect(getLocalizedLogAction('perubahan_kondisi')).toBe('Perubahan Kondisi');
+    expect(getLocalizedLogAction('perubahan_garansi')).toBe('Perubahan Garansi');
+    expect(getLocalizedLogAction('pemindahan')).toBe('Pemindahan');
+    expect(getLocalizedLogAction('peminjaman')).toBe('Peminjaman');
+    expect(getLocalizedLogAction('pengembalian')).toBe('Pengembalian');
+    expect(getLocalizedLogAction('pengembalian_assignment')).toBe('Pengembalian Assignment');
+    expect(getLocalizedLogAction('pemeliharaan')).toBe('Pemeliharaan');
+    expect(getLocalizedLogAction('approval')).toBe('Persetujuan');
+    expect(getLocalizedLogAction('persetujuan')).toBe('Persetujuan');
+    expect(getLocalizedLogAction('penghapusan')).toBe('Penghapusan');
+    expect(getLocalizedLogAction('deaktivasi')).toBe('Penghapusan');
+    expect(getLocalizedLogAction('adjustment')).toBe('Penyesuaian');
+    expect(getLocalizedLogAction('assignment')).toBe('Assignment');
+    expect(getLocalizedLogAction('disapproval')).toBe('Penolakan');
+    expect(getLocalizedLogAction('penolakan')).toBe('Penolakan');
+    expect(getLocalizedLogAction('quality_control')).toBe('Quality Control');
   });
 
   it('translates all core audit actions to English when active locale is en', () => {
     setI18nLanguage('en');
-    expect(getLocalizedLogAction('Registrasi')).toBe('Registration');
-    expect(getLocalizedLogAction('Perubahan status')).toBe('Status Change');
-    expect(getLocalizedLogAction('Perubahan kondisi')).toBe('Condition Change');
-    expect(getLocalizedLogAction('Pemindahan')).toBe('Relocation');
-    expect(getLocalizedLogAction('Peminjaman')).toBe('Borrowing');
-    expect(getLocalizedLogAction('Pengembalian')).toBe('Return');
-    expect(getLocalizedLogAction('Pemeliharaan')).toBe('Maintenance');
-    expect(getLocalizedLogAction('Approval')).toBe('Approval');
-    expect(getLocalizedLogAction('Persetujuan')).toBe('Approval');
-    expect(getLocalizedLogAction('Penghapusan')).toBe('Deletion');
-    expect(getLocalizedLogAction('Deaktivasi')).toBe('Deletion');
-    expect(getLocalizedLogAction('Adjustment')).toBe('Adjustment');
-    expect(getLocalizedLogAction('Assignment')).toBe('Assignment');
-    expect(getLocalizedLogAction('Disapproval')).toBe('Disapproval');
-    expect(getLocalizedLogAction('Penolakan')).toBe('Disapproval');
-    expect(getLocalizedLogAction('Quality Control')).toBe('Quality Control');
-    expect(getLocalizedLogAction('Pemeriksaan QC')).toBe('Quality Control');
-    expect(getLocalizedLogAction('Perubahan QC')).toBe('Quality Control');
+    expect(getLocalizedLogAction('registrasi')).toBe('Registration');
+    expect(getLocalizedLogAction('perubahan_status')).toBe('Status Change');
+    expect(getLocalizedLogAction('perubahan_kondisi')).toBe('Condition Change');
+    expect(getLocalizedLogAction('perubahan_garansi')).toBe('Warranty Change');
+    expect(getLocalizedLogAction('pemindahan')).toBe('Relocation');
+    expect(getLocalizedLogAction('peminjaman')).toBe('Borrowing');
+    expect(getLocalizedLogAction('pengembalian')).toBe('Return');
+    expect(getLocalizedLogAction('pengembalian_assignment')).toBe('Assignment Return');
+    expect(getLocalizedLogAction('pemeliharaan')).toBe('Maintenance');
+    expect(getLocalizedLogAction('approval')).toBe('Approval');
+    expect(getLocalizedLogAction('persetujuan')).toBe('Approval');
+    expect(getLocalizedLogAction('penghapusan')).toBe('Deletion');
+    expect(getLocalizedLogAction('deaktivasi')).toBe('Deletion');
+    expect(getLocalizedLogAction('adjustment')).toBe('Adjustment');
+    expect(getLocalizedLogAction('assignment')).toBe('Assignment');
+    expect(getLocalizedLogAction('disapproval')).toBe('Disapproval');
+    expect(getLocalizedLogAction('penolakan')).toBe('Disapproval');
+    expect(getLocalizedLogAction('quality_control')).toBe('Quality Control');
   });
 
-  it('handles case insensitivity and underscore variations', () => {
+  it('handles case insensitivity for canonical snake_case keys', () => {
     setI18nLanguage('en');
     expect(getLocalizedLogAction('perubahan_status')).toBe('Status Change');
     expect(getLocalizedLogAction('perubahan_kondisi')).toBe('Condition Change');
-    expect(getLocalizedLogAction('registrasi')).toBe('Registration');
-    expect(getLocalizedLogAction('Assignment Tak Valid')).toBe('Invalid Assignment');
+    expect(getLocalizedLogAction('REGISTRASI')).toBe('Registration');
+    expect(getLocalizedLogAction('assignment_tak_valid')).toBe('Invalid Assignment');
     setI18nLanguage('id');
-    expect(getLocalizedLogAction('Assignment Tak Valid')).toBe('Assignment Tak Valid');
+    expect(getLocalizedLogAction('assignment_tak_valid')).toBe('Assignment Tak Valid');
   });
 
   it('supports passing custom component-scoped translator function', () => {
     const mockT = (key: string) => `mock:${key}`;
-    expect(getLocalizedLogAction('Registrasi', mockT)).toBe('mock:admin.logActionTypes.registrasi');
+    expect(getLocalizedLogAction('registrasi', mockT)).toBe('mock:admin.logActionTypes.registrasi');
   });
 
   it('falls back gracefully on unknown, empty or dash values', () => {

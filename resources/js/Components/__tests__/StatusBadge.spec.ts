@@ -12,7 +12,7 @@ describe('StatusBadge.vue localization', () => {
   it('renders Indonesian status by default', () => {
     const wrapper = mount(StatusBadge, {
       props: {
-        status: 'Tersedia',
+        status: 'tersedia',
       },
       global: {
         plugins: [i18n],
@@ -26,7 +26,7 @@ describe('StatusBadge.vue localization', () => {
     setI18nLanguage('en');
     const wrapper = mount(StatusBadge, {
       props: {
-        status: 'Tersedia',
+        status: 'tersedia',
       },
       global: {
         plugins: [i18n],
@@ -40,7 +40,7 @@ describe('StatusBadge.vue localization', () => {
     setI18nLanguage('en');
     const wrapper = mount(StatusBadge, {
       props: {
-        status: 'Rusak Total',
+        status: 'rusak_total',
       },
       global: {
         plugins: [i18n],
@@ -52,18 +52,18 @@ describe('StatusBadge.vue localization', () => {
 
   it('localizes request status via requestStatus utility', () => {
     setI18nLanguage('id');
-    expect(getLocalizedRequestStatusLabel('Menunggu approval')).toBe('Menunggu approval');
+    expect(getLocalizedRequestStatusLabel('wait')).toBe('Menunggu approval');
 
     setI18nLanguage('en');
-    expect(getLocalizedRequestStatusLabel('Menunggu approval')).toBe('Pending Approval');
-    expect(getLocalizedRequestStatusLabel('Serah Terima')).toBe('Handover');
+    expect(getLocalizedRequestStatusLabel('wait')).toBe('Pending Approval');
+    expect(getLocalizedRequestStatusLabel('handover')).toBe('Handover');
   });
 
-  it('renders multiple badges when status is comma-separated (e.g. Tersedia,Pending:DM and Tidak Aktif,Pending:BoD/BoC)', () => {
+  it('renders multiple badges when status is comma-separated (e.g. tidak_aktif,pending_bod_boc)', () => {
     setI18nLanguage('en');
     const wrapper = mount(StatusBadge, {
       props: {
-        status: 'Tidak Aktif,Pending:BoD/BoC',
+        status: 'tidak_aktif,pending_bod_boc',
       },
       global: {
         plugins: [i18n],
@@ -80,9 +80,9 @@ describe('StatusBadge.vue localization', () => {
     setI18nLanguage('en');
     const wrapper = mount(StatusBadge, {
       props: {
-        activeStatus: 'Aktif',
-        status: 'Tersedia',
-        approvalStatus: 'Pending:BoD/BoC',
+        activeStatus: 'aktif',
+        status: 'tersedia',
+        approvalStatus: 'pending_bod_boc',
       },
       global: {
         plugins: [i18n],
@@ -98,8 +98,8 @@ describe('StatusBadge.vue localization', () => {
     setI18nLanguage('id');
     const wrapperId = mount(StatusBadge, {
       props: {
-        activeStatus: 'Belum Aktif',
-        status: 'Belum Diverifikasi',
+        activeStatus: 'belum_aktif',
+        status: 'belum_diverifikasi',
       },
       global: {
         plugins: [i18n],

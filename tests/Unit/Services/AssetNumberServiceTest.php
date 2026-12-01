@@ -60,7 +60,7 @@ class AssetNumberServiceTest extends TestCase
             'current_quantity' => 10,
             'po_number' => 'PO-01',
             'purchase_grant_date' => $receiptDate ? Carbon::parse($receiptDate) : null,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -78,7 +78,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => '00001-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);
@@ -88,7 +88,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => '00004-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);
@@ -105,7 +105,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => '00010-COMP-NB-ICT-PTRE-26',
             'lot_id' => $ictLot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);
@@ -114,7 +114,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => '00002-FUR-KK-CFS-PTRE-26',
             'lot_id' => $cfsLot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);
@@ -134,7 +134,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => $asset1Number,
             'lot_id' => $lotFur2026->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);
@@ -155,7 +155,7 @@ class AssetNumberServiceTest extends TestCase
             'number' => '00003-FUR-KK-CFS-PTRE-26',
             'lot_id' => $lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'image_url' => 'assets/sample.jpg',
         ]);

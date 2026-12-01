@@ -74,9 +74,9 @@ const filteredRequests = computed(() => {
   if (decisionFilter.value !== 'all') {
     list = list.filter(req => {
       if (decisionFilter.value === 'approve') {
-        return req.raw_status !== 'reject';
+        return req.raw_status !== 'rejected';
       } else if (decisionFilter.value === 'reject') {
-        return req.raw_status === 'reject';
+        return req.raw_status === 'rejected';
       }
       return true;
     });
@@ -181,7 +181,7 @@ const columns = computed<ColumnDef<SmartRequestData>[]>(() => [
     },
     cell: ({ row }) => {
       const item = row.original;
-      const isApproved = item.raw_status !== 'reject';
+      const isApproved = item.raw_status !== 'rejected';
       const decisionPill = isApproved ? 'Di-approve' : 'Ditolak';
       const decisionLabel = isApproved ? t('approvals.approve') : t('approvals.reject');
       return h('div', { class: 'text-left' }, [

@@ -88,7 +88,7 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'organizer_id' => $this->organizer->id,
             'po_number' => 'PO-TEST-001',
             'purchase_grant_date' => '2026-10-01',
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
 
         $response->assertRedirect();
@@ -102,18 +102,19 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.store'), [
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 2000000,
             'use_lot_image' => false,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
         $this->assertDatabaseHas('assets', [
             'lot_id' => $this->lot->id,
-            'status' => 'Belum Diverifikasi',
+            'status' => 'belum_diverifikasi',
             'image_url' => null,
             'legacy_number' => null,
         ]);
@@ -125,13 +126,14 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'number' => '00001-EL01-IT-PTRE-26',
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'price' => 2000000,
             'bulk_quantity' => 3,
             'use_lot_image' => false,
+            'is_non_owned' => false,
         ]);
 
         $response->assertRedirect();
@@ -174,10 +176,10 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'number' => '00001-EL01-IT-PTRE-26',
             'legacy_number' => 'LEGACY-KEEP-ME',
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'image_url' => null,
         ]);
 
@@ -185,10 +187,10 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'number' => $unit->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'ST',
-            'classification' => 'Inventaris',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'st',
+            'classification' => 'inventaris',
             'price' => 1800000,
             // no image_url sent
         ]);
@@ -196,8 +198,8 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
         $response->assertRedirect();
 
         $unit->refresh();
-        $this->assertEquals('Tersedia', $unit->status);
-        $this->assertEquals('ST', $unit->type);
+        $this->assertEquals('tersedia', $unit->status);
+        $this->assertEquals('st', $unit->type);
         $this->assertEquals('LEGACY-KEEP-ME', $unit->legacy_number);
         $this->assertNull($unit->image_url);
     }
@@ -210,10 +212,10 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'lot_id' => $this->lot->id,
             'number' => '00001-EL01-IT-PTRE-26',
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'image_url' => 'inventory/unit_sample.jpg',
         ]);
 
@@ -221,10 +223,10 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'number' => $unit->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'type' => 'LT',
-            'classification' => 'Aset',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'type' => 'lt',
+            'classification' => 'aset',
             'delete_image' => true,
         ]);
 
@@ -243,8 +245,8 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'number' => '00001-EL01-IT-PTRE-26',
             'legacy_number' => 'LEGACY-EXPOSE-123',
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
             'image_url' => null,
         ]);
 
@@ -282,21 +284,21 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'lot_id' => $this->lot->id,
             'number' => '00099-EL01-IT-PTRE-26',
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         $response = $this->actingAs($this->user)->put(route('smart.inventory.assets.update', $unit), [
             'number' => $unit->number,
             'lot_id' => $this->lot->id,
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
 
         $response->assertSessionHasErrors(['status']);
         $unit->refresh();
-        $this->assertEquals('Belum Diverifikasi', $unit->status);
+        $this->assertEquals('belum_diverifikasi', $unit->status);
     }
 
     public function test_bulk_unit_update_disallows_changing_status_when_at_least_one_unit_is_not_tersedia(): void
@@ -305,26 +307,26 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
             'lot_id' => $this->lot->id,
             'number' => '00101-EL01-IT-PTRE-26',
             'location_id' => $this->location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'active_status' => 'aktif', 'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
         $unit2 = Unit::factory()->create([
             'lot_id' => $this->lot->id,
             'number' => '00102-EL01-IT-PTRE-26',
             'location_id' => $this->location->id,
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         $response = $this->actingAs($this->user)->post(route('smart.inventory.assets.bulk-update'), [
             'ids' => [$unit1->id, $unit2->id],
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
         ]);
 
         $response->assertSessionHasErrors(['status']);
         $unit1->refresh();
         $unit2->refresh();
-        $this->assertEquals('Tersedia', $unit1->status);
-        $this->assertEquals('Belum Diverifikasi', $unit2->status);
+        $this->assertEquals('tersedia', $unit1->status);
+        $this->assertEquals('belum_diverifikasi', $unit2->status);
     }
 }

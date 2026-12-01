@@ -163,10 +163,10 @@ class NewStockControllerTest extends TestCase
             'model_id' => $model->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-2026-99',
             'purchase_date' => '2026-10-14',
             'input_asset' => false,
@@ -184,11 +184,11 @@ class NewStockControllerTest extends TestCase
         ]);
         $this->assertDatabaseHas('lots', [
             'model_id' => $model->id,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'po_number' => 'PO-2026-99',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
         ]);
     }
 
@@ -210,9 +210,9 @@ class NewStockControllerTest extends TestCase
             'model_id' => $model->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-2026-99',
             'purchase_date' => '2026-10-14',
             'input_asset' => false,
@@ -241,9 +241,9 @@ class NewStockControllerTest extends TestCase
             'model_id' => $model->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Hibah',
+            'entry_type' => 'hibah',
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'memo_number' => 'MEMO-GRANT-01',
             'date_of_grant' => '2026-10-14',
             'memo_file' => $file,
@@ -269,19 +269,19 @@ class NewStockControllerTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-ATOMIC-01',
             'purchase_date' => '2026-10-14',
             'input_asset' => true,
             'asset_specification' => 'Intel Core Ultra 7, 32GB RAM, 1TB SSD',
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
             'price' => 15000000,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'photo' => $photo,
         ]);
@@ -297,10 +297,10 @@ class NewStockControllerTest extends TestCase
 
         $asset = Asset::where('lot_id', $lot->id)->firstOrFail();
         $this->assertEquals('Intel Core Ultra 7, 32GB RAM, 1TB SSD', $asset->specification);
-        $this->assertEquals('LT', $asset->borrowing_type);
-        $this->assertEquals('Bagus', $asset->condition);
-        $this->assertEquals('Belum Diverifikasi', $asset->status);
-        $this->assertEquals('Aset', $asset->classification);
+        $this->assertEquals('lt', $asset->borrowing_type);
+        $this->assertEquals('bagus', $asset->condition);
+        $this->assertEquals('belum_diverifikasi', $asset->status);
+        $this->assertEquals('aset', $asset->classification);
         $this->assertEquals(15000000, $asset->price);
         $this->assertNotNull($asset->image_url);
         Storage::disk('local')->assertExists($asset->image_url);
@@ -324,17 +324,17 @@ class NewStockControllerTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-MOB-01',
             'purchase_date' => '2026-10-14',
             'input_asset' => true,
-            'borrowing_type' => 'ST',
-            'condition' => 'Good',
+            'borrowing_type' => 'st',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             // plate_number omitted
         ]);
 
@@ -353,24 +353,24 @@ class NewStockControllerTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-MOB-01',
             'purchase_date' => '2026-10-14',
             'input_asset' => true,
-            'borrowing_type' => 'ST',
-            'condition' => 'Good',
+            'borrowing_type' => 'st',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'plate_number' => 'B 9999 XYZ',
         ]);
 
         $response->assertSessionHasNoErrors();
         $asset = Asset::where('vehicle_registration', 'B 9999 XYZ')->firstOrFail();
-        $this->assertEquals('Bagus', $asset->condition);
+        $this->assertEquals('bagus', $asset->condition);
     }
 
     public function test_can_create_bulk_assets_atomically_when_is_bulk_is_true(): void
@@ -384,19 +384,19 @@ class NewStockControllerTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-BULK-01',
             'purchase_date' => '2026-10-14',
             'input_asset' => true,
             'asset_specification' => 'Core i7, 16GB, 512GB',
-            'borrowing_type' => 'LT',
-            'condition' => 'Bagus',
+            'borrowing_type' => 'lt',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
             'price' => 12500000,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'is_bulk' => true,
             'bulk_quantity' => 3,
@@ -411,8 +411,8 @@ class NewStockControllerTest extends TestCase
         $this->assertEquals(3, $assets->pluck('number')->unique()->count());
 
         foreach ($assets as $asset) {
-            $this->assertEquals('Belum Diverifikasi', $asset->status);
-            $this->assertEquals('Bagus', $asset->condition);
+            $this->assertEquals('belum_diverifikasi', $asset->status);
+            $this->assertEquals('bagus', $asset->condition);
             $this->assertEquals(12500000, $asset->price);
             $this->assertDatabaseHas('asset_activation_approvals', [
                 'asset_id' => $asset->id,
@@ -434,17 +434,17 @@ class NewStockControllerTest extends TestCase
             'uom_id' => $this->uom->id,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-MOB-BULK',
             'purchase_date' => '2026-10-14',
             'input_asset' => true,
-            'borrowing_type' => 'ST',
-            'condition' => 'Good',
+            'borrowing_type' => 'st',
+            'condition' => 'bagus',
             'location_id' => $this->location->id,
-            'classification' => 'Aset',
+            'classification' => 'aset',
             'is_non_owned' => false,
             'plate_number' => 'B 7777 ABC',
             'is_bulk' => true,
@@ -476,10 +476,10 @@ class NewStockControllerTest extends TestCase
             'min_stock_threshold' => 5,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-KTS-001',
             'purchase_date' => '2026-10-16',
             'initial_quantity' => 120,
@@ -522,10 +522,10 @@ class NewStockControllerTest extends TestCase
             'min_stock_threshold' => 10,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-SPD-001',
             'purchase_date' => '2026-10-16',
             'input_asset' => false,
@@ -555,10 +555,10 @@ class NewStockControllerTest extends TestCase
             'min_stock_threshold' => 5,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-WEBP-001',
             'purchase_date' => '2026-10-19',
             'initial_quantity' => 50,
@@ -588,10 +588,10 @@ class NewStockControllerTest extends TestCase
             'min_stock_threshold' => 10,
             'input_lot' => true,
             'create_new_lot' => true,
-            'entry_type' => 'Procurement',
+            'entry_type' => 'procurement',
             'vendor_id' => $this->vendor->id,
             'organizer_id' => $this->organizer->id,
-            'burden' => 'Corporate',
+            'burden' => 'corporate',
             'po_number' => 'PO-FORMAT-001',
             'purchase_date' => '2026-10-20',
             'initial_quantity' => 100,

@@ -158,7 +158,7 @@ class HandoverController extends Controller
                         'assetCode' => $asset->number,
                         'assetNumber' => $asset->number,
                         'lotCode' => $asset->lot->number,
-                        'status' => $asset->status === 'tersedia' ? 'Tersedia' : ucfirst($asset->status),
+                        'status' => $asset->status,
                         'condition' => $asset->condition,
                         'location' => $asset->location->name ?? '-',
                     ];

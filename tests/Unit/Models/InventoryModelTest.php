@@ -69,8 +69,8 @@ class InventoryModelTest extends TestCase
             'number' => 'AST-TEST-01',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'price' => 100000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -95,8 +95,8 @@ class InventoryModelTest extends TestCase
             'number' => 'AST-TEST-02',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'price' => 200000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
@@ -104,10 +104,10 @@ class InventoryModelTest extends TestCase
         $this->assertTrue($unit->lot->is($lot));
         $this->assertTrue($unit->location->is($location));
         $this->assertCount(1, $unit->lifecycles);
-        $this->assertEquals('Registrasi', $unit->lifecycles->first()->action_type);
+        $this->assertEquals('registrasi', $unit->lifecycles->first()->action_type);
 
         // Update status to trigger lifecycle logging
-        $unit->update(['status' => 'Tidak Aktif']);
+        $unit->update(['status' => 'tidak_aktif']);
         $unit->refresh();
         $this->assertCount(2, $unit->lifecycles);
     }
@@ -123,28 +123,28 @@ class InventoryModelTest extends TestCase
             'number' => 'AST-TEST-03',
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'status' => 'Tersedia',
-            'approval_status' => 'Pending:DM',
-            'condition' => 'Rusak Total',
+            'status' => 'tersedia',
+            'approval_status' => 'pending_dm',
+            'condition' => 'rusak_total',
             'price' => 300000,
             'image_url' => 'inventory/placeholder.jpg',
         ]);
 
-        $this->assertEquals(['Tersedia', 'Pending:DM'], $asset->statuses);
-        $this->assertTrue($asset->hasStatus('Tersedia'));
-        $this->assertTrue($asset->hasStatus('Pending:DM'));
-        $this->assertFalse($asset->hasStatus('Dihapus'));
-        $this->assertEquals('Tersedia', $asset->base_status);
-        $this->assertTrue(Asset::whereHasStatus('Pending:DM')->where('id', $asset->id)->exists());
-        $this->assertTrue(Asset::whereApprovalStatus('Pending:DM')->where('id', $asset->id)->exists());
+        $this->assertEquals(['tersedia', 'pending_dm'], $asset->statuses);
+        $this->assertTrue($asset->hasStatus('tersedia'));
+        $this->assertTrue($asset->hasStatus('pending_dm'));
+        $this->assertFalse($asset->hasStatus('dihapus'));
+        $this->assertEquals('tersedia', $asset->base_status);
+        $this->assertTrue(Asset::whereHasStatus('pending_dm')->where('id', $asset->id)->exists());
+        $this->assertTrue(Asset::whereApprovalStatus('pending_dm')->where('id', $asset->id)->exists());
 
         $approval = AssetDeletionApproval::create([
             'asset_id' => $asset->id,
             'requester_id' => $user->id,
             'approver_id' => $approver->id,
-            'proposed_condition' => 'Rusak Total',
-            'previous_condition' => 'Bagus',
-            'previous_status' => 'Tersedia',
+            'proposed_condition' => 'rusak_total',
+            'previous_condition' => 'bagus',
+            'previous_status' => 'tersedia',
             'decision' => 'approved',
             'dm_note' => 'Disetujui',
             'memo_url' => 'memos/placeholder.pdf',

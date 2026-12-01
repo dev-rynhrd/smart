@@ -129,7 +129,7 @@ const isLotLocationActive = computed(() => {
 
 const lotBurdenDisplay = computed(() => {
   if (!lotDetails.value?.burden) return '-';
-  if (lotDetails.value.burden === 'Project') {
+  if (lotDetails.value.burden === 'project') {
     const prjNo = lotDetails.value.project_no;
     const prjName = lotDetails.value.project_name;
     if (prjNo && prjName) {
@@ -143,7 +143,7 @@ const lotBurdenDisplay = computed(() => {
     }
     return 'Project';
   }
-  return lotDetails.value.burden;
+  return lotDetails.value.burden === 'corporate' ? 'Corporate' : lotDetails.value.burden;
 });
 
 const lotVendorDisplay = computed(() => {
@@ -278,8 +278,8 @@ onUnmounted(() => {
 
                   <!-- 6. Nomor PO/Nomor Memo (dynamic, if hibah make the nomor memo a hyperlink that opens the memo_url in new tab) -->
                   <p class="text-foreground">
-                    <span class="text-foreground">{{ lotDetails.entry_type === 'Hibah' ? t('inventory.memoNumber') : t('inventory.poNumber') }}:</span>
-                    <template v-if="lotDetails.entry_type === 'Hibah'">
+                    <span class="text-foreground">{{ lotDetails.entry_type === 'hibah' ? t('inventory.memoNumber') : t('inventory.poNumber') }}:</span>
+                    <template v-if="lotDetails.entry_type === 'hibah'">
                       <a 
                         v-if="lotDetails.memo_url"
                         :href="'/media/' + lotDetails.memo_url"
@@ -297,8 +297,8 @@ onUnmounted(() => {
 
                   <!-- 7. Tanggal Registrasi/Tanggal Hibah (dynamic) -->
                   <p class="text-foreground">
-                    <span class="text-foreground">{{ lotDetails.entry_type === 'Hibah' ? t('inventory.grantDate') : t('inventory.registrationDate') }}:</span>
-                    {{ formatDate(lotDetails.entry_type === 'Hibah' ? (lotDetails.date_of_grant || lotDetails.date_of_receipt) : lotDetails.date_of_receipt) }}
+                    <span class="text-foreground">{{ lotDetails.entry_type === 'hibah' ? t('inventory.grantDate') : t('inventory.registrationDate') }}:</span>
+                    {{ formatDate(lotDetails.entry_type === 'hibah' ? (lotDetails.date_of_grant || lotDetails.date_of_receipt) : lotDetails.date_of_receipt) }}
                   </p>
 
                   <!-- 8. Organizer -->

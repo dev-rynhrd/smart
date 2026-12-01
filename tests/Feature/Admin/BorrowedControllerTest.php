@@ -61,14 +61,14 @@ class BorrowedControllerTest extends TestCase
 
         $stAsset = Asset::factory()->create([
             'lot_id' => $assetLot->id,
-            'borrowing_type' => 'ST',
-            'status' => 'Dipinjam (ST)',
+            'borrowing_type' => 'st',
+            'status' => 'dipinjam_st',
         ]);
 
         $rentAsset = Asset::factory()->create([
             'lot_id' => $assetLot->id,
-            'borrowing_type' => 'LT',
-            'status' => 'Dipinjam (sewa)',
+            'borrowing_type' => 'lt',
+            'status' => 'dipinjam_sewa',
         ]);
 
         $department = HrdOrgchart::create([

@@ -2,6 +2,8 @@
 
 namespace App\Actions\Inventory;
 
+use App\Enums\AssetLifecycleAction;
+use App\Enums\AssetStatus;
 use App\Models\Inventory\Asset;
 use App\Models\Inventory\AssetLifecycle;
 use App\Models\Inventory\AssetOpname;
@@ -45,7 +47,7 @@ class ResolveInvalidAssignmentOpname
 
             Asset::withoutEvents(function () use ($asset) {
                 $asset->update([
-                    'status' => 'Tersedia',
+                    'status' => AssetStatus::TERSEDIA->value,
                 ]);
             });
 
@@ -59,8 +61,8 @@ class ResolveInvalidAssignmentOpname
 
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
-                'action_type' => 'Stock Opname',
-                'status' => 'Tersedia',
+                'action_type' => AssetLifecycleAction::STOCK_OPNAME->value,
+                'status' => AssetStatus::TERSEDIA->value,
                 'condition' => $asset->condition,
                 'location_id' => $asset->location_id,
                 'start_date' => $now,
@@ -68,7 +70,7 @@ class ResolveInvalidAssignmentOpname
                 'actor_id' => $admin->id,
                 'note' => $lifecycleNote,
                 'previous_state' => ['status' => Asset::STATUS_INVALID_ASSIGNMENT],
-                'new_state' => ['status' => 'Tersedia', 'location_id' => $locationId, 'opname_id' => $lockedOpname->id],
+                'new_state' => ['status' => AssetStatus::TERSEDIA->value, 'location_id' => $locationId, 'opname_id' => $lockedOpname->id],
             ]);
 
             if ((int) $asset->location_id !== $locationId) {

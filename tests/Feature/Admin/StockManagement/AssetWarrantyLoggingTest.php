@@ -15,7 +15,7 @@ class AssetWarrantyLoggingTest extends TestCase
     private function createAsset(array $overrides = []): Asset
     {
         return Asset::factory()->create(array_merge([
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
             'condition' => 'Baik',
             'warranty_date' => null,
         ], $overrides));
@@ -31,7 +31,7 @@ class AssetWarrantyLoggingTest extends TestCase
         $asset->update(['warranty_date' => '2027-05-15']);
 
         $log = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Perubahan garansi')
+            ->where('action_type', 'perubahan_garansi')
             ->first();
 
         $this->assertNotNull($log);
@@ -48,7 +48,7 @@ class AssetWarrantyLoggingTest extends TestCase
         $asset->update(['warranty_date' => '2028-01-20']);
 
         $log = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Perubahan garansi')
+            ->where('action_type', 'perubahan_garansi')
             ->first();
 
         $this->assertNotNull($log);
@@ -64,7 +64,7 @@ class AssetWarrantyLoggingTest extends TestCase
         $asset->update(['warranty_date' => null]);
 
         $log = AssetLifecycle::where('asset_id', $asset->id)
-            ->where('action_type', 'Perubahan garansi')
+            ->where('action_type', 'perubahan_garansi')
             ->first();
 
         $this->assertNotNull($log);
@@ -80,14 +80,14 @@ class AssetWarrantyLoggingTest extends TestCase
         ]);
 
         $asset->update([
-            'approval_status' => 'Pending:DM',
+            'approval_status' => 'pending_dm',
             'warranty_date' => '2027-05-15',
         ]);
 
         $this->assertSame(
             0,
             AssetLifecycle::where('asset_id', $asset->id)
-                ->where('action_type', 'Perubahan garansi')
+                ->where('action_type', 'perubahan_garansi')
                 ->count()
         );
     }

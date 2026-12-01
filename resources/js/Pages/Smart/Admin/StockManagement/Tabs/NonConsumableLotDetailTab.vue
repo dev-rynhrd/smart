@@ -138,7 +138,7 @@ const lotModelDisplay = computed(() => {
 });
 
 const availableUnitsCount = computed(() => {
-  return (props.units || []).filter(u => u.status === 'Tersedia').length;
+  return (props.units || []).filter(u => u.status === 'tersedia').length;
 });
 
 const totalUnitsCount = computed(() => {
@@ -192,8 +192,8 @@ onUnmounted(() => {
 
           <!-- 6. Nomor PO/Nomor Memo (dynamic) -->
           <p class="text-foreground">
-            <span class="text-foreground">{{ props.lot.entry_type === 'Hibah' ? t('inventory.memoNumber') : t('inventory.poNumber') }}:</span>
-            <template v-if="props.lot.entry_type === 'Hibah'">
+            <span class="text-foreground">{{ props.lot.entry_type === 'hibah' ? t('inventory.memoNumber') : t('inventory.poNumber') }}:</span>
+            <template v-if="props.lot.entry_type === 'hibah'">
               <a 
                 v-if="props.lot.memo_url"
                 :href="'/media/' + props.lot.memo_url"
@@ -211,8 +211,8 @@ onUnmounted(() => {
 
           <!-- 7. Tanggal Registrasi/Tanggal Hibah (dynamic) -->
           <p class="text-foreground">
-            <span class="text-foreground">{{ props.lot.entry_type === 'Hibah' ? t('inventory.grantDate') : t('inventory.registrationDate') }}:</span>
-            {{ formatDate(props.lot.entry_type === 'Hibah' ? (props.lot.date_of_grant || props.lot.date_of_receipt) : props.lot.date_of_receipt) }}
+            <span class="text-foreground">{{ props.lot.entry_type === 'hibah' ? t('inventory.grantDate') : t('inventory.registrationDate') }}:</span>
+            {{ formatDate(props.lot.entry_type === 'hibah' ? (props.lot.date_of_grant || props.lot.date_of_receipt) : props.lot.date_of_receipt) }}
           </p>
 
           <!-- 8. Organizer -->

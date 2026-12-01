@@ -66,7 +66,7 @@ class NewStockController extends Controller
             if ($request->boolean('input_lot')) {
                 if ($request->boolean('create_new_lot')) {
                     $entryType = $validated['entry_type'];
-                    $rawDate = ($entryType === 'Procurement')
+                    $rawDate = ($entryType === 'procurement')
                         ? $validated['purchase_date']
                         : $validated['date_of_grant'];
                     $date = Carbon::parse($rawDate);
@@ -76,7 +76,7 @@ class NewStockController extends Controller
                     $imageUploadService = app(\App\Services\ImageUploadService::class);
 
                     $memoUrl = null;
-                    if ($entryType === 'Hibah' && $request->hasFile('memo_file')) {
+                    if ($entryType === 'hibah' && $request->hasFile('memo_file')) {
                         $memoUrl = $imageUploadService->storeImageOrFile($request->file('memo_file'), 'memos');
                     }
 
@@ -91,7 +91,7 @@ class NewStockController extends Controller
                         'number' => $lotNumber,
                         'model_id' => $model->id,
                         'organizer_id' => $validated['organizer_id'],
-                        'vendor_id' => ($entryType === 'Procurement') ? ($validated['vendor_id'] ?? null) : null,
+                        'vendor_id' => ($entryType === 'procurement') ? ($validated['vendor_id'] ?? null) : null,
                         'legacy_vendor_id' => null,
                         'location_id' => $isConsumable ? ($validated['location_id'] ?? null) : null,
                         'unit_price' => $isConsumable ? ($validated['unit_price'] ?? null) : null,
@@ -99,12 +99,12 @@ class NewStockController extends Controller
                         'current_quantity' => $isConsumable ? (int) ($validated['initial_quantity'] ?? 0) : 0,
                         'image_url' => $lotPhotoUrl,
                         'entry_type' => $entryType,
-                        'po_number' => ($entryType === 'Procurement') ? ($validated['po_number'] ?? null) : null,
+                        'po_number' => ($entryType === 'procurement') ? ($validated['po_number'] ?? null) : null,
                         'purchase_grant_date' => $date,
-                        'memo_number' => ($entryType === 'Hibah') ? ($validated['memo_number'] ?? null) : null,
+                        'memo_number' => ($entryType === 'hibah') ? ($validated['memo_number'] ?? null) : null,
                         'memo_url' => $memoUrl,
                         'burden' => $validated['burden'],
-                        'project_id' => ($validated['burden'] === 'Project') ? ($validated['project_id'] ?? null) : null,
+                        'project_id' => ($validated['burden'] === 'project') ? ($validated['project_id'] ?? null) : null,
                     ]);
 
                     if ($isConsumable && $lot->model) {
@@ -120,12 +120,7 @@ class NewStockController extends Controller
                 if ($request->boolean('input_asset') && $lot) {
                     $lot->loadMissing(['model.type.category', 'organizer']);
 
-                    $rawCondition = $validated['condition'];
-                    $condition = match ($rawCondition) {
-                        'Good' => 'Bagus',
-                        'Damaged' => 'Rusak',
-                        default => $rawCondition,
-                    };
+                    $condition = $validated['condition'];
 
                     $photoUrl = null;
                     if ($request->hasFile('photo')) {
@@ -147,14 +142,14 @@ class NewStockController extends Controller
                     $serialNumber = ($quantity === 1) ? ($validated['serial_number'] ?? null) : null;
                     $warrantyDate = $validated['warranty_date'] ?? null;
                     foreach ($assetNumbers as $assetNumber) {
-                        $assetBurden = $validated['burden'] ?? 'Corporate';
+                        $assetBurden = $validated['burden'] ?? 'corporate';
                         $asset = Asset::create([
                             'number' => $assetNumber,
                             'serial_number' => $serialNumber,
                             'lot_id' => $lot->id,
                             'location_id' => $isSoft ? null : ($validated['location_id'] ?? null),
-                            'active_status' => 'Belum Aktif',
-                            'status' => 'Belum Diverifikasi',
+                            'active_status' => 'belum_aktif',
+                            'status' => 'belum_diverifikasi',
                             'condition' => $isSoft ? null : $condition,
                             'borrowing_type' => $validated['borrowing_type'],
                             'classification' => $validated['classification'],
@@ -164,7 +159,7 @@ class NewStockController extends Controller
                             'image_url' => $photoUrl,
                             'vehicle_registration' => $isKend ? ($validated['plate_number'] ?? null) : null,
                             'burden' => $assetBurden,
-                            'project_id' => $assetBurden === 'Project' ? ($validated['project_id'] ?? null) : null,
+                            'project_id' => $assetBurden === 'project' ? ($validated['project_id'] ?? null) : null,
                             'license_exp_date' => $isSoft ? ($validated['license_exp_date'] ?? null) : null,
                             'renewal_reminder' => $isSoft ? ($validated['renewal_reminder'] ?? null) : null,
                             'warranty_date' => $warrantyDate,

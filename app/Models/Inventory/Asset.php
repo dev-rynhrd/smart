@@ -50,7 +50,7 @@ class Asset extends Model
     {
         // 1. Log when an Asset is created
         static::created(function (Asset $asset) {
-            if ($asset->approval_status !== 'Pending:DM' && !str_starts_with($asset->status ?? '', 'Pending')) {
+            if ($asset->approval_status !== 'pending_dm' && !str_starts_with($asset->status ?? '', 'pending')) {
                 $note = 'Aset berhasil diregistrasi ke dalam sistem.';
                 $newState = null;
 
@@ -67,7 +67,7 @@ class Asset extends Model
 
                 AssetLifecycle::create([
                     'asset_id' => $asset->id,
-                    'action_type' => 'Registrasi',
+                    'action_type' => 'registrasi',
                     'status' => $asset->status,
                     'condition' => $asset->condition,
                     'location_id' => $asset->location_id,
@@ -91,7 +91,7 @@ class Asset extends Model
             $changed = array_intersect(array_keys($dirty), $tracked);
 
             if (!empty($changed)) {
-                $isPendingStatus = ($asset->isDirty('approval_status') && $asset->approval_status === 'Pending:DM');
+                $isPendingStatus = ($asset->isDirty('approval_status') && $asset->approval_status === 'pending_dm');
 
                 $isLicenseExtended = false;
                 $formattedNewDate = null;
@@ -102,7 +102,7 @@ class Asset extends Model
                     if ($newExpDate && (!$oldExpDate || $newExpDate->gt($oldExpDate))) {
                         $isLicenseExtended = true;
                         $formattedNewDate = $newExpDate->format('d-m-Y');
-                        $asset->status = 'Tersedia';
+                        $asset->status = 'tersedia';
                     }
                 }
 
@@ -135,7 +135,7 @@ class Asset extends Model
                     }
 
                     $actions[] = [
-                        'action_type' => 'Assignment',
+                        'action_type' => 'assignment',
                         'note' => $note,
                         'location_id' => $locId,
                         'previous_state' => [
@@ -157,8 +157,8 @@ class Asset extends Model
                     $oldApproval = $asset->getOriginal('approval_status');
 
                     $approval = null;
-                    $actionType = 'Perubahan status';
-                    if (!empty($oldApproval) || str_contains((string)$oldStatus, 'Pending')) {
+                    $actionType = 'perubahan_status';
+                    if (!empty($oldApproval) || str_starts_with((string) $oldStatus, 'pending')) {
                         $approval = AssetDeletionApproval::where('asset_id', $asset->id)
                             ->whereIn('decision', ['approved', 'rejected'])
                             ->orderBy('updated_at', 'desc')
@@ -166,7 +166,7 @@ class Asset extends Model
 
                         if ($approval) {
                             $decisionText = $approval->decision === 'approved' ? 'disetujui' : 'ditolak';
-                            $actionType = $approval->decision === 'approved' ? 'Persetujuan' : 'Penolakan';
+                            $actionType = $approval->decision === 'approved' ? 'persetujuan' : 'penolakan';
                             $note = $approval->dm_note ?? "Penghapusan aset dengan kondisi {$approval->proposed_condition} {$decisionText} oleh DM IFS.";
                         } else {
                             $note = "Status diubah dari '{$oldStatus}' menjadi '{$newStatus}'.";
@@ -174,7 +174,7 @@ class Asset extends Model
                     } else {
                         if ($isLicenseExtended) {
                             $note = "Lisensi software telah diperpanjang hingga {$formattedNewDate}.";
-                        } elseif ($newStatus === 'Lisensi Kedaluwarsa') {
+                        } elseif ($newStatus === 'lisensi_kedaluwarsa') {
                             $expDate = $asset->license_exp_date ? Carbon::parse($asset->license_exp_date)->format('d-m-Y') : null;
                             $note = $expDate ? "Lisensi software telah kedaluwarsa pada {$expDate}." : "Lisensi software telah kedaluwarsa.";
                         } else {
@@ -200,7 +200,7 @@ class Asset extends Model
                     $note = "Kondisi fisik diubah dari '{$oldCondition}' menjadi '{$newCondition}'.";
 
                     $actions[] = [
-                        'action_type' => 'Perubahan kondisi',
+                        'action_type' => 'perubahan_kondisi',
                         'note' => $note,
                         'location_id' => $asset->location_id,
                         'previous_state' => ['condition' => $oldCondition],
@@ -222,7 +222,7 @@ class Asset extends Model
                     }
 
                     $actions[] = [
-                        'action_type' => 'Quality Control',
+                        'action_type' => 'quality_control',
                         'note' => $note,
                         'location_id' => $asset->location_id,
                         'previous_state' => [
@@ -244,7 +244,7 @@ class Asset extends Model
                     $note = "Lokasi dipindahkan dari '{$oldLoc}' ke '{$newLoc}.'";
 
                     $actions[] = [
-                        'action_type' => 'Pemindahan',
+                        'action_type' => 'pemindahan',
                         'note' => $note,
                         'location_id' => $asset->location_id,
                         'previous_state' => [
@@ -267,7 +267,7 @@ class Asset extends Model
                     $note = "Tanggal berakhir garansi diubah dari '{$oldDate}' menjadi '{$newDate}'.";
 
                     $actions[] = [
-                        'action_type' => 'Perubahan garansi',
+                        'action_type' => 'perubahan_garansi',
                         'note' => $note,
                         'location_id' => $asset->location_id,
                         'previous_state' => [
@@ -316,8 +316,8 @@ class Asset extends Model
 
             // Sync dedicated asset_location_assignments table for O(1) Start/End Time queries
             $statusLeftAssigned = $asset->isDirty('status')
-                && $asset->getOriginal('status') === 'Di-assign (LT)'
-                && $asset->status !== 'Di-assign (LT)';
+                && $asset->getOriginal('status') === 'di_assign_lt'
+                && $asset->status !== 'di_assign_lt';
 
             if ($asset->isDirty('is_assigned_to_location') || $asset->isDirty('location_pic_id') || $statusLeftAssigned) {
                 $assignmentNow = now();
@@ -350,13 +350,13 @@ class Asset extends Model
         });
     }
 
-    public const STATUS_INVALID_ASSIGNMENT = 'Assignment Tak Valid';
+    public const STATUS_INVALID_ASSIGNMENT = 'assignment_tak_valid';
 
     public const DISALLOWED_MAINTENANCE_STATUSES = [
-        'Belum Diverifikasi',
-        'Verifikasi Ditolak',
-        'Lisensi Kedaluwarsa',
-        'Dihapus',
+        'belum_diverifikasi',
+        'verifikasi_ditolak',
+        'lisensi_kedaluwarsa',
+        'dihapus',
     ];
 
     /**
@@ -364,7 +364,7 @@ class Asset extends Model
      */
     public function allowsMaintenance(): bool
     {
-        if (in_array($this->active_status, ['Tidak Aktif', 'Belum Aktif'], true)) {
+        if (in_array($this->active_status, ['tidak_aktif', 'belum_aktif'], true)) {
             return false;
         }
 
@@ -383,11 +383,11 @@ class Asset extends Model
     }
 
     protected $attributes = [
-        'active_status' => 'Belum Aktif',
-        'status' => 'Belum Diverifikasi',
-        'borrowing_type' => 'LT',
-        'classification' => 'Aset',
-        'burden' => 'Corporate',
+        'active_status' => 'belum_aktif',
+        'status' => 'belum_diverifikasi',
+        'borrowing_type' => 'lt',
+        'classification' => 'aset',
+        'burden' => 'corporate',
         'is_assigned_to_location' => false,
         'is_non_owned' => false,
     ];
@@ -556,7 +556,7 @@ class Asset extends Model
      */
     public function getBaseStatusAttribute(): string
     {
-        return $this->status ?? 'Tersedia';
+        return $this->status ?? 'tersedia';
     }
 
     /**
@@ -640,7 +640,7 @@ class Asset extends Model
      */
     public function getActiveBorrowingAttribute(): ?array
     {
-        if (!$this->hasStatus('Dipinjam (ST)') && !$this->hasStatus('Di-assign (LT)') && !$this->hasStatus('Dipinjam (sewa)')) {
+        if (!$this->hasStatus('dipinjam_st') && !$this->hasStatus('di_assign_lt') && !$this->hasStatus('dipinjam_sewa')) {
             return null;
         }
 
@@ -878,7 +878,7 @@ class Asset extends Model
         $overdueAssets = static::with(['lot.model.brand', 'lot.model.type.category'])
             ->whereNotNull('license_exp_date')
             ->whereDate('license_exp_date', '<', $today)
-            ->whereNotIn('status', ['Dihapus', 'Lisensi Kedaluwarsa', 'Belum Diverifikasi'])
+            ->whereNotIn('status', ['dihapus', 'lisensi_kedaluwarsa', 'belum_diverifikasi'])
             ->whereHas('lot.model.type.category', function ($query) {
                 $query->where('code', 'SOFT')
                     ->orWhereRaw('LOWER(name) = ?', ['software']);
@@ -889,7 +889,7 @@ class Asset extends Model
         $notificationService = app(NotificationService::class);
 
         foreach ($overdueAssets as $asset) {
-            $asset->status = 'Lisensi Kedaluwarsa';
+            $asset->status = 'lisensi_kedaluwarsa';
             $asset->save();
             $count++;
 

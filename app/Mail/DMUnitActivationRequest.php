@@ -94,10 +94,10 @@ class DMUnitActivationRequest extends Mailable
         $this->actionUrl = url('/smart/approve-activation?search=' . urlencode($this->asset->number));
 
         $this->conditionLabel = match ($this->asset->condition) {
-            'Bagus', 'Good' => 'Good',
-            'Rusak', 'Damaged' => 'Damaged',
-            'Rusak Total', 'Total Damage' => 'Total Damage',
-            'Hilang', 'Lost' => 'Lost',
+            'bagus', 'Bagus', 'Good' => 'Good',
+            'rusak', 'Rusak', 'Damaged' => 'Damaged',
+            'rusak_total', 'Rusak Total', 'Total Damage' => 'Total Damage',
+            'hilang', 'Hilang', 'Lost' => 'Lost',
             default => $this->asset->condition ?? '-',
         };
     }

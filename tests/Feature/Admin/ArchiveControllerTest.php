@@ -36,10 +36,10 @@ class ArchiveControllerTest extends TestCase
         $asset = Asset::factory()->create([
             'lot_id' => $lot->id,
             'location_id' => $location->id,
-            'active_status' => 'Aktif',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
-            'borrowing_type' => 'LT',
+            'active_status' => 'aktif',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
+            'borrowing_type' => 'lt',
         ]);
 
         $returnAt = now()->subHours(2)->startOfMinute();

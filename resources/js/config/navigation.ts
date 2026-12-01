@@ -96,14 +96,6 @@ export const mainNavigation: NavSection[] = [
                 permission: 'inventory.view',
             },
             {
-                id: 'employees',
-                title: 'Daftar Karyawan',
-                titleKey: 'nav.items.employees',
-                href: '/smart/employee-list',
-                icon: Users,
-                permission: 'karyawan.view',
-            },
-            {
                 id: 'pending_activation',
                 title: 'Daftar Pending Aktivasi',
                 titleKey: 'nav.items.pendingActivation',
@@ -150,6 +142,14 @@ export const mainNavigation: NavSection[] = [
                 icon: LayoutList,
                 badge: undefined,
                 permission: ['requests.inbox.view', 'requests.fulfill', 'requests.archive.view'],
+            },
+            {
+                id: 'employees',
+                title: 'Daftar Karyawan',
+                titleKey: 'nav.items.employees',
+                href: '/smart/employee-list',
+                icon: Users,
+                permission: 'karyawan.view',
             },
         ],
     },
@@ -328,6 +328,13 @@ export const ifsNavigation: NavSection[] = [
                 icon: ScrollText,
                 permission: 'inventory.view',
             },
+        ],
+    },
+    {
+        id: 'requests',
+        title: 'Permintaan',
+        titleKey: 'nav.sections.requests',
+        items: [
             {
                 id: 'employees',
                 title: 'Daftar Karyawan',

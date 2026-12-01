@@ -25,16 +25,16 @@ use Illuminate\Validation\ValidationException;
 class RecordAssetOpname
 {
     public const ALLOWED_CONDITIONS = [
-        'Bagus',
-        'Rusak',
-        'Ditandai Rusak Total',
+        'bagus',
+        'rusak',
+        'ditandai_rusak_total',
     ];
 
     public const DISALLOWED_ASSET_STATUSES = [
-        'Belum Diverifikasi',
-        'Verifikasi Ditolak',
-        'Lisensi Kedaluwarsa',
-        'Dihapus',
+        'belum_diverifikasi',
+        'verifikasi_ditolak',
+        'lisensi_kedaluwarsa',
+        'dihapus',
     ];
 
     public function __construct(
@@ -89,7 +89,7 @@ class RecordAssetOpname
 
             // Inherit desktop Edit Asset restriction: location cannot be edited while assigned to a location
             // unless the assignment is returned to storage or transferred to another location.
-            if ($expectedStatus === 'Di-assign (LT)'
+            if ($expectedStatus === 'di_assign_lt'
                 && $lockedAsset->is_assigned_to_location
                 && in_array($assignmentAction, ['match', 'location_pic_update'], true)
             ) {
@@ -112,7 +112,7 @@ class RecordAssetOpname
                 : null;
 
             // Short-term & rental borrowings never allow holder/assignment edits during Opname
-            if (in_array($expectedStatus, ['Dipinjam (ST)', 'Dipinjam (sewa)'], true)) {
+            if (in_array($expectedStatus, ['dipinjam_st', 'dipinjam_sewa'], true)) {
                 if ($assignmentAction !== 'match') {
                     throw ValidationException::withMessages([
                         'assignment_action' => ['Aset berstatus Dipinjam (ST/Sewa) tidak dapat diubah peminjamnya melalui Opname.'],
@@ -138,7 +138,7 @@ class RecordAssetOpname
             }
 
             // Tersedia branch
-            if ($expectedStatus === 'Tersedia') {
+            if ($expectedStatus === 'tersedia') {
                 if ($assignmentAction === 'match') {
                     return $this->finalizeSimpleOpname(
                         $lockedAsset,
@@ -224,7 +224,7 @@ class RecordAssetOpname
             }
 
             // Location + PIC assignment (directly editable)
-            if ($expectedStatus === 'Di-assign (LT)' && $lockedAsset->is_assigned_to_location) {
+            if ($expectedStatus === 'di_assign_lt' && $lockedAsset->is_assigned_to_location) {
                 return $this->handleLocationAssignmentOpname(
                     $lockedAsset,
                     $auditor,
@@ -245,7 +245,7 @@ class RecordAssetOpname
             }
 
             // Request-based Di-assign (LT)
-            if ($expectedStatus === 'Di-assign (LT)') {
+            if ($expectedStatus === 'di_assign_lt') {
                 if ($assignmentAction === 'match') {
                     return $this->finalizeSimpleOpname(
                         $lockedAsset,
@@ -343,7 +343,7 @@ class RecordAssetOpname
             ]);
         }
 
-        if (in_array($asset->active_status, ['Tidak Aktif', 'Belum Aktif'], true)
+        if (in_array($asset->active_status, ['tidak_aktif', 'belum_aktif'], true)
             || in_array($asset->status, self::DISALLOWED_ASSET_STATUSES, true)
             || !empty($asset->approval_status)
         ) {
@@ -355,7 +355,7 @@ class RecordAssetOpname
 
     private function resolveExpectedHolderId(Asset $asset): ?int
     {
-        if ($asset->status === 'Di-assign (LT)') {
+        if ($asset->status === 'di_assign_lt') {
             if ($asset->is_assigned_to_location) {
                 return $asset->location_pic_id;
             }
@@ -363,7 +363,7 @@ class RecordAssetOpname
             return $asset->active_borrowing['user_id'] ?? null;
         }
 
-        if (in_array($asset->status, ['Dipinjam (ST)', 'Dipinjam (sewa)'], true)) {
+        if (in_array($asset->status, ['dipinjam_st', 'dipinjam_sewa'], true)) {
             return $asset->active_borrowing['user_id'] ?? null;
         }
 
@@ -415,7 +415,7 @@ class RecordAssetOpname
 
         if (array_key_exists('borrowing_type', $data) && $data['borrowing_type'] !== null && $data['borrowing_type'] !== '') {
             $newBorrowingType = (string) $data['borrowing_type'];
-            $isBorrowedOrAssigned = in_array($expectedStatus, ['Dipinjam (ST)', 'Dipinjam (sewa)', 'Di-assign (LT)'], true);
+            $isBorrowedOrAssigned = in_array($expectedStatus, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt'], true);
             if ($isBorrowedOrAssigned && $newBorrowingType !== $asset->borrowing_type) {
                 throw ValidationException::withMessages([
                     'borrowing_type' => ['Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign.'],
@@ -454,7 +454,7 @@ class RecordAssetOpname
 
         if (array_key_exists('burden', $data) && $data['burden'] !== null && $data['burden'] !== '') {
             $newBurden = (string) $data['burden'];
-            $newProjectId = $newBurden === 'Project' && !empty($data['project_id']) ? (int) $data['project_id'] : null;
+            $newProjectId = $newBurden === 'project' && !empty($data['project_id']) ? (int) $data['project_id'] : null;
             if ($newBurden !== $asset->burden || $newProjectId !== ($asset->project_id ? (int) $asset->project_id : null)) {
                 $attributes['burden'] = $newBurden;
                 $attributes['project_id'] = $newProjectId;
@@ -637,7 +637,7 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
+            'stock_opname',
             $expectedStatus,
             $observedCondition,
             $observedLocationId,
@@ -690,7 +690,7 @@ class RecordAssetOpname
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_INVALID_ASSIGNMENT,
             'resolution_status' => AssetOpname::RESOLUTION_FOLLOW_UP,
-            'expected_status' => 'Tersedia',
+            'expected_status' => 'tersedia',
             'observed_status' => Asset::STATUS_INVALID_ASSIGNMENT,
             'expected_holder_id' => null,
             'observed_holder_id' => $observedHolder->id,
@@ -708,13 +708,13 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Assignment Tak Valid',
+            'assignment_tak_valid',
             Asset::STATUS_INVALID_ASSIGNMENT,
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             "Assignment ke {$holderLabel} ditemukan tidak valid saat stock opname. Periksa dan tentukan apakah assignment akan disahkan atau dibatalkan.",
-            ['status' => 'Tersedia'],
+            ['status' => 'tersedia'],
             [
                 'status' => Asset::STATUS_INVALID_ASSIGNMENT,
                 'observed_holder_id' => $observedHolder->id,
@@ -725,13 +725,13 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
+            'stock_opname',
             Asset::STATUS_INVALID_ASSIGNMENT,
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             $this->buildOpnameLifecycleNote($changedLabels, true),
-            ['status' => 'Tersedia'],
+            ['status' => 'tersedia'],
             [
                 'status' => Asset::STATUS_INVALID_ASSIGNMENT,
                 'observed_holder_id' => $observedHolder->id,
@@ -760,7 +760,7 @@ class RecordAssetOpname
         $picUser = $this->resolveActiveLocationPic($data);
 
         $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
-            'status' => 'Di-assign (LT)',
+            'status' => 'di_assign_lt',
             'is_assigned_to_location' => true,
             'location_pic_id' => $picUser->id,
         ]));
@@ -770,8 +770,8 @@ class RecordAssetOpname
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_PHYSICAL_UPDATE,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Tersedia',
-            'observed_status' => 'Di-assign (LT)',
+            'expected_status' => 'tersedia',
+            'observed_status' => 'di_assign_lt',
             'expected_holder_id' => null,
             'observed_holder_id' => $picUser->id,
             'expected_location_id' => $expectedLocationId,
@@ -786,14 +786,14 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
-            'Di-assign (LT)',
+            'stock_opname',
+            'di_assign_lt',
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             $this->buildOpnameLifecycleNote($changedLabels, true),
-            ['status' => 'Tersedia', 'location_id' => $expectedLocationId],
-            ['status' => 'Di-assign (LT)', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
+            ['status' => 'tersedia', 'location_id' => $expectedLocationId],
+            ['status' => 'di_assign_lt', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
             $now
         );
 
@@ -821,7 +821,7 @@ class RecordAssetOpname
             $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
                 'is_assigned_to_location' => false,
                 'location_pic_id' => null,
-                'status' => 'Tersedia',
+                'status' => 'tersedia',
             ]));
 
             $opname = AssetOpname::create([
@@ -829,8 +829,8 @@ class RecordAssetOpname
                 'auditor_id' => $auditor->id,
                 'outcome' => AssetOpname::OUTCOME_UNRECORDED_RETURN,
                 'resolution_status' => AssetOpname::RESOLUTION_DONE,
-                'expected_status' => 'Di-assign (LT)',
-                'observed_status' => 'Tersedia',
+                'expected_status' => 'di_assign_lt',
+                'observed_status' => 'tersedia',
                 'expected_holder_id' => $expectedHolderId,
                 'observed_holder_id' => null,
                 'expected_location_id' => $expectedLocationId,
@@ -845,14 +845,14 @@ class RecordAssetOpname
 
             $this->appendLifecycle(
                 $asset,
-                'Stock Opname',
-                'Tersedia',
+                'stock_opname',
+                'tersedia',
                 $observedCondition,
                 $observedLocationId,
                 $auditor->id,
                 $this->buildOpnameLifecycleNote($changedLabels, true),
-                ['status' => 'Di-assign (LT)', 'is_assigned_to_location' => true, 'location_id' => $expectedLocationId],
-                ['status' => 'Tersedia', 'is_assigned_to_location' => false, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
+                ['status' => 'di_assign_lt', 'is_assigned_to_location' => true, 'location_id' => $expectedLocationId],
+                ['status' => 'tersedia', 'is_assigned_to_location' => false, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
                 $now
             );
 
@@ -872,8 +872,8 @@ class RecordAssetOpname
                 'auditor_id' => $auditor->id,
                 'outcome' => AssetOpname::OUTCOME_PHYSICAL_UPDATE,
                 'resolution_status' => AssetOpname::RESOLUTION_DONE,
-                'expected_status' => 'Di-assign (LT)',
-                'observed_status' => 'Di-assign (LT)',
+                'expected_status' => 'di_assign_lt',
+                'observed_status' => 'di_assign_lt',
                 'expected_holder_id' => $expectedHolderId,
                 'observed_holder_id' => $picUser->id,
                 'expected_location_id' => $expectedLocationId,
@@ -888,8 +888,8 @@ class RecordAssetOpname
 
             $this->appendLifecycle(
                 $asset,
-                'Stock Opname',
-                'Di-assign (LT)',
+                'stock_opname',
+                'di_assign_lt',
                 $observedCondition,
                 $observedLocationId,
                 $auditor->id,
@@ -911,7 +911,7 @@ class RecordAssetOpname
             $extraAttributes,
             $changedLabels,
             $physicalChanged,
-            'Di-assign (LT)',
+            'di_assign_lt',
             $expectedHolderId,
             $expectedLocationId,
             $expectedCondition,
@@ -1003,7 +1003,7 @@ class RecordAssetOpname
         $req = $closed['request'];
 
         $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
-            'status' => 'Tersedia',
+            'status' => 'tersedia',
         ]));
 
         $opname = AssetOpname::create([
@@ -1011,8 +1011,8 @@ class RecordAssetOpname
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_UNRECORDED_RETURN,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Di-assign (LT)',
-            'observed_status' => 'Tersedia',
+            'expected_status' => 'di_assign_lt',
+            'observed_status' => 'tersedia',
             'expected_holder_id' => $expectedHolderId,
             'observed_holder_id' => null,
             'expected_location_id' => $expectedLocationId,
@@ -1028,14 +1028,14 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
-            'Tersedia',
+            'stock_opname',
+            'tersedia',
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             $this->buildOpnameLifecycleNote($changedLabels, true),
-            ['status' => 'Di-assign (LT)', 'holder_id' => $expectedHolderId],
-            ['status' => 'Tersedia', 'opname_id' => $opname->id],
+            ['status' => 'di_assign_lt', 'holder_id' => $expectedHolderId],
+            ['status' => 'tersedia', 'opname_id' => $opname->id],
             $now,
             $req?->id,
             $fulfillment?->id
@@ -1078,7 +1078,7 @@ class RecordAssetOpname
 
         Asset::withoutEvents(function () use ($asset, $picUser) {
             $asset->update([
-                'status' => 'Di-assign (LT)',
+                'status' => 'di_assign_lt',
                 'is_assigned_to_location' => true,
                 'location_pic_id' => $picUser->id,
             ]);
@@ -1089,8 +1089,8 @@ class RecordAssetOpname
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_DIRECT_TRANSFER,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Di-assign (LT)',
-            'observed_status' => 'Di-assign (LT)',
+            'expected_status' => 'di_assign_lt',
+            'observed_status' => 'di_assign_lt',
             'expected_holder_id' => $expectedHolderId,
             'observed_holder_id' => $picUser->id,
             'expected_location_id' => $expectedLocationId,
@@ -1110,14 +1110,14 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Assignment',
-            'Di-assign (LT)',
+            'assignment',
+            'di_assign_lt',
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             "Transfer hasil Stock Opname dan di-assign ke lokasi {$locationName} dengan PIC {$picLabel}.",
-            ['status' => 'Di-assign (LT)', 'holder_id' => $expectedHolderId, 'is_assigned_to_location' => false],
-            ['status' => 'Di-assign (LT)', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
+            ['status' => 'di_assign_lt', 'holder_id' => $expectedHolderId, 'is_assigned_to_location' => false],
+            ['status' => 'di_assign_lt', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'location_id' => $observedLocationId, 'opname_id' => $opname->id],
             $now,
             null,
             null
@@ -1125,14 +1125,14 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
-            'Di-assign (LT)',
+            'stock_opname',
+            'di_assign_lt',
             $observedCondition,
             $observedLocationId,
             $auditor->id,
             $this->buildOpnameLifecycleNote($changedLabels, true),
-            ['status' => 'Di-assign (LT)', 'holder_id' => $expectedHolderId, 'is_assigned_to_location' => false],
-            ['status' => 'Di-assign (LT)', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'opname_id' => $opname->id],
+            ['status' => 'di_assign_lt', 'holder_id' => $expectedHolderId, 'is_assigned_to_location' => false],
+            ['status' => 'di_assign_lt', 'is_assigned_to_location' => true, 'location_pic_id' => $picUser->id, 'opname_id' => $opname->id],
             $now,
             null,
             null
@@ -1195,8 +1195,8 @@ class RecordAssetOpname
             'auditor_id' => $auditor->id,
             'outcome' => AssetOpname::OUTCOME_DIRECT_TRANSFER,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Di-assign (LT)',
-            'observed_status' => 'Di-assign (LT)',
+            'expected_status' => 'di_assign_lt',
+            'observed_status' => 'di_assign_lt',
             'expected_holder_id' => $fromUser->id,
             'observed_holder_id' => $toUser->id,
             'expected_location_id' => $expectedLocationId,
@@ -1224,14 +1224,14 @@ class RecordAssetOpname
 
         $this->appendLifecycle(
             $asset,
-            'Stock Opname',
-            'Di-assign (LT)',
-            $observedCondition ?? $asset->condition ?? 'Bagus',
+            'stock_opname',
+            'di_assign_lt',
+            $observedCondition ?? $asset->condition ?? 'bagus',
             $observedLocationId ?? $asset->location_id,
             $auditor->id,
             $this->buildOpnameLifecycleNote($changedLabels, true),
-            ['status' => 'Di-assign (LT)', 'holder_id' => $fromUser->id],
-            ['status' => 'Di-assign (LT)', 'holder_id' => $toUser->id, 'request_id' => $newRequest->id, 'opname_id' => $opname->id],
+            ['status' => 'di_assign_lt', 'holder_id' => $fromUser->id],
+            ['status' => 'di_assign_lt', 'holder_id' => $toUser->id, 'request_id' => $newRequest->id, 'opname_id' => $opname->id],
             $now,
             $newRequest->id,
             $newFulfillment?->id

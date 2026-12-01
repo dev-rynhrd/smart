@@ -135,7 +135,7 @@ const burdenDisplay = computed(() => {
   const asset = props.approval?.asset_details;
   const burden = asset?.burden || props.approval?.burden;
   if (!burden) return '-';
-  if (burden === 'Project') {
+  if (burden === 'project') {
     const prjNo = asset?.project_no || props.approval?.project_no;
     const prjName = asset?.project_name || props.approval?.project_name;
     if (prjNo && prjName) return `Project [${prjNo}] ${prjName}`;
@@ -143,13 +143,13 @@ const burdenDisplay = computed(() => {
     if (prjName) return `Project ${prjName}`;
     return 'Project';
   }
-  return burden;
+  return burden === 'corporate' ? 'Corporate' : burden;
 });
 
 const getClassificationLabel = (c?: string | null) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -290,7 +290,7 @@ const isApprovalLocationActive = computed(() => {
                     <StatusBadge 
                       :active-status="approval.asset_details?.active_status ?? approval.active_status"
                       :status="approval.previous_status ?? approval.asset_details?.status ?? approval.status" 
-                      :approval-status="mode === 'pending' ? (approval.approval_status ?? approval.asset_details?.approval_status ?? 'Pending:DM') : undefined" 
+                      :approval-status="mode === 'pending' ? (approval.approval_status ?? approval.asset_details?.approval_status ?? 'pending_dm') : undefined" 
                     />
                     <span v-if="hasCondition(approval.previous_condition || approval.asset_details?.condition) && !isSoft(approval)" :class="getConditionClass(approval.previous_condition || approval.asset_details?.condition)">
                       {{ getConditionLabel(approval.previous_condition || approval.asset_details?.condition) }}
@@ -302,9 +302,9 @@ const isApprovalLocationActive = computed(() => {
                     <span>{{ hasCondition(approval.previous_condition || approval.asset_details?.condition) && !isSoft(approval) ? t('approvals.postApprovalStatusConditionLabel') : t('inventory.status') + ':' }}</span>
                     <template v-if="approval.decision === 'approved'">
                       <StatusBadge
-                        active-status="Aktif"
+                        active-status="aktif"
                         :status="approval.previous_status ?? approval.asset_details?.status ?? approval.status"
-                        approval-status="Pending:BoD/BoC"
+                        approval-status="pending_bod_boc"
                       />
                       <span v-if="hasCondition(approval.proposed_condition || approval.proposed_status) && !isSoft(approval)" :class="getConditionClass(approval.proposed_condition || approval.proposed_status)">
                         {{ getConditionLabel(approval.proposed_condition || approval.proposed_status) }}
@@ -382,7 +382,7 @@ const isApprovalLocationActive = computed(() => {
 
                       <!-- 14. Jenis peminjaman (from "Jenis") -->
                       <p v-if="approval.asset_details?.borrowing_type || approval.asset_details?.type || approval.borrowing_type || approval.type" class="text-foreground">
-                        {{ t('inventory.borrowingType') }}: {{ approval.asset_details?.borrowing_type || approval.asset_details?.type || approval.borrowing_type || approval.type }}
+                        {{ t('inventory.borrowingType') }}: {{ String(approval.asset_details?.borrowing_type || approval.asset_details?.type || approval.borrowing_type || approval.type).toUpperCase() }}
                       </p>
 
                       <!-- 15. Klasifikasi -->
@@ -432,7 +432,7 @@ const isApprovalLocationActive = computed(() => {
 
               <!-- Lost Document Button (Conditional if Hilang) -->
               <Button 
-                v-if="approval.proposed_condition === 'Hilang' || approval.proposed_status === 'Hilang'"
+                v-if="approval.proposed_condition === 'hilang' || approval.proposed_status === 'hilang'"
                 @click="openMemoFile(approval.lost_doc_url)"
                 variant="warning"
                 size="lg"

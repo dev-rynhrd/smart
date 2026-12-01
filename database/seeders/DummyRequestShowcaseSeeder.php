@@ -94,7 +94,7 @@ class DummyRequestShowcaseSeeder extends Seeder
             $assetIds = $fulfillments->pluck('asset_id')->filter()->unique();
 
             if ($assetIds->isNotEmpty()) {
-                Asset::whereIn('id', $assetIds)->update(['status' => 'Tersedia']);
+                Asset::whereIn('id', $assetIds)->update(['status' => 'tersedia']);
                 AssetLifecycle::whereIn('asset_id', $assetIds)->delete();
             }
 
@@ -110,21 +110,21 @@ class DummyRequestShowcaseSeeder extends Seeder
 
         // Ensure baseline showcase asset 01621-ACC-AM-CFS-PTRE-26 (ID 1) retains its original LT borrowing type
         Asset::where('id', 1)->where('number', '01621-ACC-AM-CFS-PTRE-26')->update([
-            'borrowing_type' => 'LT',
-            'status' => 'Tersedia',
+            'borrowing_type' => 'lt',
+            'status' => 'tersedia',
         ]);
 
         // 3. Locate available Non-Consumable Assets for Assignment & Borrowing
-        $ltAssets = Asset::where('borrowing_type', 'LT')
-            ->where('status', 'Tersedia')
+        $ltAssets = Asset::where('borrowing_type', 'lt')
+            ->where('status', 'tersedia')
             ->whereNull('approval_status')
             ->take(2)
             ->get();
 
         $ltIds = $ltAssets->pluck('id')->toArray();
 
-        $stAssets = Asset::where('borrowing_type', 'ST')
-            ->where('status', 'Tersedia')
+        $stAssets = Asset::where('borrowing_type', 'st')
+            ->where('status', 'tersedia')
             ->whereNull('approval_status')
             ->whereNotIn('id', $ltIds)
             ->take(4)
@@ -133,19 +133,19 @@ class DummyRequestShowcaseSeeder extends Seeder
         if ($stAssets->count() < 4) {
             $needed = 4 - $stAssets->count();
             $excludeIds = array_merge($ltIds, $stAssets->pluck('id')->toArray());
-            $additional = Asset::where('borrowing_type', 'LT')
-                ->where('status', 'Tersedia')
+            $additional = Asset::where('borrowing_type', 'lt')
+                ->where('status', 'tersedia')
                 ->whereNull('approval_status')
                 ->whereNotIn('id', $excludeIds)
                 ->take($needed)
                 ->get();
             foreach ($additional as $add) {
                 Asset::withoutLifecycleLogging(function () use ($add) {
-                    $add->update(['borrowing_type' => 'ST']);
+                    $add->update(['borrowing_type' => 'st']);
                 });
             }
-            $stAssets = Asset::where('borrowing_type', 'ST')
-                ->where('status', 'Tersedia')
+            $stAssets = Asset::where('borrowing_type', 'st')
+                ->where('status', 'tersedia')
                 ->whereNull('approval_status')
                 ->whereNotIn('id', $ltIds)
                 ->take(4)
@@ -335,11 +335,11 @@ class DummyRequestShowcaseSeeder extends Seeder
         int $adminUserId
     ): SmartRequest {
         $newAssetStatus = match ($requestType) {
-            'rent' => 'Dipinjam (sewa)',
-            'st' => 'Dipinjam (ST)',
-            default => 'Di-assign (LT)',
+            'rent' => 'dipinjam_sewa',
+            'st' => 'dipinjam_st',
+            default => 'di_assign_lt',
         };
-        $lifecycleAction = in_array($requestType, ['st', 'rent'], true) ? 'Peminjaman' : 'Assignment';
+        $lifecycleAction = in_array($requestType, ['st', 'rent'], true) ? 'peminjaman' : 'assignment';
         $actionTypeLabel = match ($requestType) {
             'st' => 'Peminjaman (ST)',
             'rent' => 'Peminjaman (Sewa)',
@@ -405,13 +405,13 @@ class DummyRequestShowcaseSeeder extends Seeder
             'fulfillment_id' => $fulfillment->id,
             'action_type' => $lifecycleAction,
             'status' => $newAssetStatus,
-            'condition' => $asset->condition ?? 'Bagus',
+            'condition' => $asset->condition ?? 'bagus',
             'location_id' => $asset->location_id,
             'start_date' => $startDate,
             'end_date' => null,
             'actor_id' => $user->id,
             'note' => $lifecycleNote,
-            'previous_state' => ['status' => 'Tersedia'],
+            'previous_state' => ['status' => 'tersedia'],
             'new_state' => [
                 'status' => $newAssetStatus,
                 'borrower_id' => $user->id,
@@ -497,20 +497,20 @@ class DummyRequestShowcaseSeeder extends Seeder
             'asset_id' => $asset->id,
             'request_id' => $req->id,
             'fulfillment_id' => RequestFulfillment::whereIn('request_item_id', $itemIds)->value('id'),
-            'action_type' => 'Pengembalian',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'action_type' => 'pengembalian',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'location_id' => $asset->location_id,
             'start_date' => $returnDate,
             'end_date' => null,
             'actor_id' => $adminUserId,
             'note' => "Pengembalian {$actionLabel} {$requestNumber} dari {$user->name} ({$user->employee_id}).",
-            'previous_state' => ['status' => 'Dipinjam (ST)'],
-            'new_state' => ['status' => 'Tersedia'],
+            'previous_state' => ['status' => 'dipinjam_st'],
+            'new_state' => ['status' => 'tersedia'],
         ]);
 
         Asset::withoutLifecycleLogging(function () use ($asset) {
-            $asset->update(['status' => 'Tersedia']);
+            $asset->update(['status' => 'tersedia']);
         });
         $req->update(['status' => 'success']);
 

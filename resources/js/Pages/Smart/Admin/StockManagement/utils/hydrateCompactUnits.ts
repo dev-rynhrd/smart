@@ -126,7 +126,7 @@ function indexUnitAndAccumulateFacets(
   const tokens = parseAssetStatuses(u.status, u.approval_status, u.active_status);
   u._statusTokens = tokens;
 
-  const isInactive = String(u.active_status || '').trim().toLowerCase() === 'tidak aktif';
+  const isInactive = String(u.active_status || '').trim().toLowerCase() === 'tidak_aktif';
   u._isInactive = isInactive;
 
   let isStandard = true;
@@ -134,11 +134,11 @@ function indexUnitAndAccumulateFacets(
     let hasNonPending = false;
     for (let i = 0; i < tokens.length; i++) {
       const lower = tokens[i].toLowerCase();
-      if (lower === 'belum diverifikasi') {
+      if (lower === 'belum_diverifikasi') {
         isStandard = false;
         break;
       }
-      if (lower !== 'belum aktif' && lower !== 'aktif' && lower !== 'tidak aktif' && !lower.startsWith('pending')) {
+      if (lower !== 'belum_aktif' && lower !== 'aktif' && lower !== 'tidak_aktif' && !lower.startsWith('pending')) {
         hasNonPending = true;
       }
     }
@@ -156,7 +156,7 @@ function indexUnitAndAccumulateFacets(
     if (!isInactive) {
       activeStandardUnits.push(u);
       for (let i = 0; i < tokens.length; i++) {
-        if (tokens[i] && tokens[i].toLowerCase() !== 'tidak aktif') {
+        if (tokens[i] && tokens[i].toLowerCase() !== 'tidak_aktif') {
           activeStandardStatusSet.add(tokens[i]);
         }
       }
@@ -256,7 +256,7 @@ export function prepareUnitsBundle(
         lotInfo?.legacy_vendor ||
         '-';
 
-      const borrowingType = sparse?.bt || 'LT';
+      const borrowingType = sparse?.bt || 'lt';
       const projectId = sparse?.pi ?? lotInfo?.project_id ?? null;
       const projectNo = projectId ? (projects[projectId] ?? null) : null;
 
@@ -264,13 +264,13 @@ export function prepareUnitsBundle(
         id,
         number,
         legacy_number: legacyNumber,
-        active_status: sparse?.act ?? 'Aktif',
+        active_status: sparse?.act ?? 'aktif',
         status,
         approval_status: sparse?.as ?? null,
         condition,
         type: borrowingType,
         borrowing_type: borrowingType,
-        classification: sparse?.cl || 'Aset',
+        classification: sparse?.cl || 'aset',
         specification: specValue,
         location: locFullName || '-',
         location_id: locId || null,
@@ -278,7 +278,7 @@ export function prepareUnitsBundle(
         image_url: sparse?.im || lotInfo?.image_url || 'inventory/lots/placeholder.jpg',
         is_assigned_to_location: Boolean(sparse?.al),
         is_software: isSwCat,
-        burden: sparse?.bu || lotInfo?.burden || 'Corporate',
+        burden: sparse?.bu || lotInfo?.burden || 'corporate',
         vendor_id: effectiveVendorId,
         vendor: effectiveVendorName,
         lot_vendor: effectiveVendorName,

@@ -75,34 +75,34 @@ const isSoft = computed(() => {
     ));
 });
 
-const arrNeedApproval = ['Rusak Total', 'Hilang'];
-const arrInactiveConditions = ['Rusak Total', 'Hilang'];
+const arrNeedApproval = ['rusak_total', 'hilang'];
+const arrInactiveConditions = ['rusak_total', 'hilang'];
 
 const getStatusLabel = (s: string) => formatAssetStatusLabels(s, t, te);
 
 const getConditionLabel = (c: string) => {
   if (!c) return '';
   const map: Record<string, string> = {
-    'Bagus': t('inventory.conditionGood'),
-    'Rusak': t('inventory.conditionDamaged'),
-    'Ditandai Rusak Total': t('inventory.conditionMarkedTotalDamage'),
-    'Rusak Total': t('inventory.conditionTotalDamage'),
-    'Hilang': t('inventory.conditionLost'),
+    'bagus': t('inventory.conditionGood'),
+    'rusak': t('inventory.conditionDamaged'),
+    'ditandai_rusak_total': t('inventory.conditionMarkedTotalDamage'),
+    'rusak_total': t('inventory.conditionTotalDamage'),
+    'hilang': t('inventory.conditionLost'),
   };
   return map[c] || c;
 };
 
 const getClassificationLabel = (c: string) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
 const getBurdenLabel = (b: string) => {
-  if (!b || b === 'Tidak berubah') return t('inventory.unchanged');
-  if (b === 'Project') return t('inventory.project');
-  if (b === 'Corporate') return t('inventory.corporate');
+  if (!b || b === 'tidak_berubah') return t('inventory.unchanged');
+  if (b === 'project') return t('inventory.project');
+  if (b === 'corporate') return t('inventory.corporate');
   return b;
 };
 
@@ -112,14 +112,14 @@ const isRestrictedStatus = (status: string | null | undefined, _approvalStatus?:
 
 const isBorrowedUnit = computed(() => {
   if (!props.active) return false;
-  return (props.items || []).some(item => String(item?.status).trim().toLowerCase() === 'dipinjam (st)');
+  return (props.items || []).some(item => String(item?.status).trim().toLowerCase() === 'dipinjam_st');
 });
 
 const isBorrowingTypeDisabled = computed(() => {
   if (!props.active) return false;
   return (props.items || []).some(item => {
     const s = String(item?.status || '').trim().toLowerCase();
-    return s === 'dipinjam (st)' || s === 'dipinjam (sewa)' || s === 'di-assign (lt)' || s.startsWith('dipinjam') || s.startsWith('di-assign');
+    return s === 'dipinjam_st' || s === 'dipinjam_sewa' || s === 'di_assign_lt' || s.startsWith('dipinjam') || s.startsWith('di_assign');
   });
 });
 
@@ -135,9 +135,9 @@ const isDocumentDisabled = computed(() => hasRestrictedUnit.value);
 const isBodBocFieldVisible = computed(() => {
   if (!props.active) return false;
   if (isSingle.value) {
-    return hasAssetStatus(selectedItem.value?.status, 'Pending:BoD/BoC', selectedItem.value?.approval_status);
+    return hasAssetStatus(selectedItem.value?.status, 'pending_bod_boc', selectedItem.value?.approval_status);
   }
-  return props.items.length > 0 && props.items.every((item: any) => hasAssetStatus(item.status, 'Pending:BoD/BoC', item.approval_status));
+  return props.items.length > 0 && props.items.every((item: any) => hasAssetStatus(item.status, 'pending_bod_boc', item.approval_status));
 });
 
 const canShowAssignToLocation = computed(() => {
@@ -145,7 +145,7 @@ const canShowAssignToLocation = computed(() => {
   if (!props.active || !props.items || props.items.length === 0) return false;
   if (isSingle.value) {
     const s = String(selectedItem.value?.status || '').trim().toLowerCase();
-    return s === 'tersedia' || (s === 'di-assign (lt)' && Boolean(selectedItem.value?.is_assigned_to_location));
+    return s === 'tersedia' || (s === 'di_assign_lt' && Boolean(selectedItem.value?.is_assigned_to_location));
   }
   return props.items.every(item => String(item?.status || '').trim().toLowerCase() === 'tersedia');
 });
@@ -247,7 +247,7 @@ watch(() => form.bod_boc_approval_file, v => { if (v && errors.value.bod_boc_app
 watch(() => form.bod_boc_disapproval_file, v => { if (v && errors.value.bod_boc_disapproval_file) errors.value.bod_boc_disapproval_file = ''; });
 watch(() => form.burden, v => {
   if (v && errors.value.burden) errors.value.burden = '';
-  if (v !== 'Project') {
+  if (v !== 'project') {
     form.project_id = '';
     errors.value.project_id = '';
   }
@@ -261,7 +261,7 @@ watch(() => form.condition, (newVal, oldVal) => {
 
   if (!isRestricted) {
     if (arrInactiveConditions.includes(newVal)) {
-      form.approval_status = 'Pending:DM';
+      form.approval_status = 'pending_dm';
     } else if (oldVal && arrInactiveConditions.includes(oldVal)) {
       form.approval_status = isSingle.value ? (selectedItem.value?.approval_status || '') : '';
     }
@@ -271,7 +271,7 @@ watch(() => form.condition, (newVal, oldVal) => {
     form.memo_file = null;
     form.memo_file_name = '';
   }
-  if (newVal !== 'Hilang') {
+  if (newVal !== 'hilang') {
     form.lost_doc_file = null;
     form.lost_doc_file_name = '';
   }
@@ -289,12 +289,12 @@ const hasImage = computed(() => {
 const handleAssignToLocationSelect = (value: boolean | null) => {
   form.is_assigned_to_location = value;
   if (value === true) {
-    form.status = 'Di-assign (LT)';
+    form.status = 'di_assign_lt';
     if (isSingle.value && selectedItem.value) {
       form.location_id = selectedItem.value.location_id || form.location_id;
     }
   } else if (value === false) {
-    form.status = 'Tersedia';
+    form.status = 'tersedia';
     form.location_pic_id = null;
     errors.value.location_pic_id = '';
   } else {
@@ -337,7 +337,7 @@ const resetModalState = () => {
   form.bod_boc_disapproval_file = null;
   form.bod_boc_disapproval_file_name = '';
   bodBocDecisionType.value = null;
-  form.burden = 'Tidak berubah';
+  form.burden = 'tidak_berubah';
   form.project_id = '';
   form.license_exp_date = null;
   form.renewal_reminder = null;
@@ -367,7 +367,7 @@ const initializeFormFromProps = () => {
     form.legacy_number = item.legacy_number || '';
     form.location_id = item.location_id || '';
     form.active_status = item.active_status || '';
-    form.status = item.status || 'Tersedia';
+    form.status = item.status || 'tersedia';
     form.approval_status = item.approval_status || '';
     form.is_assigned_to_location = Boolean(item.is_assigned_to_location);
     form.location_pic_id = item.location_pic_id ? Number(item.location_pic_id) : null;
@@ -377,7 +377,7 @@ const initializeFormFromProps = () => {
     form.classification = item.classification || '';
     form.is_non_owned = Boolean(item.is_non_owned);
     if (!isRestrictedStatus(item.status, item.approval_status) && arrInactiveConditions.includes(form.condition)) {
-      form.approval_status = 'Pending:DM';
+      form.approval_status = 'pending_dm';
     }
     form.price = item.price || '';
     form.image_url_name = item.image_url ? item.image_url.split('/').pop() || '' : '';
@@ -394,7 +394,7 @@ const initializeFormFromProps = () => {
     } else {
       bodBocDecisionType.value = null;
     }
-    form.burden = item.burden || 'Corporate';
+    form.burden = item.burden || 'corporate';
     form.project_id = item.project_id || '';
     form.specification = item.specification || '';
     const hasExpDate = item.license_exp_date !== null && item.license_exp_date !== undefined && item.license_exp_date !== '';
@@ -420,7 +420,7 @@ const initializeFormFromProps = () => {
     form.price = '';
     form.specification = '';
     form.vehicle_registration = '';
-    form.burden = 'Tidak berubah';
+    form.burden = 'tidak_berubah';
     form.project_id = '';
     form.license_exp_date = null;
     form.renewal_reminder = null;
@@ -586,9 +586,9 @@ const handleSubmit = () => {
     if (!form.status) { errors.value.status = t('inventory.statusRequired'); isValid = false; }
     if (isVehicle.value && !form.vehicle_registration) { errors.value.vehicle_registration = t('inventory.nopolRequired'); isValid = false; }
     if (arrNeedApproval.includes(form.condition) && !isDocumentDisabled.value && !form.memo_file_name) { errors.value.memo_file = t('inventory.memoRequired'); isValid = false; }
-    if (form.condition === 'Hilang' && !isDocumentDisabled.value && !form.lost_doc_file_name) { errors.value.lost_doc_file = t('inventory.lostDocRequired'); isValid = false; }
+    if (form.condition === 'hilang' && !isDocumentDisabled.value && !form.lost_doc_file_name) { errors.value.lost_doc_file = t('inventory.lostDocRequired'); isValid = false; }
     if (!form.burden) { errors.value.burden = t('inventory.burdenRequired'); isValid = false; }
-    if (form.burden === 'Project' && !form.project_id) { errors.value.project_id = t('inventory.projectRequired'); isValid = false; }
+    if (form.burden === 'project' && !form.project_id) { errors.value.project_id = t('inventory.projectRequired'); isValid = false; }
     if (isSoft.value) {
       if (form.license_type === 'Subscription') {
         if (!form.license_exp_date) {
@@ -619,7 +619,7 @@ const handleSubmit = () => {
         is_non_owned: Boolean(data.is_non_owned),
         price: data.price !== '' && data.price !== null ? parseCurrencyToNumber(data.price) : null,
         burden: data.burden,
-        project_id: data.burden === 'Project' ? data.project_id : null,
+        project_id: data.burden === 'project' ? data.project_id : null,
         serial_number: data.serial_number || null,
         warranty_date: data.warranty_date || null,
       };
@@ -678,7 +678,7 @@ const handleSubmit = () => {
       toast.error(t('common.modals.formInvalid'));
       return;
     }
-    if (form.burden === 'Project' && !form.project_id) {
+    if (form.burden === 'project' && !form.project_id) {
       errors.value.project_id = t('inventory.projectRequired');
       toast.error(t('common.modals.formInvalid'));
       return;
@@ -697,7 +697,7 @@ const handleSubmit = () => {
       (isSoft.value && (form.license_exp_date || form.renewal_reminder !== null || form.license_type === 'Perpetual')) ||
       !!form.warranty_date ||
       form.image_url || form.memo_file || form.lost_doc_file || form.bod_boc_approval_file || form.bod_boc_disapproval_file ||
-      (form.burden && form.burden !== 'Tidak berubah')
+      (form.burden && form.burden !== 'tidak_berubah')
     );
     if (!hasField) {
       toast.error(t('inventory.atLeastOneField'));
@@ -709,7 +709,7 @@ const handleSubmit = () => {
       toast.error(t('common.modals.formInvalid'));
       return;
     }
-    if (form.condition && !isKondisiDisabled.value && form.condition === 'Hilang' && !isDocumentDisabled.value && !form.lost_doc_file_name) {
+    if (form.condition && !isKondisiDisabled.value && form.condition === 'hilang' && !isDocumentDisabled.value && !form.lost_doc_file_name) {
       errors.value.lost_doc_file = t('inventory.lostDocRequired');
       toast.error(t('common.modals.formInvalid'));
       return;
@@ -754,9 +754,9 @@ const handleSubmit = () => {
     }
     if (form.price) payload.price = parseCurrencyToNumber(form.price).toString();
     if (form.warranty_date) payload.warranty_date = form.warranty_date;
-    if (form.burden && form.burden !== 'Tidak berubah') {
+    if (form.burden && form.burden !== 'tidak_berubah') {
       payload.burden = form.burden;
-      if (form.burden === 'Project') {
+      if (form.burden === 'project') {
         payload.project_id = form.project_id;
       }
     }

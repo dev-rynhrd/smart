@@ -3,62 +3,37 @@
  */
 
 export const STATUS_KEY_MAP: Record<string, string> = {
-  'belum aktif': 'status.belumAktif',
-  'not yet active': 'status.belumAktif',
+  'belum_aktif': 'status.belumAktif',
   'aktif': 'status.aktif',
-  'active': 'status.aktif',
   'tersedia': 'status.tersedia',
-  'available': 'status.tersedia',
-  'di-assign (lt)': 'status.diAssignLt',
-  'di-assign': 'status.diAssignLt',
-  'assignment tak valid': 'status.assignmentTidakValid',
-  'assignment tidak valid': 'status.assignmentTidakValid',
-  'invalid assignment': 'status.assignmentTidakValid',
-  'dipinjam (st)': 'status.dipinjamSt',
-  'borrowed (st)': 'status.dipinjamSt',
-  'dipinjam (sewa)': 'status.dipinjamSewa',
-  'borrowed (rent)': 'status.dipinjamSewa',
-  'tidak aktif': 'status.tidakAktif',
+  'di_assign_lt': 'status.diAssignLt',
+  'assignment_tak_valid': 'status.assignmentTidakValid',
+  'dipinjam_st': 'status.dipinjamSt',
+  'dipinjam_sewa': 'status.dipinjamSewa',
+  'tidak_aktif': 'status.tidakAktif',
   'pending': 'status.pending',
-  'pending:dm': 'status.pendingDm',
-  'pending: dm': 'status.pendingDm',
-  'pending:manager': 'status.pendingDm',
-  'pending: manager': 'status.pendingDm',
-  'pending:bod/boc': 'status.pendingBodBoc',
-  'pending: bod/boc': 'status.pendingBodBoc',
+  'pending_dm': 'status.pendingDm',
+  'pending_bod_boc': 'status.pendingBodBoc',
   'bagus': 'status.bagus',
   'rusak': 'status.rusak',
-  'ditandai rusak total': 'status.ditandaiRusakTotal',
-  'mark as total damage': 'status.ditandaiRusakTotal',
-  'rusak total': 'status.rusakTotal',
+  'ditandai_rusak_total': 'status.ditandaiRusakTotal',
+  'rusak_total': 'status.rusakTotal',
   'hilang': 'status.hilang',
   'dihapus': 'status.dihapus',
-  'lisensi kedaluwarsa': 'status.lisensiKedaluwarsa',
-  'license expired': 'status.lisensiKedaluwarsa',
-  'ditolak': 'status.ditolak',
+  'lisensi_kedaluwarsa': 'status.lisensiKedaluwarsa',
   'rejected': 'status.ditolak',
-  'disetujui': 'status.disetujui',
   'approved': 'status.disetujui',
-  'sukses': 'status.sukses',
   'success': 'status.sukses',
-  'belum diverifikasi': 'status.belumDiverifikasi',
-  'unverified': 'status.belumDiverifikasi',
-  'verifikasi ditolak': 'status.verifikasiDitolak',
-  'verification rejected': 'status.verifikasiDitolak',
-  'menunggu approval': 'status.menungguApproval',
-  'menunggu persetujuan': 'status.menungguApproval',
-  'di-approve': 'status.diApprove',
-  'diapprove': 'status.diApprove',
-  'dikonfirmasi admin': 'status.dikonfirmasiAdmin',
-  'dikonfirmasi': 'status.dikonfirmasiAdmin',
-  'menunggu serah terima': 'status.menungguSerahTerima',
+  'belum_diverifikasi': 'status.belumDiverifikasi',
+  'verifikasi_ditolak': 'status.verifikasiDitolak',
+  'wait': 'status.menungguApproval',
+  'approve': 'status.diApprove',
+  'confirm': 'status.dikonfirmasiAdmin',
   'menunggu_serah_terima': 'status.menungguSerahTerima',
-  'serah terima': 'status.serahTerima',
   'handover': 'status.serahTerima',
-  'selesai': 'status.selesai',
-  'dibatalkan': 'status.dibatalkan',
-  'cancel': 'status.dibatalkan',
-  'parsial': 'status.parsial',
+  'borrow': 'status.dipinjam',
+  'return': 'status.dipinjam',
+  'cancelled': 'status.dibatalkan',
   'partial': 'status.parsial',
 };
 
@@ -106,7 +81,7 @@ export function hasAssetStatus(
 }
 
 /**
- * Extract the primary base status (excluding Pending:* tokens), defaulting to 'Tersedia'.
+ * Extract the primary base status (excluding pending* tokens), defaulting to 'tersedia'.
  */
 export function getBaseAssetStatus(rawStatus?: string | null): string {
   const tokens = parseAssetStatuses(rawStatus);
@@ -115,7 +90,7 @@ export function getBaseAssetStatus(rawStatus?: string | null): string {
       return token;
     }
   }
-  return 'Tersedia';
+  return 'tersedia';
 }
 
 /**
@@ -127,25 +102,22 @@ export function isRestrictedAssetStatus(rawStatus?: string | null, activeStatus?
   return tokens.some((token) => {
     const s = token.toLowerCase();
     return (
-      s === 'tidak aktif' ||
-      s === 'belum aktif' ||
+      s === 'tidak_aktif' ||
+      s === 'belum_aktif' ||
       s === 'dihapus' ||
-      s === 'lisensi kedaluwarsa' ||
-      s === 'license expired' ||
+      s === 'lisensi_kedaluwarsa' ||
       s === 'pending' ||
       s.startsWith('pending') ||
-      s === 'belum diverifikasi' ||
-      s === 'verifikasi ditolak' ||
-      s === 'assignment tak valid' ||
-      s === 'assignment tidak valid' ||
-      s === 'invalid assignment'
+      s === 'belum_diverifikasi' ||
+      s === 'verifikasi_ditolak' ||
+      s === 'assignment_tak_valid'
     );
   });
 }
 
 /**
  * Check if maintenance can be performed on an asset given its status/approvalStatus/activeStatus.
- * Maintenance is disallowed for: 'Tidak Aktif', 'Belum Aktif', 'Belum Diverifikasi', 'Verifikasi Ditolak', 'Lisensi Kedaluwarsa', 'Dihapus'.
+ * Maintenance is disallowed for: 'tidak_aktif', 'belum_aktif', 'belum_diverifikasi', 'verifikasi_ditolak', 'lisensi_kedaluwarsa', 'dihapus'.
  */
 export function isMaintenanceAllowed(
   rawStatus?: string | null,
@@ -157,16 +129,11 @@ export function isMaintenanceAllowed(
   return !tokens.some((token) => {
     const s = token.toLowerCase();
     return (
-      s === 'tidak aktif' ||
-      s === 'inactive' ||
-      s === 'belum aktif' ||
-      s === 'not yet active' ||
-      s === 'belum diverifikasi' ||
-      s === 'unverified' ||
-      s === 'verifikasi ditolak' ||
-      s === 'verification rejected' ||
-      s === 'lisensi kedaluwarsa' ||
-      s === 'license expired' ||
+      s === 'tidak_aktif' ||
+      s === 'belum_aktif' ||
+      s === 'belum_diverifikasi' ||
+      s === 'verifikasi_ditolak' ||
+      s === 'lisensi_kedaluwarsa' ||
       s === 'dihapus'
     );
   });
@@ -180,48 +147,34 @@ export function getAssetStatusBadgeClass(status?: string | null): string {
   if (!s) return 'bg-gray-100 text-gray-800';
   const lower = s.toLowerCase();
 
-  if (
-    s === 'Belum Diverifikasi' ||
-    lower === 'belum diverifikasi' ||
-    lower === 'unverified' ||
-    s === 'Belum Aktif' ||
-    lower === 'belum aktif' ||
-    lower === 'not yet active'
-  ) {
+  if (lower === 'belum_diverifikasi' || lower === 'belum_aktif') {
     return 'bg-amber-50 text-amber-900 border border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-700';
   }
-  if (s === 'Verifikasi Ditolak' || lower === 'verifikasi ditolak' || lower === 'verification rejected') {
+  if (lower === 'verifikasi_ditolak') {
     return 'bg-rose-50 text-rose-900 border border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-700';
   }
-  if (s === 'Assignment Tak Valid' || lower === 'assignment tak valid' || s === 'Assignment Tidak Valid' || lower === 'assignment tidak valid' || lower === 'invalid assignment') {
+  if (lower === 'assignment_tak_valid') {
     return 'bg-orange-100 text-orange-800 border border-orange-300 dark:bg-orange-950/40 dark:text-orange-300 dark:border-orange-700';
   }
-  if (
-    s === 'Tersedia' ||
-    lower === 'tersedia' ||
-    lower === 'available' ||
-    s === 'Aktif' ||
-    lower === 'aktif' ||
-    lower === 'active'
-  ) return 'bg-emerald-100 text-emerald-800';
-  if (s === 'Di-assign (LT)' || lower === 'di-assign (lt)' || lower === 'di-assign') {
+  if (lower === 'tersedia' || lower === 'aktif') return 'bg-emerald-100 text-emerald-800';
+  if (lower === 'di_assign_lt') {
     return 'bg-sky-100 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-700';
   }
-  if (s === 'Dipinjam (ST)' || lower === 'dipinjam (st)' || lower === 'borrowed (st)') return 'bg-amber-100 text-amber-800';
-  if (s === 'Dipinjam (sewa)' || lower === 'dipinjam (sewa)' || lower === 'borrowed (rent)') {
+  if (lower === 'dipinjam_st') return 'bg-amber-100 text-amber-800';
+  if (lower === 'dipinjam_sewa') {
     return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-700';
   }
-  if (s === 'Tidak Aktif' || lower === 'tidak aktif') return 'bg-gray-200 text-gray-800';
-  if (s === 'Pending' || lower === 'pending' || lower.startsWith('pending')) return 'bg-purple-100 text-purple-800';
-  if (s === 'Bagus' || lower === 'bagus') return 'bg-emerald-100 text-emerald-800';
-  if (s === 'Rusak' || lower === 'rusak') return 'bg-rose-100 text-rose-800';
-  if (s === 'Ditandai Rusak Total' || lower === 'ditandai rusak total' || lower === 'mark as total damage') {
+  if (lower === 'tidak_aktif') return 'bg-gray-200 text-gray-800';
+  if (lower === 'pending' || lower.startsWith('pending')) return 'bg-purple-100 text-purple-800';
+  if (lower === 'bagus') return 'bg-emerald-100 text-emerald-800';
+  if (lower === 'rusak') return 'bg-rose-100 text-rose-800';
+  if (lower === 'ditandai_rusak_total') {
     return 'bg-red-50 text-red-700 border border-red-300 dark:bg-red-950/40 dark:text-red-300 dark:border-red-700';
   }
-  if (s === 'Rusak Total' || lower === 'rusak total') return 'bg-red-100 text-red-800';
-  if (s === 'Hilang' || lower === 'hilang') return 'bg-rose-100 text-rose-800';
-  if (lower === 'dihapus' || lower === 'lisensi kedaluwarsa' || lower === 'license expired' || lower === 'ditolak' || lower === 'rejected' || lower === 'cancel' || lower === 'dibatalkan') return 'bg-rose-100 text-rose-800';
-  if (lower === 'disetujui' || lower === 'approved' || lower === 'sukses' || lower === 'success') return 'bg-emerald-100 text-emerald-800';
+  if (lower === 'rusak_total') return 'bg-red-100 text-red-800';
+  if (lower === 'hilang') return 'bg-rose-100 text-rose-800';
+  if (lower === 'dihapus' || lower === 'lisensi_kedaluwarsa' || lower === 'rejected' || lower === 'cancelled') return 'bg-rose-100 text-rose-800';
+  if (lower === 'approved' || lower === 'success') return 'bg-emerald-100 text-emerald-800';
   return 'bg-gray-100 text-gray-800';
 }
 
@@ -260,15 +213,10 @@ export function formatAssetStatusLabels(
 
 export const CONDITION_KEY_MAP: Record<string, string> = {
   'bagus': 'inventory.conditionGood',
-  'good': 'inventory.conditionGood',
   'rusak': 'inventory.conditionDamaged',
-  'damaged': 'inventory.conditionDamaged',
-  'ditandai rusak total': 'inventory.conditionMarkedTotalDamage',
-  'mark as total damage': 'inventory.conditionMarkedTotalDamage',
-  'rusak total': 'inventory.conditionTotalDamage',
-  'total damage': 'inventory.conditionTotalDamage',
+  'ditandai_rusak_total': 'inventory.conditionMarkedTotalDamage',
+  'rusak_total': 'inventory.conditionTotalDamage',
   'hilang': 'inventory.conditionLost',
-  'lost': 'inventory.conditionLost',
 };
 
 export function getConditionLabel(
@@ -291,9 +239,9 @@ export function getConditionLabel(
 export function getConditionColorClass(cond?: string | null): string {
   if (!cond) return 'text-foreground';
   const c = cond.trim().toLowerCase();
-  if (c === 'bagus' || c === 'good') return 'text-emerald-600 dark:text-emerald-500 font-semibold';
+  if (c === 'bagus') return 'text-emerald-600 dark:text-emerald-500 font-semibold';
   if (c === 'lelang/hibah') return 'text-purple-600 dark:text-purple-500 font-semibold';
-  if (c === 'rusak' || c === 'rusak total' || c === 'ditandai rusak total' || c === 'mark as total damage' || c === 'hilang' || c === 'damaged' || c === 'total damage' || c === 'lost') {
+  if (c === 'rusak' || c === 'rusak_total' || c === 'ditandai_rusak_total' || c === 'hilang') {
     return 'text-rose-600 dark:text-rose-500 font-semibold';
   }
   return 'text-foreground';

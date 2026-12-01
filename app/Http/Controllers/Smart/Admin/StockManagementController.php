@@ -92,7 +92,7 @@ class StockManagementController extends Controller
             ->withCount([
                 'assets',
                 'assets as available_assets_count' => function ($query) {
-                    $query->where('status', 'Tersedia');
+                    $query->where('status', 'tersedia');
                 },
             ])
             ->where('model_id', $model->id)
@@ -110,7 +110,7 @@ class StockManagementController extends Controller
                     'po_number' => $lot->po_number,
                     'date_of_receipt' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
                     'purchase_grant_date' => $lot->purchase_grant_date ? $lot->purchase_grant_date->format('Y-m-d') : null,
-                    'entry_type' => $lot->entry_type ?? 'Procurement',
+                    'entry_type' => $lot->entry_type ?? 'procurement',
                     'memo_number' => $lot->memo_number,
                     'memo_url' => $lot->memo_url,
                     'organizer' => $lot->organizer->name ?? '-',

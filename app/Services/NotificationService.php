@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Enums\AssetCondition;
+use App\Enums\AssetStatus;
 use App\Mail\BorrowingDeadlineAdminMail;
 use App\Mail\BorrowingDeadlineBorrowerMail;
 use App\Mail\DMAssetActivationRequest;
@@ -420,7 +422,9 @@ class NotificationService
             'number' => $asset->number,
             'brand' => $brand,
             'name' => $assetName,
-            'condition' => $asset->condition ?? '-',
+            'condition' => $asset->condition
+                ? (AssetCondition::tryFrom($asset->condition)?->label() ?? $asset->condition)
+                : '-',
         ];
 
         $title = __($titleKey, $titleParams);
@@ -491,11 +495,12 @@ class NotificationService
         $titleKey = 'inventory.notification_bulk_deactivation_title';
         $titleParams = [];
         $messageKey = 'inventory.notification_bulk_deactivation_message';
+        $conditionLabel = AssetCondition::tryFrom($proposedCondition)?->label() ?? $proposedCondition;
         $messageParams = [
             'count' => $count,
             'brand' => $firstBrand,
             'name' => $firstName,
-            'condition' => $proposedCondition,
+            'condition' => $conditionLabel,
         ];
 
         $title = __($titleKey, $titleParams);
@@ -597,8 +602,12 @@ class NotificationService
             $type = 'success';
             $url = "/smart/stock-management/pending-deletion?tab=Pending:BoD/BoC&search=" . urlencode($asset->number);
         } else {
-            $currentStatus = $approval->previous_status ?? 'Tersedia';
+            $currentStatus = $approval->previous_status ?? 'tersedia';
             $currentCondition = $approval->previous_condition ?? $asset->condition;
+            $statusLabel = AssetStatus::tryFrom($currentStatus)?->label() ?? $currentStatus;
+            $conditionLabel = $currentCondition
+                ? (AssetCondition::tryFrom($currentCondition)?->label() ?? $currentCondition)
+                : '-';
             $titleKey = 'inventory.notification_status_rejected_title';
             $titleParams = [];
             $messageKey = 'inventory.notification_status_rejected_message';
@@ -607,8 +616,8 @@ class NotificationService
                 'brand' => $brand,
                 'name' => $name,
                 'actor' => $actorName,
-                'status' => $currentStatus,
-                'condition' => $currentCondition,
+                'status' => $statusLabel,
+                'condition' => $conditionLabel,
             ];
             $type = 'error';
             $url = "/smart/stock-management/non-consumables?search=" . urlencode($asset->number);
@@ -828,7 +837,7 @@ class NotificationService
         if ($decision === 'approved') {
             $titleKey = 'inventory.notification_activation_approved_title';
             $titleParams = [];
-            $messageKey = ($asset->status === 'Lisensi Kedaluwarsa')
+            $messageKey = ($asset->status === 'lisensi_kedaluwarsa')
                 ? 'inventory.notification_activation_approved_expired_message'
                 : 'inventory.notification_activation_approved_message';
             $messageParams = [
@@ -1042,7 +1051,7 @@ class NotificationService
                 'request_uuid' => $request->uuid,
                 'request_number' => $request->request_number,
                 'type' => $type,
-                'decision' => 'reject',
+                'decision' => 'rejected',
                 'reason' => $reason,
             ]
         );

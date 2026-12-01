@@ -73,7 +73,7 @@ const categoryWithSubcategory = computed(() => {
 
 const burdenDisplay = computed(() => {
   if (!props.asset?.burden) return '-';
-  if (props.asset.burden === 'Project') {
+  if (props.asset.burden === 'project') {
     const prjNo = props.asset.project_no;
     const prjName = props.asset.project_name;
     if (prjNo && prjName) {
@@ -87,7 +87,7 @@ const burdenDisplay = computed(() => {
     }
     return 'Project';
   }
-  return props.asset.burden;
+  return props.asset.burden === 'corporate' ? 'Corporate' : props.asset.burden;
 });
 
 const formatRupiah = (val: number | string | null | undefined) => {
@@ -102,19 +102,19 @@ const formatRupiah = (val: number | string | null | undefined) => {
 const getConditionLabel = (cond: string) => {
   if (!cond) return '';
   const map: Record<string, string> = {
-    'Bagus': t('inventory.conditionGood'),
-    'Rusak': t('inventory.conditionDamaged'),
-    'Ditandai Rusak Total': t('inventory.conditionMarkedTotalDamage'),
-    'Rusak Total': t('inventory.conditionTotalDamage'),
-    'Hilang': t('inventory.conditionLost'),
+    'bagus': t('inventory.conditionGood'),
+    'rusak': t('inventory.conditionDamaged'),
+    'ditandai_rusak_total': t('inventory.conditionMarkedTotalDamage'),
+    'rusak_total': t('inventory.conditionTotalDamage'),
+    'hilang': t('inventory.conditionLost'),
   };
   return map[cond] || cond;
 };
 
 const getClassificationLabel = (c: string) => {
   if (!c) return '';
-  if (c === 'Aset') return t('inventory.classificationAsset');
-  if (c === 'Inventaris') return t('inventory.classificationInventory');
+  if (c === 'aset') return t('inventory.classificationAsset');
+  if (c === 'inventaris') return t('inventory.classificationInventory');
   return c;
 };
 
@@ -127,7 +127,7 @@ const qcFormattedDate = computed(() => {
 
 const isAssignmentOrBorrowing = computed(() => {
   const s = (props.asset?.status || '').toLowerCase();
-  return s.includes('di-assign') || s.includes('dipinjam');
+  return s.includes('di_assign') || s.includes('dipinjam');
 });
 
 const activeUserName = computed(() => {
@@ -224,7 +224,7 @@ const activeUserName = computed(() => {
           <span
             :class="[
               'font-semibold',
-              props.asset.condition === 'Bagus' ? 'text-emerald-600' :
+              props.asset.condition === 'bagus' ? 'text-emerald-600' :
               props.asset.condition === 'Lelang/Hibah' ? 'text-purple-600' :
               'text-rose-600'
             ]"
@@ -328,7 +328,7 @@ const activeUserName = computed(() => {
           <!-- 2. Borrowing Type -->
           <div class="flex justify-between items-start gap-4">
             <span class="text-muted-foreground font-medium shrink-0">{{ t('inventory.borrowingType') }}</span>
-            <span class="text-foreground font-semibold">{{ props.asset.borrowing_type || props.asset.type || '-' }}</span>
+            <span class="text-foreground font-semibold">{{ (props.asset.borrowing_type || props.asset.type) ? String(props.asset.borrowing_type || props.asset.type).toUpperCase() : '-' }}</span>
           </div>
 
           <!-- 3. Classification -->

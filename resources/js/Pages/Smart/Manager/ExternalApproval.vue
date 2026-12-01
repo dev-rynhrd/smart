@@ -51,7 +51,7 @@ interface ExternalRequest {
   destination: string;
   borrowPeriod?: string | null;
   reasoning: string;
-  status: 'wait' | 'approve' | 'reject' | 'confirm' | 'handover' | 'success' | string;
+  status: 'wait' | 'approve' | 'rejected' | 'cancelled' | 'confirm' | 'handover' | 'success' | string;
   rawStatus: string;
   createdAt: string;
   items: RequestItem[];

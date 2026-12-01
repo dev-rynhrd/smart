@@ -9,6 +9,7 @@
  */
 import { ref, computed, watch, onMounted, onUnmounted, h } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { getConditionLabel } from '@/lib/assetStatus';
 import { useModalLock } from '@/composables/useModalLock';
 import { router } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
@@ -97,7 +98,7 @@ const emit = defineEmits<{
   (e: 'success'): void;
 }>();
 
-const { t } = useI18n();
+const { t, te } = useI18n();
 
 useModalLock(computed(() => props.open));
 
@@ -668,13 +669,13 @@ const columns = computed<ColumnDef<any>[]>(() => {
       cell: ({ row }) => {
         const cond = row.getValue('condition') as string || '';
         let textClass = 'text-foreground text-sm';
-        if (cond === 'Bagus') textClass = 'text-emerald-600 font-semibold text-sm';
-        else if (cond === 'Rusak' || cond === 'Ditandai Rusak Total' || cond === 'Rusak Total' || cond === 'Hilang') textClass = 'text-rose-600 font-semibold text-sm';
+        if (cond === 'bagus') textClass = 'text-emerald-600 font-semibold text-sm';
+        else if (cond === 'rusak' || cond === 'ditandai_rusak_total' || cond === 'rusak_total' || cond === 'hilang') textClass = 'text-rose-600 font-semibold text-sm';
         return h('div', {
           class: 'select-none',
           onClick: () => toggleUnitSelection(row.original)
         }, [
-          h('span', { class: textClass }, cond)
+          h('span', { class: textClass }, getConditionLabel(cond, t, te) || '-')
         ]);
       }
     },

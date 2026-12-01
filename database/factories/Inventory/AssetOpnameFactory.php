@@ -21,10 +21,10 @@ class AssetOpnameFactory extends Factory
             'auditor_id' => User::factory(),
             'outcome' => AssetOpname::OUTCOME_MATCH,
             'resolution_status' => AssetOpname::RESOLUTION_DONE,
-            'expected_status' => 'Tersedia',
-            'observed_status' => 'Tersedia',
-            'expected_condition' => 'Bagus',
-            'observed_condition' => 'Bagus',
+            'expected_status' => 'tersedia',
+            'observed_status' => 'tersedia',
+            'expected_condition' => 'bagus',
+            'observed_condition' => 'bagus',
             'audited_at' => now(),
         ];
     }

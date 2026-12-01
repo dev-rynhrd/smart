@@ -215,7 +215,7 @@ describe('DeletionApprovalModal.vue', () => {
       ...sampleApproval,
       asset_details: {
         ...sampleApproval.asset_details,
-        burden: 'Project',
+        burden: 'project',
         project_no: 'PRJ-2026-001',
         project_name: 'Infrastructure Upgrade',
       },

@@ -26,11 +26,11 @@ class AssetCreatedSortingTest extends TestCase
         $user = User::factory()->create();
         $location = Location::factory()->create();
         $organizer = Organizer::firstOrCreate(['name' => 'CFS']);
-        $category = Category::factory()->create(['name' => 'Aset']);
+        $category = Category::factory()->create(['name' => 'aset']);
         $subcategory = Subcategory::factory()->create([
             'category_id' => $category->id,
             'code' => 'AST',
-            'name' => 'Aset',
+            'name' => 'aset',
         ]);
         $brand = Brand::factory()->create();
         $uom = Uom::factory()->create();
@@ -52,8 +52,8 @@ class AssetCreatedSortingTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'AST-CFS-0001',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'created_at' => Carbon::now()->subDays(3),
         ]);
 
@@ -62,8 +62,8 @@ class AssetCreatedSortingTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'AST-CFS-0002',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
             'created_at' => Carbon::now(),
         ]);
 
@@ -85,7 +85,7 @@ class AssetCreatedSortingTest extends TestCase
         $user = User::factory()->create();
         $location = Location::factory()->create();
         $organizer = Organizer::firstOrCreate(['name' => 'CFS']);
-        $category = Category::factory()->create(['name' => 'Aset']);
+        $category = Category::factory()->create(['name' => 'aset']);
         $subcategory = Subcategory::factory()->create([
             'category_id' => $category->id,
             'code' => 'ASTX',
@@ -111,8 +111,8 @@ class AssetCreatedSortingTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'ASTX-CFS-1001',
-            'status' => 'Tersedia',
-            'condition' => 'Bagus',
+            'status' => 'tersedia',
+            'condition' => 'bagus',
         ]);
 
         // Unverified unit (Belum Diverifikasi)
@@ -120,8 +120,8 @@ class AssetCreatedSortingTest extends TestCase
             'lot_id' => $lot->id,
             'location_id' => $location->id,
             'number' => 'ASTX-CFS-1002',
-            'status' => 'Belum Diverifikasi',
-            'condition' => 'Bagus',
+            'status' => 'belum_diverifikasi',
+            'condition' => 'bagus',
         ]);
 
         $response = $this->actingAs($user)->get(route('smart.inventory.non-consumables'));

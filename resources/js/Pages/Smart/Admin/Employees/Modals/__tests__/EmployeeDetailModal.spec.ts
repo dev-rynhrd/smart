@@ -182,4 +182,36 @@ describe('EmployeeDetailModal.vue', () => {
     expect(vm.activeAssignmentColumns.some((c: any) => c.id === 'return_date')).toBe(false);
     expect(vm.historyColumns.some((c: any) => c.id === 'return_date')).toBe(true);
   });
+
+  it('localizes rusak_total and ditandai_rusak_total conditions in English and Indonesian', () => {
+    const mountModal = () =>
+      mount(EmployeeDetailModal, {
+        props: {
+          open: true,
+          employee: {
+            id: 1,
+            employee_id: '12345',
+            name: 'Budi Santoso',
+            department: 'IT',
+            is_active: true,
+          },
+        },
+        global: {
+          plugins: [i18n],
+          stubs: {
+            Teleport: true,
+          },
+        },
+      });
+
+    setI18nLanguage('en');
+    const vmEn = mountModal().vm as any;
+    expect(vmEn.renderConditionBadge('rusak_total').children).toBe('Total Damage');
+    expect(vmEn.renderConditionBadge('ditandai_rusak_total').children).toBe('Mark as Total Damage');
+
+    setI18nLanguage('id');
+    const vmId = mountModal().vm as any;
+    expect(vmId.renderConditionBadge('rusak_total').children).toBe('Rusak Total');
+    expect(vmId.renderConditionBadge('ditandai_rusak_total').children).toBe('Tandai Rusak Total');
+  });
 });

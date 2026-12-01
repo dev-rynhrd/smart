@@ -58,7 +58,7 @@ class ProcessAdminConfirmation
                 'decided_at' => now(),
             ]);
 
-            $newStatus = $action === 'confirm' ? 'confirm' : 'reject';
+            $newStatus = $action === 'confirm' ? 'confirm' : 'rejected';
             $lockedRequest->update(['status' => $newStatus]);
             $req->status = $newStatus;
 

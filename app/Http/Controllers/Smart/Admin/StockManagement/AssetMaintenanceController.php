@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Smart\Admin\StockManagement;
 
+use App\Enums\AssetCondition;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Smart\StoreAssetMaintenanceRequest;
 use App\Models\Inventory\Asset;
@@ -97,7 +98,7 @@ class AssetMaintenanceController extends Controller
                 'user_id' => $validated['user_id'] ?? null,
                 'type' => $validated['type'],
                 'source' => $validated['source'],
-                'reference' => $validated['source'] === 'TiSu' ? ($validated['reference'] ?? null) : null,
+                'reference' => $validated['source'] === 'tisu' ? ($validated['reference'] ?? null) : null,
                 'problem' => $validated['problem'],
                 'solution' => $validated['solution'],
                 'cost' => $validated['cost'],
@@ -110,10 +111,10 @@ class AssetMaintenanceController extends Controller
             // make sure nothing is done (including no logging of change of condition)."
             $conditionInput = $validated['condition'];
             $previousCondition = $asset->condition;
-            $isConditionChanged = ($conditionInput !== 'Tidak Berubah' && $conditionInput !== $previousCondition);
+            $isConditionChanged = ($conditionInput !== 'tidak_berubah' && $conditionInput !== $previousCondition);
 
             if ($isConditionChanged) {
-                // Suppress separate 'Perubahan kondisi' log; condition change is consolidated into the 'Pemeliharaan' note below
+                // Suppress separate 'perubahan_kondisi' log; condition change is consolidated into the 'pemeliharaan' note below
                 Asset::withoutLifecycleLogging(function () use ($asset, $conditionInput) {
                     $asset->condition = $conditionInput;
                     $asset->save();
@@ -122,14 +123,17 @@ class AssetMaintenanceController extends Controller
 
             // 3. Log the Maintenance event in AssetLifecycle
             // Informative Indonesian summary
-            $sourceRef = $validated['source'] === 'TiSu' && !empty($validated['reference'])
+            $sourceRef = $validated['source'] === 'tisu' && !empty($validated['reference'])
                 ? "{$validated['source']} (Ref: {$validated['reference']})"
                 : $validated['source'];
 
             $logNote = "Perawatan {$validated['type']} [{$sourceRef}]. Masalah: {$validated['problem']}. Solusi: {$validated['solution']}. Biaya: Rp {$costFormatted}. User: {$targetUserName}.";
             if ($isConditionChanged) {
-                $prevCondLabel = $previousCondition ?? '-';
-                $logNote .= " Kondisi setelah perawatan berubah dari {$prevCondLabel} menjadi {$conditionInput}.";
+                $prevCondLabel = $previousCondition
+                    ? (AssetCondition::tryFrom($previousCondition)?->label() ?? $previousCondition)
+                    : '-';
+                $nextCondLabel = AssetCondition::tryFrom($conditionInput)?->label() ?? $conditionInput;
+                $logNote .= " Kondisi setelah perawatan berubah dari {$prevCondLabel} menjadi {$nextCondLabel}.";
             }
 
             AssetLifecycle::where('asset_id', $asset->id)
@@ -138,7 +142,7 @@ class AssetMaintenanceController extends Controller
 
             AssetLifecycle::create([
                 'asset_id' => $asset->id,
-                'action_type' => 'Pemeliharaan',
+                'action_type' => 'pemeliharaan',
                 'status' => $asset->status,
                 'condition' => $asset->condition,
                 'location_id' => $asset->location_id,
@@ -164,7 +168,7 @@ class AssetMaintenanceController extends Controller
         $newMaintenance->load(['maintainer:id,employee_name,employee_id', 'user:id,employee_name,employee_id']);
 
         $conditionInput = $validated['condition'];
-        $isMarkedTotalDamage = $conditionInput === 'Ditandai Rusak Total';
+        $isMarkedTotalDamage = $conditionInput === 'ditandai_rusak_total';
         $isOrganizerActor = $actor && (
             str_starts_with(strtolower((string) $actor->role), 'organizer_')
             || $actor->hasRole('organizer_cfs')
