@@ -104,7 +104,7 @@ export function renderLogNote(
   const formatLine = (line: string): (string | VNode)[] => {
     if (!requestId) return [line];
 
-    const targetNumber = requestNumber || line.match(/\b\d{6}-\d{4}\b/)?.[0];
+    const targetNumber = requestNumber || line.match(/\b\d{4}-\d{2}-\d{4}\b/)?.[0];
     if (!targetNumber || !line.includes(targetNumber)) {
       return [line];
     }

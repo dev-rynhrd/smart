@@ -36,7 +36,7 @@ class DummyConsumableLotSeeder extends Seeder
 
         $lots = [
             [
-                'number' => 'LOT-0001-26-ATK-HVS4-0001',
+                'number' => 'LOT-2026-0001-ATK-HVS4-0001',
                 'model_id' => $hvsModel?->id,
                 'organizer_id' => $organizer?->id,
                 'vendor_id' => $vendor?->id,
@@ -51,7 +51,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'project_id' => null,
             ],
             [
-                'number' => 'LOT-0002-26-ATK-HVS4-0001',
+                'number' => 'LOT-2026-0002-ATK-HVS4-0001',
                 'model_id' => $hvsModel?->id,
                 'organizer_id' => $organizer?->id,
                 'vendor_id' => $vendor?->id,
@@ -66,7 +66,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'project_id' => TbProject::where('no_project', '25-1323033')->value('id_project') ?? TbProject::first()?->id,
             ],
             [
-                'number' => 'LOT-0001-26-ATK-PLPH-0001',
+                'number' => 'LOT-2026-0001-ATK-PLPH-0001',
                 'model_id' => $penModel1?->id,
                 'organizer_id' => $organizer?->id,
                 'vendor_id' => $vendor?->id,
@@ -81,7 +81,7 @@ class DummyConsumableLotSeeder extends Seeder
                 'project_id' => null,
             ],
             [
-                'number' => 'LOT-0002-26-ATK-PLPH-0002',
+                'number' => 'LOT-2026-0002-ATK-PLPH-0002',
                 'model_id' => $penModel2?->id,
                 'organizer_id' => $organizer?->id,
                 'vendor_id' => $vendor?->id,

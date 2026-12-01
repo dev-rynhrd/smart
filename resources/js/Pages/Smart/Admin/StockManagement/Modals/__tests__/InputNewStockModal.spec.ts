@@ -38,7 +38,7 @@ describe('InputNewStockModal.vue', () => {
       { id: 51, number: 'COMP-NB-0002', name: 'OptiPlex 7090', specification: null, brand_id: 100, type_id: 10, category_id: 1, is_consumable: false },
     ],
     lots: [
-      { id: 500, number: 'LOT-0001-26-COMP-NB-0001', model_id: 50, po_number: 'PO-001' },
+      { id: 500, number: 'LOT-2026-0001-COMP-NB-0001', model_id: 50, po_number: 'PO-001' },
     ],
     organizers: [
       { id: 1, name: 'CFS' },

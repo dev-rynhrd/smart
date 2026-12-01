@@ -638,7 +638,7 @@ class ProcessManualRequest
     }
 
     /**
-     * Generate a unique MMYYYY-XXXX request number under row lock.
+     * Generate a unique YYYY-MM-XXXX request number under row lock.
      */
     private function generateRequestNumber(): string
     {

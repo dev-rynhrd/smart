@@ -24,7 +24,7 @@ return new class extends Migration {
 
         Schema::create('lots', function (Blueprint $table) {
             $table->id();
-            $table->string('number', 50)->unique();
+            $table->string('number', 28)->unique();
             $table->foreignId('model_id')->constrained('models')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained('organizers')->cascadeOnDelete();
             $table->unsignedBigInteger('vendor_id')->nullable()->index()->comment('Refers to eproc:vendors.id');

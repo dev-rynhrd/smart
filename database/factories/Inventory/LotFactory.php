@@ -34,12 +34,12 @@ class LotFactory extends Factory
         $location = Location::inRandomOrder()->first() ?? Location::factory()->create();
         
         $purchaseGrantDate = $this->faker->dateTimeBetween('-1 year', 'now');
-        $yy = $purchaseGrantDate->format('y');
+        $yyyy = $purchaseGrantDate->format('Y');
         $modelCode = $model->number;
         
         static $lotSerial = 1;
         $serial = str_pad($lotSerial++, 4, '0', STR_PAD_LEFT);
-        $number = "LOT-{$serial}-{$yy}-{$modelCode}";
+        $number = "LOT-{$yyyy}-{$serial}-{$modelCode}";
 
         return [
             'number' => $number,

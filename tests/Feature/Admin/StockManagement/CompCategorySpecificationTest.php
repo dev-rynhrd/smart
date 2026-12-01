@@ -155,8 +155,8 @@ class CompCategorySpecificationTest extends TestCase
         ]);
         $this->assertSame($longBarangNumber, $barang->fresh()->number);
 
-        $longLotNumber = 'LOT-COMP-NB-EXTREMELY-LONG-NUMBER-IDENTIFIER-50-CH';
-        $this->assertSame(50, strlen($longLotNumber));
+        $longLotNumber = 'LOT-2026-0001-COMP-NB01-0001';
+        $this->assertSame(28, strlen($longLotNumber));
 
         $lot = Lot::factory()->create([
             'number' => $longLotNumber,

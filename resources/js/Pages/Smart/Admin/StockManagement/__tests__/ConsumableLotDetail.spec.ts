@@ -122,7 +122,7 @@ describe('ConsumableLotDetail.vue', () => {
     const lotWithRequest = {
       ...sampleLot,
       request_id: 105,
-      request_number: '112026-0005',
+      request_number: '2026-11-0005',
     };
 
     (axios.get as any).mockResolvedValueOnce({ data: lotWithRequest });
@@ -144,8 +144,8 @@ describe('ConsumableLotDetail.vue', () => {
 
     await new Promise((r) => setTimeout(r, 20));
 
-    const reqLink = wrapper.find('a[href="/smart/requests/112026-0005"]');
+    const reqLink = wrapper.find('a[href="/smart/requests/2026-11-0005"]');
     expect(reqLink.exists()).toBe(true);
-    expect(reqLink.text()).toContain('112026-0005');
+    expect(reqLink.text()).toContain('2026-11-0005');
   });
 });

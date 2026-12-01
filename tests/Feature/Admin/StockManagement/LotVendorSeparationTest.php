@@ -40,7 +40,7 @@ class LotVendorSeparationTest extends TestCase
     public function test_lot_creation_requires_vendor_id(): void
     {
         $response = $this->actingAs($this->admin)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-0001-26-TEST-0001',
+            'number' => 'LOT-2026-0001-TEST-0001',
             'barang_id' => $this->barang->id,
             'organizer_id' => $this->organizer->id,
             'vendor_id' => null,
@@ -57,7 +57,7 @@ class LotVendorSeparationTest extends TestCase
         $vendor = Vendor::factory()->create();
 
         $response = $this->actingAs($this->admin)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-0002-26-TEST-0001',
+            'number' => 'LOT-2026-0002-TEST-0001',
             'barang_id' => $this->barang->id,
             'organizer_id' => $this->organizer->id,
             'vendor_id' => $vendor->id,
@@ -68,7 +68,7 @@ class LotVendorSeparationTest extends TestCase
 
         $response->assertRedirect();
         $this->assertDatabaseHas('lots', [
-            'number' => 'LOT-0002-26-TEST-0001',
+            'number' => 'LOT-2026-0002-TEST-0001',
             'vendor_id' => $vendor->id,
         ]);
     }

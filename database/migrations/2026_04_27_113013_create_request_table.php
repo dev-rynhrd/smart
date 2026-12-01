@@ -11,7 +11,7 @@ return new class extends Migration {
         Schema::create('requests', function (Blueprint $table) {
             $table->id();
             $table->uuid('uuid')->nullable();
-            $table->string('request_number', 11)->unique();
+            $table->string('request_number', 12)->unique();
             $table->unsignedBigInteger('user_id')->index()->comment('Refers to new_portal:users.id');
             $table->unsignedBigInteger('approver_id')->index()->comment('Refers to new_portal:users.id');
             $table->string('utilization')->nullable()->comment('project | corporate');

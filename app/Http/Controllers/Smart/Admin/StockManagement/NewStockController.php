@@ -12,6 +12,7 @@ use App\Models\Inventory\Model as InventoryModel;
 use App\Models\Master\Type;
 use App\Services\InventoryLogService;
 use App\Services\Inventory\AssetNumberService;
+use App\Services\LotNumberService;
 use App\Services\NotificationService;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -70,7 +71,7 @@ class NewStockController extends Controller
                         : $validated['date_of_grant'];
                     $date = Carbon::parse($rawDate);
 
-                    $lotNumber = $this->generateLotNumber($model, $date);
+                    $lotNumber = app(LotNumberService::class)->generate($model, $date);
 
                     $imageUploadService = app(\App\Services\ImageUploadService::class);
 
@@ -261,31 +262,5 @@ class NewStockController extends Controller
 
         $nextNum = str_pad((string) ($maxNum + 1), 4, '0', STR_PAD_LEFT);
         return "{$prefix}{$nextNum}";
-    }
-
-    /**
-     * Generate unique LOT Number: LOT-{serial:04d}-{yy}-{modelCode}
-     */
-    private function generateLotNumber(InventoryModel $model, Carbon $date): string
-    {
-        $yy = $date->format('y');
-        $modelCode = $model->number;
-        $suffix = "-{$yy}-{$modelCode}";
-
-        $existing = Lot::where('number', 'like', "LOT-%{$suffix}")->pluck('number');
-
-        $maxSerial = 0;
-        foreach ($existing as $num) {
-            $parts = explode('-', $num);
-            if (isset($parts[1]) && is_numeric($parts[1])) {
-                $val = (int) $parts[1];
-                if ($val > $maxSerial) {
-                    $maxSerial = $val;
-                }
-            }
-        }
-
-        $serialStr = str_pad((string) ($maxSerial + 1), 4, '0', STR_PAD_LEFT);
-        return "LOT-{$serialStr}{$suffix}";
     }
 }

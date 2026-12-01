@@ -6,16 +6,16 @@ use App\Models\Request\Request as SmartRequest;
 use Carbon\Carbon;
 
 /**
- * Generates collision-resistant MMYYYY-XXXX request numbers under row-level locking.
+ * Generates collision-resistant YYYY-MM-XXXX request numbers under row-level locking.
  */
 class RequestNumberService
 {
     /**
-     * Generate the next sequential request number for the current month and year.
+     * Generate the next sequential request number for the current year and month.
      */
     public function generate(): string
     {
-        $prefix = Carbon::now()->format('mY') . '-';
+        $prefix = Carbon::now()->format('Y-m') . '-';
 
         $latestRequest = SmartRequest::where('request_number', 'like', $prefix . '%')
             ->orderByDesc('request_number')

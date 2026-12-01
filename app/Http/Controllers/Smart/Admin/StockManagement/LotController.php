@@ -15,6 +15,7 @@ use App\Models\Master\Vendor;
 use App\Models\TbProject;
 use App\Services\InventoryLogService;
 use App\Services\Inventory\AssetNumberService;
+use App\Services\LotNumberService;
 use App\Services\NotificationService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -47,11 +48,13 @@ class LotController extends Controller
         }
 
         $date = $rawDate ? Carbon::parse($rawDate) : now();
-        $lotNumber = $request->filled('number') ? $request->input('number') : $this->generateLotNumber($model, $date);
+        $lotNumber = $request->filled('number')
+            ? $request->input('number')
+            : app(LotNumberService::class)->generate($model, $date);
         $request->merge(['number' => $lotNumber]);
 
         $validated = $request->validate([
-            'number' => 'required|string|max:50|unique:lots,number',
+            'number' => ['required', 'string', 'max:28', 'regex:/^LOT-\d{4}-\d{4}-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{4}$/', 'unique:lots,number'],
             'model_id' => 'required|exists:models,id',
             'organizer_id' => 'required|exists:organizers,id',
             'vendor_id' => $isHibah ? 'nullable|integer' : 'required_without:legacy_vendor_id|nullable|integer',
@@ -283,7 +286,7 @@ class LotController extends Controller
         $vendorRule = ($isBeragam || $isHibah) ? 'nullable|integer' : 'required_without:legacy_vendor_id|nullable|integer';
 
         $rules = [
-            'number' => 'required|string|max:50|unique:lots,number,' . $lot->id,
+            'number' => ['required', 'string', 'max:28', 'regex:/^LOT-\d{4}-\d{4}-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{4}$/', 'unique:lots,number,' . $lot->id],
             'model_id' => 'required|exists:models,id',
             'organizer_id' => 'required|exists:organizers,id',
             'vendor_id' => $vendorRule,
@@ -389,30 +392,6 @@ class LotController extends Controller
         }
 
         return redirect()->back()->with('success', __('inventory.lot_updated'));
-    }
-
-    /**
-     * Generate unique LOT number: LOT-{0001}-{YY}-{MODEL_CODE}
-     */
-    private function generateLotNumber(InventoryModel $model, Carbon $date): string
-    {
-        $yy = $date->format('y');
-        $modelCode = trim($model->number);
-        $suffix = "-{$yy}-{$modelCode}";
-        $existing = Lot::where('number', 'like', "LOT-%{$suffix}")->pluck('number');
-
-        $max = 0;
-        foreach ($existing as $num) {
-            $parts = explode('-', $num);
-            if (isset($parts[1]) && is_numeric($parts[1])) {
-                $val = (int)$parts[1];
-                if ($val > $max) {
-                    $max = $val;
-                }
-            }
-        }
-
-        return sprintf('LOT-%04d-%s-%s', $max + 1, $yy, $modelCode);
     }
 
     /**

@@ -47,10 +47,10 @@ class DummySeederSplitTest extends TestCase
 
         // Consumable lots must exist with quantity > 0, image_url, location_id, and unit_price
         $lots = Lot::whereIn('number', [
-            'LOT-0001-26-ATK-HVS4-0001',
-            'LOT-0002-26-ATK-HVS4-0001',
-            'LOT-0001-26-ATK-PLPH-0001',
-            'LOT-0002-26-ATK-PLPH-0002',
+            'LOT-2026-0001-ATK-HVS4-0001',
+            'LOT-2026-0002-ATK-HVS4-0001',
+            'LOT-2026-0001-ATK-PLPH-0001',
+            'LOT-2026-0002-ATK-PLPH-0002',
         ])->get();
         $this->assertCount(4, $lots);
 

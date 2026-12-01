@@ -35,7 +35,7 @@ class LotControllerTest extends TestCase
         $location = Location::factory()->create();
 
         $response = $this->actingAs($user)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-2026-ATK-KER-0001-0001',
+            'number' => 'LOT-2026-0001-ATK-KER-0001',
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'vendor_id' => $vendor->id,
@@ -47,7 +47,7 @@ class LotControllerTest extends TestCase
         $response->assertRedirect();
         
         $this->assertDatabaseHas('lots', [
-            'number' => 'LOT-2026-ATK-KER-0001-0001',
+            'number' => 'LOT-2026-0001-ATK-KER-0001',
             'model_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'vendor_id' => $vendor->id,
@@ -138,7 +138,7 @@ class LotControllerTest extends TestCase
         $vendor = Vendor::factory()->create();
 
         $response = $this->actingAs($user)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-2026-ATK-KER-0002-0001',
+            'number' => 'LOT-2026-0001-ATK-KER-0002',
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'vendor_id' => $vendor->id,
@@ -159,7 +159,7 @@ class LotControllerTest extends TestCase
         $organizer = Organizer::factory()->create();
 
         $response = $this->actingAs($user)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-2026-ATK-KER-0002-0002',
+            'number' => 'LOT-2026-0002-ATK-KER-0002',
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'entry_type' => 'Hibah',
@@ -172,7 +172,7 @@ class LotControllerTest extends TestCase
         $response->assertRedirect();
 
         $this->assertDatabaseHas('lots', [
-            'number' => 'LOT-2026-ATK-KER-0002-0002',
+            'number' => 'LOT-2026-0002-ATK-KER-0002',
             'model_id' => $barang->id,
             'entry_type' => 'Hibah',
             'memo_number' => 'MEMO-001',
@@ -475,7 +475,7 @@ class LotControllerTest extends TestCase
 
         // Storing non-consumable without quantity sets null quantities
         $response = $this->actingAs($user)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-NONC-0001',
+            'number' => 'LOT-2026-0001-NONC-0001',
             'barang_id' => $barang->id,
             'organizer_id' => $organizer->id,
             'vendor_id' => $vendor->id,
@@ -484,7 +484,7 @@ class LotControllerTest extends TestCase
         ]);
 
         $response->assertSessionHasNoErrors();
-        $lot = Lot::where('number', 'LOT-NONC-0001')->first();
+        $lot = Lot::where('number', 'LOT-2026-0001-NONC-0001')->first();
         $this->assertNotNull($lot);
         $this->assertNull($lot->initial_quantity);
         $this->assertNull($lot->current_quantity);

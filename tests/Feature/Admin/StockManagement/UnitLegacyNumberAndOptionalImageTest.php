@@ -83,7 +83,7 @@ class UnitLegacyNumberAndOptionalImageTest extends TestCase
     public function test_lot_can_be_created_without_image(): void
     {
         $response = $this->actingAs($this->user)->post(route('smart.inventory.lots.store'), [
-            'number' => 'LOT-0001-26-IT-0001',
+            'number' => 'LOT-2026-0001-IT-0001',
             'barang_id' => $this->barang->id,
             'organizer_id' => $this->organizer->id,
             'po_number' => 'PO-TEST-001',

@@ -83,23 +83,23 @@ describe('logAction utility', () => {
     });
 
     it('returns plain text when no requestId is provided', () => {
-      const vnode = renderLogNote('Peminjaman (ST) 112026-0002 untuk Yoga (265656).');
+      const vnode = renderLogNote('Peminjaman (ST) 2026-11-0002 untuk Yoga (265656).');
       expect(isVNode(vnode)).toBe(true);
-      expect((vnode as any).children[0]).toBe('Peminjaman (ST) 112026-0002 untuk Yoga (265656).');
+      expect((vnode as any).children[0]).toBe('Peminjaman (ST) 2026-11-0002 untuk Yoga (265656).');
     });
 
     it('renders interactive link when requestId and request number are present in note', () => {
       const vnode = renderLogNote(
-        'Peminjaman (ST) 112026-0002 untuk Yoga (265656). Catatan: Keperluan site.',
+        'Peminjaman (ST) 2026-11-0002 untuk Yoga (265656). Catatan: Keperluan site.',
         42,
-        '112026-0002'
+        '2026-11-0002'
       );
       expect(isVNode(vnode)).toBe(true);
       const children = (vnode as any).children;
       expect(children).toHaveLength(3);
       expect(children[0]).toBe('Peminjaman (ST) ');
       expect(isVNode(children[1])).toBe(true);
-      expect(children[1].props.href).toBe('/smart/requests/112026-0002');
+      expect(children[1].props.href).toBe('/smart/requests/2026-11-0002');
       expect(children[2]).toBe(' untuk Yoga (265656). Catatan: Keperluan site.');
     });
 

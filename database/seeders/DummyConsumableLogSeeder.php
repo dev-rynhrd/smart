@@ -19,29 +19,29 @@ use Illuminate\Support\Facades\Storage;
 class DummyConsumableLogSeeder extends Seeder
 {
     public const DUMMY_MOVEMENT_REQ_NUMBERS = [
-        '122025-0001',
-        '012026-0001',
-        '012026-0002',
-        '022026-0001',
-        '022026-0002',
-        '022026-0003',
-        '032026-0001',
-        '042026-0001',
-        '042026-0002',
-        '052026-0001',
-        '052026-0002',
-        '062026-0001',
-        '062026-0002',
-        '072026-0001',
-        '072026-0002',
-        '082026-0001',
-        '082026-0002',
-        '092026-0001',
-        '092026-0002',
-        '102026-0005',
-        '102026-0006',
-        '112026-0005',
-        '112026-0006',
+        '2025-12-0001',
+        '2026-01-0001',
+        '2026-01-0002',
+        '2026-02-0001',
+        '2026-02-0002',
+        '2026-02-0003',
+        '2026-03-0001',
+        '2026-04-0001',
+        '2026-04-0002',
+        '2026-05-0001',
+        '2026-05-0002',
+        '2026-06-0001',
+        '2026-06-0002',
+        '2026-07-0001',
+        '2026-07-0002',
+        '2026-08-0001',
+        '2026-08-0002',
+        '2026-09-0001',
+        '2026-09-0002',
+        '2026-10-0005',
+        '2026-10-0006',
+        '2026-11-0005',
+        '2026-11-0006',
     ];
 
     /**
@@ -76,8 +76,8 @@ class DummyConsumableLogSeeder extends Seeder
             return;
         }
 
-        $hvsLotCorp = Lot::where('number', 'LOT-0001-26-ATK-HVS4-0001')->first() ?? Lot::where('model_id', $hvsModel->id)->first();
-        $hvsLotProj = Lot::where('number', 'LOT-0002-26-ATK-HVS4-0001')->first();
+        $hvsLotCorp = Lot::where('number', 'LOT-2026-0001-ATK-HVS4-0001')->first() ?? Lot::where('model_id', $hvsModel->id)->first();
+        $hvsLotProj = Lot::where('number', 'LOT-2026-0002-ATK-HVS4-0001')->first();
         $penLot1 = Lot::where('model_id', $penModel1->id)->first();
 
         $projectId = 11470;
@@ -335,7 +335,7 @@ class DummyConsumableLogSeeder extends Seeder
         // 4. Seed Outgoing Stock as Proper Admin-Driven Manual Requests (Stock Out)
         // 4.1 December 2025: Corporate HVS Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '122025-0001',
+            requestNumber: '2025-12-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -351,7 +351,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.2 January 2026: Corporate HVS Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '012026-0001',
+            requestNumber: '2026-01-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -367,7 +367,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.3 January 2026: Corporate Pen Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '012026-0002',
+            requestNumber: '2026-01-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -383,7 +383,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.4 February 2026: Project HVS Request (User 184697)
         $this->createConsumableRequest(
-            requestNumber: '022026-0001',
+            requestNumber: '2026-02-0001',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',
@@ -399,7 +399,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.5 February 2026: Corporate Pen Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '022026-0002',
+            requestNumber: '2026-02-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -418,7 +418,7 @@ class DummyConsumableLogSeeder extends Seeder
             $penLot2 = Lot::where('model_id', $penModel2->id)->first();
             if ($penLot2) {
                 $this->createConsumableRequest(
-                    requestNumber: '022026-0003',
+                    requestNumber: '2026-02-0003',
                     user: $corpUser,
                     approverId: $ifsDm->id,
                     utilization: 'corporate',
@@ -436,7 +436,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.7 March 2026: Corporate HVS Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '032026-0001',
+            requestNumber: '2026-03-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -452,7 +452,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.8 April 2026: Corporate HVS Request (User 265656, Finance Dept)
         $this->createConsumableRequest(
-            requestNumber: '042026-0001',
+            requestNumber: '2026-04-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -468,7 +468,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.9 April 2026: Corporate Pen Request (User 265656, IFS Dept)
         $this->createConsumableRequest(
-            requestNumber: '042026-0002',
+            requestNumber: '2026-04-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -484,7 +484,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.10 May 2026: Corporate HVS Request (User 265656, HRD Dept)
         $this->createConsumableRequest(
-            requestNumber: '052026-0001',
+            requestNumber: '2026-05-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -500,7 +500,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.11 May 2026: Project Pen Request (User 184697, Dieng Project)
         $this->createConsumableRequest(
-            requestNumber: '052026-0002',
+            requestNumber: '2026-05-0002',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',
@@ -516,7 +516,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.12 June 2026: Project HVS Request (User 184697, Dieng Project)
         $this->createConsumableRequest(
-            requestNumber: '062026-0001',
+            requestNumber: '2026-06-0001',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',
@@ -532,7 +532,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.13 June 2026: Corporate Pen Request (User 265656, Finance Dept)
         $this->createConsumableRequest(
-            requestNumber: '062026-0002',
+            requestNumber: '2026-06-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -548,7 +548,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.14 July 2026: Corporate HVS Request (User 265656, IFS Dept)
         $this->createConsumableRequest(
-            requestNumber: '072026-0001',
+            requestNumber: '2026-07-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -564,7 +564,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.15 July 2026: Project Pen Request (User 184697, Dieng Project)
         $this->createConsumableRequest(
-            requestNumber: '072026-0002',
+            requestNumber: '2026-07-0002',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',
@@ -580,7 +580,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.16 August 2026: Corporate HVS Request (User 265656, HRD Dept)
         $this->createConsumableRequest(
-            requestNumber: '082026-0001',
+            requestNumber: '2026-08-0001',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -596,7 +596,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.17 August 2026: Corporate Pen Request (User 265656, IFS Dept)
         $this->createConsumableRequest(
-            requestNumber: '082026-0002',
+            requestNumber: '2026-08-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -612,7 +612,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.18 September 2026: Project HVS Request (User 184697, Dieng Project)
         $this->createConsumableRequest(
-            requestNumber: '092026-0001',
+            requestNumber: '2026-09-0001',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',
@@ -628,7 +628,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.19 September 2026: Corporate Pen Request (User 265656, Finance Dept)
         $this->createConsumableRequest(
-            requestNumber: '092026-0002',
+            requestNumber: '2026-09-0002',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -644,7 +644,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.20 October 2026: Corporate HVS Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '102026-0005',
+            requestNumber: '2026-10-0005',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -660,7 +660,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.21 October 2026: Corporate Pen Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '102026-0006',
+            requestNumber: '2026-10-0006',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -676,7 +676,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.22 November 2026: Corporate HVS Request (User 265656)
         $this->createConsumableRequest(
-            requestNumber: '112026-0005',
+            requestNumber: '2026-11-0005',
             user: $corpUser,
             approverId: $ifsDm->id,
             utilization: 'corporate',
@@ -692,7 +692,7 @@ class DummyConsumableLogSeeder extends Seeder
 
         // 4.23 November 2026: Project Pen Request (User 184697)
         $this->createConsumableRequest(
-            requestNumber: '112026-0006',
+            requestNumber: '2026-11-0006',
             user: $projUser,
             approverId: $projPm->id,
             utilization: 'project',

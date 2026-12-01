@@ -32,14 +32,14 @@ use Illuminate\Support\Facades\Storage;
 class DummyRequestShowcaseSeeder extends Seeder
 {
     public const SHOWCASE_REQ_NUMBERS = [
-        '102026-0001',
-        '102026-0002',
-        '102026-0003',
-        '102026-0004',
-        '112026-0001',
-        '112026-0002',
-        '112026-0003',
-        '112026-0004',
+        '2026-10-0001',
+        '2026-10-0002',
+        '2026-10-0003',
+        '2026-10-0004',
+        '2026-11-0001',
+        '2026-11-0002',
+        '2026-11-0003',
+        '2026-11-0004',
         // Legacy numbers for idempotent cleanup
         'REQ-26-CLT1',
         'REQ-26-CST1',
@@ -170,7 +170,7 @@ class DummyRequestShowcaseSeeder extends Seeder
         // SCENARIO 1: Corporate Active LT Assignment (User 265656)
         // -------------------------------------------------------------
         $this->createPhase1AssetRequest(
-            requestNumber: '102026-0001',
+            requestNumber: '2026-10-0001',
             requestType: 'lt',
             user: $corpUser,
             approverId: $ifsDm->id,
@@ -188,7 +188,7 @@ class DummyRequestShowcaseSeeder extends Seeder
         // SCENARIO 2: Project Returned ST Borrowing (User 184697)
         // -------------------------------------------------------------
         $this->createPhase1ReturnedAssetRequest(
-            requestNumber: '102026-0002',
+            requestNumber: '2026-10-0002',
             requestType: 'st',
             user: $projUser,
             approverId: $projPm->id,
@@ -207,7 +207,7 @@ class DummyRequestShowcaseSeeder extends Seeder
         // SCENARIO 3: Corporate Returned ST Borrowing (User 265656)
         // -------------------------------------------------------------
         $this->createPhase1ReturnedAssetRequest(
-            requestNumber: '102026-0003',
+            requestNumber: '2026-10-0003',
             requestType: 'st',
             user: $corpUser,
             approverId: $ifsDm->id,
@@ -226,7 +226,7 @@ class DummyRequestShowcaseSeeder extends Seeder
         // SCENARIO 4: Project Active LT Assignment (User 184697)
         // -------------------------------------------------------------
         $this->createPhase1AssetRequest(
-            requestNumber: '102026-0004',
+            requestNumber: '2026-10-0004',
             requestType: 'lt',
             user: $projUser,
             approverId: $projPm->id,
@@ -253,7 +253,7 @@ class DummyRequestShowcaseSeeder extends Seeder
             if ($hvsLot && $penLot) {
                 // Corporate Consumable Request (Nov 3, 2026)
                 $this->createPhase1ConsumableRequest(
-                    requestNumber: '112026-0001',
+                    requestNumber: '2026-11-0001',
                     user: $corpUser,
                     approverId: $ifsDm->id,
                     utilization: 'corporate',
@@ -270,7 +270,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
                 // Project Active ST Borrowing (Nov 5, 2026)
                 $this->createPhase1AssetRequest(
-                    requestNumber: '112026-0002',
+                    requestNumber: '2026-11-0002',
                     requestType: 'st',
                     user: $projUser,
                     approverId: $projPm->id,
@@ -286,7 +286,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
                 // Project Consumable Request (Nov 6, 2026)
                 $this->createPhase1ConsumableRequest(
-                    requestNumber: '112026-0003',
+                    requestNumber: '2026-11-0003',
                     user: $projUser,
                     approverId: $projPm->id,
                     utilization: 'project',
@@ -303,7 +303,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
                 // Corporate Active ST Borrowing (Nov 8, 2026)
                 $this->createPhase1AssetRequest(
-                    requestNumber: '112026-0004',
+                    requestNumber: '2026-11-0004',
                     requestType: 'st',
                     user: $corpUser,
                     approverId: $ifsDm->id,

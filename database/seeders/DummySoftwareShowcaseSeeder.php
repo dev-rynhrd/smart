@@ -41,7 +41,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
 {
     public const TARGET_ADMIN_EMPLOYEE_ID = '255578';
 
-    public const SHOWCASE_REQ_NUMBER = '082026-0003';
+    public const SHOWCASE_REQ_NUMBER = '2026-08-0003';
 
     public const SHOWCASE_MODEL_NUMBERS = [
         'SOFT-GEN-0091',
@@ -53,12 +53,12 @@ class DummySoftwareShowcaseSeeder extends Seeder
     ];
 
     public const SHOWCASE_LOT_NUMBERS = [
-        'LOT-0001-26-SOFT-GEN-0091',
-        'LOT-0001-26-SOFT-GEN-0092',
-        'LOT-0001-26-SOFT-GEN-0093',
-        'LOT-0001-26-SOFT-ENG-0091',
-        'LOT-0001-26-SOFT-ENG-0092',
-        'LOT-0001-26-SOFT-ENG-0093',
+        'LOT-2026-0001-SOFT-GEN-0091',
+        'LOT-2026-0001-SOFT-GEN-0092',
+        'LOT-2026-0001-SOFT-GEN-0093',
+        'LOT-2026-0001-SOFT-ENG-0091',
+        'LOT-2026-0001-SOFT-ENG-0092',
+        'LOT-2026-0001-SOFT-ENG-0093',
     ];
 
     public const SHOWCASE_ASSET_NUMBERS = [
@@ -129,7 +129,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'All Products Pack',
             brand: $brandJetBrains,
             type: $typeGen,
-            lotNumber: 'LOT-0001-26-SOFT-GEN-0091',
+            lotNumber: 'LOT-2026-0001-SOFT-GEN-0091',
             assetNumber: '00091-SOFT-GEN-ICT-PTRE-26',
             price: 14500000,
             status: 'Tersedia',
@@ -150,7 +150,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'Microsoft 365 E5 Enterprise',
             brand: $brandMicrosoft,
             type: $typeGen,
-            lotNumber: 'LOT-0001-26-SOFT-GEN-0092',
+            lotNumber: 'LOT-2026-0001-SOFT-GEN-0092',
             assetNumber: '00092-SOFT-GEN-ICT-PTRE-26',
             price: 72000000,
             status: 'Tersedia',
@@ -171,7 +171,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'Figma Enterprise Organization',
             brand: $brandFigma,
             type: $typeGen,
-            lotNumber: 'LOT-0001-26-SOFT-GEN-0093',
+            lotNumber: 'LOT-2026-0001-SOFT-GEN-0093',
             assetNumber: '00093-SOFT-GEN-ICT-PTRE-26',
             price: 28000000,
             status: 'Lisensi Kedaluwarsa',
@@ -192,7 +192,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'AEC Collection 2026',
             brand: $brandAutodesk,
             type: $typeEng,
-            lotNumber: 'LOT-0001-26-SOFT-ENG-0091',
+            lotNumber: 'LOT-2026-0001-SOFT-ENG-0091',
             assetNumber: '00094-SOFT-ENG-ICT-PTRE-26',
             price: 52000000,
             status: 'Tersedia',
@@ -213,7 +213,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'AutoCAD 2026 Civil 3D',
             brand: $brandAutodesk,
             type: $typeEng,
-            lotNumber: 'LOT-0001-26-SOFT-ENG-0092',
+            lotNumber: 'LOT-2026-0001-SOFT-ENG-0092',
             assetNumber: '00095-SOFT-ENG-ICT-PTRE-26',
             price: 38000000,
             status: 'Tersedia',
@@ -234,7 +234,7 @@ class DummySoftwareShowcaseSeeder extends Seeder
             modelName: 'SketchUp Pro 2026',
             brand: $brandTrimble,
             type: $typeEng,
-            lotNumber: 'LOT-0001-26-SOFT-ENG-0093',
+            lotNumber: 'LOT-2026-0001-SOFT-ENG-0093',
             assetNumber: '00096-SOFT-ENG-ICT-PTRE-26',
             price: 12500000,
             status: 'Di-assign (LT)',

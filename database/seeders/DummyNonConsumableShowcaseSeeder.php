@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\Storage;
 class DummyNonConsumableShowcaseSeeder extends Seeder
 {
     public const SHOWCASE_DGX_MODEL_NUMBER = 'COMP-SVR-0007';
-    public const SHOWCASE_DGX_LOT_NUMBER = 'LOT-0001-26-COMP-SVR-0007';
-    public const SHOWCASE_CHAIR_LOT_NUMBER = 'LOT-0003-26-FUR-KK-0004';
+    public const SHOWCASE_DGX_LOT_NUMBER = 'LOT-2026-0001-COMP-SVR-0007';
+    public const SHOWCASE_CHAIR_LOT_NUMBER = 'LOT-2026-0003-FUR-KK-0004';
 
     public const SHOWCASE_ASSET_NUMBERS = [
         '00001-COMP-SVR-ICT-PTRE-26',

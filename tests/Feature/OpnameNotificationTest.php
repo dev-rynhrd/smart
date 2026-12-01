@@ -101,7 +101,7 @@ class OpnameNotificationTest extends TestCase
         ]);
 
         $req = SmartRequest::create([
-            'request_number' => '112026-0200',
+            'request_number' => '2026-11-0200',
             'user_id' => $this->userA->id,
             'approver_id' => $this->ifsManager->id,
             'utilization' => 'corporate',

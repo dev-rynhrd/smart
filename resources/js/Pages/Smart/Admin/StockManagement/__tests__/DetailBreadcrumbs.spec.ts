@@ -77,7 +77,7 @@ describe('Stock Management Detail Breadcrumbs', () => {
       props: {
         lot: {
           id: 10,
-          number: 'LOT-0001-26-COMP-NB-0001',
+          number: 'LOT-2026-0001-COMP-NB-0001',
           barang_code: 'COMP-NB-0001',
           barang_id: 1,
           model_name: 'Laptop Dell',

@@ -49,7 +49,7 @@ class DummyRequestShowcaseSeederTest extends TestCase
             ]);
         }
 
-        // 3. Create consumable items needed for Scenario 5 (including 112026-0004)
+        // 3. Create consumable items needed for Scenario 5 (including 2026-11-0004)
         $category = \App\Models\Master\Category::firstOrCreate(['code' => 'ATK'], ['name' => 'Alat Tulis Kantor']);
         $type = \App\Models\Master\Type::firstOrCreate(['code' => 'ATK-GEN', 'category_id' => $category->id], ['name' => 'General ATK', 'is_consumable' => true]);
         $brand = \App\Models\Master\Brand::firstOrCreate(['name' => 'Standard']);
@@ -92,25 +92,25 @@ class DummyRequestShowcaseSeederTest extends TestCase
 
         // 4. Verify all asset requests
         $targetRequestNumbers = [
-            '102026-0001', // Corp LT Assignment (should use firstLt: 01621-ACC-AM-CFS-PTRE-26)
-            '102026-0002', // Proj ST Borrowing (Returned)
-            '102026-0003', // Corp ST Borrowing (Returned)
-            '102026-0004', // Proj LT Assignment
-            '112026-0002', // Proj ST Borrowing (Active)
-            '112026-0004', // Corp ST Borrowing (Active, must NOT use firstLt!)
+            '2026-10-0001', // Corp LT Assignment (should use firstLt: 01621-ACC-AM-CFS-PTRE-26)
+            '2026-10-0002', // Proj ST Borrowing (Returned)
+            '2026-10-0003', // Corp ST Borrowing (Returned)
+            '2026-10-0004', // Proj LT Assignment
+            '2026-11-0002', // Proj ST Borrowing (Active)
+            '2026-11-0004', // Corp ST Borrowing (Active, must NOT use firstLt!)
         ];
 
         $requests = SmartRequest::whereIn('request_number', $targetRequestNumbers)->get();
         $this->assertCount(6, $requests);
 
-        $req102026_0001 = $requests->firstWhere('request_number', '102026-0001');
-        $req112026_0004 = $requests->firstWhere('request_number', '112026-0004');
+        $req2026_10_0001 = $requests->firstWhere('request_number', '2026-10-0001');
+        $req2026_11_0004 = $requests->firstWhere('request_number', '2026-11-0004');
 
-        $f1 = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $req102026_0001->id))->first();
-        $f4 = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $req112026_0004->id))->first();
+        $f1 = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $req2026_10_0001->id))->first();
+        $f4 = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $req2026_11_0004->id))->first();
 
-        $this->assertEquals($firstLt->id, $f1->asset_id, '102026-0001 should be assigned to first LT asset');
-        $this->assertNotEquals($firstLt->id, $f4->asset_id, '112026-0004 must NOT reuse 01621-ACC-AM-CFS-PTRE-26');
+        $this->assertEquals($firstLt->id, $f1->asset_id, '2026-10-0001 should be assigned to first LT asset');
+        $this->assertNotEquals($firstLt->id, $f4->asset_id, '2026-11-0004 must NOT reuse 01621-ACC-AM-CFS-PTRE-26');
 
         $allocatedAssetIds = [];
         foreach ($requests as $req) {
@@ -138,7 +138,7 @@ class DummyRequestShowcaseSeederTest extends TestCase
         $this->assertEquals(0, $perubahanStatusLogs, 'Redundant "Perubahan status" logs must be suppressed');
 
         // Active request assets should have their latest open lifecycle as Assignment or Peminjaman
-        $activeReqNumbers = ['102026-0001', '102026-0004', '112026-0002', '112026-0004'];
+        $activeReqNumbers = ['2026-10-0001', '2026-10-0004', '2026-11-0002', '2026-11-0004'];
         foreach ($activeReqNumbers as $num) {
             $r = $requests->firstWhere('request_number', $num);
             $aid = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $r->id))->value('asset_id');
@@ -149,7 +149,7 @@ class DummyRequestShowcaseSeederTest extends TestCase
         }
 
         // Returned request assets should have their latest open lifecycle as Pengembalian
-        $returnedReqNumbers = ['102026-0002', '102026-0003'];
+        $returnedReqNumbers = ['2026-10-0002', '2026-10-0003'];
         foreach ($returnedReqNumbers as $num) {
             $r = $requests->firstWhere('request_number', $num);
             $aid = RequestFulfillment::whereHas('requestItem', fn ($q) => $q->where('request_id', $r->id))->value('asset_id');
