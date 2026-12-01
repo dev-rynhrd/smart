@@ -378,4 +378,122 @@ class AdminEmployeeControllerTest extends TestCase
             'history' => [],
         ]);
     }
+
+    public function test_handoverless_migrated_and_opname_loans_are_counted_and_listed_while_unconfirmed_are_excluded(): void
+    {
+        $admin = $this->createAdmin();
+        $dept = $this->createDepartment('Asset Ops');
+        $migratedUser = $this->createEmployee('Migrated Holder', '889001', $dept);
+        $pendingUser = $this->createEmployee('Pending Handover User', '889002', $dept);
+        $opnameUser = $this->createEmployee('Opname Transferee', '889003', $dept);
+
+        $unitMigrated = $this->createUnit('AST-MIG-001', 'Latitude 5440', 'Dell');
+        $unitPending = $this->createUnit('AST-PND-001', 'EliteBook 840', 'HP');
+        $unitOpnameActive = $this->createUnit('AST-OPN-001', 'ThinkPad T14', 'Lenovo');
+        $unitOpnameHist = $this->createUnit('AST-OPN-002', 'ThinkPad X13', 'Lenovo');
+
+        // 1. Handover-less migrated assignment (origin = 'manual', status = 'borrow', handover_id = null)
+        $reqMigrated = SmartRequest::create([
+            'request_number' => '052020-0001',
+            'user_id' => $migratedUser->id,
+            'approver_id' => null,
+            'utilization' => 'corporate',
+            'reasoning' => 'Migrated from AMS',
+            'status' => 'borrow',
+            'origin' => SmartRequest::ORIGIN_MANUAL,
+        ]);
+        $itemMigrated = $this->createRequestItem($reqMigrated, Carbon::now()->subMonths(6), null);
+        RequestFulfillment::create([
+            'request_item_id' => $itemMigrated->id,
+            'asset_id' => $unitMigrated->id,
+            'handover_id' => null,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => Carbon::now()->subMonths(6),
+        ]);
+
+        // 2. Unconfirmed handover request (assigned_at set, status = 'handover', no user_confirmed_at)
+        $reqPending = $this->createRequest($pendingUser, 'handover');
+        $itemPending = $this->createRequestItem($reqPending, Carbon::now(), Carbon::now()->addDays(5));
+        RequestFulfillment::create([
+            'request_item_id' => $itemPending->id,
+            'asset_id' => $unitPending->id,
+            'handover_id' => null,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => Carbon::now(),
+        ]);
+
+        // 3. Opname transfer active & opname transfer returned (no request_handovers)
+        $reqOpnameActive = SmartRequest::create([
+            'request_number' => '112026-0091',
+            'user_id' => $opnameUser->id,
+            'approver_id' => $admin->id,
+            'utilization' => 'corporate',
+            'reasoning' => 'Opname transfer',
+            'status' => 'borrow',
+            'origin' => SmartRequest::ORIGIN_OPNAME_TRANSFER,
+        ]);
+        $itemOpnameActive = $this->createRequestItem($reqOpnameActive, Carbon::now()->subDays(3), null);
+        RequestFulfillment::create([
+            'request_item_id' => $itemOpnameActive->id,
+            'asset_id' => $unitOpnameActive->id,
+            'handover_id' => null,
+            'opname_transfer_to_at' => Carbon::now()->subDays(3),
+            'quantity_fulfilled' => 1,
+            'assigned_at' => Carbon::now()->subDays(3),
+        ]);
+
+        $reqOpnameHist = SmartRequest::create([
+            'request_number' => '112026-0092',
+            'user_id' => $opnameUser->id,
+            'approver_id' => $admin->id,
+            'utilization' => 'corporate',
+            'reasoning' => 'Opname transfer returned',
+            'status' => 'success',
+            'origin' => SmartRequest::ORIGIN_OPNAME_TRANSFER,
+        ]);
+        $itemOpnameHist = $this->createRequestItem($reqOpnameHist, Carbon::now()->subDays(20), null);
+        RequestFulfillment::create([
+            'request_item_id' => $itemOpnameHist->id,
+            'asset_id' => $unitOpnameHist->id,
+            'handover_id' => null,
+            'opname_transfer_to_at' => Carbon::now()->subDays(20),
+            'opname_transfer_from_at' => Carbon::yesterday(),
+            'quantity_fulfilled' => 1,
+            'assigned_at' => Carbon::now()->subDays(20),
+        ]);
+
+        // Verify Daftar Karyawan active_assets_count
+        $indexResponse = $this->actingAs($admin)->get(route('smart.employees.index'));
+        $indexResponse->assertStatus(200);
+        $indexResponse->assertInertia(function (Assert $page) use ($migratedUser, $pendingUser, $opnameUser) {
+            $employees = collect($page->toArray()['props']['employees']);
+            $this->assertEquals(1, $employees->firstWhere('employee_id', $migratedUser->employee_id)['active_assets_count']);
+            $this->assertEquals(0, $employees->firstWhere('employee_id', $pendingUser->employee_id)['active_assets_count']);
+            $this->assertEquals(1, $employees->firstWhere('employee_id', $opnameUser->employee_id)['active_assets_count']);
+        });
+
+        // Verify Detail Karyawan loans for migrated user
+        $hrdMigrated = HrdEmployee::where('employee_id', $migratedUser->employee_id)->firstOrFail();
+        $migratedLoans = $this->actingAs($admin)->getJson(route('smart.employees.loans', $hrdMigrated));
+        $migratedLoans->assertStatus(200);
+        $this->assertCount(1, $migratedLoans->json('active'));
+        $this->assertEquals('AST-MIG-001', $migratedLoans->json('active.0.asset_number'));
+        $this->assertCount(0, $migratedLoans->json('history'));
+
+        // Verify Detail Karyawan loans excludes unconfirmed handover
+        $hrdPending = HrdEmployee::where('employee_id', $pendingUser->employee_id)->firstOrFail();
+        $pendingLoans = $this->actingAs($admin)->getJson(route('smart.employees.loans', $hrdPending));
+        $pendingLoans->assertStatus(200);
+        $this->assertCount(0, $pendingLoans->json('active'));
+        $this->assertCount(0, $pendingLoans->json('history'));
+
+        // Verify Detail Karyawan loans for opname transfer user (1 active, 1 history)
+        $hrdOpname = HrdEmployee::where('employee_id', $opnameUser->employee_id)->firstOrFail();
+        $opnameLoans = $this->actingAs($admin)->getJson(route('smart.employees.loans', $hrdOpname));
+        $opnameLoans->assertStatus(200);
+        $this->assertCount(1, $opnameLoans->json('active'));
+        $this->assertEquals('AST-OPN-001', $opnameLoans->json('active.0.asset_number'));
+        $this->assertCount(1, $opnameLoans->json('history'));
+        $this->assertEquals('AST-OPN-002', $opnameLoans->json('history.0.asset_number'));
+    }
 }

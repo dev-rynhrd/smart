@@ -58,15 +58,23 @@ class EmployeeLoanController extends Controller
         $history = [];
 
         foreach ($fulfillments as $f) {
+            $req = $f->requestItem?->request;
+            if (!in_array($req?->status, ['borrow', 'return', 'success'], true)) {
+                continue;
+            }
+
             $startDate = $f->handover?->user_confirmed_at
-                ?? $f->requestItem?->request?->handover?->user_confirmed_at;
+                ?? $req?->handover?->user_confirmed_at
+                ?? $f->opname_transfer_to_at
+                ?? $f->assigned_at
+                ?? $req?->created_at;
 
             if (!$startDate) {
                 continue;
             }
 
-            $completedDate = $f->return?->completed_at
-                ?? $f->requestItem?->request?->return?->completed_at;
+            $completedDate = $f->effective_returned_at
+                ?? $req?->return?->completed_at;
 
             $asset = $f->asset;
             $lot = $asset?->lot;

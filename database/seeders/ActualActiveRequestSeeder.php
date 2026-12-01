@@ -16,7 +16,7 @@ class ActualActiveRequestSeeder extends Seeder
     {
         $records = [
             [
-                'request_number' => '072018-0002',
+                'request_number' => '072018-0001',
                 'user_npk' => '083943',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -27,7 +27,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0003',
+                'request_number' => '072018-0002',
                 'user_npk' => '094081',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -38,7 +38,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0004',
+                'request_number' => '072018-0003',
                 'user_npk' => '104136',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -49,7 +49,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0007',
+                'request_number' => '072018-0004',
                 'user_npk' => '124274',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -60,7 +60,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0010',
+                'request_number' => '072018-0005',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -71,7 +71,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0011',
+                'request_number' => '072018-0006',
                 'user_npk' => '124303',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -82,7 +82,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0014',
+                'request_number' => '072018-0007',
                 'user_npk' => '130090',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -93,7 +93,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0016',
+                'request_number' => '072018-0008',
                 'user_npk' => '134390',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -104,7 +104,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0027',
+                'request_number' => '072018-0009',
                 'user_npk' => '154565',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -115,7 +115,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0029',
+                'request_number' => '072018-0010',
                 'user_npk' => '043585',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -126,7 +126,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072018-0030',
+                'request_number' => '072018-0011',
                 'user_npk' => '063688',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -159,7 +159,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0005',
+                'request_number' => '022019-0003',
                 'user_npk' => '083943',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -170,7 +170,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0008',
+                'request_number' => '022019-0004',
                 'user_npk' => '114219',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -181,7 +181,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0009',
+                'request_number' => '022019-0005',
                 'user_npk' => '124330',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -192,7 +192,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0011',
+                'request_number' => '022019-0006',
                 'user_npk' => '134413',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -203,7 +203,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0013',
+                'request_number' => '022019-0007',
                 'user_npk' => '134460',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -214,7 +214,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0014',
+                'request_number' => '022019-0008',
                 'user_npk' => '144495',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -225,7 +225,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0016',
+                'request_number' => '022019-0009',
                 'user_npk' => '154574',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -236,7 +236,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0022',
+                'request_number' => '022019-0010',
                 'user_npk' => '184708',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -247,7 +247,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0024',
+                'request_number' => '022019-0011',
                 'user_npk' => '300317',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -258,7 +258,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0028',
+                'request_number' => '022019-0012',
                 'user_npk' => '307018',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -269,7 +269,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0031',
+                'request_number' => '022019-0013',
                 'user_npk' => '308618',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -280,7 +280,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0032',
+                'request_number' => '022019-0014',
                 'user_npk' => '309018',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -291,7 +291,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0043',
+                'request_number' => '022019-0015',
                 'user_npk' => '022001',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -302,7 +302,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022019-0044',
+                'request_number' => '022019-0016',
                 'user_npk' => '033019',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -335,7 +335,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0004',
+                'request_number' => '052020-0003',
                 'user_npk' => '023091',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -346,7 +346,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0005',
+                'request_number' => '052020-0004',
                 'user_npk' => '032029',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -357,7 +357,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0006',
+                'request_number' => '052020-0005',
                 'user_npk' => '033151',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -368,7 +368,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0009',
+                'request_number' => '052020-0006',
                 'user_npk' => '053507',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -379,7 +379,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0010',
+                'request_number' => '052020-0007',
                 'user_npk' => '063675',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -390,7 +390,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0011',
+                'request_number' => '052020-0008',
                 'user_npk' => '063680',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -401,7 +401,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0012',
+                'request_number' => '052020-0009',
                 'user_npk' => '063706',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -412,7 +412,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0014',
+                'request_number' => '052020-0010',
                 'user_npk' => '073833',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -423,7 +423,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0015',
+                'request_number' => '052020-0011',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -434,7 +434,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0017',
+                'request_number' => '052020-0012',
                 'user_npk' => '094062',
                 'admin_npk' => '053573',
                 'req_type' => 'st',
@@ -445,7 +445,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0019',
+                'request_number' => '052020-0013',
                 'user_npk' => '104133',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -456,7 +456,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0024',
+                'request_number' => '052020-0014',
                 'user_npk' => '110007',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -467,7 +467,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0025',
+                'request_number' => '052020-0015',
                 'user_npk' => '110014',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -478,7 +478,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0027',
+                'request_number' => '052020-0016',
                 'user_npk' => '114175',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -489,7 +489,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0028',
+                'request_number' => '052020-0017',
                 'user_npk' => '114190',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -500,7 +500,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0029',
+                'request_number' => '052020-0018',
                 'user_npk' => '114195',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -511,7 +511,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0031',
+                'request_number' => '052020-0019',
                 'user_npk' => '114229',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -523,7 +523,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0037',
+                'request_number' => '052020-0020',
                 'user_npk' => '124272',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -534,7 +534,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0038',
+                'request_number' => '052020-0021',
                 'user_npk' => '124278',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -545,7 +545,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0039',
+                'request_number' => '052020-0022',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -557,7 +557,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0040',
+                'request_number' => '052020-0023',
                 'user_npk' => '124316',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -568,7 +568,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0042',
+                'request_number' => '052020-0024',
                 'user_npk' => '130096',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -579,7 +579,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0049',
+                'request_number' => '052020-0025',
                 'user_npk' => '184679',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -590,7 +590,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052020-0051',
+                'request_number' => '052020-0026',
                 'user_npk' => '303617',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -660,7 +660,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '092020-0006',
+                'request_number' => '092020-0005',
                 'user_npk' => '053573',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -677,7 +677,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '092020-0008',
+                'request_number' => '092020-0006',
                 'user_npk' => '114190',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -688,7 +688,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '092020-0011',
+                'request_number' => '092020-0007',
                 'user_npk' => '194795',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -699,7 +699,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '092020-0016',
+                'request_number' => '092020-0008',
                 'user_npk' => '020036',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -787,7 +787,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0013',
+                'request_number' => '102020-0008',
                 'user_npk' => '023215',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -798,7 +798,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0014',
+                'request_number' => '102020-0009',
                 'user_npk' => '023224',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -809,7 +809,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0017',
+                'request_number' => '102020-0010',
                 'user_npk' => '073833',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -820,7 +820,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0018',
+                'request_number' => '102020-0011',
                 'user_npk' => '073865',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -831,7 +831,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0019',
+                'request_number' => '102020-0012',
                 'user_npk' => '083913',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -842,7 +842,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0020',
+                'request_number' => '102020-0013',
                 'user_npk' => '083914',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -853,7 +853,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0021',
+                'request_number' => '102020-0014',
                 'user_npk' => '083943',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -864,7 +864,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0022',
+                'request_number' => '102020-0015',
                 'user_npk' => '094062',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -875,7 +875,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0023',
+                'request_number' => '102020-0016',
                 'user_npk' => '094081',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -886,7 +886,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0024',
+                'request_number' => '102020-0017',
                 'user_npk' => '104136',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -897,7 +897,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0030',
+                'request_number' => '102020-0018',
                 'user_npk' => '124274',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -908,7 +908,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0031',
+                'request_number' => '102020-0019',
                 'user_npk' => '124281',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -919,7 +919,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0032',
+                'request_number' => '102020-0020',
                 'user_npk' => '124310',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -930,7 +930,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0039',
+                'request_number' => '102020-0021',
                 'user_npk' => '194723',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -941,7 +941,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0043',
+                'request_number' => '102020-0022',
                 'user_npk' => '194867',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -953,7 +953,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0044',
+                'request_number' => '102020-0023',
                 'user_npk' => '225148',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -964,7 +964,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0045',
+                'request_number' => '102020-0024',
                 'user_npk' => '245423',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -975,7 +975,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0048',
+                'request_number' => '102020-0025',
                 'user_npk' => '302616',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
@@ -986,7 +986,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0052',
+                'request_number' => '102020-0026',
                 'user_npk' => '308618',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -997,7 +997,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0057',
+                'request_number' => '102020-0027',
                 'user_npk' => '134362',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1008,7 +1008,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0058',
+                'request_number' => '102020-0028',
                 'user_npk' => '134391',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1019,7 +1019,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102020-0061',
+                'request_number' => '102020-0029',
                 'user_npk' => '194711',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1041,7 +1041,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '112020-0004',
+                'request_number' => '112020-0002',
                 'user_npk' => '194820',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1052,7 +1052,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '112020-0009',
+                'request_number' => '112020-0003',
                 'user_npk' => '104136',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1063,7 +1063,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '112020-0011',
+                'request_number' => '112020-0004',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1074,7 +1074,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022021-0002',
+                'request_number' => '022021-0001',
                 'user_npk' => '043585',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1085,7 +1085,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022021-0003',
+                'request_number' => '022021-0002',
                 'user_npk' => '134370',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1096,7 +1096,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022021-0004',
+                'request_number' => '022021-0003',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1108,7 +1108,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022021-0007',
+                'request_number' => '022021-0004',
                 'user_npk' => '023058',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1361,7 +1361,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '082022-0020',
+                'request_number' => '082022-0019',
                 'user_npk' => '104153',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1372,7 +1372,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '082022-0021',
+                'request_number' => '082022-0020',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1384,7 +1384,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '082022-0024',
+                'request_number' => '082022-0021',
                 'user_npk' => '184708',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1395,7 +1395,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '082022-0025',
+                'request_number' => '082022-0022',
                 'user_npk' => '194829',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1406,7 +1406,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '082022-0026',
+                'request_number' => '082022-0023',
                 'user_npk' => '205002',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1472,7 +1472,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '112022-0022',
+                'request_number' => '112022-0001',
                 'user_npk' => '063679',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1549,7 +1549,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0006',
+                'request_number' => '012023-0003',
                 'user_npk' => '073775',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1560,7 +1560,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0007',
+                'request_number' => '012023-0004',
                 'user_npk' => '083913',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -1571,7 +1571,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0016',
+                'request_number' => '012023-0005',
                 'user_npk' => '033345',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1582,7 +1582,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0018',
+                'request_number' => '012023-0006',
                 'user_npk' => '083914',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1593,7 +1593,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0020',
+                'request_number' => '012023-0007',
                 'user_npk' => '124281',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1604,7 +1604,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0021',
+                'request_number' => '012023-0008',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1615,7 +1615,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0022',
+                'request_number' => '012023-0009',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1627,7 +1627,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0024',
+                'request_number' => '012023-0010',
                 'user_npk' => '130072',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1638,7 +1638,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0025',
+                'request_number' => '012023-0011',
                 'user_npk' => '164600',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1649,7 +1649,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0029',
+                'request_number' => '012023-0012',
                 'user_npk' => '194891',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1660,7 +1660,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0038',
+                'request_number' => '012023-0013',
                 'user_npk' => '225152',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1671,7 +1671,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0039',
+                'request_number' => '012023-0014',
                 'user_npk' => '300217',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1682,7 +1682,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0041',
+                'request_number' => '012023-0015',
                 'user_npk' => '308818',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1693,7 +1693,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0043',
+                'request_number' => '012023-0016',
                 'user_npk' => '313518',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1705,7 +1705,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0046',
+                'request_number' => '012023-0017',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1716,7 +1716,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0047',
+                'request_number' => '012023-0018',
                 'user_npk' => '225148',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1727,7 +1727,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012023-0049',
+                'request_number' => '012023-0019',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1783,7 +1783,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0002',
+                'request_number' => '062023-0001',
                 'user_npk' => '225164',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1794,7 +1794,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0003',
+                'request_number' => '062023-0002',
                 'user_npk' => '022020',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1805,7 +1805,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0004',
+                'request_number' => '062023-0003',
                 'user_npk' => '114229',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1816,7 +1816,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0005',
+                'request_number' => '062023-0004',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1828,7 +1828,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0006',
+                'request_number' => '062023-0005',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1841,7 +1841,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062023-0007',
+                'request_number' => '062023-0006',
                 'user_npk' => '194795',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1973,7 +1973,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0007',
+                'request_number' => '102023-0006',
                 'user_npk' => '235327',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1984,7 +1984,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0008',
+                'request_number' => '102023-0007',
                 'user_npk' => '235342',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1995,7 +1995,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0009',
+                'request_number' => '102023-0008',
                 'user_npk' => '225130',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2006,7 +2006,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0011',
+                'request_number' => '102023-0009',
                 'user_npk' => '073833',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2017,7 +2017,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0012',
+                'request_number' => '102023-0010',
                 'user_npk' => '104094',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2029,7 +2029,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0013',
+                'request_number' => '102023-0011',
                 'user_npk' => '235253',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2040,7 +2040,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0015',
+                'request_number' => '102023-0012',
                 'user_npk' => '235273',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2051,7 +2051,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0017',
+                'request_number' => '102023-0013',
                 'user_npk' => '235322',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2062,7 +2062,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0018',
+                'request_number' => '102023-0014',
                 'user_npk' => '124330',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2073,7 +2073,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0019',
+                'request_number' => '102023-0015',
                 'user_npk' => '134382',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2084,7 +2084,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0020',
+                'request_number' => '102023-0016',
                 'user_npk' => '235273',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2095,7 +2095,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0021',
+                'request_number' => '102023-0017',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2106,7 +2106,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0022',
+                'request_number' => '102023-0018',
                 'user_npk' => '124295',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2117,7 +2117,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0023',
+                'request_number' => '102023-0019',
                 'user_npk' => '134390',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2128,7 +2128,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0024',
+                'request_number' => '102023-0020',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2139,7 +2139,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0025',
+                'request_number' => '102023-0021',
                 'user_npk' => '300317',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2150,7 +2150,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0026',
+                'request_number' => '102023-0022',
                 'user_npk' => '308618',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2161,7 +2161,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102023-0027',
+                'request_number' => '102023-0023',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2396,7 +2396,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0017',
+                'request_number' => '012024-0016',
                 'user_npk' => '154576',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2407,7 +2407,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0023',
+                'request_number' => '012024-0017',
                 'user_npk' => '194869',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2418,7 +2418,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0025',
+                'request_number' => '012024-0018',
                 'user_npk' => '215075',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2430,7 +2430,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0026',
+                'request_number' => '012024-0019',
                 'user_npk' => '225160',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2441,7 +2441,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0027',
+                'request_number' => '012024-0020',
                 'user_npk' => '225168',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2452,7 +2452,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0028',
+                'request_number' => '012024-0021',
                 'user_npk' => '303617',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2463,7 +2463,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0029',
+                'request_number' => '012024-0022',
                 'user_npk' => '033340',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2474,7 +2474,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0030',
+                'request_number' => '012024-0023',
                 'user_npk' => '053573',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2485,7 +2485,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0031',
+                'request_number' => '012024-0024',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2496,7 +2496,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012024-0032',
+                'request_number' => '012024-0025',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2598,7 +2598,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0002',
+                'request_number' => '032024-0001',
                 'user_npk' => '022005',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2609,7 +2609,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0004',
+                'request_number' => '032024-0002',
                 'user_npk' => '032227',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2620,7 +2620,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0005',
+                'request_number' => '032024-0003',
                 'user_npk' => '033340',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2632,7 +2632,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0006',
+                'request_number' => '032024-0004',
                 'user_npk' => '053573',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2643,7 +2643,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0007',
+                'request_number' => '032024-0005',
                 'user_npk' => '063679',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2654,7 +2654,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0008',
+                'request_number' => '032024-0006',
                 'user_npk' => '094062',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2665,7 +2665,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0009',
+                'request_number' => '032024-0007',
                 'user_npk' => '094077',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2676,7 +2676,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0010',
+                'request_number' => '032024-0008',
                 'user_npk' => '114191',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2687,7 +2687,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0011',
+                'request_number' => '032024-0009',
                 'user_npk' => '114195',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2699,7 +2699,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0012',
+                'request_number' => '032024-0010',
                 'user_npk' => '124303',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2711,7 +2711,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0013',
+                'request_number' => '032024-0011',
                 'user_npk' => '124339',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2722,7 +2722,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0014',
+                'request_number' => '032024-0012',
                 'user_npk' => '140134',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2733,7 +2733,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0016',
+                'request_number' => '032024-0013',
                 'user_npk' => '194855',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2744,7 +2744,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0017',
+                'request_number' => '032024-0014',
                 'user_npk' => '204983',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2755,7 +2755,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0018',
+                'request_number' => '032024-0015',
                 'user_npk' => '215050',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2766,7 +2766,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0019',
+                'request_number' => '032024-0016',
                 'user_npk' => '225145',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2777,7 +2777,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0021',
+                'request_number' => '032024-0017',
                 'user_npk' => '235287',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2788,7 +2788,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0022',
+                'request_number' => '032024-0018',
                 'user_npk' => '235309',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2799,7 +2799,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0024',
+                'request_number' => '032024-0019',
                 'user_npk' => '235350',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2810,7 +2810,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0025',
+                'request_number' => '032024-0020',
                 'user_npk' => '235358',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2821,7 +2821,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0026',
+                'request_number' => '032024-0021',
                 'user_npk' => '315118',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2832,7 +2832,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0027',
+                'request_number' => '032024-0022',
                 'user_npk' => '245368',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2843,7 +2843,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0028',
+                'request_number' => '032024-0023',
                 'user_npk' => '110014',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2854,7 +2854,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0029',
+                'request_number' => '032024-0024',
                 'user_npk' => '114219',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2865,7 +2865,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '032024-0031',
+                'request_number' => '032024-0025',
                 'user_npk' => '235335',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2920,7 +2920,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0006',
+                'request_number' => '042024-0005',
                 'user_npk' => '245370',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2931,7 +2931,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0008',
+                'request_number' => '042024-0006',
                 'user_npk' => '194867',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2942,7 +2942,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0009',
+                'request_number' => '042024-0007',
                 'user_npk' => '053573',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2953,7 +2953,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0010',
+                'request_number' => '042024-0008',
                 'user_npk' => '104133',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2964,7 +2964,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0011',
+                'request_number' => '042024-0009',
                 'user_npk' => '130072',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2975,7 +2975,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0012',
+                'request_number' => '042024-0010',
                 'user_npk' => '134358',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2986,7 +2986,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0013',
+                'request_number' => '042024-0011',
                 'user_npk' => '134413',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2997,7 +2997,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0014',
+                'request_number' => '042024-0012',
                 'user_npk' => '194767',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3008,7 +3008,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0015',
+                'request_number' => '042024-0013',
                 'user_npk' => '194768',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3019,7 +3019,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0016',
+                'request_number' => '042024-0014',
                 'user_npk' => '194891',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3030,7 +3030,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0018',
+                'request_number' => '042024-0015',
                 'user_npk' => '235281',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3041,7 +3041,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0019',
+                'request_number' => '042024-0016',
                 'user_npk' => '235324',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3052,7 +3052,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0020',
+                'request_number' => '042024-0017',
                 'user_npk' => '235331',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3063,7 +3063,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0021',
+                'request_number' => '042024-0018',
                 'user_npk' => '245369',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3074,7 +3074,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0022',
+                'request_number' => '042024-0019',
                 'user_npk' => '315818',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3085,7 +3085,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0023',
+                'request_number' => '042024-0020',
                 'user_npk' => '144495',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3096,7 +3096,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0024',
+                'request_number' => '042024-0021',
                 'user_npk' => '184705',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3107,7 +3107,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0025',
+                'request_number' => '042024-0022',
                 'user_npk' => '205016',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3118,7 +3118,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0026',
+                'request_number' => '042024-0023',
                 'user_npk' => '215070',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3129,7 +3129,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0027',
+                'request_number' => '042024-0024',
                 'user_npk' => '235296',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3140,7 +3140,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0028',
+                'request_number' => '042024-0025',
                 'user_npk' => '300217',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3151,7 +3151,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0029',
+                'request_number' => '042024-0026',
                 'user_npk' => '130090',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3162,7 +3162,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0030',
+                'request_number' => '042024-0027',
                 'user_npk' => '245374',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3173,7 +3173,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0031',
+                'request_number' => '042024-0028',
                 'user_npk' => '033043',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3184,7 +3184,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0032',
+                'request_number' => '042024-0029',
                 'user_npk' => '033232',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3195,7 +3195,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0033',
+                'request_number' => '042024-0030',
                 'user_npk' => '124274',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3206,7 +3206,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0035',
+                'request_number' => '042024-0031',
                 'user_npk' => '194821',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3217,7 +3217,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0036',
+                'request_number' => '042024-0032',
                 'user_npk' => '225164',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3228,7 +3228,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0037',
+                'request_number' => '042024-0033',
                 'user_npk' => '306117',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3239,7 +3239,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0038',
+                'request_number' => '042024-0034',
                 'user_npk' => '184668',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3250,7 +3250,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0039',
+                'request_number' => '042024-0035',
                 'user_npk' => '194829',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3261,7 +3261,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042024-0041',
+                'request_number' => '042024-0036',
                 'user_npk' => '073770',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3294,7 +3294,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052024-0004',
+                'request_number' => '052024-0003',
                 'user_npk' => '235280',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3305,7 +3305,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052024-0005',
+                'request_number' => '052024-0004',
                 'user_npk' => '235315',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3316,7 +3316,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052024-0007',
+                'request_number' => '052024-0005',
                 'user_npk' => '245367',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3327,7 +3327,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052024-0008',
+                'request_number' => '052024-0006',
                 'user_npk' => '205009',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3338,7 +3338,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052024-0009',
+                'request_number' => '052024-0007',
                 'user_npk' => '235318',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3382,7 +3382,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062024-0005',
+                'request_number' => '062024-0004',
                 'user_npk' => '033043',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3393,7 +3393,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062024-0006',
+                'request_number' => '062024-0005',
                 'user_npk' => '245390',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3404,7 +3404,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072024-0002',
+                'request_number' => '072024-0001',
                 'user_npk' => '134408',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3569,7 +3569,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102024-0002',
+                'request_number' => '102024-0001',
                 'user_npk' => '194742',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3580,7 +3580,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102024-0003',
+                'request_number' => '102024-0002',
                 'user_npk' => '245382',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3591,7 +3591,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '102024-0004',
+                'request_number' => '102024-0003',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3745,7 +3745,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0012',
+                'request_number' => '122024-0011',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3756,7 +3756,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0013',
+                'request_number' => '122024-0012',
                 'user_npk' => '205005',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3767,7 +3767,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0014',
+                'request_number' => '122024-0013',
                 'user_npk' => '245409',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3778,7 +3778,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0015',
+                'request_number' => '122024-0014',
                 'user_npk' => '245385',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3789,7 +3789,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0017',
+                'request_number' => '122024-0015',
                 'user_npk' => '245417',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3800,7 +3800,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0018',
+                'request_number' => '122024-0016',
                 'user_npk' => '023013',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3811,7 +3811,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0019',
+                'request_number' => '122024-0017',
                 'user_npk' => '073775',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3822,7 +3822,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0020',
+                'request_number' => '122024-0018',
                 'user_npk' => '073865',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3833,7 +3833,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0021',
+                'request_number' => '122024-0019',
                 'user_npk' => '104153',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3844,7 +3844,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0022',
+                'request_number' => '122024-0020',
                 'user_npk' => '114236',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3855,7 +3855,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0023',
+                'request_number' => '122024-0021',
                 'user_npk' => '134367',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3866,7 +3866,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0024',
+                'request_number' => '122024-0022',
                 'user_npk' => '134408',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3878,7 +3878,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0025',
+                'request_number' => '122024-0023',
                 'user_npk' => '215071',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3889,7 +3889,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0027',
+                'request_number' => '122024-0024',
                 'user_npk' => '300917',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3900,7 +3900,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '122024-0028',
+                'request_number' => '122024-0025',
                 'user_npk' => '235364',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4021,7 +4021,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0012',
+                'request_number' => '012025-0011',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4032,7 +4032,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0013',
+                'request_number' => '012025-0012',
                 'user_npk' => '255488',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4043,7 +4043,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0014',
+                'request_number' => '012025-0013',
                 'user_npk' => '104099',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4054,7 +4054,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0015',
+                'request_number' => '012025-0014',
                 'user_npk' => '033019',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4065,7 +4065,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0016',
+                'request_number' => '012025-0015',
                 'user_npk' => '104099',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4076,7 +4076,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0017',
+                'request_number' => '012025-0016',
                 'user_npk' => '245438',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4087,7 +4087,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0018',
+                'request_number' => '012025-0017',
                 'user_npk' => '255486',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4098,7 +4098,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '012025-0019',
+                'request_number' => '012025-0018',
                 'user_npk' => '255489',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4231,7 +4231,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0013',
+                'request_number' => '022025-0012',
                 'user_npk' => '255491',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4242,7 +4242,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0014',
+                'request_number' => '022025-0013',
                 'user_npk' => '235253',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4253,7 +4253,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0015',
+                'request_number' => '022025-0014',
                 'user_npk' => '134362',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4264,7 +4264,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0016',
+                'request_number' => '022025-0015',
                 'user_npk' => '190171',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4275,7 +4275,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0017',
+                'request_number' => '022025-0016',
                 'user_npk' => '235322',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4286,7 +4286,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0018',
+                'request_number' => '022025-0017',
                 'user_npk' => '073833',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4297,7 +4297,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0019',
+                'request_number' => '022025-0018',
                 'user_npk' => '194767',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4309,7 +4309,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0020',
+                'request_number' => '022025-0019',
                 'user_npk' => '063680',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4320,7 +4320,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022025-0021',
+                'request_number' => '022025-0020',
                 'user_npk' => '114200',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4540,7 +4540,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0011',
+                'request_number' => '052025-0010',
                 'user_npk' => '245471SE',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4551,7 +4551,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0012',
+                'request_number' => '052025-0011',
                 'user_npk' => '300217',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4562,7 +4562,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0013',
+                'request_number' => '052025-0012',
                 'user_npk' => '073775',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4573,7 +4573,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0014',
+                'request_number' => '052025-0013',
                 'user_npk' => '083898',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4584,7 +4584,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0015',
+                'request_number' => '052025-0014',
                 'user_npk' => '114175',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4595,7 +4595,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0016',
+                'request_number' => '052025-0015',
                 'user_npk' => '154574',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4606,7 +4606,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0017',
+                'request_number' => '052025-0016',
                 'user_npk' => '194767',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4617,7 +4617,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0019',
+                'request_number' => '052025-0017',
                 'user_npk' => '245417',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4628,7 +4628,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0020',
+                'request_number' => '052025-0018',
                 'user_npk' => '255476',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4639,7 +4639,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0021',
+                'request_number' => '052025-0019',
                 'user_npk' => '255531',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4650,7 +4650,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0022',
+                'request_number' => '052025-0020',
                 'user_npk' => '053573',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4661,7 +4661,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0023',
+                'request_number' => '052025-0021',
                 'user_npk' => '073749',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4672,7 +4672,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0024',
+                'request_number' => '052025-0022',
                 'user_npk' => '114191',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4683,7 +4683,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0025',
+                'request_number' => '052025-0023',
                 'user_npk' => '154576',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4694,7 +4694,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0026',
+                'request_number' => '052025-0024',
                 'user_npk' => '205009',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4705,7 +4705,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0027',
+                'request_number' => '052025-0025',
                 'user_npk' => '215050',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4716,7 +4716,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0028',
+                'request_number' => '052025-0026',
                 'user_npk' => '225152',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4727,7 +4727,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0029',
+                'request_number' => '052025-0027',
                 'user_npk' => '235280',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4738,7 +4738,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0030',
+                'request_number' => '052025-0028',
                 'user_npk' => '235325',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4749,7 +4749,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0031',
+                'request_number' => '052025-0029',
                 'user_npk' => '255529',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4760,7 +4760,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052025-0032',
+                'request_number' => '052025-0030',
                 'user_npk' => '255530',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4892,7 +4892,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0015',
+                'request_number' => '062025-0012',
                 'user_npk' => '245438',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4903,7 +4903,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0016',
+                'request_number' => '062025-0013',
                 'user_npk' => '308818',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4914,7 +4914,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0017',
+                'request_number' => '062025-0014',
                 'user_npk' => '314018',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -4925,7 +4925,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0018',
+                'request_number' => '062025-0015',
                 'user_npk' => '124299',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4936,7 +4936,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0019',
+                'request_number' => '062025-0016',
                 'user_npk' => '194778',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4947,7 +4947,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0020',
+                'request_number' => '062025-0017',
                 'user_npk' => '205002',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
@@ -4958,7 +4958,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0024',
+                'request_number' => '062025-0018',
                 'user_npk' => '124299',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4969,7 +4969,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '062025-0025',
+                'request_number' => '062025-0019',
                 'user_npk' => '184697',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5823,7 +5823,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022026-0010',
+                'request_number' => '022026-0009',
                 'user_npk' => '245438',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5834,7 +5834,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022026-0011',
+                'request_number' => '022026-0010',
                 'user_npk' => '255522',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5845,7 +5845,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '022026-0012',
+                'request_number' => '022026-0011',
                 'user_npk' => '255480',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6032,7 +6032,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0011',
+                'request_number' => '042026-0010',
                 'user_npk' => '255486',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6043,7 +6043,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0012',
+                'request_number' => '042026-0011',
                 'user_npk' => '255488',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6055,7 +6055,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0013',
+                'request_number' => '042026-0012',
                 'user_npk' => '265603',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6066,7 +6066,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0014',
+                'request_number' => '042026-0013',
                 'user_npk' => '265609',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6077,7 +6077,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0015',
+                'request_number' => '042026-0014',
                 'user_npk' => '265611',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6088,7 +6088,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0016',
+                'request_number' => '042026-0015',
                 'user_npk' => '265612',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6099,7 +6099,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0017',
+                'request_number' => '042026-0016',
                 'user_npk' => '265623',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6110,7 +6110,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0018',
+                'request_number' => '042026-0017',
                 'user_npk' => '265625',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6121,7 +6121,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0019',
+                'request_number' => '042026-0018',
                 'user_npk' => '265626',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6132,7 +6132,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '042026-0020',
+                'request_number' => '042026-0019',
                 'user_npk' => '255495',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6292,7 +6292,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '052026-0018',
+                'request_number' => '052026-0016',
                 'user_npk' => '134391',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6326,7 +6326,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072026-0006',
+                'request_number' => '072026-0005',
                 'user_npk' => '020036',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -6337,7 +6337,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072026-0007',
+                'request_number' => '072026-0006',
                 'user_npk' => '245385',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
@@ -6348,7 +6348,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '072026-0008',
+                'request_number' => '072026-0007',
                 'user_npk' => '265656',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -6901,20 +6901,6 @@ class ActualActiveRequestSeeder extends Seeder
                     'updated_at' => $startDate,
                 ]);
 
-                $handoverId = DB::table('request_handovers')->insertGetId([
-                    'request_id' => $requestId,
-                    'method' => 'pickup',
-                    'scheduled_date' => $startDate,
-                    'location' => 'Graha RE 1',
-                    'proof_url' => null,
-                    'user_confirmed_at' => $startDate,
-                    'auto_confirmed' => true,
-                    'admin_cancelled_at' => null,
-                    'note' => null,
-                    'created_at' => $startDate,
-                    'updated_at' => $startDate,
-                ]);
-
                 foreach ($filteredItems as $item) {
                     $requestItemId = DB::table('request_items')->insertGetId([
                         'request_id' => $requestId,
@@ -6942,7 +6928,7 @@ class ActualActiveRequestSeeder extends Seeder
                             'request_item_id' => $requestItemId,
                             'asset_id' => $assetId,
                             'lot_id' => null,
-                            'handover_id' => $handoverId,
+                            'handover_id' => null,
                             'opname_transfer_to_at' => null,
                             'return_id' => null,
                             'opname_transfer_from_at' => null,

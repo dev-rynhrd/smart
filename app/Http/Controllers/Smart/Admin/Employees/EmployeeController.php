@@ -24,12 +24,6 @@ class EmployeeController extends Controller
         $activeAssetCounts = DB::table('request_fulfillments as rf')
             ->join('request_items as ri', 'ri.id', '=', 'rf.request_item_id')
             ->join('requests as r', 'r.id', '=', 'ri.request_id')
-            ->leftJoin('request_handovers as rh', function ($join) {
-                $join->on('rh.id', '=', 'rf.handover_id')
-                    ->orWhere(function ($q) {
-                        $q->whereNull('rf.handover_id')->whereColumn('rh.request_id', 'r.id');
-                    });
-            })
             ->leftJoin('request_returns as rr', function ($join) {
                 $join->on('rr.id', '=', 'rf.return_id')
                     ->orWhere(function ($q) {
@@ -37,10 +31,8 @@ class EmployeeController extends Controller
                     });
             })
             ->whereNotNull('rf.asset_id')
-            ->where(function ($q) {
-                $q->whereNotNull('rh.user_confirmed_at')
-                    ->orWhereNotNull('rf.opname_transfer_to_at');
-            })
+            ->whereNotNull('rf.assigned_at')
+            ->whereIn('r.status', ['borrow', 'return'])
             ->whereNull('rf.opname_transfer_from_at')
             ->where(function ($q) {
                 $q->whereNull('rr.id')
