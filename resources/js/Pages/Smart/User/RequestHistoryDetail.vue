@@ -471,7 +471,12 @@ const timelineSteps = computed((): TimelineStep[] => {
         title = t('requests.timeline.returnRequested');
         description = description || t('requests.timeline.returnRequestedDesc');
       } else if (log.status_to === 'success') {
-        if (log.status_from === 'return') {
+        const isBorrowFlow = log.status_from === 'return'
+          || (log.status_from === 'borrow' && (
+            r.type === 'peminjaman'
+            || ['st', 'lt', 'rent'].includes((r as any).specific_type || r.type_key || '')
+          ));
+        if (isBorrowFlow) {
           title = t('requests.timeline.returnDone');
           description = description || t('requests.timeline.returnDoneDesc');
         } else {

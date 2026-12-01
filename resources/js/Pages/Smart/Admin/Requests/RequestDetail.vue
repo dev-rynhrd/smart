@@ -274,8 +274,10 @@ const timelineSteps = computed((): TimelineStep[] => {
       } else if (log.status_to === 'return') {
         title = t('fulfillment.returnSubmitted');
       } else if (log.status_to === 'success') {
-        title = log.status_from === 'return' ? t('fulfillment.returnCompleted') : t('fulfillment.handoverCompleted');
-        if (log.status_from === 'return') {
+        const isBorrowFlow = log.status_from === 'return'
+          || (log.status_from === 'borrow' && ['st', 'lt', 'rent'].includes(typeKey.value));
+        title = isBorrowFlow ? t('fulfillment.returnCompleted') : t('fulfillment.handoverCompleted');
+        if (isBorrowFlow) {
           const changerName = log.user || r.return_confirmed_by || 'Admin';
           description = description || t('fulfillment.confirmedByAdmin', {
             type: typeLabelTitle.value,

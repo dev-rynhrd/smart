@@ -122,4 +122,47 @@ class RequestFulfillmentTest extends TestCase
         $this->assertNotNull($opnameFulfillment->effective_returned_at);
         $this->assertFalse(RequestFulfillment::where('id', $opnameFulfillment->id)->active()->exists());
     }
+
+    public function test_request_return_allows_nullable_metadata_and_admin_relationships(): void
+    {
+        $user = User::factory()->create();
+        $admin = User::factory()->create();
+
+        $req = SmartRequest::create([
+            'request_number' => 'REQ-NULL-01',
+            'user_id' => $user->id,
+            'approver_id' => $admin->id,
+            'status' => 'success',
+        ]);
+
+        $handover = RequestHandover::create([
+            'request_id' => $req->id,
+            'admin_id' => $admin->id,
+            'method' => 'pickup',
+            'scheduled_date' => now(),
+            'location' => 'Gudang',
+        ]);
+
+        $return = RequestReturn::create([
+            'request_id' => $req->id,
+            'admin_id' => $admin->id,
+            'method' => null,
+            'scheduled_date' => null,
+            'location' => null,
+            'proof_url' => null,
+            'is_auto_set' => false,
+            'completed_at' => now(),
+        ]);
+
+        $this->assertNull($return->method);
+        $this->assertNull($return->location);
+        $this->assertNull($return->proof_url);
+        $this->assertEquals($admin->id, $return->admin_id);
+        $this->assertInstanceOf(User::class, $return->admin);
+        $this->assertEquals($admin->id, $return->admin->id);
+
+        $this->assertEquals($admin->id, $handover->admin_id);
+        $this->assertInstanceOf(User::class, $handover->admin);
+        $this->assertEquals($admin->id, $handover->admin->id);
+    }
 }

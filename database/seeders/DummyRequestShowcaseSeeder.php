@@ -362,6 +362,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
         $handover = RequestHandover::create([
             'request_id' => $req->id,
+            'admin_id' => $adminUserId,
             'method' => 'pickup',
             'scheduled_date' => $startDate,
             'location' => 'Gedung Grha Rekayasa Lt. 1',
@@ -474,6 +475,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
         $requestReturn = RequestReturn::create([
             'request_id' => $req->id,
+            'admin_id' => $adminUserId,
             'method' => 'manual',
             'scheduled_date' => null,
             'location' => 'Gedung Grha Rekayasa Lt. 1',
@@ -552,6 +554,7 @@ class DummyRequestShowcaseSeeder extends Seeder
 
         $handover = RequestHandover::create([
             'request_id' => $req->id,
+            'admin_id' => $adminUserId,
             'method' => 'pickup',
             'scheduled_date' => $date,
             'location' => 'Ruang Logistik IFS',

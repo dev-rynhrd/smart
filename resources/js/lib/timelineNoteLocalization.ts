@@ -75,8 +75,9 @@ export function parseAndLocalizeTimelineNote(
   // Examples:
   // - "Seluruh peminjaman diselesaikan secara manual oleh Admin Alice di Ruang IFS."
   // - "Seluruh assignment diselesaikan secara manual oleh Admin Alice di Ruang IFS."
+  // - "Seluruh assignment diselesaikan secara manual oleh Admin Alice." (migrated historical assignment)
   // - "Seluruh peminjaman diselesaikan secara manual oleh Admin di Ruang IFS. Seluruh aset berstatus Tersedia."
-  const finishAllRegex = /^Seluruh\s+(peminjaman|penugasan|assignment)\s+diselesaikan\s+secara\s+manual\s+oleh\s+Admin(?:\s+([^.\n]+?))?\s+di\s+([^.\n]+?)(?:\.\s*Seluruh aset berstatus Tersedia|\.|$)/i;
+  const finishAllRegex = /^Seluruh\s+(peminjaman|penugasan|assignment)\s+diselesaikan\s+secara\s+manual\s+oleh\s+Admin(?:\s+([^.\n]+?))?(?:\s+di\s+([^.\n]+?))?(?:\.\s*Seluruh aset berstatus Tersedia|\.|$)/i;
   const matchAll = trimmed.match(finishAllRegex);
   if (matchAll) {
     const actionWord = matchAll[1].toLowerCase();
@@ -87,13 +88,19 @@ export function parseAndLocalizeTimelineNote(
     const nameSpan = `<span class="font-bold text-foreground">${adminRaw}</span>`;
     const locSpan = locationRaw ? `<span class="font-bold text-foreground">${locationRaw}</span>` : '';
 
+    const description = locationRaw
+      ? (isAssign
+          ? t('fulfillment.allAssignmentFinishedNote', { name: nameSpan, location: locSpan })
+          : t('fulfillment.allBorrowingFinishedNote', { name: nameSpan, location: locSpan }))
+      : (isAssign
+          ? t('fulfillment.allAssignmentFinishedNoLocationNote', { name: nameSpan })
+          : t('fulfillment.allBorrowingFinishedNoLocationNote', { name: nameSpan }));
+
     return {
       title: isAssign
         ? t('fulfillment.manualAssignmentCompleted')
         : t('fulfillment.manualBorrowingCompleted'),
-      description: isAssign
-        ? t('fulfillment.allAssignmentFinishedNote', { name: nameSpan, location: locSpan })
-        : t('fulfillment.allBorrowingFinishedNote', { name: nameSpan, location: locSpan }),
+      description,
     };
   }
 

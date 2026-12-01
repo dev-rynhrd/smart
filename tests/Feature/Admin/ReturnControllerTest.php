@@ -189,8 +189,10 @@ class ReturnControllerTest extends TestCase
         $this->assertEquals($ret->id, $ful1->fresh()->return_id);
         $this->assertEquals($ret->id, $ful2->fresh()->return_id);
 
-        // Verify request return completed
-        $this->assertNotNull($ret->fresh()->completed_at);
+        // Verify request return completed and admin_id recorded
+        $ret->refresh();
+        $this->assertNotNull($ret->completed_at);
+        $this->assertEquals($this->admin->id, $ret->admin_id);
 
         // Verify status log created
         $this->assertDatabaseHas('request_status_logs', [
@@ -199,5 +201,35 @@ class ReturnControllerTest extends TestCase
             'status_to' => 'success',
             'changed_by' => $this->admin->id,
         ]);
+    }
+
+    public function test_returns_show_handles_nullable_method_and_location_and_resolves_admin(): void
+    {
+        $req = SmartRequest::create([
+            'request_number' => 'RET-NULL-01',
+            'user_id' => $this->borrower->id,
+            'approver_id' => $this->admin->id,
+            'status' => 'success',
+        ]);
+
+        RequestReturn::create([
+            'request_id' => $req->id,
+            'admin_id' => $this->admin->id,
+            'scheduled_date' => null,
+            'location' => null,
+            'method' => null,
+            'proof_url' => null,
+            'is_auto_set' => false,
+            'completed_at' => now(),
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('smart.returns.show', $req->id));
+        $response->assertStatus(200);
+        $response->assertInertia(fn ($page) => $page
+            ->component('Smart/Admin/Requests/ActiveRequests/Details/ReturnsDetail')
+            ->where('request.method', '-')
+            ->where('request.location', '-')
+            ->where('request.return_confirmed_by', $this->admin->name)
+        );
     }
 }

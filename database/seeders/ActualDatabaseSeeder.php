@@ -12,6 +12,7 @@ class ActualDatabaseSeeder extends Seeder
      * 1. Master Data (Categories, Types, UOMs, Brands, Vendors, Organizers, Locations)
      * 2. Inventory Data (Models, Lots, Assets)
      * 3. Active Assignment / Borrowing Requests (LT & ST)
+     * 4. Historical (Returned) Assignment / Borrowing Requests (LT & ST)
      */
     public function run(): void
     {
@@ -19,6 +20,7 @@ class ActualDatabaseSeeder extends Seeder
             ActualMasterSeeder::class,
             ActualInventorySeeder::class,
             ActualActiveRequestSeeder::class,
+            ActualHistoricalRequestSeeder::class,
         ]);
     }
 }

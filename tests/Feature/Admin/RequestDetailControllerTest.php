@@ -329,6 +329,7 @@ class RequestDetailControllerTest extends TestCase
 
         $return = RequestReturn::where('request_id', $req->id)->first();
         $this->assertNotNull($return);
+        $this->assertEquals($this->admin->id, $return->admin_id);
         $this->assertEquals('Main Warehouse', $return->location);
         Storage::disk('local')->assertExists($return->proof_url);
     }
@@ -415,6 +416,10 @@ class RequestDetailControllerTest extends TestCase
         $response->assertRedirect();
         $req->refresh();
         $this->assertEquals('success', $req->status);
+
+        $return = RequestReturn::where('request_id', $req->id)->first();
+        $this->assertNotNull($return);
+        $this->assertEquals($this->admin->id, $return->admin_id);
     }
 
     public function test_finish_endpoints_validate_mandatory_proof_and_location(): void
@@ -476,6 +481,63 @@ class RequestDetailControllerTest extends TestCase
             ->component('Smart/Admin/Requests/RequestDetail')
             ->where('request.pemanfaatan', 'project')
             ->where('request.pemanfaatanDetail', 'PRJ-TEST-01 (Project Alpha Testing)')
+        );
+    }
+
+    public function test_show_handles_migrated_historical_request_with_nullable_return_metadata(): void
+    {
+        $cat = Category::factory()->create(['code' => 'LT']);
+        $type = Type::factory()->create(['category_id' => $cat->id, 'is_consumable' => false]);
+        $brand = Brand::factory()->create();
+        $uom = Uom::factory()->create();
+        $model = InventoryModel::factory()->create(['type_id' => $type->id, 'brand_id' => $brand->id, 'uom_id' => $uom->id]);
+        $lot = Lot::factory()->create(['model_id' => $model->id]);
+        $asset = Asset::factory()->create(['lot_id' => $lot->id, 'status' => 'Tersedia', 'borrowing_type' => 'lt']);
+
+        $req = SmartRequest::create([
+            'request_number' => 'MIG-LT-01',
+            'user_id' => $this->borrower->id,
+            'approver_id' => $this->admin->id,
+            'status' => 'success',
+            'form_url' => null,
+            'origin' => SmartRequest::ORIGIN_MANUAL,
+        ]);
+
+        $ret = RequestReturn::create([
+            'request_id' => $req->id,
+            'admin_id' => $this->admin->id,
+            'method' => null,
+            'scheduled_date' => null,
+            'location' => null,
+            'proof_url' => null,
+            'is_auto_set' => false,
+            'completed_at' => now(),
+        ]);
+
+        $item = RequestItem::create([
+            'request_id' => $req->id,
+            'model_id' => $model->id,
+            'type_id' => $type->id,
+            'quantity_requested' => 1,
+            'status' => 'fulfilled',
+        ]);
+
+        RequestFulfillment::create([
+            'request_item_id' => $item->id,
+            'asset_id' => $asset->id,
+            'return_id' => $ret->id,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => now()->subDays(5),
+        ]);
+
+        $response = $this->actingAs($this->admin)->get(route('smart.requests.show', $req->request_number));
+
+        $response->assertStatus(200);
+        $response->assertInertia(fn ($page) => $page
+            ->component('Smart/Admin/Requests/RequestDetail')
+            ->where('request.return_confirmed_by', $this->admin->name)
+            ->where('request.items.0.allocated_assets.0.proof_url', null)
+            ->where('request.items.0.allocated_assets.0.is_returned', true)
         );
     }
 }

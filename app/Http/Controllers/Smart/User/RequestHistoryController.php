@@ -30,6 +30,9 @@ class RequestHistoryController extends Controller
         'approval.approver',
         'adminConfirmation.admin',
         'handover',
+        'handover.admin',
+        'return',
+        'return.admin',
         'statusLogs.changer',
     ];
 

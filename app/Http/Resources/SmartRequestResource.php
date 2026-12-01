@@ -129,8 +129,13 @@ class SmartRequestResource extends JsonResource
             $data['handover_proof_url'] = $this->handover?->proof_url ? '/media/' . ltrim($this->handover->proof_url, '/') : null;
         }
 
+        if ($this->relationLoaded('return')) {
+            $data['return_confirmed_by'] = $this->return?->admin?->name;
+        }
+
         if ($this->relationLoaded('statusLogs')) {
-            $data['return_confirmed_by'] = $this->statusLogs->first(fn($log) => $log->status_from === 'return' && $log->status_to === 'success')?->changer?->name;
+            $data['return_confirmed_by'] = ($data['return_confirmed_by'] ?? null)
+                ?? $this->statusLogs->first(fn($log) => $log->status_from === 'return' && $log->status_to === 'success')?->changer?->name;
             $data['logs'] = $this->statusLogs->map(function ($log) {
                 $actorRole = 'User';
                 $actorName = $log->changer->name ?? '-';

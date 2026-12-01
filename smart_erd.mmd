@@ -357,6 +357,7 @@ erDiagram
     REQUEST_HANDOVER {
         int id PK ""  
         int request_id FK ""  
+        int admin_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
         varchar method  "delivery | pickup"  
         datetime scheduled_date  ""  
         varchar location  ""  
@@ -370,10 +371,11 @@ erDiagram
     REQUEST_RETURN {
         int id PK ""  
         int request_id FK ""  
-        varchar method  "pickup | delivery | manual"  
+        int admin_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+        varchar method  "nullable | self | delivery | manual | opname"  
         datetime scheduled_date  "nullable"  
-        varchar location  ""  
-        varchar proof_url  ""  
+        varchar location  "nullable"  
+        varchar proof_url  "nullable"  
         boolean is_auto_set  ""  
         datetime completed_at  "nullable"  
     }
@@ -494,8 +496,10 @@ erDiagram
     ASSET||--o{REQUEST_FULFILLMENT:"assigned in"
     LOT||--o{REQUEST_FULFILLMENT:"deducted from"
     REQUEST||--o{REQUEST_HANDOVER:"generates handovers"
+    USER_HRIS_HRD_EMPLOYEE||--o{REQUEST_HANDOVER:"processes handover"
     REQUEST_HANDOVER||--o{REQUEST_FULFILLMENT:"delivers"
     REQUEST||--o{REQUEST_RETURN:"generates returns"
+    USER_HRIS_HRD_EMPLOYEE||--o{REQUEST_RETURN:"confirms return"
     REQUEST_RETURN||--o{REQUEST_FULFILLMENT:"receives"
     REQUEST||--o|REQUEST_APPROVAL:"reviewed by manager"
     ADM_USER_NEW_PORTAL_USERS||--o{REQUEST_APPROVAL:"decides"

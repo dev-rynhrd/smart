@@ -155,6 +155,7 @@ class ProcessManualRequestTest extends TestCase
         Storage::disk('local')->assertExists($smartRequest->form_url);
 
         $handover = RequestHandover::where('request_id', $smartRequest->id)->firstOrFail();
+        $this->assertEquals($this->admin->id, $handover->admin_id);
         $this->assertEquals('delivery', $handover->method);
         $this->assertEquals('Main Warehouse', $handover->location);
         $this->assertNotNull($handover->proof_url);
@@ -294,6 +295,7 @@ class ProcessManualRequestTest extends TestCase
 
         $handover = RequestHandover::findOrFail($fulfillment->handover_id);
         $this->assertEquals($smartRequest->id, $handover->request_id);
+        $this->assertEquals($this->admin->id, $handover->admin_id);
         $this->assertEquals('pickup', $handover->method);
         $this->assertTrue($handover->auto_confirmed);
         $this->assertNotNull($handover->user_confirmed_at);

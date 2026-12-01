@@ -34,10 +34,13 @@ class RequestDetailController extends Controller
             'approval.approver:id,employee_name',
             'adminConfirmation',
             'adminConfirmation.admin:id,employee_name',
-            'handover:id,request_id,method,location,proof_url,scheduled_date,user_confirmed_at',
+            'handover:id,request_id,admin_id,method,location,proof_url,scheduled_date,user_confirmed_at',
+            'handover.admin:id,employee_name',
+            'return:id,request_id,admin_id,method,scheduled_date,location,proof_url,completed_at',
+            'return.admin:id,employee_name',
             'items' => fn($q) => $q->select('id', 'request_id', 'model_id', 'type_id', 'quantity_requested', 'reasoning', 'start_date', 'end_date', 'status'),
             'items.fulfillments:id,request_item_id,asset_id,handover_id,opname_transfer_to_at,return_id,opname_transfer_from_at',
-            'items.fulfillments.return:id,method,scheduled_date,location,proof_url,completed_at',
+            'items.fulfillments.return:id,admin_id,method,scheduled_date,location,proof_url,completed_at',
             'items.fulfillments.asset:id,number,borrowing_type,status,specification',
             'items.model' => fn($q) => $q->select('id', 'type_id', 'brand_id', 'uom_id', 'name', 'specification')->with('lots:id,model_id,image_url'),
             'items.model.brand:id,name',
@@ -185,7 +188,7 @@ class RequestDetailController extends Controller
             'approval_by' => $req->approval?->approver?->name,
             'confirmation_by' => $req->adminConfirmation?->admin?->name,
             'created_by_admin' => $req->adminConfirmation?->admin?->name,
-            'return_confirmed_by' => $returnConfirmation?->changer?->name,
+            'return_confirmed_by' => $req->return?->admin?->name ?? $returnConfirmation?->changer?->name,
             'createdAt' => $req->created_at ? $req->created_at->format('d-m-Y H:i') : '-',
             'updatedAt' => $req->updated_at ? $req->updated_at->format('d-m-Y H:i') : '-',
             'pemanfaatan' => $req->utilization,
@@ -248,6 +251,7 @@ class RequestDetailController extends Controller
             // 1. Create RequestReturn
             $requestReturn = RequestReturn::create([
                 'request_id' => $req->id,
+                'admin_id' => $request->user()->id,
                 'method' => 'manual',
                 'scheduled_date' => null,
                 'location' => $locationName,
@@ -355,6 +359,7 @@ class RequestDetailController extends Controller
             // 1. Create RequestReturn
             $requestReturn = RequestReturn::create([
                 'request_id' => $req->id,
+                'admin_id' => $request->user()->id,
                 'method' => 'manual',
                 'scheduled_date' => null,
                 'location' => $locationName,

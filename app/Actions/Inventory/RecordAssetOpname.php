@@ -944,6 +944,7 @@ class RecordAssetOpname
         if ($fulfillment && $req) {
             $return = RequestReturn::create([
                 'request_id' => $req->id,
+                'admin_id' => $auditor->id,
                 'method' => 'opname',
                 'scheduled_date' => null,
                 'location' => $locationName,

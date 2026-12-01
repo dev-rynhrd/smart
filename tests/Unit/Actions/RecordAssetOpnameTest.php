@@ -251,6 +251,7 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertEquals('Tersedia', $asset->status);
         $this->assertNotNull($fulfillment->return_id);
         $this->assertEquals('opname', $fulfillment->return->method);
+        $this->assertEquals($this->auditor->id, $fulfillment->return->admin_id);
         $this->assertNull($fulfillment->return->proof_url);
         $this->assertEquals('success', $fulfillment->requestItem->request->status);
         $this->assertEquals(AssetOpname::OUTCOME_UNRECORDED_RETURN, $opname->outcome);

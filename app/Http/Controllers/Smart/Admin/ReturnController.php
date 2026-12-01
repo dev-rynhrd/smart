@@ -34,7 +34,7 @@ class ReturnController extends Controller
                 $locStr = '-';
 
                 if ($ret) {
-                    $methodStr = $ret->method === 'self' ? 'Kembalikan sendiri' : 'Diantar';
+                    $methodStr = RequestReturn::formatMethod($ret->method);
                     $timeStr = $ret->scheduled_date ? $ret->scheduled_date->format('d-m-Y H:i') : '-';
                     $locStr = $ret->location ?? '-';
                 }
@@ -77,7 +77,9 @@ class ReturnController extends Controller
             'department',
             'project',
             'handover',
+            'handover.admin',
             'return',
+            'return.admin',
             'approver',
             'approval.approver',
             'adminConfirmation.admin',
@@ -136,8 +138,8 @@ class ReturnController extends Controller
         });
 
         $returnTimeStr = $ret && $ret->scheduled_date ? $ret->scheduled_date->format('d-m-Y H:i') : '-';
-        $returnLocationStr = $ret ? $ret->location : '-';
-        $returnMethodStr = $ret && $ret->method === 'self' ? 'Kembalikan sendiri' : ($ret ? 'Diantar ke GA / IT Support' : 'Belum diatur');
+        $returnLocationStr = $ret?->location ?? '-';
+        $returnMethodStr = $ret ? RequestReturn::formatMethod($ret->method, detailedDelivery: true) : 'Belum diatur';
 
         $returnConfirmation = $req->statusLogs
             ->where('status_from', 'return')
@@ -177,7 +179,7 @@ class ReturnController extends Controller
             'approval_by' => $req->approval?->approver?->name,
             'confirmation_by' => $req->adminConfirmation?->admin?->name,
             'created_by_admin' => $req->adminConfirmation?->admin?->name,
-            'return_confirmed_by' => $returnConfirmation?->changer?->name,
+            'return_confirmed_by' => $ret?->admin?->name ?? $returnConfirmation?->changer?->name,
             'createdAt' => $req->created_at ? $req->created_at->format('d-m-Y H:i') : '-',
             'pemanfaatan' => $req->utilization,
             'pemanfaatanDetail' => $req->utilization === 'corporate' 
@@ -225,7 +227,10 @@ class ReturnController extends Controller
             $ret = RequestReturn::where('request_id', $req->id)->latest('id')->first();
 
             if ($ret) {
-                $ret->update(['completed_at' => $now]);
+                $ret->update([
+                    'completed_at' => $now,
+                    'admin_id' => $request->user()->id,
+                ]);
             }
 
             if ($itemIds->isNotEmpty()) {

@@ -353,6 +353,42 @@ class AdminEmployeeControllerTest extends TestCase
         $this->assertEquals('AST-MULTI-02', $data['history'][0]['asset']['number']);
     }
 
+    public function test_employee_loans_handles_migrated_return_with_null_metadata(): void
+    {
+        $admin = $this->createAdmin();
+        $dept = $this->createDepartment('Engineering');
+        $employee = $this->createEmployee('Migrated Loan User', '777002', $dept);
+        $unit = $this->createUnit('AST-MIG-01', 'ThinkPad X1', 'Lenovo');
+
+        $req = $this->createRequest($employee, 'success');
+        $ret = RequestReturn::create([
+            'request_id' => $req->id,
+            'admin_id' => $admin->id,
+            'method' => null,
+            'scheduled_date' => null,
+            'location' => null,
+            'proof_url' => null,
+            'is_auto_set' => false,
+            'completed_at' => Carbon::yesterday(),
+        ]);
+        $item = $this->createRequestItem($req, Carbon::now()->subDays(10), Carbon::now()->subDays(1));
+        RequestFulfillment::create([
+            'request_item_id' => $item->id,
+            'unit_id' => $unit->id,
+            'return_id' => $ret->id,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => Carbon::now()->subDays(10),
+        ]);
+
+        $hrdEmployee = HrdEmployee::where('employee_id', $employee->employee_id)->firstOrFail();
+        $response = $this->actingAs($admin)->getJson(route('smart.employees.loans', $hrdEmployee));
+
+        $response->assertStatus(200);
+        $data = $response->json();
+        $this->assertCount(1, $data['history']);
+        $this->assertEquals('AST-MIG-01', $data['history'][0]['unit_number']);
+    }
+
     public function test_non_admin_cannot_fetch_employee_loans_json(): void
     {
         $user = $this->createEmployee('Regular User', '777001');

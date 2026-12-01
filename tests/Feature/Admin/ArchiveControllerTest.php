@@ -108,4 +108,55 @@ class ArchiveControllerTest extends TestCase
         $this->assertEquals($returnAt->format('d-m-Y H:i'), $archive['112026-9001']['endTime']);
         $this->assertEquals($opnameAt->format('d-m-Y H:i'), $archive['112026-9002']['endTime']);
     }
+
+    public function test_archive_handles_migrated_request_return_with_null_metadata(): void
+    {
+        $user = User::factory()->create();
+        $admin = User::factory()->create();
+        $org = HrdOrgchart::factory()->create();
+        $cat = Category::factory()->create(['code' => 'LT']);
+        $type = Type::factory()->create(['category_id' => $cat->id, 'is_consumable' => false]);
+        $model = InventoryModel::factory()->create(['type_id' => $type->id]);
+        $lot = Lot::factory()->create(['model_id' => $model->id]);
+        $asset = Asset::factory()->create(['lot_id' => $lot->id, 'borrowing_type' => 'lt']);
+
+        $returnAt = now()->subDay();
+        $req = SmartRequest::create([
+            'request_number' => '112026-9099',
+            'user_id' => $user->id,
+            'utilization' => 'corporate',
+            'org_id' => $org->id,
+            'status' => 'success',
+        ]);
+        $item = RequestItem::create([
+            'request_id' => $req->id,
+            'type_id' => $type->id,
+            'model_id' => $model->id,
+            'quantity_requested' => 1,
+            'start_date' => now()->subDays(5),
+            'end_date' => null,
+            'status' => 'fulfilled',
+        ]);
+        $ret = RequestReturn::create([
+            'request_id' => $req->id,
+            'admin_id' => $admin->id,
+            'method' => null,
+            'location' => null,
+            'proof_url' => null,
+            'is_auto_set' => false,
+            'completed_at' => $returnAt,
+        ]);
+        RequestFulfillment::create([
+            'request_item_id' => $item->id,
+            'asset_id' => $asset->id,
+            'return_id' => $ret->id,
+            'quantity_fulfilled' => 1,
+            'assigned_at' => now()->subDays(5),
+        ]);
+
+        $archive = ArchiveController::getArchiveData()->keyBy('number');
+
+        $this->assertArrayHasKey('112026-9099', $archive->toArray());
+        $this->assertEquals($returnAt->format('d-m-Y H:i'), $archive['112026-9099']['endTime']);
+    }
 }

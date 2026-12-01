@@ -239,7 +239,7 @@ class AdminActiveRequestController extends Controller
                 $locStr = '-';
 
                 if ($ret) {
-                    $methodStr = $ret->method === 'self' ? 'Kembalikan sendiri' : 'Diantar';
+                    $methodStr = \App\Models\Request\RequestReturn::formatMethod($ret->method);
                     $timeStr = $ret->scheduled_date ? $ret->scheduled_date->format('d-m-Y H:i') : '-';
                     $locStr = $ret->location ?? '-';
                 }

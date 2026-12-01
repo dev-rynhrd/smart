@@ -209,6 +209,7 @@ class ProcessManualRequest
         $now = now();
         $handover = RequestHandover::create([
             'request_id' => $smartRequest->id,
+            'admin_id' => $adminUserId,
             'method' => $handoverMethod,
             'scheduled_date' => $now,
             'location' => $handoverLocationName,
@@ -439,6 +440,7 @@ class ProcessManualRequest
         $now = now();
         $handover = RequestHandover::create([
             'request_id' => $smartRequest->id,
+            'admin_id' => $adminUserId,
             'method' => $handoverMethod,
             'scheduled_date' => $now,
             'location' => $handoverLocationName,
