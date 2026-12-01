@@ -1,18 +1,14 @@
 # ------------------------------------------------------------------------------
-# Stage 1: Base Runtime with PHP Extensions & SQL Server ODBC
+# Stage 1: Base Runtime with PHP 8.6 Extensions & SQL Server ODBC (Alpine)
 # ------------------------------------------------------------------------------
-FROM dunglas/frankenphp:1-php8.4 AS base
+FROM dunglas/frankenphp:1-php8.6-alpine AS base
 
 WORKDIR /var/www/smart
 
-# Install minimal system dependencies & PHP extensions via install-php-extensions
-# install-php-extensions automatically downloads Microsoft ODBC Driver for SQL Server,
-# compiles extensions, and purges all build-time dev packages and apt caches.
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
+# Install minimal system dependencies & core PHP extensions (OPcache is built into PHP 8.5+ core)
+RUN apk update && apk upgrade --no-cache && apk add --no-cache \
     ca-certificates \
     && install-php-extensions \
-    pdo_sqlsrv \
-    sqlsrv \
     pdo_mysql \
     mbstring \
     exif \
@@ -21,15 +17,19 @@ RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get inst
     gd \
     gmp \
     zip \
-    intl \
-    opcache \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+    intl
+
+# Install GPG-verified Microsoft ODBC Driver 18 and compile sqlsrv/pdo_sqlsrv via official PIE
+COPY docker/install-sqlsrv.sh /tmp/install-sqlsrv.sh
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    sh /tmp/install-sqlsrv.sh && rm -f /tmp/install-sqlsrv.sh
 
 # ------------------------------------------------------------------------------
-# Stage 2: Composer Builder (Installs optimized production PHP dependencies)
+# Stage 2: Composer Builder (Uses exact PHP 8.6 base stage for platform checks)
 # ------------------------------------------------------------------------------
-FROM composer:2 AS composer-builder
+FROM base AS composer-builder
 WORKDIR /app
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-autoloader --no-scripts
 COPY app/ app/

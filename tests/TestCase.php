@@ -23,7 +23,7 @@ abstract class TestCase extends BaseTestCase
             'mail.default' => 'array',
         ]);
         $this->withoutVite();
-        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class);
+        $this->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class);
     }
 
     protected function tearDown(): void

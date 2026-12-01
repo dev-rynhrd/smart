@@ -6,9 +6,9 @@ set -e
 mkdir -p storage/framework/cache
 rm -f bootstrap/cache/*.php
 
-# Composer dependencies check
+# Composer dependencies check (tracks PHP major.minor so runtime upgrades refresh vendor/)
 COMPOSER_HASH_FILE="storage/framework/cache/.composer-hash"
-CURRENT_COMPOSER_HASH=$(md5sum composer.json composer.lock 2>/dev/null || true)
+CURRENT_COMPOSER_HASH="$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null):$(md5sum composer.json composer.lock 2>/dev/null || true)"
 if [ ! -d "vendor" ] || [ ! -f "$COMPOSER_HASH_FILE" ] || [ "$(cat "$COMPOSER_HASH_FILE" 2>/dev/null)" != "$CURRENT_COMPOSER_HASH" ]; then
     echo "Composer dependencies changed or missing. Installing Composer dependencies..."
     composer install --no-interaction --prefer-dist --optimize-autoloader
@@ -17,9 +17,9 @@ else
     echo "Composer dependencies are up to date. Skipping composer install."
 fi
 
-# npm dependencies check
+# npm dependencies check (tracks platform/libc so Debian<->Alpine switches refresh native binaries)
 NPM_HASH_FILE="storage/framework/cache/.npm-hash"
-CURRENT_NPM_HASH=$(md5sum package.json package-lock.json 2>/dev/null || true)
+CURRENT_NPM_HASH="$(node -p 'process.platform+"-"+process.arch+"-"+(process.report?.getReport()?.header?.glibcVersionRuntime?"glibc":"musl")' 2>/dev/null):$(md5sum package.json package-lock.json 2>/dev/null || true)"
 if [ ! -d "node_modules" ] || [ ! -f "$NPM_HASH_FILE" ] || [ "$(cat "$NPM_HASH_FILE" 2>/dev/null)" != "$CURRENT_NPM_HASH" ]; then
     echo "npm dependencies changed or missing. Installing npm dependencies..."
     npm install --prefer-offline --no-audit --no-fund

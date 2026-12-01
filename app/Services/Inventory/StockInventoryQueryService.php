@@ -777,22 +777,27 @@ class StockInventoryQueryService
      */
     public function getActiveUsersForSelection(): Collection
     {
-        return Cache::remember('active_users_for_selection', 600, function () {
+        /** @var array<int, array{id: int, name: string, employee_name: string, employee_id: string}> $users */
+        $users = Cache::remember('active_users_for_selection', 600, function (): array {
             return DB::connection('user_hris')
                 ->table('hrd_employee')
                 ->select(['id', 'employee_name', 'employee_id'])
                 ->where('active', 1)
                 ->orderBy('employee_name')
                 ->get()
-                ->map(function ($u) {
+                ->map(function ($u): array {
                     $empId = trim((string) ($u->employee_id ?? ''));
+
                     return [
                         'id' => (int) $u->id,
                         'name' => "{$u->employee_name} ({$empId})",
                         'employee_name' => trim((string) ($u->employee_name ?? '-')) ?: '-',
                         'employee_id' => $empId,
                     ];
-                });
+                })
+                ->all();
         });
+
+        return collect($users);
     }
 }

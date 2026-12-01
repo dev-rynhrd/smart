@@ -1,6 +1,6 @@
 # Snyk CLI Security Scanning Guide
 
-This guide covers installing and using **Snyk CLI** on this Linux (`x86_64` WSL2) host to scan the **SMART** codebase (Laravel 12 / PHP 8.4 + Vue 3 / TypeScript / Vite) and its Docker images.
+This guide covers installing and using **Snyk CLI** on this Linux (`x86_64` WSL2) host to scan the **SMART** codebase (Laravel 13 / PHP 8.6 Alpine + Vue 3 / TypeScript / Vite) and its Docker images.
 
 ---
 
@@ -54,11 +54,11 @@ snyk auth
 Scan both PHP (`composer.lock`) and Node (`package-lock.json`) lockfiles:
 
 ```bash
-# Scan all detected manifests (composer.lock + package-lock.json), skipping vendor/ and node_modules/
-snyk test --all-projects --exclude=vendor,node_modules
+# Scan all detected manifests (composer.lock + package-lock.json), skipping vendor/, node_modules/, and storage/
+snyk test --all-projects --exclude=vendor,node_modules,storage
 
 # Filter to High & Critical issues only
-snyk test --all-projects --exclude=vendor,node_modules --severity-threshold=high
+snyk test --all-projects --exclude=vendor,node_modules,storage --severity-threshold=high
 ```
 
 ---
@@ -106,7 +106,7 @@ Use `monitor` to snapshot your dependencies and production container in the Snyk
 
 ```bash
 # Snapshot dependencies
-snyk monitor --all-projects --exclude=vendor,node_modules
+snyk monitor --all-projects --exclude=vendor,node_modules,storage
 
 # Or snapshot each manifest individually with custom project names:
 # snyk monitor --file=composer.lock --project-name=smart-app-php

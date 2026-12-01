@@ -1,6 +1,6 @@
 # Production Readiness Checklist & Deployment Guide (Apache Edition)
 
-This guide provides a comprehensive checklist and step-by-step instructions for deploying and maintaining the **SMART** application (Laravel 12 + Inertia Vue 3 + FrankenPHP Octane + Microsoft SQL Server 2022) behind a **Host Apache Reverse Proxy**.
+This guide provides a comprehensive checklist and step-by-step instructions for deploying and maintaining the **SMART** application (Laravel 13 + Inertia Vue 3 + FrankenPHP Octane + Microsoft SQL Server 2022) behind a **Host Apache Reverse Proxy**.
 
 ---
 
