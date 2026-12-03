@@ -374,20 +374,15 @@ defineExpose({ handleUserChange });
           />
         </div>
 
-        <!-- Asset Number & Borrowing Type -->
+        <!-- Asset Number -->
         <div class="flex justify-between items-start gap-4">
           <span class="text-muted-foreground font-medium shrink-0">{{ t('scanner.assetNumber') }}</span>
-          <div class="flex items-center gap-2 text-right">
-            <span class="font-mono font-semibold text-foreground">{{ asset?.number }}</span>
-            <span v-if="asset?.borrowing_type" class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-muted text-foreground">
-              {{ String(asset.borrowing_type).toUpperCase() }}
-            </span>
-          </div>
+          <span class="font-mono font-semibold text-foreground text-right">{{ asset?.number }}</span>
         </div>
 
         <!-- Brand & Name (+ Spec) -->
         <div class="flex justify-between items-start gap-4">
-          <span class="text-muted-foreground font-medium shrink-0">{{ t('inventory.itemName') || 'Item' }}</span>
+          <span class="text-muted-foreground font-medium shrink-0">{{ t('scanner.itemName') }}</span>
           <div class="text-right">
             <div class="font-semibold text-foreground">{{ brandAndName }}</div>
             <p v-if="asset?.specification && asset.specification !== '-'" class="text-xs text-muted-foreground mt-0.5 break-words">
@@ -401,6 +396,14 @@ defineExpose({ handleUserChange });
           <span class="text-muted-foreground font-medium shrink-0">{{ t('scanner.location') }}</span>
           <span class="text-foreground font-semibold text-right">
             {{ formatLocation(asset?.location, asset?.floor, asset?.room) }}
+          </span>
+        </div>
+
+        <!-- Borrowing Type -->
+        <div v-if="asset?.borrowing_type" class="flex justify-between items-start gap-4">
+          <span class="text-muted-foreground font-medium shrink-0">{{ t('scanner.borrowingType') }}</span>
+          <span class="text-foreground font-semibold text-right uppercase">
+            {{ String(asset.borrowing_type).toUpperCase() }}
           </span>
         </div>
       </div>
@@ -680,6 +683,7 @@ defineExpose({ handleUserChange });
                 :search-placeholder="t('admin.searchLocationPlaceholder', 'Cari lokasi...')"
                 :error="Boolean(errors.handover_location_id)"
                 :active-only="true"
+                wrap-label
                 @update:model-value="(val) => { form.handover_location_id = val; delete errors.handover_location_id; }"
               />
             </FieldContent>
@@ -699,6 +703,7 @@ defineExpose({ handleUserChange });
                 :search-placeholder="t('admin.searchLocationPlaceholder', 'Cari lokasi...')"
                 :error="Boolean(errors.asset_location_id)"
                 :active-only="true"
+                wrap-label
                 @update:model-value="(val) => { form.asset_location_id = val; delete errors.asset_location_id; }"
               />
             </FieldContent>

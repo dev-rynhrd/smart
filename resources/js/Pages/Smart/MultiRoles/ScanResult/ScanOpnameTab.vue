@@ -501,6 +501,7 @@ const handleSubmit = () => {
               :disabled="isLocationDisabled"
               :active-only="true"
               :error="!!form.errors.location_id"
+              wrap-label
             />
           </FieldContent>
           <FieldError v-if="form.errors.location_id">{{ form.errors.location_id }}</FieldError>

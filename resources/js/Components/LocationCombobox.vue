@@ -40,6 +40,7 @@ const props = withDefaults(defineProps<{
   excludeIds?: (number | string)[];
   activeOnly?: boolean;
   bgClass?: string;
+  wrapLabel?: boolean;
 }>(), {
   widthClass: 'w-full',
   disabled: false,
@@ -48,6 +49,7 @@ const props = withDefaults(defineProps<{
   excludeIds: () => [],
   activeOnly: false,
   bgClass: '',
+  wrapLabel: false,
 });
 
 const emit = defineEmits<{
@@ -294,6 +296,7 @@ watch(open, (isOpen) => {
         :class="[
           widthClass,
           'justify-between rounded-[14px] font-normal',
+          wrapLabel ? 'h-auto min-h-9 py-2 whitespace-normal text-left' : '',
           props.bgClass,
           (!modelValue && modelValue !== 0)
             ? 'text-muted-foreground'
@@ -301,7 +304,7 @@ watch(open, (isOpen) => {
           error ? '!border-destructive focus:!ring-destructive/20 focus:!border-destructive' : ''
         ]"
       >
-        <span class="truncate">{{ selectedLabel }}</span>
+        <span :class="wrapLabel ? 'break-words text-left' : 'truncate'">{{ selectedLabel }}</span>
         <div v-if="clearable && (modelValue !== null && modelValue !== '' && modelValue !== undefined)" class="flex items-center gap-1 shrink-0 ml-2">
           <X
             class="h-4 w-4 opacity-50 hover:opacity-100 cursor-pointer"

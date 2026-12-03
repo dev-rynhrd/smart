@@ -154,7 +154,7 @@ const activeUserName = computed(() => {
       <div class="mt-4 text-center w-full px-2">
         <!-- Legacy number: kept with legacy styling -->
         <p v-if="props.asset.legacy_number" class="text-xs text-muted-foreground font-mono">
-          <span class="font-medium">{{ t('inventory.legacyNumber') }}:</span> {{ props.asset.legacy_number }}
+          <span class="font-medium">{{ t('scanner.legacyNumberShort') }}:</span> {{ props.asset.legacy_number }}
         </p>
         <!-- Asset number: smaller but distinct uppercase -->
         <h1 class="text-sm font-semibold tracking-wide text-foreground uppercase mt-0.5">

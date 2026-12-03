@@ -348,6 +348,7 @@ const qcLabel = computed(() => {
               :error="!!errors.location_id"
               :disabled="form.is_assigned_to_location === true"
               :active-only="true"
+              wrap-label
             />
           </FieldContent>
           <FieldError v-if="errors.location_id">{{ errors.location_id }}</FieldError>
