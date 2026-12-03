@@ -357,7 +357,7 @@ const isApprovalLocationActive = computed(() => {
 
                       <!-- 14. Jenis peminjaman (from "Jenis") -->
                       <p v-if="approval.unit_details?.borrowing_type || approval.unit_details?.type || approval.borrowing_type || approval.type" class="text-foreground">
-                        {{ t('inventory.borrowingType') }}: {{ approval.unit_details?.borrowing_type || approval.unit_details?.type || approval.borrowing_type || approval.type }}
+                        {{ t('inventory.borrowingType') }}: {{ String(approval.unit_details?.borrowing_type || approval.unit_details?.type || approval.borrowing_type || approval.type).toUpperCase() }}
                       </p>
 
                       <!-- 15. Klasifikasi -->

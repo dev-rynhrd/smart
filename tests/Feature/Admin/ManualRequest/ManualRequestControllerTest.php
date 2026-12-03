@@ -271,4 +271,68 @@ class ManualRequestControllerTest extends TestCase
         $this->assertEquals($targetLocation->id, $lifecycles[2]->location_id);
         $this->assertNull($lifecycles[2]->end_date);
     }
+
+    public function test_allows_lt_assignment_without_form_file(): void
+    {
+        $category = Category::factory()->create(['code' => 'IT', 'name' => 'IT']);
+        $brand = Brand::factory()->create(['name' => 'Lenovo']);
+        $uom = Uom::factory()->create(['name' => 'Unit']);
+        $organizer = Organizer::factory()->create(['name' => 'IT']);
+        $location = Location::factory()->create(['name' => 'HQ']);
+
+        $type = Type::factory()->create([
+            'category_id' => $category->id,
+            'code' => 'LAP',
+            'name' => 'Laptop',
+            'is_consumable' => false,
+        ]);
+
+        $model = InventoryModel::factory()->create([
+            'type_id' => $type->id,
+            'brand_id' => $brand->id,
+            'uom_id' => $uom->id,
+            'name' => 'ThinkPad T14',
+        ]);
+
+        $lot = Lot::factory()->create([
+            'model_id' => $model->id,
+            'organizer_id' => $organizer->id,
+        ]);
+
+        $ltAsset = Asset::factory()->create([
+            'lot_id' => $lot->id,
+            'location_id' => $location->id,
+            'number' => 'AST-HTTP-LT-NOFORM',
+            'status' => 'tersedia',
+            'approval_status' => null,
+            'borrowing_type' => 'lt',
+        ]);
+
+        $response = $this->actingAs($this->admin)
+            ->post(route('smart.requests.manual.store'), [
+                'request_type' => 'lt',
+                'user_id' => $this->borrower->id,
+                'approver_id' => $this->dm->id,
+                'utilization' => 'corporate',
+                'org_id' => $this->orgchart->id,
+                'start_date' => '2026-10-27',
+                'handover_method' => 'pickup',
+                'handover_location_id' => $location->id,
+                'asset_location_id' => $location->id,
+                'items' => [
+                    ['asset_id' => $ltAsset->id],
+                ],
+            ]);
+
+        $response->assertRedirect();
+        $this->assertDatabaseHas('assets', [
+            'id' => $ltAsset->id,
+            'status' => 'di_assign_lt',
+        ]);
+        $this->assertDatabaseHas('requests', [
+            'user_id' => $this->borrower->id,
+            'origin' => 'manual',
+            'form_url' => null,
+        ]);
+    }
 }

@@ -89,7 +89,7 @@ const projectOptions = computed(() => {
               v-if="isBorrowingTypeDisabled"
               class="w-full flex items-center justify-between px-4 py-2 text-sm border border-input rounded-xl bg-muted/30 text-muted-foreground cursor-not-allowed h-10 select-none"
             >
-              <span>{{ form.borrowing_type }}</span>
+              <span>{{ form.borrowing_type ? String(form.borrowing_type).toUpperCase() : '' }}</span>
               <ChevronDown class="w-4 h-4 opacity-50" />
             </div>
             <DropdownMenu v-else>

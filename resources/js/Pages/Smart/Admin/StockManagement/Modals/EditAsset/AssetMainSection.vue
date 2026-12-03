@@ -76,7 +76,7 @@ const qcLabel = computed(() => {
 
 <template>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-    <!-- Left Column: Identifiers, Specification, Borrowing Type, Status, Condition, Location -->
+    <!-- Left Column: Identifiers, Specification, Borrowing Type, Status, Condition, QC / License -->
     <div class="space-y-6">
       <!-- Asset Code -->
       <Field data-disabled>
@@ -102,6 +102,24 @@ const qcLabel = computed(() => {
             class="w-full px-4 py-2 text-sm border border-input rounded-[14px] bg-muted/30 text-muted-foreground cursor-not-allowed h-10"
           />
         </FieldContent>
+      </Field>
+
+      <!-- Serial Number (Single asset edit only) -->
+      <Field v-if="isSingle" :data-invalid="!!errors.serial_number || undefined">
+        <FieldLabel for="edit-asset-serial-number">
+          <span>{{ t('inventory.serialNumber') }}</span>
+        </FieldLabel>
+        <FieldContent>
+          <input
+            id="edit-asset-serial-number"
+            type="text"
+            v-model="form.serial_number"
+            :placeholder="t('inventory.serialNumberPlaceholder')"
+            class="w-full px-4 py-2 text-sm border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors h-10"
+            :class="[errors.serial_number ? 'border-destructive' : 'border-input']"
+          />
+        </FieldContent>
+        <FieldError v-if="errors.serial_number">{{ errors.serial_number }}</FieldError>
       </Field>
 
       <!-- Specification (Required for COMP, optional for other non-consumables) -->
@@ -135,7 +153,7 @@ const qcLabel = computed(() => {
             class="w-full flex items-center justify-between px-4 py-2 text-sm border border-input rounded-[14px] bg-muted/30 text-muted-foreground cursor-not-allowed h-10 select-none"
             :title="t('inventory.borrowingTypeCannotBeChanged')"
           >
-            <span>{{ form.type || (isSingle ? t('inventory.selectBorrowingType') : t('inventory.unchanged')) }}</span>
+            <span>{{ form.type ? String(form.type).toUpperCase() : (isSingle ? t('inventory.selectBorrowingType') : t('inventory.unchanged')) }}</span>
             <ChevronDown class="w-4 h-4 opacity-50 ml-auto shrink-0" />
           </div>
           <DropdownMenu v-else>
@@ -157,68 +175,6 @@ const qcLabel = computed(() => {
         </FieldContent>
         <p v-if="isBorrowingTypeDisabled" class="text-[11px] text-muted-foreground mt-1 ml-0.5">{{ t('inventory.borrowingTypeCannotBeChanged') }}</p>
         <FieldError v-if="isSingle && errors.type">{{ errors.type }}</FieldError>
-      </Field>
-
-      <!-- Assign to Location (Only shown when canShowAssignToLocation is true) -->
-      <Field v-if="canShowAssignToLocation">
-        <FieldLabel>
-          <span>{{ t('inventory.isAssignedToLocation') }}</span>
-        </FieldLabel>
-        <FieldContent>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                class="w-full justify-between rounded-[14px] font-normal h-10 px-4 text-foreground"
-              >
-                {{
-                  form.is_assigned_to_location === true
-                    ? t('inventory.assignedToLocationYes')
-                    : (form.is_assigned_to_location === false
-                        ? t('inventory.assignedToLocationNo')
-                        : (isSingle ? t('inventory.assignedToLocationNo') : t('inventory.unchanged')))
-                }}
-                <ChevronDown class="w-4 h-4 opacity-50" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
-              <DropdownMenuItem v-if="!isSingle" @select="handleAssignToLocationSelect(null)">
-                {{ t('inventory.unchanged') }}
-              </DropdownMenuItem>
-              <DropdownMenuItem @select="handleAssignToLocationSelect(false)">
-                {{ t('inventory.assignedToLocationNo') }}
-              </DropdownMenuItem>
-              <DropdownMenuItem @select="handleAssignToLocationSelect(true)">
-                {{ t('inventory.assignedToLocationYes') }}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </FieldContent>
-      </Field>
-
-      <!-- PIC Location Assignment (Conditional: only when Assign to Location is Yes and not SOFT) -->
-      <Field
-        v-if="canShowAssignToLocation && !isSoft && form.is_assigned_to_location === true"
-        :data-invalid="!!errors.location_pic_id || undefined"
-      >
-        <FieldLabel>
-          <span>{{ t('inventory.locationPic') }}<span class="text-rose-500">*</span></span>
-        </FieldLabel>
-        <FieldContent>
-          <Combobox
-            :model-value="form.location_pic_id"
-            :options="users || []"
-            :placeholder="t('inventory.selectLocationPic')"
-            :default-label="t('inventory.selectLocationPic')"
-            :search-placeholder="t('inventory.searchEmployeePlaceholder')"
-            :error="!!errors.location_pic_id"
-            width-class="w-full"
-            bg-class="bg-background h-10"
-            :limit="50"
-            @update:model-value="(val) => form.location_pic_id = val ? Number(val) : null"
-          />
-        </FieldContent>
-        <FieldError v-if="errors.location_pic_id">{{ errors.location_pic_id }}</FieldError>
       </Field>
 
       <!-- Status (Disabled with informative helper message & tooltip) -->
@@ -397,43 +353,9 @@ const qcLabel = computed(() => {
         <FieldError v-if="isSingle && errors.renewal_reminder">{{ errors.renewal_reminder }}</FieldError>
       </Field>
 
-      <!-- Serial Number (Single asset edit only) -->
-      <Field v-if="isSingle" :data-invalid="!!errors.serial_number || undefined">
-        <FieldLabel for="edit-asset-serial-number">
-          <span>{{ t('inventory.serialNumber') }}</span>
-        </FieldLabel>
-        <FieldContent>
-          <input
-            id="edit-asset-serial-number"
-            type="text"
-            v-model="form.serial_number"
-            :placeholder="t('inventory.serialNumberPlaceholder')"
-            class="w-full px-4 py-2 text-sm border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors h-10"
-            :class="[errors.serial_number ? 'border-destructive' : 'border-input']"
-          />
-        </FieldContent>
-        <FieldError v-if="errors.serial_number">{{ errors.serial_number }}</FieldError>
-      </Field>
-
-      <!-- Warranty End Date (Single & Mass edit) -->
-      <Field :data-invalid="(isSingle && !!errors.warranty_date) || undefined">
-        <FieldLabel for="edit-asset-warranty-date">
-          <span>{{ t('inventory.warrantyDate') }}</span>
-        </FieldLabel>
-        <FieldContent>
-          <input
-            id="edit-asset-warranty-date"
-            type="date"
-            v-model="form.warranty_date"
-            class="w-full px-4 py-2 border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors h-10 text-sm"
-            :class="[(isSingle && errors.warranty_date) ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"
-          />
-        </FieldContent>
-        <FieldError v-if="isSingle && errors.warranty_date">{{ errors.warranty_date }}</FieldError>
-      </Field>
     </div>
 
-    <!-- Right Column: Location, Price, Classification, Burden, Project, Photo, Plate Number -->
+    <!-- Right Column: Location & Assignment, Price, Classification, Ownership, Burden, Project, Warranty, Photo, Plate Number -->
     <div class="space-y-6">
       <!-- Location -->
       <Field v-if="!isSoft" :data-invalid="(isSingle && !!errors.location_id) || undefined" :data-disabled="form.is_assigned_to_location === true || undefined">
@@ -452,6 +374,68 @@ const qcLabel = computed(() => {
           />
         </FieldContent>
         <FieldError v-if="isSingle && errors.location_id">{{ errors.location_id }}</FieldError>
+      </Field>
+
+      <!-- Assign to Location (Only shown when canShowAssignToLocation is true) -->
+      <Field v-if="canShowAssignToLocation">
+        <FieldLabel>
+          <span>{{ t('inventory.isAssignedToLocation') }}</span>
+        </FieldLabel>
+        <FieldContent>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="outline"
+                class="w-full justify-between rounded-[14px] font-normal h-10 px-4 text-foreground"
+              >
+                {{
+                  form.is_assigned_to_location === true
+                    ? t('inventory.assignedToLocationYes')
+                    : (form.is_assigned_to_location === false
+                        ? t('inventory.assignedToLocationNo')
+                        : (isSingle ? t('inventory.assignedToLocationNo') : t('inventory.unchanged')))
+                }}
+                <ChevronDown class="w-4 h-4 opacity-50" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" class="w-(--reka-dropdown-menu-trigger-width) min-w-(--reka-dropdown-menu-trigger-width) rounded-[14px] z-[1001]">
+              <DropdownMenuItem v-if="!isSingle" @select="handleAssignToLocationSelect(null)">
+                {{ t('inventory.unchanged') }}
+              </DropdownMenuItem>
+              <DropdownMenuItem @select="handleAssignToLocationSelect(false)">
+                {{ t('inventory.assignedToLocationNo') }}
+              </DropdownMenuItem>
+              <DropdownMenuItem @select="handleAssignToLocationSelect(true)">
+                {{ t('inventory.assignedToLocationYes') }}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </FieldContent>
+      </Field>
+
+      <!-- PIC Location Assignment (Conditional: only when Assign to Location is Yes and not SOFT) -->
+      <Field
+        v-if="canShowAssignToLocation && !isSoft && form.is_assigned_to_location === true"
+        :data-invalid="!!errors.location_pic_id || undefined"
+      >
+        <FieldLabel>
+          <span>{{ t('inventory.locationPic') }}<span class="text-rose-500">*</span></span>
+        </FieldLabel>
+        <FieldContent>
+          <Combobox
+            :model-value="form.location_pic_id"
+            :options="users || []"
+            :placeholder="t('inventory.selectLocationPic')"
+            :default-label="t('inventory.selectLocationPic')"
+            :search-placeholder="t('inventory.searchEmployeePlaceholder')"
+            :error="!!errors.location_pic_id"
+            width-class="w-full"
+            bg-class="bg-background h-10"
+            :limit="50"
+            @update:model-value="(val) => form.location_pic_id = val ? Number(val) : null"
+          />
+        </FieldContent>
+        <FieldError v-if="errors.location_pic_id">{{ errors.location_pic_id }}</FieldError>
       </Field>
 
       <!-- Price -->
@@ -564,6 +548,23 @@ const qcLabel = computed(() => {
           />
         </FieldContent>
         <FieldError v-if="errors.project_id">{{ errors.project_id }}</FieldError>
+      </Field>
+
+      <!-- Warranty End Date (Single & Mass edit) -->
+      <Field :data-invalid="(isSingle && !!errors.warranty_date) || undefined">
+        <FieldLabel for="edit-asset-warranty-date">
+          <span>{{ t('inventory.warrantyDate') }}</span>
+        </FieldLabel>
+        <FieldContent>
+          <input
+            id="edit-asset-warranty-date"
+            type="date"
+            v-model="form.warranty_date"
+            class="w-full px-4 py-2 border rounded-[14px] bg-background focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-colors h-10 text-sm"
+            :class="[(isSingle && errors.warranty_date) ? 'border-destructive focus:ring-destructive/20 focus:border-destructive' : 'border-input']"
+          />
+        </FieldContent>
+        <FieldError v-if="isSingle && errors.warranty_date">{{ errors.warranty_date }}</FieldError>
       </Field>
 
       <!-- Photo -->

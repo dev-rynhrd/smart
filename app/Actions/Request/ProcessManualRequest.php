@@ -41,7 +41,7 @@ class ProcessManualRequest
      * Execute the manual borrowing or request transaction atomically.
      *
      * @param array<string, mixed> $data Validated request payload
-     * @param UploadedFile $formFile Uploaded physical/signed request form
+     * @param UploadedFile|null $formFile Optional uploaded physical/signed request form (optional for LT)
      * @param int $adminUserId Authenticated admin user ID
      * @param UploadedFile|null $handoverProofFile Optional uploaded handover proof
      * @return SmartRequest
@@ -49,7 +49,7 @@ class ProcessManualRequest
      */
     public function execute(
         array $data,
-        UploadedFile $formFile,
+        ?UploadedFile $formFile,
         int $adminUserId,
         ?UploadedFile $handoverProofFile = null
     ): SmartRequest {
@@ -79,7 +79,7 @@ class ProcessManualRequest
             $effectiveProofFile,
             $adminUserId
         ) {
-            $formUrl = $this->imageUploadService->storeImageOrFile($formFile, 'request_forms');
+            $formUrl = $formFile ? $this->imageUploadService->storeImageOrFile($formFile, 'request_forms') : null;
             $handoverProofUrl = $effectiveProofFile
                 ? $this->imageUploadService->storeImageOrFile($effectiveProofFile, 'handovers')
                 : null;
@@ -147,7 +147,7 @@ class ProcessManualRequest
         ?int $orgId,
         ?int $projectId,
         ?string $requestReasoning,
-        string $formUrl,
+        ?string $formUrl,
         string $handoverMethod,
         string $handoverLocationName,
         ?string $handoverProofUrl,
@@ -347,7 +347,7 @@ class ProcessManualRequest
         ?int $orgId,
         ?int $projectId,
         ?string $requestReasoning,
-        string $formUrl,
+        ?string $formUrl,
         string $handoverMethod,
         string $handoverLocationName,
         ?string $handoverProofUrl,

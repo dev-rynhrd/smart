@@ -283,10 +283,10 @@ const viewFormFileInNewTab = () => {
           <FieldError v-if="errors.approver_id">{{ errors.approver_id }}</FieldError>
         </Field>
 
-        <!-- 6. Upload Form (Required, placed before Notes/Purpose) -->
+        <!-- 6. Upload Form (Required for ST/Rent/Consumable, optional for LT) -->
         <Field :data-invalid="!!errors.form_file || undefined">
           <FieldLabel>
-            <span>{{ t('fulfillment.manualRequest.uploadForm') }}<span class="text-rose-500">*</span></span>
+            <span>{{ t('fulfillment.manualRequest.uploadForm') }}<span v-if="form.request_type !== 'lt'" class="text-rose-500">*</span></span>
           </FieldLabel>
           <FieldContent>
             <div class="space-y-1">

@@ -586,4 +586,20 @@ describe('InputManualRequestModal.vue', () => {
     expect(handoverSection.find('label[for="manual-request-asset-location"]').exists()).toBe(true);
     expect(handoverSection.text()).toContain('Lokasi Aset selama Peminjaman (Sewa)');
   });
+
+  it('does not require form_file when request_type is lt', async () => {
+    const wrapper = mountModal();
+    await flushPromises();
+
+    const infoSection = wrapper.findComponent(RequestInfoSection);
+    infoSection.vm.$emit('change-request-type', 'lt');
+    await flushPromises();
+
+    // Trigger empty submit to inspect validation errors
+    await wrapper.find('[data-testid="submit-manual-request-btn"]').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).not.toContain('File form wajib diunggah.');
+    expect(router.post).not.toHaveBeenCalled();
+  });
 });

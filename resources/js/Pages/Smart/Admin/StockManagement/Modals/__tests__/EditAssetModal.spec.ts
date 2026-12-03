@@ -459,9 +459,11 @@ describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
       setI18nLanguage('id');
       const borrowedWrapper = mountModal([{ id: 1, number: 'AST-001', status: 'dipinjam_st', condition: 'bagus', type: 'st' }]);
       expect(borrowedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+      expect(borrowedWrapper.text()).toContain('ST');
 
       const assignedWrapper = mountModal([{ id: 2, number: 'AST-002', status: 'di_assign_lt', condition: 'bagus', type: 'lt' }]);
       expect(assignedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+      expect(assignedWrapper.text()).toContain('LT');
 
       const availableWrapper = mountModal([{ id: 3, number: 'AST-003', status: 'tersedia', condition: 'bagus', type: 'lt' }]);
       expect(availableWrapper.text()).not.toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');

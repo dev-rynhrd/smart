@@ -277,7 +277,6 @@ const validateManualLt = (): boolean => {
         ? t('fulfillment.manualRequest.pmRequired')
         : t('fulfillment.manualRequest.dmRequired');
   }
-  if (!manualForm.form_file) nextErrors.form_file = t('fulfillment.manualRequest.formFileRequired');
   if (!manualForm.start_date) nextErrors.start_date = t('fulfillment.manualRequest.startDateRequired');
   if (!manualForm.handover_location_id) {
     nextErrors.handover_location_id = t('fulfillment.manualRequest.handoverLocationRequired');
@@ -345,7 +344,6 @@ const submitManualLt = () => {
     org_id: manualForm.utilization === 'corporate' ? manualForm.org_id : null,
     project_id: manualForm.utilization === 'project' ? manualForm.project_id : null,
     reasoning: manualForm.reasoning.trim() || null,
-    form_file: manualForm.form_file,
     handover_method: manualForm.handover_method,
     handover_location_id: manualForm.handover_location_id,
     asset_location_id: manualForm.asset_location_id,
@@ -353,6 +351,10 @@ const submitManualLt = () => {
     opname_id: props.pendingOpname.id,
     items: [{ asset_id: props.asset.id, reasoning: null }],
   };
+
+  if (manualForm.form_file) {
+    payload.form_file = manualForm.form_file;
+  }
 
   if (manualForm.handover_proof) {
     payload.handover_proof = manualForm.handover_proof;

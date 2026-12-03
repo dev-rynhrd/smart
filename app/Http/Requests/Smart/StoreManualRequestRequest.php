@@ -67,7 +67,7 @@ class StoreManualRequestRequest extends FormRequest
                     }
                 },
             ],
-            'form_file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:2048'],
+            'form_file' => [$requestType === 'lt' ? 'nullable' : 'required', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:2048'],
             'handover_method' => ['required', 'string', 'in:pickup,delivery'],
             'handover_location_id' => [
                 'required',

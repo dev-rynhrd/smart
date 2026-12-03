@@ -274,6 +274,7 @@ const handleRequestTypeChange = (newType: 'consumable' | 'st' | 'lt' | 'rent') =
   delete errors.value.date;
   delete errors.value.start_date;
   delete errors.value.end_date;
+  if (newType === 'lt') delete errors.value.form_file;
   fetchCatalogForType(newType);
 };
 
@@ -465,7 +466,7 @@ const validateForm = (): boolean => {
         ? t('fulfillment.manualRequest.pmRequired')
         : t('fulfillment.manualRequest.dmRequired');
   }
-  if (!form.form_file) nextErrors.form_file = t('fulfillment.manualRequest.formFileRequired');
+  if (form.request_type !== 'lt' && !form.form_file) nextErrors.form_file = t('fulfillment.manualRequest.formFileRequired');
 
   if (form.request_type === 'consumable') {
     if (!form.date) nextErrors.date = t('fulfillment.manualRequest.dateRequired');
@@ -511,7 +512,6 @@ const handleSubmit = () => {
     org_id: form.utilization === 'corporate' ? form.org_id : null,
     project_id: form.utilization === 'project' ? form.project_id : null,
     reasoning: form.reasoning.trim() || null,
-    form_file: form.form_file,
     handover_method: form.handover_method,
     handover_location_id: form.handover_location_id,
     items: addedItems.value.map(item =>
@@ -520,6 +520,10 @@ const handleSubmit = () => {
         : { asset_id: item.asset_id, reasoning: item.reasoning || null }
     ),
   };
+
+  if (form.form_file) {
+    payload.form_file = form.form_file;
+  }
 
   if (form.handover_proof) {
     payload.handover_proof = form.handover_proof;
