@@ -1,8 +1,9 @@
 *.log
 .DS_Store
 .env
-.env.backup
 .env.production
+.env.dev
+.env.cloudflare
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -19,6 +20,13 @@
 /storage/*.key
 /storage/pail
 /vendor
+/database/bak
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Graphify local and environment-specific files
+/graphify-out/
+
+# Snyk local scan reports
+/snyk-*-report.json

@@ -1,0 +1,10 @@
+# Snyk (https://snyk.io) policy file
+version: v1.25.0
+ignore:
+  SNYK-JS-LEAFLET-16427276:
+    - '*':
+        reason: >-
+          Transitive dependency of @unovis/ts@1.8.1; leaflet is never imported
+          or executed in this application (only GroupedBar and Donut charts are
+          used), and no upstream patch exists for CVE-2025-69993.
+        expires: 2027-05-30T00:00:00.000Z

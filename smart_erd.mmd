@@ -1,294 +1,565 @@
+---
+config:
+  look: neo
+  theme: redux-color
+  fontFamily: '''Recursive Variable'', sans-serif'
+  themeVariables:
+    fontFamily: '''Recursive Variable'', sans-serif'
+  layout: elk
+---
 erDiagram
-    %% ==========================================
-    %% 🔗 EXTERNAL DATABASE: USER_HRIS
-    %% (Reference Only - Not Created Here)
-    %% ==========================================
-    
-    USER_HRIS-hrd_employee {
-        bigint id PK "FROM USER_HRIS"
-        varchar employee_id UK
-        varchar emploee_name
-        varchar email UK
-        bigint orgchart_id FK
-        int active
-        varchar phone
+    direction BT
+    CATEGORY {
+        int id PK ""  
+        char_4 code UK ""  
+        varchar name  ""  
     }
-    
-    USER_HRIS-hrd_orgchart {
-        bigint id PK "FROM USER_HRIS"
-        varchar org_code UK
-        varchar org_name
+
+    TYPE {
+        int id PK ""  
+        char_9 code UK ""  
+        varchar name  ""  
+        varchar description  "nullable"  
+        boolean is_consumable  ""  
+        int category_id FK ""  
     }
-    
-    %% ==========================================
-    %% 🟦 MASTER TABLES - ITEM (SMART DB)
-    %% ==========================================
-    
-    item_categories {
-        bigint id PK
-        varchar name "Alat Tulis, Kertas, dll"
-        varchar slug UK
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    UOM {
+        int id PK ""  
+        varchar name  "satuan barang"  
     }
-    
-    items {
-        bigint id PK
-        bigint category_id FK
-        varchar name
-        varchar sku UK
-        text description
-        varchar unit
-        int unit_contents
-        int min_stock
-        int max_request_qty
-        varchar image_url
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    BRAND {
+        int id PK ""  
+        varchar name  ""  
+        varchar description  "nullable"  
     }
-    
-    %% ==========================================
-    %% 🟦 SUPPORT TABLES - REQUEST (SMART DB)
-    %% ==========================================
-    
-    request_statuses {
-        bigint id PK
-        varchar name UK "Pending, Approved, dll"
-        varchar slug UK "pending, approved, dll"
-        int sort_order
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    VENDOR {
+        int id PK ""  
+        char_7 code UK ""  
+        varchar name  ""  
+        varchar address  "nullable"  
+        varchar phone_number  "nullable"  
+        varchar email  "nullable"  
+        varchar description  "nullable"  
     }
-    
-    request_priorities {
-        bigint id PK
-        varchar name UK "Low, Normal, High, Urgent"
-        varchar slug UK "low, normal, high, urgent"
-        int sort_order
-        int sla_hours "SLA dalam jam"
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    VENDORS_CP {
+        int id PK ""  
+        int vendor_id FK ""  
+        varchar contact_person  "nullable"  
+        varchar cp_email  "nullable"  
+        varchar cp_phone  "nullable"  
     }
-    
-    request_item_statuses {
-        bigint id PK
-        varchar name UK "Pending, Approved, Partial"
-        varchar slug UK
-        int sort_order
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    ORGANIZER {
+        int id PK ""  
+        varchar name  ""  
     }
-    
-    request_actions {
-        bigint id PK
-        varchar name UK "Created, Submitted, Approved"
-        varchar slug UK "created, submitted, approved"
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    LOCATION {
+        int id PK ""  
+        varchar name  ""  
+        int parent_id FK "nullable | self-referential indirection"  
+        int related_departement FK "nullable | USER_HRIS_HRD_ORGCHART's id"  
+        boolean is_active  "default to true"  
     }
-    
-    %% ==========================================
-    %% 🟦 SUPPORT TABLES - STOCK (SMART DB)
-    %% ==========================================
-    
-    stock_movement_types {
-        bigint id PK
-        varchar name UK "Stock In, Stock Out"
-        varchar slug UK "in, out, adjustment"
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    USER_HRIS_HRD_EMPLOYEE {
+        int id PK ""  
+        int orgchart_id FK "nullable"  
+        varchar employee_id UK ""  
+        varchar employee_name  ""  
+        varchar email UK ""  
+        boolean active  "default to true"  
     }
-    
-    %% ==========================================
-    %% 🟦 SUPPORT TABLES - REIMBURSEMENT (SMART DB)
-    %% ==========================================
-    
-    reimbursement_reasons {
-        bigint id PK
-        varchar name UK "Partial Stock, Out of Stock"
-        varchar slug UK "partial_stock, out_of_stock"
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    ADM_USER_NEW_PORTAL_USERS {
+        int id PK ""  
+        varchar employee_id FK "USER_HRIS_HRD_EMPLOYEE's employee_id"  
+        varchar password_hash  ""  
+        varchar name  ""  
+        varchar remember_token  "nullable"  
     }
-    
-    reimbursement_statuses {
-        bigint id PK
-        varchar name UK "Pending, Approved, Paid"
-        varchar slug UK "pending, approved, paid"
-        int sort_order
-        text description
-        boolean is_active
-        timestamp created_at
-        timestamp updated_at
+
+    USER_HRIS_HRD_ORGCHART {
+        int id PK ""  
+        varchar employee_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's employee_id"  
+        varchar org_code UK ""  
+        varchar org_name UK ""  
     }
-    
-    %% ==========================================
-    %% 🟩 TRANSACTION TABLES (SMART DB)
-    %% ==========================================
-    
-    stocks {
-        bigint id PK
-        bigint item_id FK,UK
-        int qty_available
-        int qty_reserved
-        varchar location
-        timestamp last_restock_at
-        timestamp last_checkout_at
-        timestamp updated_at
+
+    RE_PORTALDB_TB_PROJECT {
+        int id PK ""  
+        varchar no_project UK ""  
+        varchar project_name  ""  
+        varchar client_id  ""  
     }
-    
-    stock_movements {
-        bigint id PK
-        bigint stock_id FK
-        bigint request_id FK "nullable"
-        bigint movement_type_id FK
-        int qty
-        int qty_before
-        int qty_after
-        varchar reference_number
-        text notes
-        bigint created_by "USER_HRIS.users.id"
-        timestamp created_at
+
+    RE_PORTALDB_TB_ASSIGN_PROJECT  {
+        int id PK ""  
+        varchar npk FK "ADM_USER_NEW_PORTAL_USERS's employee_id"  
+        varchar no_project FK "RE_PORTALDB_TB_PROJECT's no_project"  
+        varchar id_rbs FK "RE_PORTALDB_TB_RBS's id"  
+        datetime start_date  ""  
+        datetime end_date  "nullable"  
     }
-    
-    requests {
-        bigint id PK
-        varchar request_number UK
-        bigint requester_id "USER_HRIS.users.id"
-        bigint department_id "USER_HRIS.departments.id"
-        bigint handler_id "USER_HRIS.users.id nullable"
-        bigint status_id FK
-        bigint priority_id FK
-        date needed_date
-        text purpose
-        text requester_notes
-        text handler_notes
-        timestamp submitted_at
-        timestamp reviewed_at
-        timestamp completed_at
-        timestamp created_at
-        timestamp updated_at
+
+    RE_PORTALDB_TB_RBS {
+        int no_urut PK ""  
+        varchar id UK ""  
+        varchar name  ""  
+        varchar showing_name  ""  
     }
-    
-    request_items {
-        bigint id PK
-        bigint request_id FK
-        bigint item_id FK
-        int qty_requested
-        int qty_approved
-        int qty_fulfilled
-        bigint status_id FK
-        varchar unit_at_request
-        text notes
-        timestamp created_at
-        timestamp updated_at
+
+    ROLE {
+        int id PK ""  
+        varchar_50 name UK ""  
+        varchar_100 label  ""  
+        text description  "nullable"  
     }
-    
-    request_histories {
-        bigint id PK
-        bigint request_id FK
-        bigint action_id FK
-        bigint old_status_id FK "nullable"
-        bigint new_status_id FK "nullable"
-        text notes
-        json metadata
-        bigint action_by "USER_HRIS.users.id"
-        timestamp created_at
+
+    PERMISSION {
+        int id PK ""  
+        varchar_100 name UK ""  
+        varchar_150 label  ""  
+        varchar_50 group  "index"  
+        text description  "nullable"  
     }
-    
-    reimbursements {
-        bigint id PK
-        varchar reimbursement_number UK
-        bigint request_id FK "nullable"
-        bigint user_id "USER_HRIS.users.id"
-        bigint department_id "USER_HRIS.departments.id"
-        varchar item_name
-        text item_description
-        int qty
-        decimal unit_price
-        decimal total_amount
-        date purchase_date
-        varchar receipt_file
-        bigint reason_id FK
-        text reason_notes
-        bigint status_id FK
-        bigint reviewed_by "USER_HRIS.users.id nullable"
-        timestamp reviewed_at
-        text reviewer_notes
-        timestamp created_at
-        timestamp updated_at
+
+    ROLE_PERMISSION {
+        int id PK ""  
+        int role_id FK ""  
+        int permission_id FK ""  
     }
-    
-    %% ==========================================
-    %% RELATIONSHIPS - EXTERNAL (USER_HRIS)
-    %% ==========================================
-    
-    USER_HRIS-hrd_orgchart ||--o{ USER_HRIS-hrd_employee : "has many"
-    
-    %% ==========================================
-    %% RELATIONSHIPS - ITEM (SMART)
-    %% ==========================================
-    
-    item_categories ||--o{ items : "has many"
-    
-    %% ==========================================
-    %% RELATIONSHIPS - STOCK (SMART)
-    %% ==========================================
-    
-    items ||--|| stocks : "has one"
-    stocks ||--o{ stock_movements : "has many"
-    stock_movement_types ||--o{ stock_movements : "categorizes"
-    
-    %% ==========================================
-    %% RELATIONSHIPS - REQUEST (SMART)
-    %% ==========================================
-    
-    request_statuses ||--o{ requests : "has status"
-    request_priorities ||--o{ requests : "has priority"
-    
-    requests ||--o{ request_items : "contains"
-    items ||--o{ request_items : "requested in"
-    request_item_statuses ||--o{ request_items : "has status"
-    
-    requests ||--o{ request_histories : "has history"
-    request_actions ||--o{ request_histories : "action type"
-    request_statuses ||--o{ request_histories : "old status"
-    request_statuses ||--o{ request_histories : "new status"
-    
-    requests ||--o{ stock_movements : "triggers"
-    
-    %% ==========================================
-    %% RELATIONSHIPS - REIMBURSEMENT (SMART)
-    %% ==========================================
-    
-    requests ||--o{ reimbursements : "related to"
-    reimbursement_reasons ||--o{ reimbursements : "has reason"
-    reimbursement_statuses ||--o{ reimbursements : "has status"
-    
-    %% ==========================================
-    %% CROSS-DATABASE REFERENCES (Logical Only)
-    %% ==========================================
-    
-    USER_HRIS-hrd_employee ||--o{ requests : "requester"
-    USER_HRIS-hrd_employee ||--o{ requests : "handler"
-    USER_HRIS-hrd_orgchart ||--o{ requests : "from department"
-    USER_HRIS-hrd_employee ||--o{ request_histories : "action by"
-    USER_HRIS-hrd_employee ||--o{ stock_movements : "created by"
-    USER_HRIS-hrd_employee ||--o{ reimbursements : "submitted by"
-    USER_HRIS-hrd_employee ||--o{ reimbursements : "reviewed by"
-    USER_HRIS-hrd_orgchart ||--o{ reimbursements : "from department"
+
+    USER_ROLE {
+        int id PK ""  
+        int user_id FK "USER_HRIS_HRD_EMPLOYEE's id"  
+        int role_id FK ""  
+    }
+
+    MODEL {
+        int id PK ""  
+        varchar_50 number UK ""  
+        int type_id FK ""  
+        int brand_id FK ""  
+        int uom_id FK ""  
+        varchar name  ""  
+        varchar specification  "nullable | for consumables only"  
+        int min_stock_threshold  "nullable | default to 0"  
+        datetime last_restock_at  "nullable"  
+    }
+
+    LOT {
+        int id PK ""  
+        varchar_50 number UK ""  
+        int model_id FK ""  
+        int organizer_id FK ""  
+        int vendor_id FK "nullable | Refers to eproc:vendors.id"  
+        int legacy_vendor_id FK "nullable | Refers to vendors.id"  
+        int initial_quantity  "nullable in db | for consumables"  
+        int current_quantity  "nullable | for consumables"  
+        varchar_50 entry_type  "default to Procurement"  
+        varchar po_number  "nullable"  
+        datetime purchase_grant_date  ""  
+        varchar memo_number  "nullable"  
+        varchar memo_url  "nullable"  
+        int location_id FK "nullable | for consumables"  
+        numeric unit_price  "nullable | for consumables"  
+        varchar image_url  "nullable | for consumables"  
+        varchar burden  "nullable | for consumables"  
+        int project_id FK "nullable | for consumables, RE_PORTALDB_TB_PROJECT's id"  
+    }
+
+    ASSET {
+        int id PK ""  
+        varchar_50 number UK ""  
+        varchar_50 legacy_number  "nullable | legacy asset code/number"  
+        int lot_id FK ""  
+        int legacy_vendor_id FK "nullable | Refers to vendors.id (legacy migration only)"  
+        int location_id FK "nullable | current location"  
+        varchar_50 status  "default to Belum Diverifikasi"  
+        varchar_50 approval_status  "nullable | Pending:DM | Pending:BoD/BoC"  
+        varchar condition  "nullable"  
+        varchar specification  "nullable | specification for non-consumable assets"  
+        varchar_2 borrowing_type  "LT | ST"  
+        varchar_255 classification  "Aset | Inventaris"  
+        numeric price  "nullable"  
+        varchar image_url  "nullable"  
+        varchar vehicle_registration  "nullable"  
+        varchar_20 burden  "nullable | Corporate | Project"  
+        int project_id FK "nullable | RE_PORTALDB_TB_PROJECT's id"  
+        boolean is_assigned_to_location  "default to false"  
+        date license_exp_date  "nullable"  
+        int renewal_reminder  "nullable"  
+        boolean qc_pass  "nullable | Quality control pass status"  
+        datetime last_qc  "nullable | Quality control timestamp"  
+    }
+
+    ASSET_DELETION_APPROVAL {
+        int id PK ""  
+        int asset_id FK ""  
+        int requester_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int approver_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar proposed_condition  ""  
+        varchar previous_condition  ""  
+        varchar previous_status  "nullable"  
+        varchar memo_url  "nullable"  
+        varchar lost_doc_url  "nullable"  
+        varchar bod_boc_approval_url  "nullable"  
+        varchar bod_boc_disapproval_url  "nullable"  
+        varchar decision  "default to pending | pending, approved, rejected"  
+        text admin_note  "nullable"  
+        text dm_note  "nullable | required if rejected"  
+        datetime requested_at  ""  
+        datetime decided_at  "nullable"  
+    }
+
+    ASSET_ACTIVATION_APPROVAL {
+        int id PK ""  
+        int asset_id FK ""  
+        int requester_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int approver_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar decision  "default to pending | pending, approved, rejected"  
+        text note  "nullable | decision explanation note"  
+        datetime requested_at  ""  
+        datetime decided_at  "nullable"  
+    }
+
+    INVENTORY_LOG {
+        int id PK ""  
+        int model_id FK "nullable"  
+        int lot_id FK "nullable"  
+        int asset_id FK "nullable"  
+        int request_id FK "nullable | REQUEST's id"  
+        int fulfillment_id FK "nullable | REQUEST_FULFILLMENT's id"  
+        int user_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar action_type  "stock_in, stock_out, adjustment, relocation"  
+        int quantity_change  "default to 0"  
+        json previous_state  "nullable"  
+        json new_state  "nullable"  
+        text note  "nullable"  
+        varchar document_url  "nullable"  
+        datetime created_at  ""  
+    }
+
+    ASSET_LIFECYCLE {
+        int id PK ""  
+        int asset_id FK ""  
+        int request_id FK "nullable | REQUEST's id"  
+        int fulfillment_id FK "nullable | REQUEST_FULFILLMENT's id"  
+        varchar action_type  "registrasi, perubahan_status, perubahan_kondisi, quality_control, pemindahan, peminjaman, pengembalian, pemeliharaan"  
+        varchar status  ""  
+        varchar condition  "nullable"  
+        int location_id FK "nullable"  
+        datetime start_date  ""  
+        datetime end_date  "nullable"  
+        int actor_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        text note  "nullable"  
+        json previous_state  "nullable"  
+        json new_state  "nullable"  
+    }
+
+    ASSET_MAINTENANCE {
+        int id PK ""  
+        int asset_id FK ""  
+        int maintainer_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int user_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar_50 type  "Preventive | Corrective"  
+        varchar_50 source  "SMART | TiSu"  
+        varchar reference  "nullable"  
+        text problem  ""  
+        text solution  ""  
+        numeric cost  "default to 0"  
+        date date  ""  
+        varchar image_url  "nullable"  
+    }
+
+    CONSUMABLE_BASKET {
+        int id PK ""  
+        int user_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int type_id FK "nullable"  
+        int model_id FK "nullable"  
+        int quantity  ""  
+    }
+
+    ASSET_BASKET {
+        int id PK ""  
+        int user_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int type_id FK "nullable"  
+        int model_id FK "nullable"  
+        int quantity  ""  
+        datetime start_date  ""  
+        datetime end_date  ""  
+    }
+
+    REQUEST {
+        int id PK ""  
+        uuid uuid UK "nullable"  
+        char_11 request_number UK ""  
+        int user_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        int approver_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar utilization  "nullable in db for data migration | mandatory in-app | project / corporate"  
+        int org_id FK "nullable | USER_HRIS_HRD_ORGCHART's id"  
+        int project_id FK "nullable | RE_PORTALDB_TB_PROJECT's id"  
+        text reasoning  "nullable"  
+        varchar form_url  "nullable"  
+        varchar status  "wait | approve | confirm | handover | borrow | return | success | reject | cancel | pending"  
+        varchar origin  "user | manual | opname_transfer"  
+        int opname_id FK "nullable | ASSET_OPNAME's id"  
+    }
+
+    REQUEST_ITEM {
+        int id PK ""  
+        int request_id FK ""  
+        int type_id FK "nullable"  
+        int model_id FK "nullable"  
+        int quantity_requested  ""  
+        datetime start_date  "nullable | assets only"  
+        datetime end_date  "nullable | assets only"  
+        text reasoning  "nullable"  
+        varchar status  "default to pending"  
+    }
+
+    REQUEST_FULFILLMENT {
+        int id PK ""  
+        int request_item_id FK ""  
+        int asset_id FK "nullable | for assets"  
+        int lot_id FK "nullable | for consumables"  
+        int handover_id FK "nullable | links to schedule"  
+        datetime opname_transfer_to_at  "nullable | opname transfer handover timestamp"  
+        int return_id FK "nullable | links to return schedule"  
+        datetime opname_transfer_from_at  "nullable | opname transfer return timestamp"  
+        int quantity_fulfilled  "defaults to 1 for assets"  
+        datetime assigned_at  "nullable | manual & natural"  
+    }
+
+    REQUEST_APPROVAL {
+        int id PK ""  
+        int request_id FK ""  
+        int approver_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar decision  "approved | rejected"  
+        text note  "nullable | required if rejected"  
+        datetime decided_at  ""  
+    }
+
+    REQUEST_ADMIN_CONFIRMATION {
+        int id PK ""  
+        int request_id FK ""  
+        int admin_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar action  "confirm | reject"  
+        text note  "nullable"  
+        datetime decided_at  ""  
+    }
+
+    REQUEST_HANDOVER {
+        int id PK ""  
+        int request_id FK ""  
+        int admin_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+        varchar method  "delivery | pickup"  
+        datetime scheduled_date  ""  
+        varchar location  ""  
+        varchar proof_url  "nullable"  
+        datetime user_confirmed_at  "nullable"  
+        boolean auto_confirmed  "default to false"  
+        datetime admin_cancelled_at  "nullable"  
+        text note  "nullable | required if cancelled"  
+    }
+
+    REQUEST_RETURN {
+        int id PK ""  
+        int request_id FK ""  
+        int admin_id FK "nullable | USER_HRIS_HRD_EMPLOYEE's id"  
+        varchar method  "nullable | self | delivery | manual | opname"  
+        datetime scheduled_date  "nullable"  
+        varchar location  "nullable"  
+        varchar proof_url  "nullable"  
+        boolean is_auto_set  ""  
+        datetime completed_at  "nullable"  
+    }
+
+    REQUEST_STATUS_LOG {
+        int id PK ""  
+        int request_id FK ""  
+        varchar status_from  ""  
+        varchar status_to  ""  
+        int changed_by FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        text note  "nullable"  
+        datetime created_at  ""  
+    }
+
+    NOTIFICATION {
+        uuid id PK ""  
+        varchar type ""  
+        varchar notifiable_type ""  
+        int notifiable_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        text data ""  
+        datetime read_at "nullable"  
+        datetime created_at ""  
+        datetime updated_at ""  
+    }
+
+    SESSION {
+        varchar id PK ""  
+        int user_id FK "nullable | index"  
+        varchar ip_address  "nullable | len: 45"  
+        text user_agent  "nullable"  
+        text payload  ""  
+        int last_activity  "index"  
+    }
+
+    CACHE {
+        varchar key PK ""  
+        mediumtext value  ""  
+        int expiration  "index"  
+    }
+
+    CACHE_LOCK {
+        varchar key PK ""  
+        varchar owner  ""  
+        int expiration  "index"  
+    }
+
+    JOB {
+        int id PK ""  
+        varchar queue "index"  
+        longtext payload ""  
+        int attempts ""  
+        int reserved_at "nullable"  
+        int available_at ""  
+        int created_at ""  
+    }
+
+    JOB_BATCH {
+        varchar id PK ""  
+        varchar name ""  
+        int total_jobs ""  
+        int pending_jobs ""  
+        int failed_jobs ""  
+        longtext failed_job_ids ""  
+        mediumtext options "nullable"  
+        int cancelled_at "nullable"  
+        int created_at ""  
+        int finished_at "nullable"  
+    }
+
+    FAILED_JOB {
+        int id PK ""  
+        varchar uuid UK ""  
+        text connection ""  
+        text queue ""  
+        longtext payload ""  
+        longtext exception ""  
+        timestamp failed_at ""  
+    }
+
+    CATEGORY||--o{TYPE:"has"
+    TYPE||--o{MODEL:"classifies"
+    UOM||--o{MODEL:"measures"
+    BRAND||--o{MODEL:"made by"
+    VENDOR||--o{VENDORS_CP:"has contact persons"
+    MODEL||--o{LOT:"procured in"
+    ORGANIZER||--o{LOT:"managed by"
+    VENDOR||--o{LOT:"supplied by (legacy)"
+    LOCATION||--o{LOT:"storage location (consumables)"
+    LOCATION||--o{LOCATION:"parent to child"
+    USER_HRIS_HRD_ORGCHART||--o{LOCATION:"allocated to department"
+    LOT||--o{ASSET:"contains"
+    VENDOR||--o{ASSET:"supplied by (legacy migration)"
+    LOCATION||--o{ASSET:"currently at"
+    USER_HRIS_HRD_EMPLOYEE||--||ADM_USER_NEW_PORTAL_USERS:"credentials"
+    USER_HRIS_HRD_ORGCHART||--o{USER_HRIS_HRD_EMPLOYEE:"employs"
+    USER_HRIS_HRD_EMPLOYEE||--o{USER_HRIS_HRD_ORGCHART:"manages"
+    ROLE||--o{ROLE_PERMISSION:"grants"
+    PERMISSION||--o{ROLE_PERMISSION:"assigned to"
+    ROLE||--o{USER_ROLE:"assigned to"
+    USER_HRIS_HRD_EMPLOYEE||--o{USER_ROLE:"holds"
+    ADM_USER_NEW_PORTAL_USERS||--o{CONSUMABLE_BASKET:"owns"
+    MODEL||--o{CONSUMABLE_BASKET:"in"
+    TYPE||--o{CONSUMABLE_BASKET:"in"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_BASKET:"owns"
+    MODEL||--o{ASSET_BASKET:"in"
+    TYPE||--o{ASSET_BASKET:"in"
+    ADM_USER_NEW_PORTAL_USERS||--o{RE_PORTALDB_TB_ASSIGN_PROJECT :"assigned to"
+    RE_PORTALDB_TB_PROJECT||--o{RE_PORTALDB_TB_ASSIGN_PROJECT :"project details"
+    RE_PORTALDB_TB_RBS||--o{RE_PORTALDB_TB_ASSIGN_PROJECT :"assigned as"
+    ADM_USER_NEW_PORTAL_USERS||--o{REQUEST:"submits"
+    ADM_USER_NEW_PORTAL_USERS||--o{REQUEST:"assigned to approve"
+    RE_PORTALDB_TB_PROJECT||--o{REQUEST:"allocated to project"
+    USER_HRIS_HRD_ORGCHART||--o{REQUEST:"allocated to dept"
+    REQUEST||--o{REQUEST_ITEM:"contains"
+    MODEL||--o{REQUEST_ITEM:"requested as"
+    TYPE||--o{REQUEST_ITEM:"requested type"
+    REQUEST_ITEM||--o{REQUEST_FULFILLMENT:"fulfilled by"
+    ASSET||--o{REQUEST_FULFILLMENT:"assigned in"
+    LOT||--o{REQUEST_FULFILLMENT:"deducted from"
+    REQUEST||--o{REQUEST_HANDOVER:"generates handovers"
+    USER_HRIS_HRD_EMPLOYEE||--o{REQUEST_HANDOVER:"processes handover"
+    REQUEST_HANDOVER||--o{REQUEST_FULFILLMENT:"delivers"
+    REQUEST||--o{REQUEST_RETURN:"generates returns"
+    USER_HRIS_HRD_EMPLOYEE||--o{REQUEST_RETURN:"confirms return"
+    REQUEST_RETURN||--o{REQUEST_FULFILLMENT:"receives"
+    REQUEST||--o|REQUEST_APPROVAL:"reviewed by manager"
+    ADM_USER_NEW_PORTAL_USERS||--o{REQUEST_APPROVAL:"decides"
+    REQUEST||--o|REQUEST_ADMIN_CONFIRMATION:"reviewed by admin"
+    ADM_USER_NEW_PORTAL_USERS||--o{REQUEST_ADMIN_CONFIRMATION:"acts on"
+    REQUEST||--o{REQUEST_STATUS_LOG:"transitions"
+    ADM_USER_NEW_PORTAL_USERS||--o{REQUEST_STATUS_LOG:"actored"
+    MODEL||--o{INVENTORY_LOG:"logged"
+    LOT||--o{INVENTORY_LOG:"logged"
+    ASSET||--o{INVENTORY_LOG:"logged"
+    REQUEST||--o{INVENTORY_LOG:"triggers log entry"
+    REQUEST_FULFILLMENT||--o{INVENTORY_LOG:"recorded in inventory log"
+    ASSET||--o{ASSET_LIFECYCLE:"tracks lifecycle of"
+    REQUEST||--o{ASSET_LIFECYCLE:"triggers lifecycle event"
+    REQUEST_FULFILLMENT||--o{ASSET_LIFECYCLE:"recorded in lifecycle"
+    LOCATION||--o{ASSET_LIFECYCLE:"location during lifecycle"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_LIFECYCLE:"actor"
+    ASSET||--o{ASSET_MAINTENANCE:"has maintenance history"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_MAINTENANCE:"performed by maintainer"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_MAINTENANCE:"requested by user"
+    ASSET||--o{ASSET_DELETION_APPROVAL:"has deletion approvals"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_DELETION_APPROVAL:"requests deletion"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_DELETION_APPROVAL:"decides deletion"
+    ASSET||--o{ASSET_ACTIVATION_APPROVAL:"has activation approvals"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_ACTIVATION_APPROVAL:"requests activation"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_ACTIVATION_APPROVAL:"decides activation"
+    ADM_USER_NEW_PORTAL_USERS||--o{INVENTORY_LOG:"actored"
+    ADM_USER_NEW_PORTAL_USERS||--o{NOTIFICATION:"notified"
+    ASSET_OPNAME {
+        int id PK ""  
+        int asset_id FK ""  
+        int auditor_id FK "ADM_USER_NEW_PORTAL_USERS's id"  
+        varchar outcome  "sesuai | perubahan_fisik | pengembalian_tidak_tercatat | assignment_tidak_valid | transfer_langsung"  
+        varchar resolution_status  "selesai | perlu_tindak_lanjut"  
+        varchar expected_status  "nullable"  
+        varchar observed_status  "nullable"  
+        int expected_holder_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        int observed_holder_id FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        int expected_location_id FK "nullable | LOCATION's id"  
+        int observed_location_id FK "nullable | LOCATION's id"  
+        varchar expected_condition  "nullable"  
+        varchar observed_condition  "nullable"  
+        int from_fulfillment_id FK "nullable | REQUEST_FULFILLMENT's id"  
+        int to_request_id FK "nullable | REQUEST's id"  
+        text note  "nullable"  
+        datetime audited_at  ""  
+        int resolved_by FK "nullable | ADM_USER_NEW_PORTAL_USERS's id"  
+        datetime resolved_at  "nullable"  
+    }
+
+    RE_PORTALDB_TB_PROJECT||--o{LOT:"associated with project"
+    RE_PORTALDB_TB_PROJECT||--o{ASSET:"associated with project (legacy migration)"
+    ADM_USER_NEW_PORTAL_USERS||--o|SESSION:"session owner"
+    ASSET||--o{ASSET_OPNAME:"audited in"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_OPNAME:"audits"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_OPNAME:"expected holder"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_OPNAME:"observed holder"
+    ADM_USER_NEW_PORTAL_USERS||--o{ASSET_OPNAME:"resolves"
+    LOCATION||--o{ASSET_OPNAME:"expected location"
+    LOCATION||--o{ASSET_OPNAME:"observed location"
+    REQUEST_FULFILLMENT||--o{ASSET_OPNAME:"from fulfillment"
+    REQUEST||--o{ASSET_OPNAME:"to request"
+    ASSET_OPNAME||--o{REQUEST:"originates"

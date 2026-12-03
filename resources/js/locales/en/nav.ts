@@ -1,0 +1,47 @@
+/**
+ * English navigation translation dictionary.
+ */
+export default {
+  requestsList: 'Request List',
+  requestList: 'Request List',
+  sections: {
+    mainMenu: 'MAIN MENU',
+    stock: 'STOCK',
+    requests: 'Requests',
+    logs: 'LOGS',
+    approvalBorrow: 'BORROWING APPROVAL',
+    approvalDeletion: 'DELETION APPROVAL',
+    approvalActivation: 'ACTIVATION APPROVAL',
+    approvalOpname: 'OPNAME TRANSFER APPROVAL',
+    superadmin: 'SUPERADMIN',
+  },
+  items: {
+    accessManagement: 'Access Management',
+    dashboard: 'Dashboard',
+    inventoryManagement: 'Stock Management',
+    consumableStock: 'Consumable List',
+    assets: 'Non-Consumable List',
+    employees: 'Employee List',
+    pendingActivation: 'Activation Pending List',
+    pendingInactive: 'Deletion Pending List',
+    masterData: 'Master Data',
+    scanBarcode: 'Scan Barcode',
+    activeRequests: 'Active Requests',
+    requestsList: 'Request List',
+    requestList: 'Request List',
+    archive: 'Archive',
+    assetLifecycle: 'Asset Log',
+    inventoryLog: 'Stock Management Log',
+    assetOpname: 'Asset Opname',
+    needApproval: 'Pending Approval',
+    processed: 'Processed',
+    browseItems: 'Select Items',
+    consumableCart: 'Consumable Cart',
+    borrowCart: 'Borrowing Cart',
+    history: 'History',
+  },
+  quickActions: {
+    notifications: 'Notifications',
+    help: 'Help',
+  },
+};

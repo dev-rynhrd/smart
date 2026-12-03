@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Models\Request;
+
+use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class RequestHandover extends Model
+{
+    protected $table = 'request_handovers';
+
+    protected $fillable = [
+        'request_id',
+        'admin_id',
+        'method',
+        'scheduled_date',
+        'location',
+        'proof_url',
+        'user_confirmed_at',
+        'auto_confirmed',
+        'admin_cancelled_at',
+        'note',
+    ];
+
+    protected $casts = [
+        'admin_id' => 'integer',
+        'scheduled_date' => 'datetime',
+        'user_confirmed_at' => 'datetime',
+        'admin_cancelled_at' => 'datetime',
+        'auto_confirmed' => 'boolean',
+    ];
+
+    public function request(): BelongsTo
+    {
+        return $this->belongsTo(Request::class);
+    }
+
+    public function admin(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'admin_id');
+    }
+
+    public function fulfillments(): HasMany
+    {
+        return $this->hasMany(RequestFulfillment::class, 'handover_id');
+    }
+}

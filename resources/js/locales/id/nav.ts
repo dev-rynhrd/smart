@@ -1,0 +1,47 @@
+/**
+ * Indonesian navigation translation dictionary.
+ */
+export default {
+  requestsList: 'Daftar Permintaan',
+  requestList: 'Daftar Permintaan',
+  sections: {
+    mainMenu: 'MENU UTAMA',
+    stock: 'STOK',
+    requests: 'Permintaan',
+    logs: 'LOG',
+    approvalBorrow: 'APPROVAL PEMINJAMAN',
+    approvalDeletion: 'APPROVAL PENGHAPUSAN',
+    approvalActivation: 'APPROVAL AKTIVASI',
+    approvalOpname: 'APPROVAL TRANSFER OPNAME',
+    superadmin: 'SUPERADMIN',
+  },
+  items: {
+    accessManagement: 'Manajemen Akses',
+    dashboard: 'Dashboard',
+    inventoryManagement: 'Manajemen Stok',
+    consumableStock: 'Daftar Habis Pakai',
+    assets: 'Daftar Tidak Habis Pakai',
+    employees: 'Daftar Karyawan',
+    pendingActivation: 'Daftar Pending Aktivasi',
+    pendingInactive: 'Daftar Pending Nonaktif',
+    masterData: 'Master Data',
+    scanBarcode: 'Pindai Barcode',
+    activeRequests: 'Permintaan Aktif',
+    requestsList: 'Daftar Permintaan',
+    requestList: 'Daftar Permintaan',
+    archive: 'Arsip',
+    assetLifecycle: 'Log Aset',
+    inventoryLog: 'Log Manajemen Stok',
+    assetOpname: 'Asset Opname',
+    needApproval: 'Perlu Approval',
+    processed: 'Sudah Diproses',
+    browseItems: 'Pilih Barang',
+    consumableCart: 'Keranjang Habis Pakai',
+    borrowCart: 'Keranjang Pinjam',
+    history: 'Riwayat',
+  },
+  quickActions: {
+    notifications: 'Notifikasi',
+    help: 'Bantuan',
+  },
+};

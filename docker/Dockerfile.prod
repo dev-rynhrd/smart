@@ -1,0 +1,99 @@
+# ------------------------------------------------------------------------------
+# Stage 1: Base Runtime with PHP 8.6 Extensions & SQL Server ODBC (Alpine)
+# ------------------------------------------------------------------------------
+FROM dunglas/frankenphp:1-php8.6-alpine AS base
+
+WORKDIR /var/www/smart
+
+# Install minimal system dependencies & core PHP extensions (OPcache is built into PHP 8.5+ core)
+RUN apk update && apk upgrade --no-cache && apk add --no-cache \
+    ca-certificates \
+    && install-php-extensions \
+    pdo_mysql \
+    mbstring \
+    exif \
+    pcntl \
+    bcmath \
+    gd \
+    gmp \
+    zip \
+    intl
+
+# Install GPG-verified Microsoft ODBC Driver 18 and compile sqlsrv/pdo_sqlsrv via official PIE
+COPY docker/install-sqlsrv.sh /tmp/install-sqlsrv.sh
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+    sh /tmp/install-sqlsrv.sh && rm -f /tmp/install-sqlsrv.sh
+
+# ------------------------------------------------------------------------------
+# Stage 2: Composer Builder (Uses exact PHP 8.6 base stage for platform checks)
+# ------------------------------------------------------------------------------
+FROM base AS composer-builder
+WORKDIR /app
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --prefer-dist --no-autoloader --no-scripts
+COPY app/ app/
+COPY database/ database/
+RUN composer dump-autoload --optimize --classmap-authoritative --no-dev --no-scripts
+
+# ------------------------------------------------------------------------------
+# Stage 3: Node Builder (Compiles frontend assets in lightweight alpine)
+# ------------------------------------------------------------------------------
+FROM node:24-alpine AS node-builder
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY resources/ ./resources/
+COPY public/ ./public/
+COPY tsconfig.json vite.config.js tailwind.config.js components.json ./
+# Copy Ziggy assets required by frontend build from Composer stage
+COPY --from=composer-builder /app/vendor/tightenco/ziggy ./vendor/tightenco/ziggy
+RUN npm run build
+
+# ------------------------------------------------------------------------------
+# Stage 4: Production Runtime Stage
+# ------------------------------------------------------------------------------
+FROM base AS prod
+
+ENV APP_ENV=production \
+    APP_DEBUG=false \
+    OCTANE_SERVER=frankenphp
+
+# Copy unified production PHP configuration
+COPY docker/php.prod.ini /usr/local/etc/php/conf.d/php.prod.ini
+
+# Copy application source code
+COPY . /var/www/smart
+
+# Remove frontend package manifests and build configs not needed at runtime
+RUN rm -f /var/www/smart/package.json \
+    /var/www/smart/package-lock.json \
+    /var/www/smart/tsconfig.json \
+    /var/www/smart/vite.config.js \
+    /var/www/smart/tailwind.config.js \
+    /var/www/smart/components.json
+
+# Copy pre-built production vendor and frontend assets
+COPY --from=composer-builder /app/vendor /var/www/smart/vendor
+COPY --from=node-builder /app/public/build /var/www/smart/public/build
+
+# Setup production entrypoint script
+COPY docker/entrypoint.prod.sh /usr/local/bin/entrypoint.prod.sh
+RUN chmod +x /usr/local/bin/entrypoint.prod.sh
+
+# Ensure storage directories exist and have proper permissions
+RUN mkdir -p \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/views \
+    storage/logs \
+    storage/app/private \
+    storage/app/public \
+    bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
+
+# Expose port 8000
+EXPOSE 8000
+
+ENTRYPOINT ["entrypoint.prod.sh"]

@@ -71,6 +71,12 @@ return [
         // ],
     ],
 
+    'portal_sso' => [
+        'enabled' => env('PORTAL_SSO_ENABLED', env('APP_ENV') === 'production'),
+        'portal_url' => env('PORTAL_URL', env('RE_PORTAL_URL', 'https://portal.ptre.co.id')),
+        'session_lifetime' => (int) env('SESSION_LIFETIME', 120),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Resetting Passwords

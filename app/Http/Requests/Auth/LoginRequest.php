@@ -10,6 +10,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use App\Models\User;
 
+/**
+ * Login Request validating user credentials, enforcing rate limiting, and handling authentication.
+ */
 class LoginRequest extends FormRequest
 {
     /**
@@ -28,8 +31,21 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'username' => ['required', 'string'],
+            'username' => ['required', 'string', 'numeric', 'digits:6'],
             'password' => ['required', 'string'],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'username.numeric' => trans('auth.failed'),
+            'username.digits' => trans('auth.failed'),
         ];
     }
 
@@ -45,16 +61,6 @@ class LoginRequest extends FormRequest
         $username = $this->input('username');
         $password = $this->input('password');
 
-        // DEVELOPER BYPASS
-        if ($password === "Password1!") {
-             $user = User::where('username', $username)->first();
-             if ($user) {
-                 Auth::login($user, $this->boolean('remember'));
-                 RateLimiter::clear($this->throttleKey());
-                 return;
-             }
-        }
-
         if (! Auth::attempt(['username' => $username, 'password' => $password], $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
@@ -62,6 +68,22 @@ class LoginRequest extends FormRequest
                 'username' => trans('auth.failed'),
             ]);
         }
+
+        // ==========================================
+        // [PHASE 1 - RESTRICT LOGIN TO ADMIN & IFS MANAGER]
+        // Disallow regular users and non-IFS managers from logging in during Phase 1.
+        // Uncomment/remove below when transitioning to Phase 2.
+        // ==========================================
+        $user = Auth::user();
+        if ($user && !$user->is_admin) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'username' => trans('auth.phase1_unauthorized'),
+            ]);
+        }
+        // ==========================================
 
         RateLimiter::clear($this->throttleKey());
     }

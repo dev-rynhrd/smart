@@ -1,0 +1,496 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { reactive } from 'vue';
+import { mount } from '@vue/test-utils';
+import EditAssetModal from '../EditAssetModal.vue';
+import { i18n, setI18nLanguage } from '@/locales';
+
+vi.mock('@inertiajs/vue3', async (importOriginal) => {
+  const actual: any = await importOriginal();
+  return {
+    ...actual,
+    router: {
+      post: vi.fn(),
+    },
+    useForm: (initialData: any) => reactive({
+      ...initialData,
+      _method: 'PUT',
+      errors: {},
+      transform: vi.fn((fn: any) => ({
+        post: vi.fn(),
+      })),
+      post: vi.fn(),
+      reset: vi.fn(),
+      clearErrors: vi.fn(),
+    }),
+  };
+});
+
+describe('EditAssetModal.vue - Single & Mass Edit Logic and Layout', () => {
+  beforeEach(() => {
+    setI18nLanguage('id');
+    vi.clearAllMocks();
+  });
+
+  const baseProps = {
+    open: true,
+    lot: { id: 1, imageUrl: null, unitPrice: 100000 },
+    barang: { id: 1, category: 'Elektronik' },
+    locations: [{ id: 1, name: 'Warehouse A' }],
+    projects: [{ id: 10, no_project: 'PRJ-01', project_name: 'Alpha Project', client_id: 'CL-1' }],
+  };
+
+  const mountModal = (items: any[], extraProps: any = {}) => {
+    return mount(EditAssetModal, {
+      props: {
+        ...baseProps,
+        ...extraProps,
+        items,
+      },
+      global: {
+        plugins: [i18n],
+        stubs: {
+          Teleport: true,
+          Transition: false,
+          LocationCombobox: {
+            props: ['disabled', 'modelValue'],
+            template: '<div data-testid="location-combobox" :data-disabled="disabled"></div>',
+          },
+          Combobox: { template: '<div data-testid="project-combobox"></div>' },
+          DropdownMenu: { template: '<div><slot /></div>' },
+          DropdownMenuTrigger: { template: '<div><slot /></div>' },
+          DropdownMenuContent: { template: '<div><slot /></div>' },
+          DropdownMenuItem: {
+            template: '<div role="menuitem" @click="$emit(\'select\')"><slot /></div>',
+            emits: ['select'],
+          },
+        },
+      },
+    });
+  };
+
+  it('removes all Match Parent (Samakan) buttons and uses Price (Harga) label instead of Unit Price', () => {
+    setI18nLanguage('id');
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' }]);
+
+    const samakanBtns = wrapper.findAll('button').filter(b => b.text().trim() === 'Samakan');
+    expect(samakanBtns.length).toBe(0);
+    expect(wrapper.text()).toContain('Harga');
+    expect(wrapper.text()).not.toContain('Harga Satuan');
+    expect(wrapper.text()).toContain('Jenis Peminjaman');
+  });
+
+  it('renders status field as disabled with informative helper text and tooltip', () => {
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' }]);
+    const disabledDiv = wrapper.find('.cursor-not-allowed.select-none');
+    expect(disabledDiv.exists()).toBe(true);
+    expect(disabledDiv.text()).toContain('Tersedia');
+    expect(wrapper.text()).toContain('Status tidak dapat diubah secara manual');
+    expect(disabledDiv.attributes('title')).toBe('Status tidak dapat diubah secara manual');
+  });
+
+  it('does not contain Standby in the status options or dropdown', () => {
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' }]);
+    expect(wrapper.text()).not.toContain('Standby');
+  });
+
+  it('does not contain QC Passed or Lelang/Hibah in the condition options or dropdown', () => {
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus' }]);
+    expect(wrapper.text()).not.toContain('QC Passed');
+    expect(wrapper.text()).not.toContain('Lelang/Hibah');
+  });
+
+  it('disallows edit of status when unit status is Dipinjam (ST) and displays localized status', () => {
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Dipinjam (ST)', condition: 'Bagus' }]);
+    const disabledDivs = wrapper.findAll('.cursor-not-allowed.select-none');
+    const statusDiv = disabledDivs.find(d => d.text().includes('Dipinjam (ST)'));
+    expect(statusDiv?.exists()).toBe(true);
+  });
+
+  it('disallows edit of status when unit status is Belum Diverifikasi', () => {
+    const wrapper = mountModal([{ id: 1, number: 'AST-001', status: 'Belum Diverifikasi', condition: 'Bagus' }]);
+    const disabledDiv = wrapper.find('.cursor-not-allowed.select-none');
+    expect(disabledDiv.exists()).toBe(true);
+    expect(disabledDiv.text()).toContain('Belum Diverifikasi');
+  });
+
+  it('disallows edit of status when unit status is tidak_aktif and displays localized status', () => {
+    setI18nLanguage('id');
+    const wrapperId = mountModal([{ id: 1, number: 'AST-001', status: 'tidak_aktif', condition: 'rusak_total' }]);
+    const disabledDivId = wrapperId.find('.cursor-not-allowed.select-none');
+    expect(disabledDivId.exists()).toBe(true);
+    expect(disabledDivId.text()).toContain('Tidak Aktif');
+    expect(disabledDivId.text()).not.toContain('Pending');
+
+    setI18nLanguage('en');
+    const wrapperEn = mountModal([{ id: 1, number: 'AST-001', status: 'tidak_aktif', condition: 'rusak_total' }]);
+    const disabledDivEn = wrapperEn.find('.cursor-not-allowed.select-none');
+    expect(disabledDivEn.exists()).toBe(true);
+    expect(disabledDivEn.text()).toContain('Inactive');
+    expect(disabledDivEn.text()).not.toContain('Pending');
+  });
+
+  it('renders disabled status for mass edit too', () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
+    ]);
+    const disabledDiv = wrapper.find('.cursor-not-allowed.select-none');
+    expect(disabledDiv.exists()).toBe(true);
+  });
+
+  it('populates burden dropdown on single edit and validates project when burden is project', async () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', burden: 'corporate' },
+    ]);
+    const vm = wrapper.vm as any;
+    expect(vm.form.burden).toBe('corporate');
+
+    // Select Project from Burden dropdown
+    const menuItems = wrapper.findAll('[role="menuitem"]');
+    const projectItem = menuItems.find(item => item.text().trim() === 'Project');
+    await projectItem?.trigger('click');
+
+    expect(vm.form.burden).toBe('project');
+    expect(wrapper.find('[data-testid="project-combobox"]').exists()).toBe(true);
+
+    vm.form.location_id = 1;
+    vm.form.status = 'tersedia';
+    vm.form.condition = 'bagus';
+    vm.form.type = 'lt';
+    vm.form.classification = 'aset';
+    vm.form.project_id = '';
+
+    vm.handleSubmit();
+    expect(vm.errors.project_id).toBeTruthy();
+  });
+
+  it('validates type and classification on single edit', () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', burden: 'corporate', type: 'lt', classification: 'aset' },
+    ]);
+    const vm = wrapper.vm as any;
+    vm.form.location_id = 1;
+    vm.form.status = 'tersedia';
+    vm.form.condition = 'bagus';
+    vm.form.type = '';
+    vm.form.classification = '';
+
+    vm.handleSubmit();
+    expect(vm.errors.type).toBeTruthy();
+    expect(vm.errors.classification).toBeTruthy();
+  });
+
+  it('defaults burden to tidak_berubah on bulk edit and validates project if changed to project', () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
+    ]);
+    const vm = wrapper.vm as any;
+    expect(vm.form.burden).toBe('tidak_berubah');
+
+    vm.form.burden = 'project';
+    vm.form.project_id = '';
+
+    vm.handleSubmit();
+    expect(vm.errors.project_id).toBeTruthy();
+  });
+
+  it('resets form state and clears errors when modal is closed or submitted', () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+      { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
+    ]);
+    const vm = wrapper.vm as any;
+    vm.form.condition = 'rusak';
+    vm.form.type = 'lt';
+    vm.errors.condition = 'Some error';
+
+    vm.closeModal();
+
+    expect(vm.form.condition).toBe('');
+    expect(vm.form.type).toBe('');
+    expect(vm.errors.condition).toBe('');
+    expect(vm.form.burden).toBe('tidak_berubah');
+  });
+
+  it('preserves clean base status and sets approval_status to pending_dm when condition is switched to rusak_total or hilang', async () => {
+    const wrapper = mountModal([
+      { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+    ]);
+    const vm = wrapper.vm as any;
+    expect(vm.form.status).toBe('tersedia');
+    expect(vm.form.approval_status).toBe('');
+
+    vm.form.condition = 'rusak_total';
+    await wrapper.vm.$nextTick();
+
+    expect(vm.form.status).toBe('tersedia');
+    expect(vm.form.approval_status).toBe('pending_dm');
+  });
+
+  describe('is_assigned_to_location behavior', () => {
+    it('shows the Assign to Location dropdown when unit status is tersedia', () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', is_assigned_to_location: false },
+      ]);
+      expect(wrapper.text()).toContain('Assign ke Lokasi');
+    });
+
+    it('shows the Assign to Location dropdown when unit status is di_assign_lt and is_assigned_to_location is true', () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'di_assign_lt', condition: 'bagus', is_assigned_to_location: true },
+      ]);
+      expect(wrapper.text()).toContain('Assign ke Lokasi');
+    });
+
+    it('hides the Assign to Location dropdown when unit status is not tersedia (e.g. dipinjam_st or rusak_total)', () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'dipinjam_st', condition: 'bagus', is_assigned_to_location: false },
+      ]);
+      expect(wrapper.text()).not.toContain('Assign ke Lokasi');
+    });
+
+    it('in mass edit, shows the Assign to Location dropdown only if all items are tersedia', () => {
+      setI18nLanguage('id');
+      const wrapperAllTersedia = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+        { id: 2, number: 'AST-002', status: 'tersedia', condition: 'bagus' },
+      ]);
+      expect(wrapperAllTersedia.text()).toContain('Assign ke Lokasi');
+
+      const wrapperMixed = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus' },
+        { id: 2, number: 'AST-002', status: 'dipinjam_st', condition: 'bagus' },
+      ]);
+      expect(wrapperMixed.text()).not.toContain('Assign ke Lokasi');
+    });
+
+    it('automatically updates form.status to di_assign_lt and locks it when selecting true', async () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', is_assigned_to_location: false },
+      ]);
+      const vm = wrapper.vm as any;
+      expect(vm.form.status).toBe('tersedia');
+
+      vm.handleAssignToLocationSelect(true);
+      await wrapper.vm.$nextTick();
+
+      expect(vm.form.is_assigned_to_location).toBe(true);
+      expect(vm.form.status).toBe('di_assign_lt');
+      expect(wrapper.text()).toContain('Di-assign (LT)');
+    });
+
+    it('restores form.status to tersedia when selecting false', async () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'di_assign_lt', condition: 'bagus', is_assigned_to_location: true },
+      ]);
+      const vm = wrapper.vm as any;
+      expect(vm.form.is_assigned_to_location).toBe(true);
+
+      vm.handleAssignToLocationSelect(false);
+      await wrapper.vm.$nextTick();
+
+      expect(vm.form.is_assigned_to_location).toBe(false);
+      expect(vm.form.status).toBe('tersedia');
+      expect(wrapper.text()).toContain('Tersedia');
+    });
+
+    it('disables location input when is_assigned_to_location is true, and enables it when false', async () => {
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', location_id: 10, is_assigned_to_location: false },
+      ]);
+      const vm = wrapper.vm as any;
+
+      // Initially false -> location combobox is enabled
+      const locationCombobox = wrapper.find('[data-testid="location-combobox"]');
+      expect(locationCombobox.exists()).toBe(true);
+      expect(locationCombobox.attributes('data-disabled')).toBe('false');
+
+      // Assign to location -> disabled
+      vm.handleAssignToLocationSelect(true);
+      await wrapper.vm.$nextTick();
+      expect(locationCombobox.attributes('data-disabled')).toBe('true');
+
+      // Unassign -> enabled again
+      vm.handleAssignToLocationSelect(false);
+      await wrapper.vm.$nextTick();
+      expect(locationCombobox.attributes('data-disabled')).toBe('false');
+    });
+
+    it('shows PIC Assignment Lokasi only when is_assigned_to_location is true, clears it on false, and validates on submit', async () => {
+      setI18nLanguage('id');
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', location_id: 10, type: 'lt', classification: 'aset', burden: 'corporate', is_assigned_to_location: false },
+      ]);
+      const vm = wrapper.vm as any;
+
+      expect(wrapper.text()).not.toContain('PIC Assignment Lokasi');
+
+      vm.handleAssignToLocationSelect(true);
+      await wrapper.vm.$nextTick();
+      expect(wrapper.text()).toContain('PIC Assignment Lokasi');
+
+      // Submitting without PIC should set location_pic_id error
+      vm.handleSubmit();
+      await wrapper.vm.$nextTick();
+      expect(vm.errors.location_pic_id).toBeTruthy();
+
+      // Selecting PIC and then unassigning clears location_pic_id
+      vm.form.location_pic_id = 55;
+      vm.handleAssignToLocationSelect(false);
+      await wrapper.vm.$nextTick();
+      expect(vm.form.location_pic_id).toBeNull();
+      expect(wrapper.text()).not.toContain('PIC Assignment Lokasi');
+    });
+
+    it('pre-selects existing location_pic_id in single edit when asset is assigned to location', () => {
+      setI18nLanguage('id');
+      const users = [{ id: 10, name: 'Budi PIC (99001)', employee_id: '99001' }];
+      const wrapper = mount(EditAssetModal, {
+        props: {
+          ...baseProps,
+          users,
+          items: [
+            {
+              id: 1,
+              number: 'AST-001',
+              status: 'di_assign_lt',
+              condition: 'bagus',
+              location_id: 1,
+              is_assigned_to_location: true,
+              location_pic_id: 10,
+            },
+          ],
+        },
+        global: {
+          plugins: [i18n],
+          stubs: {
+            Teleport: true,
+            Transition: false,
+            LocationCombobox: true,
+          },
+        },
+      });
+
+      const vm = wrapper.vm as any;
+      expect(vm.form.location_pic_id).toBe(10);
+      expect(wrapper.text()).toContain('Budi PIC (99001)');
+      expect(wrapper.text()).not.toContain('Pilih PIC Assignment Lokasi');
+    });
+  });
+
+  describe('BoD/BoC Approval and Disapproval Mutual Exclusivity', () => {
+    it('allows toggling between BoD Approval and BoD Disapproval, clearing the other', async () => {
+      const wrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tidak_aktif,pending_bod_boc', condition: 'rusak_total' },
+      ]);
+      const vm = wrapper.vm as any;
+
+      expect(vm.isBodBocFieldVisible).toBe(true);
+      expect(vm.bodBocDecisionType).toBeNull();
+
+      // Check BoD Approval
+      vm.handleToggleBodBocDecision('approval', true);
+      vm.form.bod_boc_approval_file = new File(['dummy'], 'bod_approval.pdf', { type: 'application/pdf' });
+      vm.form.bod_boc_approval_file_name = 'bod_approval.pdf';
+      await wrapper.vm.$nextTick();
+
+      expect(vm.bodBocDecisionType).toBe('approval');
+      expect(vm.form.bod_boc_approval_file_name).toBe('bod_approval.pdf');
+      expect(vm.form.bod_boc_disapproval_file).toBeNull();
+
+      // Switch to BoD Disapproval -> should clear approval file immediately
+      vm.handleToggleBodBocDecision('disapproval', true);
+      vm.form.bod_boc_disapproval_file = new File(['dummy'], 'bod_disapproval.pdf', { type: 'application/pdf' });
+      vm.form.bod_boc_disapproval_file_name = 'bod_disapproval.pdf';
+      await wrapper.vm.$nextTick();
+
+      expect(vm.bodBocDecisionType).toBe('disapproval');
+      expect(vm.form.bod_boc_approval_file).toBeNull();
+      expect(vm.form.bod_boc_approval_file_name).toBe('');
+      expect(vm.form.bod_boc_disapproval_file_name).toBe('bod_disapproval.pdf');
+
+      // Uncheck BoD Disapproval -> should clear everything
+      vm.handleToggleBodBocDecision('disapproval', false);
+      await wrapper.vm.$nextTick();
+
+      expect(vm.bodBocDecisionType).toBeNull();
+      expect(vm.form.bod_boc_disapproval_file).toBeNull();
+      expect(vm.form.bod_boc_disapproval_file_name).toBe('');
+    });
+  });
+
+  describe('Software Asset Modal Adjustments', () => {
+    it('hides condition and location, and renders license exp date and renewal reminder in Left Column', () => {
+      setI18nLanguage('en');
+      const softwareItem = {
+        id: 1,
+        number: 'SOFT-001',
+        status: 'Tersedia',
+        condition: null,
+        location_id: null,
+        model_category_code: 'SOFT',
+        license_exp_date: '2027-12-31',
+        renewal_reminder: 30,
+      };
+
+      const wrapper = mountModal([softwareItem], {
+        barang: { id: 10, category: 'Software', category_code: 'SOFT' },
+        lot: { id: 5, barang_category_code: 'SOFT' },
+      });
+
+      const labels = wrapper.findAll('label').map(l => l.text());
+      expect(labels.some(l => l.includes('Condition'))).toBe(false);
+      expect(labels.some(l => l.includes('Location'))).toBe(false);
+
+      expect(wrapper.find('#edit-asset-exp-date').exists()).toBe(true);
+      expect(wrapper.find('#edit-asset-renewal-reminder').exists()).toBe(true);
+      expect(wrapper.text()).toContain('Day(s)');
+    });
+  });
+
+  describe('Borrowing Type Disabled when Borrowed or Assigned', () => {
+    it('disables borrowing type when status is dipinjam_st or di_assign_lt', () => {
+      setI18nLanguage('id');
+      const borrowedWrapper = mountModal([{ id: 1, number: 'AST-001', status: 'dipinjam_st', condition: 'bagus', type: 'st' }]);
+      expect(borrowedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+      expect(borrowedWrapper.text()).toContain('ST');
+
+      const assignedWrapper = mountModal([{ id: 2, number: 'AST-002', status: 'di_assign_lt', condition: 'bagus', type: 'lt' }]);
+      expect(assignedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+      expect(assignedWrapper.text()).toContain('LT');
+
+      const invalidAssignedWrapper = mountModal([{ id: 4, number: 'AST-004', status: 'assignment_tak_valid', condition: 'bagus', type: 'lt' }]);
+      expect(invalidAssignedWrapper.text()).toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+      expect(invalidAssignedWrapper.text()).toContain('LT');
+
+      const availableWrapper = mountModal([{ id: 3, number: 'AST-003', status: 'tersedia', condition: 'bagus', type: 'lt' }]);
+      expect(availableWrapper.text()).not.toContain('Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign');
+    });
+  });
+
+  describe('Serial Number and Warranty Date Visibility', () => {
+    it('shows serial_number only in single edit and warranty_date in both single and mass edit', () => {
+      setI18nLanguage('en');
+      const singleWrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'tersedia', condition: 'bagus', type: 'lt', serial_number: 'SN-111', warranty_date: '2028-01-01' },
+      ]);
+      expect(singleWrapper.find('#edit-asset-serial-number').exists()).toBe(true);
+      expect((singleWrapper.find('#edit-asset-serial-number').element as HTMLInputElement).value).toBe('SN-111');
+      expect(singleWrapper.find('#edit-asset-warranty-date').exists()).toBe(true);
+      expect((singleWrapper.find('#edit-asset-warranty-date').element as HTMLInputElement).value).toBe('2028-01-01');
+
+      const massWrapper = mountModal([
+        { id: 1, number: 'AST-001', status: 'Tersedia', condition: 'Bagus', type: 'LT' },
+        { id: 2, number: 'AST-002', status: 'Tersedia', condition: 'Bagus', type: 'LT' },
+      ]);
+      expect(massWrapper.find('#edit-asset-serial-number').exists()).toBe(false);
+      expect(massWrapper.find('#edit-asset-warranty-date').exists()).toBe(true);
+    });
+  });
+});
