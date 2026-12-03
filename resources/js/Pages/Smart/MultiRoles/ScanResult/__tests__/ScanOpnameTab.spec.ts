@@ -87,7 +87,7 @@ describe('ScanOpnameTab', () => {
     expect(wrapper.text()).not.toContain('High Risk');
   });
 
-  it('renders Quality Control, Photo, Additional Details without Notes, and supports Tersedia assign_to_location', async () => {
+  it('renders Quality Control and Photo without Additional Details or Notes, and supports Tersedia assign_to_location', async () => {
     const wrapper = mount(ScanOpnameTab, {
       props: {
         asset: {
@@ -99,11 +99,8 @@ describe('ScanOpnameTab', () => {
           last_qc: '2026-11-10 09:00',
           location_id: 1,
           is_opname_allowed: true,
-          serial_number: 'SN-OPN-04',
-          warranty_date: '2028-05-10',
         },
         locations: [{ id: 1, name: 'Warehouse', full_name: 'Warehouse', is_active: true }],
-        projects: [{ id: 101, no_project: 'PRJ-101', project_name: 'Alpha Project' }],
         users: [{ id: 10, name: 'PIC User' }],
       },
       global: { plugins: [i18n] },
@@ -113,17 +110,13 @@ describe('ScanOpnameTab', () => {
     expect(text).toContain('QC Pass');
     expect(text).toContain('Upload');
     expect(text).toContain('Take Photo');
-    expect(text).toContain('Additional Details');
+    expect(text).not.toContain('Additional Details');
     expect(text).not.toContain('Audit Notes');
 
     const assignLocRadio = wrapper.find('[role="radio"][value="assign_to_location"]');
     expect(assignLocRadio.exists()).toBe(true);
     await assignLocRadio.trigger('click');
     expect(wrapper.text()).toContain('PIC Location Assignment');
-
-    const detailsBtn = wrapper.findAll('button').find(b => b.text().toLowerCase().includes('additional details'));
-    await detailsBtn?.trigger('click');
-    expect((wrapper.find('#scan-opname-serial-number').element as HTMLInputElement).value).toBe('SN-OPN-04');
   });
 
   it('disables Location edit when assigned to location and re-enables it on transfer_to_another_location', async () => {

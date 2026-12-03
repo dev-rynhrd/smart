@@ -64,9 +64,6 @@ class RecordAssetOpname
             $expectedStatus = $lockedAsset->status;
             $expectedLocationId = $lockedAsset->location_id !== null ? (int) $lockedAsset->location_id : null;
             $expectedCondition = $lockedAsset->condition;
-            $expectedSerial = ($lockedAsset->serial_number !== null && $lockedAsset->serial_number !== '')
-                ? (string) $lockedAsset->serial_number
-                : null;
             $expectedHolderId = $this->resolveExpectedHolderId($lockedAsset);
 
             $observedLocationId = array_key_exists('location_id', $data) && $data['location_id'] !== null && $data['location_id'] !== ''
@@ -75,9 +72,6 @@ class RecordAssetOpname
             $observedCondition = array_key_exists('condition', $data) && $data['condition'] !== null
                 ? (string) $data['condition']
                 : $expectedCondition;
-            $observedSerial = array_key_exists('serial_number', $data)
-                ? (($data['serial_number'] !== null && $data['serial_number'] !== '') ? (string) $data['serial_number'] : null)
-                : $expectedSerial;
 
             if ($observedCondition !== null && !in_array($observedCondition, self::ALLOWED_CONDITIONS, true)) {
                 throw ValidationException::withMessages([
@@ -96,12 +90,11 @@ class RecordAssetOpname
                 $observedLocationId = $expectedLocationId;
             }
 
-            $extraPhysical = $this->extractAdditionalPhysicalAttributes($lockedAsset, $data, $expectedStatus, $now);
+            $extraPhysical = $this->extractPhysicalMediaAndQcAttributes($lockedAsset, $data, $now);
 
             $changedLabels = $this->collectChangedLabels(
                 $observedCondition !== $expectedCondition,
                 $observedLocationId !== $expectedLocationId,
-                $observedSerial !== $expectedSerial,
                 $extraPhysical['labels']
             );
 
@@ -124,7 +117,6 @@ class RecordAssetOpname
                     $auditor,
                     $observedLocationId,
                     $observedCondition,
-                    $observedSerial,
                     $extraPhysical['attributes'],
                     $changedLabels,
                     $physicalChanged,
@@ -145,7 +137,6 @@ class RecordAssetOpname
                         $auditor,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $physicalChanged,
@@ -165,7 +156,6 @@ class RecordAssetOpname
                         $data,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $expectedLocationId,
@@ -182,7 +172,6 @@ class RecordAssetOpname
                         $data,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $expectedLocationId,
@@ -210,7 +199,6 @@ class RecordAssetOpname
                     $auditor,
                     $observedLocationId,
                     $observedCondition,
-                    $observedSerial,
                     $extraPhysical['attributes'],
                     $changedLabels,
                     $physicalChanged,
@@ -232,7 +220,6 @@ class RecordAssetOpname
                     $assignmentAction,
                     $observedLocationId,
                     $observedCondition,
-                    $observedSerial,
                     $extraPhysical['attributes'],
                     $changedLabels,
                     $physicalChanged,
@@ -252,7 +239,6 @@ class RecordAssetOpname
                         $auditor,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $physicalChanged,
@@ -271,7 +257,6 @@ class RecordAssetOpname
                         $auditor,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $expectedHolderId,
@@ -289,7 +274,6 @@ class RecordAssetOpname
                         $data,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $expectedHolderId,
@@ -307,7 +291,6 @@ class RecordAssetOpname
                         $data,
                         $observedLocationId,
                         $observedCondition,
-                        $observedSerial,
                         $extraPhysical['attributes'],
                         $changedLabels,
                         $expectedHolderId,
@@ -371,14 +354,13 @@ class RecordAssetOpname
     }
 
     /**
-     * Extract merged Edit-tab physical & additional detail updates, enforcing desktop restrictions.
+     * Extract physical verification QC, photo, and TNKB updates during Opname.
      *
      * @return array{attributes: array<string, mixed>, labels: array<string, bool>}
      */
-    private function extractAdditionalPhysicalAttributes(
+    private function extractPhysicalMediaAndQcAttributes(
         Asset $asset,
         array $data,
-        string $expectedStatus,
         \Carbon\CarbonInterface $now
     ): array {
         $attributes = [];
@@ -405,72 +387,6 @@ class RecordAssetOpname
             $labels['foto'] = true;
         }
 
-        if (array_key_exists('specification', $data)) {
-            $spec = ($data['specification'] !== null && $data['specification'] !== '') ? (string) $data['specification'] : null;
-            if ($spec !== $asset->specification) {
-                $attributes['specification'] = $spec;
-                $labels['spesifikasi'] = true;
-            }
-        }
-
-        if (array_key_exists('borrowing_type', $data) && $data['borrowing_type'] !== null && $data['borrowing_type'] !== '') {
-            $newBorrowingType = (string) $data['borrowing_type'];
-            $isBorrowedOrAssigned = in_array($expectedStatus, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt'], true);
-            if ($isBorrowedOrAssigned && $newBorrowingType !== $asset->borrowing_type) {
-                throw ValidationException::withMessages([
-                    'borrowing_type' => ['Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign.'],
-                ]);
-            }
-            if ($newBorrowingType !== $asset->borrowing_type) {
-                $attributes['borrowing_type'] = $newBorrowingType;
-                $labels['tipe peminjaman'] = true;
-            }
-        }
-
-        if (array_key_exists('price', $data)) {
-            $newPrice = ($data['price'] !== null && $data['price'] !== '') ? (float) $data['price'] : null;
-            $oldPrice = $asset->price !== null ? (float) $asset->price : null;
-            if ($newPrice !== $oldPrice) {
-                $attributes['price'] = $newPrice;
-                $labels['harga satuan'] = true;
-            }
-        }
-
-        if (array_key_exists('classification', $data) && $data['classification'] !== null && $data['classification'] !== '') {
-            $newClass = (string) $data['classification'];
-            if ($newClass !== $asset->classification) {
-                $attributes['classification'] = $newClass;
-                $labels['klasifikasi'] = true;
-            }
-        }
-
-        if (array_key_exists('is_non_owned', $data) && $data['is_non_owned'] !== null && $data['is_non_owned'] !== '') {
-            $newNonOwned = filter_var($data['is_non_owned'], FILTER_VALIDATE_BOOLEAN);
-            if ($newNonOwned !== (bool) $asset->is_non_owned) {
-                $attributes['is_non_owned'] = $newNonOwned;
-                $labels['kepemilikan'] = true;
-            }
-        }
-
-        if (array_key_exists('burden', $data) && $data['burden'] !== null && $data['burden'] !== '') {
-            $newBurden = (string) $data['burden'];
-            $newProjectId = $newBurden === 'project' && !empty($data['project_id']) ? (int) $data['project_id'] : null;
-            if ($newBurden !== $asset->burden || $newProjectId !== ($asset->project_id ? (int) $asset->project_id : null)) {
-                $attributes['burden'] = $newBurden;
-                $attributes['project_id'] = $newProjectId;
-                $labels['pembebanan'] = true;
-            }
-        }
-
-        if (array_key_exists('warranty_date', $data)) {
-            $newWarranty = ($data['warranty_date'] !== null && $data['warranty_date'] !== '') ? (string) $data['warranty_date'] : null;
-            $oldWarranty = $asset->warranty_date ? $asset->warranty_date->format('Y-m-d') : null;
-            if ($newWarranty !== $oldWarranty) {
-                $attributes['warranty_date'] = $newWarranty;
-                $labels['tanggal akhir garansi'] = true;
-            }
-        }
-
         if (array_key_exists('vehicle_registration', $data)) {
             $newTnkb = ($data['vehicle_registration'] !== null && $data['vehicle_registration'] !== '') ? (string) $data['vehicle_registration'] : null;
             if ($newTnkb !== $asset->vehicle_registration) {
@@ -491,7 +407,6 @@ class RecordAssetOpname
     private function collectChangedLabels(
         bool $conditionChanged,
         bool $locationChanged,
-        bool $serialChanged,
         array $extraLabels
     ): array {
         $ordered = [];
@@ -509,30 +424,6 @@ class RecordAssetOpname
         }
         if (!empty($extraLabels['TNKB'])) {
             $ordered[] = 'TNKB';
-        }
-        if (!empty($extraLabels['spesifikasi'])) {
-            $ordered[] = 'spesifikasi';
-        }
-        if (!empty($extraLabels['tipe peminjaman'])) {
-            $ordered[] = 'tipe peminjaman';
-        }
-        if (!empty($extraLabels['harga satuan'])) {
-            $ordered[] = 'harga satuan';
-        }
-        if (!empty($extraLabels['klasifikasi'])) {
-            $ordered[] = 'klasifikasi';
-        }
-        if (!empty($extraLabels['kepemilikan'])) {
-            $ordered[] = 'kepemilikan';
-        }
-        if (!empty($extraLabels['pembebanan'])) {
-            $ordered[] = 'pembebanan';
-        }
-        if ($serialChanged) {
-            $ordered[] = 'nomor seri';
-        }
-        if (!empty($extraLabels['tanggal akhir garansi'])) {
-            $ordered[] = 'tanggal akhir garansi';
         }
 
         return $ordered;
@@ -584,13 +475,11 @@ class RecordAssetOpname
         Asset $asset,
         ?int $locationId,
         ?string $condition,
-        ?string $serialNumber,
         array $extraAttributes = []
     ): void {
         $asset->update(array_merge([
             'location_id' => $locationId,
             'condition' => $condition,
-            'serial_number' => $serialNumber,
         ], $extraAttributes));
     }
 
@@ -599,7 +488,6 @@ class RecordAssetOpname
         User $auditor,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         bool $physicalChanged,
@@ -611,7 +499,7 @@ class RecordAssetOpname
         \Carbon\CarbonInterface $now
     ): AssetOpname {
         if ($physicalChanged) {
-            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, $extraAttributes);
+            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $extraAttributes);
         }
 
         $outcome = $physicalChanged ? AssetOpname::OUTCOME_PHYSICAL_UPDATE : AssetOpname::OUTCOME_MATCH;
@@ -664,7 +552,6 @@ class RecordAssetOpname
         array $data,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         ?int $expectedLocationId,
@@ -681,7 +568,7 @@ class RecordAssetOpname
             ]);
         }
 
-        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
+        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, array_merge($extraAttributes, [
             'status' => Asset::STATUS_INVALID_ASSIGNMENT,
         ]));
 
@@ -749,7 +636,6 @@ class RecordAssetOpname
         array $data,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         ?int $expectedLocationId,
@@ -759,7 +645,7 @@ class RecordAssetOpname
     ): AssetOpname {
         $picUser = $this->resolveActiveLocationPic($data);
 
-        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
+        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, array_merge($extraAttributes, [
             'status' => 'di_assign_lt',
             'is_assigned_to_location' => true,
             'location_pic_id' => $picUser->id,
@@ -807,7 +693,6 @@ class RecordAssetOpname
         string $assignmentAction,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         bool $physicalChanged,
@@ -818,7 +703,7 @@ class RecordAssetOpname
         \Carbon\CarbonInterface $now
     ): AssetOpname {
         if ($assignmentAction === 'unrecorded_return') {
-            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
+            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, array_merge($extraAttributes, [
                 'is_assigned_to_location' => false,
                 'location_pic_id' => null,
                 'status' => 'tersedia',
@@ -862,7 +747,7 @@ class RecordAssetOpname
         if (in_array($assignmentAction, ['location_pic_update', 'transfer_to_another_location'], true)) {
             $picUser = $this->resolveActiveLocationPic($data);
 
-            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
+            $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, array_merge($extraAttributes, [
                 'is_assigned_to_location' => true,
                 'location_pic_id' => $picUser->id,
             ]));
@@ -907,7 +792,6 @@ class RecordAssetOpname
             $auditor,
             $observedLocationId,
             $observedCondition,
-            $observedSerial,
             $extraAttributes,
             $changedLabels,
             $physicalChanged,
@@ -983,7 +867,6 @@ class RecordAssetOpname
         User $auditor,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         ?int $expectedHolderId,
@@ -1002,7 +885,7 @@ class RecordAssetOpname
         $fulfillment = $closed['fulfillment'];
         $req = $closed['request'];
 
-        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, array_merge($extraAttributes, [
+        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, array_merge($extraAttributes, [
             'status' => 'tersedia',
         ]));
 
@@ -1050,7 +933,6 @@ class RecordAssetOpname
         array $data,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         ?int $expectedHolderId,
@@ -1074,7 +956,7 @@ class RecordAssetOpname
         $fulfillment = $closed['fulfillment'];
         $req = $closed['request'];
 
-        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, $extraAttributes);
+        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $extraAttributes);
 
         Asset::withoutEvents(function () use ($asset, $picUser) {
             $asset->update([
@@ -1147,7 +1029,6 @@ class RecordAssetOpname
         array $data,
         ?int $observedLocationId,
         ?string $observedCondition,
-        ?string $observedSerial,
         array $extraAttributes,
         array $changedLabels,
         ?int $expectedHolderId,
@@ -1188,7 +1069,7 @@ class RecordAssetOpname
         }
 
         // Apply any physical updates on the asset immediately
-        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $observedSerial, $extraAttributes);
+        $this->applyPhysicalUpdates($asset, $observedLocationId, $observedCondition, $extraAttributes);
 
         $opname = AssetOpname::create([
             'asset_id' => $asset->id,

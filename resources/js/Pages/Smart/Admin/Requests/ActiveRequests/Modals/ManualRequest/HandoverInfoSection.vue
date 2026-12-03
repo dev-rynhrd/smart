@@ -186,9 +186,9 @@ const handleFileUpload = async (e: Event) => {
           </FieldLabel>
           <FieldContent>
             <div class="space-y-1">
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <div
-                  class="flex-1 px-4 py-2 text-sm border rounded-[14px] bg-background truncate h-10 flex items-center"
+                  class="flex-1 min-w-[140px] px-4 py-2 text-sm border rounded-[14px] bg-background truncate h-10 flex items-center"
                   :class="[
                     form.handover_proof
                       ? 'cursor-pointer hover:bg-muted/20 hover:text-primary transition-colors text-foreground font-medium underline decoration-dotted'
@@ -217,36 +217,38 @@ const handleFileUpload = async (e: Event) => {
                   @change="handleFileUpload"
                 />
 
-                <Button
-                  type="button"
-                  size="lg"
-                  class="shrink-0"
-                  @click="triggerFileInput"
-                >
-                  {{ t('fulfillment.manualRequest.chooseFile') }}
-                </Button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <Button
+                    type="button"
+                    size="lg"
+                    class="shrink-0"
+                    @click="triggerFileInput"
+                  >
+                    {{ t('fulfillment.manualRequest.chooseFile') }}
+                  </Button>
 
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  class="w-9 h-10 shrink-0 md:hidden border-emerald-600/30 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-[10px]"
-                  :title="t('fulfillment.takePhoto')"
-                  @click="triggerCameraInput"
-                >
-                  <Camera class="w-4 h-4" />
-                </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    class="w-9 h-10 shrink-0 md:hidden border-emerald-600/30 text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 rounded-[10px]"
+                    :title="t('fulfillment.takePhoto')"
+                    @click="triggerCameraInput"
+                  >
+                    <Camera class="w-4 h-4" />
+                  </Button>
 
-                <Button
-                  type="button"
-                  variant="destructive"
-                  size="icon"
-                  class="w-9 shrink-0"
-                  :disabled="!form.handover_proof"
-                  @click="clearFile"
-                >
-                  <Trash2 class="w-4 h-4" />
-                </Button>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    class="w-9 shrink-0"
+                    :disabled="!form.handover_proof"
+                    @click="clearFile"
+                  >
+                    <Trash2 class="w-4 h-4" />
+                  </Button>
+                </div>
               </div>
               <p class="text-[10px] text-muted-foreground ml-1">
                 {{ t('inventory.maxFileSize2Mb', 'Ukuran maksimal file 2MB') }}

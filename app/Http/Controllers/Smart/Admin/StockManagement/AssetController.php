@@ -454,7 +454,7 @@ class AssetController extends Controller
         }
         $needApproval = in_array($proposedCondition, $arrNeedApproval);
 
-        $isBorrowedOrAssigned = in_array($currentStatusLower, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt'], true);
+        $isBorrowedOrAssigned = in_array($currentStatusLower, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt', 'assignment_tak_valid'], true);
         if ($isBorrowedOrAssigned && $request->filled('borrowing_type') && $request->input('borrowing_type') !== $asset->borrowing_type) {
             return redirect()->back()->withErrors(['borrowing_type' => 'Tipe peminjaman tidak dapat diubah saat aset sedang dipinjam atau di-assign.']);
         }

@@ -564,7 +564,7 @@ class BulkAssetController extends Controller
         if (!empty($bType)) {
             $hasBorrowedOrAssigned = $assets->contains(function ($u) {
                 $s = strtolower(trim($u->status ?? ''));
-                return in_array($s, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt'], true);
+                return in_array($s, ['dipinjam_st', 'dipinjam_sewa', 'di_assign_lt', 'assignment_tak_valid'], true);
             });
             if ($hasBorrowedOrAssigned) {
                 return redirect()->back()->withErrors(['borrowing_type' => 'Tipe peminjaman tidak dapat diubah pada aset yang sedang dipinjam atau di-assign.']);

@@ -129,7 +129,6 @@ class RecordAssetOpnameTest extends TestCase
         $opname = $this->action->execute($asset, [
             'location_id' => $this->warehouse->id,
             'condition' => 'bagus',
-            'serial_number' => $asset->serial_number,
             'assignment_action' => 'match',
             'note' => 'Sesuai kondisi gudang',
         ], $this->auditor);
@@ -152,7 +151,6 @@ class RecordAssetOpnameTest extends TestCase
             'location_id' => $this->floor3->id,
             'condition' => 'ditandai_rusak_total',
             'qc_pass' => true,
-            'serial_number' => 'SN-UPDATED-99',
             'assignment_action' => 'match',
             'note' => 'Roda patah parah',
         ], $this->auditor);
@@ -161,12 +159,11 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertEquals(AssetOpname::OUTCOME_PHYSICAL_UPDATE, $opname->outcome);
         $this->assertEquals($this->floor3->id, $asset->location_id);
         $this->assertEquals('ditandai_rusak_total', $asset->condition);
-        $this->assertEquals('SN-UPDATED-99', $asset->serial_number);
 
         $latestLifecycle = AssetLifecycle::where('asset_id', $asset->id)->latest('id')->first();
         $this->assertNotNull($latestLifecycle);
         $this->assertEquals('stock_opname', $latestLifecycle->action_type);
-        $this->assertEquals('Hasil opname: perbedaan kondisi, quality control, lokasi, nomor seri.', $latestLifecycle->note);
+        $this->assertEquals('Hasil opname: perbedaan kondisi, quality control, lokasi.', $latestLifecycle->note);
 
         // Verify detailed Asset::updating logs are unsuppressed
         $actionTypes = AssetLifecycle::where('asset_id', $asset->id)->pluck('action_type')->all();
@@ -394,7 +391,7 @@ class RecordAssetOpnameTest extends TestCase
         );
     }
 
-    public function test_assigns_tersedia_asset_to_location_and_updates_qc_and_additional_details(): void
+    public function test_assigns_tersedia_asset_to_location_and_updates_qc_during_opname(): void
     {
         $asset = $this->createAsset(true, 'tersedia');
 
@@ -402,10 +399,6 @@ class RecordAssetOpnameTest extends TestCase
             'location_id' => $this->floor3->id,
             'condition' => 'bagus',
             'qc_pass' => true,
-            'specification' => 'Updated Spec 16GB',
-            'price' => 2500000,
-            'classification' => 'inventaris',
-            'is_non_owned' => true,
             'assignment_action' => 'assign_to_location',
             'location_pic_id' => $this->userA->id,
         ], $this->auditor);
@@ -417,10 +410,6 @@ class RecordAssetOpnameTest extends TestCase
         $this->assertEquals($this->floor3->id, $asset->location_id);
         $this->assertTrue((bool) $asset->qc_pass);
         $this->assertNotNull($asset->last_qc);
-        $this->assertEquals('Updated Spec 16GB', $asset->specification);
-        $this->assertEquals(2500000.0, (float) $asset->price);
-        $this->assertEquals('inventaris', $asset->classification);
-        $this->assertTrue((bool) $asset->is_non_owned);
         $this->assertEquals('di_assign_lt', $opname->observed_status);
         $this->assertEquals(AssetOpname::RESOLUTION_DONE, $opname->resolution_status);
     }

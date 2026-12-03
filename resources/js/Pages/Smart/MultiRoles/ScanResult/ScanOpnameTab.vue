@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Mobile-optimized Stock Opname verification tab inside ScanResult.
- * Combines physical attribute updates, Quality Control, Photo, Additional Details,
+ * Combines physical attribute updates, Quality Control, Photo,
  * and LT assignment verification (user & location) in a single mobile workflow.
  */
 import { ref, computed, watch } from 'vue';
@@ -21,8 +21,7 @@ import { RadioGroup, RadioGroupItem } from '@/Components/ui/radio-group';
 import Combobox from '@/Components/Combobox.vue';
 import LocationCombobox from '@/Components/LocationCombobox.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
-import ScanOpnameAdditionalDetailsCard from './ScanOpnameAdditionalDetailsCard.vue';
-import { getConditionLabel, isRestrictedAssetStatus } from '@/lib/assetStatus';
+import { getConditionLabel } from '@/lib/assetStatus';
 import { formatDate, formatLocation } from '@/lib/utils';
 import { getQcColorClass, getQcEditTitle } from '@/lib/qualityControl';
 import { compressImageIfNeeded } from '@/utils/imageCompressor';
@@ -30,7 +29,6 @@ import { compressImageIfNeeded } from '@/utils/imageCompressor';
 interface Props {
   asset: any;
   locations?: any[];
-  projects?: any[];
   lot?: any;
   barang?: any;
   users?: { id: number; name: string; employee_id?: string }[];
@@ -62,17 +60,6 @@ const isAssignmentOrBorrowing = computed(() => {
   const s = String(props.asset?.status || '').toLowerCase();
   return s.includes('di_assign') || s.includes('dipinjam');
 });
-
-const isBorrowedOrAssigned = computed(() => {
-  const s = String(props.asset?.status || '').toLowerCase();
-  return s.includes('dipinjam') || s.includes('di_assign');
-});
-
-const isRestrictedAsset = computed(() => {
-  return isRestrictedAssetStatus(props.asset?.status) || isRestrictedAssetStatus(props.asset?.approval_status);
-});
-
-const isBorrowingTypeDisabled = computed(() => isBorrowedOrAssigned.value || isRestrictedAsset.value);
 
 const isVehicle = computed(() => {
   const category = (props.asset?.barang_category || props.barang?.category || props.asset?.model_category || '').toLowerCase();
@@ -139,15 +126,6 @@ const form = useForm({
   assignment_action: 'match' as AssignmentAction,
   observed_holder_id: null as number | null,
   location_pic_id: props.asset?.location_pic_id ? Number(props.asset.location_pic_id) : (null as number | null),
-  specification: props.asset?.specification || '',
-  borrowing_type: props.asset?.borrowing_type || props.asset?.type || 'lt',
-  price: props.asset?.price !== null && props.asset?.price !== undefined ? props.asset.price : '',
-  classification: props.asset?.classification || 'aset',
-  is_non_owned: Boolean(props.asset?.is_non_owned),
-  burden: props.asset?.burden || 'corporate',
-  project_id: props.asset?.project_id || '',
-  serial_number: props.asset?.serial_number || '',
-  warranty_date: props.asset?.warranty_date || null,
 });
 
 watch(() => props.asset, (next) => {
@@ -163,15 +141,6 @@ watch(() => props.asset, (next) => {
   form.assignment_action = 'match';
   form.observed_holder_id = null;
   form.location_pic_id = next.location_pic_id ? Number(next.location_pic_id) : null;
-  form.specification = next.specification || '';
-  form.borrowing_type = next.borrowing_type || next.type || 'lt';
-  form.price = next.price !== null && next.price !== undefined ? next.price : '';
-  form.classification = next.classification || 'aset';
-  form.is_non_owned = Boolean(next.is_non_owned);
-  form.burden = next.burden || 'corporate';
-  form.project_id = next.project_id || '';
-  form.serial_number = next.serial_number || '';
-  form.warranty_date = next.warranty_date || null;
 }, { immediate: true });
 
 // Inherit desktop Edit Asset restriction: disable location edit when assigned to a location
@@ -335,8 +304,6 @@ const handleSubmit = () => {
         ...data,
         qc_pass: data.qc_pass === null ? '' : (data.qc_pass ? '1' : '0'),
         delete_image: data.delete_image ? '1' : '0',
-        is_non_owned: data.is_non_owned ? '1' : '0',
-        project_id: data.burden === 'project' ? data.project_id : '',
       };
       if (!data.image_url) {
         delete payload.image_url;
@@ -701,13 +668,6 @@ const handleSubmit = () => {
         </Field>
         </div>
       </div>
-
-      <!-- Collapsible Additional Details Card (matches desktop Edit Asset) -->
-      <ScanOpnameAdditionalDetailsCard
-        :form="form"
-        :projects="projects"
-        :is-borrowing-type-disabled="isBorrowingTypeDisabled"
-      />
 
       <!-- Submit Actions -->
       <div class="border-t border-border pt-4 flex gap-3">

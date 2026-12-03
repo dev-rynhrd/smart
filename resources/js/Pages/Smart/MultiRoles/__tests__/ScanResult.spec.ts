@@ -1,13 +1,17 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { reactive } from 'vue';
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { i18n, setI18nLanguage } from '@/locales';
 import ScanResult from '../ScanResult.vue';
 import ScanAssetDetailTab from '../ScanResult/ScanAssetDetailTab.vue';
+import ScanEditAssetTab from '../ScanResult/ScanEditAssetTab.vue';
+import ScanAssignmentTab from '../ScanResult/ScanAssignmentTab.vue';
 import ScanMaintenanceTab from '../ScanResult/ScanMaintenanceTab.vue';
 
-const { mockRouterPost } = vi.hoisted(() => ({
+const { mockRouterPost, mockUseFormPost, mockUseFormTransform } = vi.hoisted(() => ({
   mockRouterPost: vi.fn(),
+  mockUseFormPost: vi.fn(),
+  mockUseFormTransform: vi.fn(),
 }));
 
 vi.mock('@inertiajs/vue3', async (importOriginal) => {
@@ -16,19 +20,35 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
     ...actual,
     router: {
       post: mockRouterPost,
+      visit: vi.fn(),
     },
-    useForm: (initialData: any) => reactive({
-      ...initialData,
-      processing: false,
-      transform: vi.fn().mockReturnThis(),
-      post: vi.fn(),
-      reset: vi.fn(),
-    }),
+    useForm: (initialData: any) => {
+      const formObj = reactive({
+        ...initialData,
+        errors: {},
+        processing: false,
+        transform: (fn: any) => {
+          mockUseFormTransform(fn);
+          return formObj;
+        },
+        post: (url: string, opts: any) => mockUseFormPost(url, opts, formObj),
+        reset: vi.fn(),
+        clearErrors: vi.fn(),
+      });
+      return formObj;
+    },
     usePage: () => ({
       props: {
         auth: {
-          permissions: ['inventory.view', 'inventory.manage', 'inventory.maintenance'],
+          permissions: [
+            'inventory.view',
+            'inventory.manage',
+            'inventory.opname.perform',
+            'inventory.maintenance',
+            'requests.inbox.view',
+          ],
         },
+        flash: {},
       },
     }),
   };
@@ -89,13 +109,14 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
     { id: 101, no_project: 'PRJ-101', project_name: 'Alpha Project' },
   ];
 
-  describe('ScanResult.vue - Responsive Tab Bar and Navigation', () => {
-    it('renders tabs in order Detail -> Opname -> Maintain without Edit tab', async () => {
+  describe('ScanResult.vue - Icon-Only Tab Bar and Order', () => {
+    it('renders icon-only tabs in order Detail -> Edit -> Opname -> Assignment -> Maintain', async () => {
       const wrapper = mount(ScanResult, {
         props: {
           asset: mockAsset,
           locations: mockLocations,
           projects: mockProjects,
+          users: [{ id: 1, name: 'Admin' }],
         },
         global: {
           plugins: [i18n],
@@ -111,20 +132,184 @@ describe('ScanResult Componentization, Maintenance Tab, and Parity', () => {
         },
       });
 
-      const idText = wrapper.text();
-      expect(idText).toContain('Detail');
-      expect(idText).toContain('Opname');
-      expect(idText).toContain('Perawatan');
-      expect(idText).not.toContain('Edit');
-      expect(idText.indexOf('Opname')).toBeLessThan(idText.indexOf('Perawatan'));
+      const tabButtons = wrapper.findAll('[role="tab"]');
+      expect(tabButtons.map((b) => b.attributes('data-testid'))).toEqual([
+        'scan-tab-detail',
+        'scan-tab-edit',
+        'scan-tab-opname',
+        'scan-tab-assignment',
+        'scan-tab-maintain',
+      ]);
+
+      // Icon-only: buttons render no visible text labels, relying on aria-label and title
+      expect(tabButtons.map((b) => b.text().trim())).toEqual(['', '', '', '', '']);
+      expect(tabButtons.map((b) => b.attributes('aria-label'))).toEqual([
+        'Detail',
+        'Ubah',
+        'Opname',
+        'Assignment',
+        'Perawatan',
+      ]);
 
       setI18nLanguage('en');
       await wrapper.vm.$nextTick();
-      const enText = wrapper.text();
-      expect(enText).toContain('Details');
-      expect(enText).toContain('Opname');
-      expect(enText).toContain('Maintain');
-      expect(enText).not.toContain('Edit');
+      expect(tabButtons.map((b) => b.attributes('aria-label'))).toEqual([
+        'Details',
+        'Edit',
+        'Opname',
+        'Assignment',
+        'Maintain',
+      ]);
+
+      wrapper.unmount();
+    });
+  });
+
+  describe('ScanEditAssetTab.vue', () => {
+    it('enforces desktop Edit Asset restrictions including assignment_tak_valid, collapses More Info by default, and submits PUT payload', async () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanEditAssetTab, {
+        props: {
+          asset: {
+            ...mockAsset,
+            status: 'assignment_tak_valid',
+            active_status: 'aktif',
+          },
+          locations: mockLocations,
+          projects: mockProjects,
+          users: [{ id: 42, name: 'Budi Santoso' }],
+        },
+        global: { plugins: [i18n] },
+      });
+
+      expect(wrapper.text()).toContain('Status cannot be changed manually');
+      expect(wrapper.find('#scan-edit-camera-upload').attributes('capture')).toBe('environment');
+
+      // More Info is collapsed by default
+      expect(wrapper.find('[data-testid="scan-edit-borrowing-type-disabled"]').exists()).toBe(false);
+
+      // Expand More Info accordion via header toggle
+      await wrapper.find('[data-testid="scan-edit-more-info-toggle"]').trigger('click');
+      expect(wrapper.find('[data-testid="scan-edit-borrowing-type-disabled"]').exists()).toBe(true);
+      expect(wrapper.text()).toContain('Borrowing type cannot be changed while asset is borrowed or assigned');
+
+      await wrapper.find('form').trigger('submit.prevent');
+      await flushPromises();
+
+      expect(mockUseFormTransform).toHaveBeenCalled();
+      expect(mockUseFormPost).toHaveBeenCalledWith(
+        `/smart/stock-management/assets/${mockAsset.id}`,
+        expect.objectContaining({ preserveScroll: true }),
+        expect.anything()
+      );
+      wrapper.unmount();
+    });
+
+    it('renders software license fields and hides location/condition for SOFT assets', () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanEditAssetTab, {
+        props: {
+          asset: {
+            ...mockAsset,
+            barang_category_code: 'SOFT',
+            model_category_code: 'SOFT',
+            barang_category: 'Software',
+            license_exp_date: '2027-01-15',
+            renewal_reminder: 30,
+          },
+          locations: mockLocations,
+          projects: mockProjects,
+          users: [],
+        },
+        global: { plugins: [i18n] },
+      });
+
+      expect(wrapper.find('#scan-edit-exp-date').exists()).toBe(true);
+      expect(wrapper.find('#scan-edit-renewal-reminder').exists()).toBe(true);
+      expect(wrapper.text()).not.toContain('Quality Control');
+      wrapper.unmount();
+    });
+  });
+
+  describe('ScanAssignmentTab.vue', () => {
+    it('shows ineligibility notice when asset is not tersedia or not LT', () => {
+      setI18nLanguage('en');
+      const wrapper = mount(ScanAssignmentTab, {
+        props: {
+          asset: {
+            ...mockAsset,
+            active_status: 'aktif',
+            status: 'di_assign_lt',
+            borrowing_type: 'lt',
+          },
+          locations: mockLocations,
+          users: [{ id: 42, name: 'Budi Santoso' }],
+        },
+        global: { plugins: [i18n] },
+      });
+
+      expect(wrapper.text()).toContain('Manual LT assignment is only available when the asset status is Available.');
+      expect(wrapper.find('form').exists()).toBe(false);
+    });
+
+    it('renders locked scanned asset and submits LT manual assignment without opname_id', async () => {
+      setI18nLanguage('en');
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          departments: [{ id: 5, name: 'IT Dept' }],
+          projects: [],
+          auto_approver_id: 99,
+          approver_candidates: [{ id: 99, name: 'DM IT' }],
+          default_asset_location_id: 1,
+        }),
+      });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const wrapper = mount(ScanAssignmentTab, {
+        props: {
+          asset: {
+            ...mockAsset,
+            active_status: 'aktif',
+            status: 'tersedia',
+            approval_status: null,
+            borrowing_type: 'lt',
+          },
+          locations: mockLocations,
+          users: [{ id: 42, name: 'Budi Santoso' }, { id: 99, name: 'DM IT' }],
+        },
+        global: { plugins: [i18n] },
+      });
+
+      expect(wrapper.text()).toContain('Scanned Asset');
+      expect(wrapper.text()).toContain('AST-2026-0001');
+      expect(wrapper.find('#scan-assignment-proof-camera').attributes('capture')).toBe('environment');
+      expect(wrapper.text()).not.toContain('Type*');
+
+      // Trigger user change via exposed handleUserChange
+      await (wrapper.vm as any).handleUserChange(42);
+      await flushPromises();
+
+      await wrapper.find('form').trigger('submit.prevent');
+      await flushPromises();
+
+      expect(mockRouterPost).toHaveBeenCalledWith(
+        '/smart/requests/manual',
+        expect.objectContaining({
+          request_type: 'lt',
+          user_id: 42,
+          approver_id: 99,
+          org_id: 5,
+          handover_location_id: 1,
+          asset_location_id: 1,
+          items: [{ asset_id: mockAsset.id, reasoning: null }],
+        }),
+        expect.anything()
+      );
+      const sentPayload = mockRouterPost.mock.calls[0][1];
+      expect(sentPayload).not.toHaveProperty('opname_id');
+
+      vi.unstubAllGlobals();
     });
   });
 

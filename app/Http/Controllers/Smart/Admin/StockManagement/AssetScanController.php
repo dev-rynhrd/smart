@@ -200,7 +200,7 @@ class AssetScanController extends Controller
             'barang_uom' => $model->uom->name ?? '-',
         ];
 
-        $locations = Location::with('parent')->active()->orderBy('name')->get();
+        $locations = Location::allWithFullName();
 
         return Inertia::render('Smart/MultiRoles/ScanResult', [
             'asset' => $mappedAsset,

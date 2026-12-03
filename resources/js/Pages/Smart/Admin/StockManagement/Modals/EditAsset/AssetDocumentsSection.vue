@@ -150,9 +150,9 @@ const { t } = useI18n();
     <!-- BoD / BoC Decision Section -->
     <template v-if="isBodBocFieldVisible">
       <div class="space-y-4 p-4 rounded-[14px] bg-muted/20 border border-border">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-sm font-semibold text-foreground">{{ t('inventory.bodBocDecision') }}</span>
-          <div class="flex items-center gap-6">
+          <div class="flex flex-wrap items-center gap-4">
             <!-- BoD Approval Checkbox -->
             <div class="flex items-center space-x-2">
               <Checkbox

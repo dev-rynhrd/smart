@@ -3,7 +3,7 @@
  * Invalid Assignment Follow-Up Tab inside DetailAssetModal.
  * Lets Admin either create a Manual Assignment (LT) or reclaim the asset to 'Tersedia'.
  */
-import { computed, reactive, ref, watch } from 'vue';
+import { reactive, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { router, usePage } from '@inertiajs/vue3';
 import { toast } from 'vue-sonner';
@@ -12,9 +12,9 @@ import LocationCombobox from '@/Components/LocationCombobox.vue';
 import StatusBadge from '@/Components/StatusBadge.vue';
 import RequestInfoSection, {
   type ManualRequestFormState,
-  type OptionItem,
 } from '@/Pages/Smart/Admin/Requests/ActiveRequests/Modals/ManualRequest/RequestInfoSection.vue';
 import HandoverInfoSection from '@/Pages/Smart/Admin/Requests/ActiveRequests/Modals/ManualRequest/HandoverInfoSection.vue';
+import { useManualLtOptions } from '@/composables/useManualLtOptions';
 
 const props = defineProps<{
   asset: any;
@@ -39,20 +39,6 @@ const followUpAction = ref<'manual_lt' | 'reclaim'>('manual_lt');
 const isSubmitting = ref(false);
 const reclaimLocationId = ref<number | string | null>(null);
 const reclaimErrors = ref<Record<string, string>>({});
-
-// Manual LT Request state (lazy-fetched only when manual_lt is active)
-const fetchedEmployees = ref<OptionItem[]>([]);
-const fetchedLocations = ref<any[]>([]);
-const departments = ref<OptionItem[]>([]);
-const projects = ref<OptionItem[]>([]);
-const approverCandidates = ref<OptionItem[]>([]);
-const loadingUserOptions = ref(false);
-const loadingApproverOptions = ref(false);
-const manualOptionsLoaded = ref(false);
-const cachedCorporateApprover = ref<{ auto_approver_id: number | null; approver_candidates: OptionItem[] }>({
-  auto_approver_id: null,
-  approver_candidates: [],
-});
 const manualErrors = ref<Record<string, string>>({});
 
 const manualForm = reactive<ManualRequestFormState>({
@@ -75,161 +61,29 @@ const manualForm = reactive<ManualRequestFormState>({
   handover_proof_name: '',
 });
 
-const effectiveLocations = computed(() =>
-  Array.isArray(props.locations) && props.locations.length > 0 ? props.locations : fetchedLocations.value
-);
-
-const effectiveEmployees = computed<OptionItem[]>(() => {
-  if (Array.isArray(props.users) && props.users.length > 0) {
-    return props.users.map((u) => ({
-      id: u.id,
-      name: u.name,
-      employee_id: u.employee_id,
-    }));
-  }
-  return fetchedEmployees.value;
+const {
+  effectiveLocations,
+  effectiveEmployees,
+  departments,
+  projects,
+  approverCandidates,
+  loadingUserOptions,
+  loadingApproverOptions,
+  fetchBaseOptionsIfNeeded,
+  handleUserChange,
+  handleUtilizationChange,
+  handleDepartmentChange,
+  handleProjectChange,
+} = useManualLtOptions({
+  form: manualForm,
+  errors: manualErrors,
+  locationsProp: () => props.locations,
+  usersProp: () => props.users,
 });
 
 const setSubmitting = (val: boolean) => {
   isSubmitting.value = val;
   emit('submitting', val);
-};
-
-const fetchBaseOptionsIfNeeded = async () => {
-  if (manualOptionsLoaded.value) return;
-  if (effectiveEmployees.value.length > 0 && effectiveLocations.value.length > 0) {
-    manualOptionsLoaded.value = true;
-    return;
-  }
-  try {
-    const res = await fetch('/smart/requests/manual-options', {
-      headers: { Accept: 'application/json' },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (Array.isArray(data.employees)) fetchedEmployees.value = data.employees;
-      if (Array.isArray(data.locations)) fetchedLocations.value = data.locations;
-      manualOptionsLoaded.value = true;
-    }
-  } catch (err) {
-    console.error('Failed to fetch manual request options:', err);
-  }
-};
-
-const fetchApproversByParam = async (queryParam: string) => {
-  loadingApproverOptions.value = true;
-  try {
-    const res = await fetch(`/smart/requests/manual-options?${queryParam}`, {
-      headers: { Accept: 'application/json' },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      approverCandidates.value = data.approver_candidates || [];
-      manualForm.approver_id = data.auto_approver_id ?? null;
-    }
-  } catch (err) {
-    console.error('Failed to fetch approvers:', err);
-  } finally {
-    loadingApproverOptions.value = false;
-  }
-};
-
-const handleUserChange = async (userId: number | null) => {
-  manualForm.user_id = userId;
-  manualForm.org_id = null;
-  manualForm.project_id = null;
-  manualForm.approver_id = null;
-  manualForm.asset_location_id = null;
-  departments.value = [];
-  projects.value = [];
-  approverCandidates.value = [];
-  cachedCorporateApprover.value = { auto_approver_id: null, approver_candidates: [] };
-  delete manualErrors.value.user_id;
-  delete manualErrors.value.asset_location_id;
-
-  if (!userId) return;
-
-  loadingUserOptions.value = true;
-  try {
-    const res = await fetch(`/smart/requests/manual-options?user_id=${userId}`, {
-      headers: { Accept: 'application/json' },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      departments.value = data.departments || [];
-      projects.value = data.projects || [];
-      manualForm.asset_location_id = data.default_asset_location_id ?? null;
-      cachedCorporateApprover.value = {
-        auto_approver_id: data.auto_approver_id ?? null,
-        approver_candidates: data.approver_candidates || [],
-      };
-
-      if (manualForm.utilization === 'corporate' && departments.value.length === 1) {
-        manualForm.org_id = departments.value[0].id;
-        delete manualErrors.value.org_id;
-        approverCandidates.value = cachedCorporateApprover.value.approver_candidates;
-        manualForm.approver_id = cachedCorporateApprover.value.auto_approver_id;
-      } else if (manualForm.utilization === 'project' && projects.value.length === 1) {
-        manualForm.project_id = projects.value[0].id;
-        delete manualErrors.value.project_id;
-        await fetchApproversByParam(`project_id=${projects.value[0].id}`);
-      }
-    }
-  } catch (err) {
-    console.error('Failed to fetch user options:', err);
-  } finally {
-    loadingUserOptions.value = false;
-  }
-};
-
-const handleUtilizationChange = (newUtil: 'corporate' | 'project') => {
-  if (manualForm.utilization === newUtil) return;
-  manualForm.utilization = newUtil;
-  manualForm.org_id = null;
-  manualForm.project_id = null;
-  manualForm.approver_id = null;
-  approverCandidates.value = [];
-  delete manualErrors.value.org_id;
-  delete manualErrors.value.project_id;
-  delete manualErrors.value.approver_id;
-
-  if (newUtil === 'corporate' && departments.value.length === 1) {
-    manualForm.org_id = departments.value[0].id;
-    approverCandidates.value = cachedCorporateApprover.value.approver_candidates;
-    manualForm.approver_id = cachedCorporateApprover.value.auto_approver_id;
-  } else if (newUtil === 'project' && projects.value.length === 1) {
-    manualForm.project_id = projects.value[0].id;
-    void fetchApproversByParam(`project_id=${projects.value[0].id}`);
-  }
-};
-
-const handleDepartmentChange = (orgId: number | null) => {
-  manualForm.org_id = orgId;
-  manualForm.approver_id = null;
-  approverCandidates.value = [];
-  delete manualErrors.value.org_id;
-  delete manualErrors.value.approver_id;
-  if (!orgId) return;
-
-  if (
-    departments.value.length === 1 &&
-    departments.value[0].id === orgId &&
-    cachedCorporateApprover.value.approver_candidates.length > 0
-  ) {
-    approverCandidates.value = cachedCorporateApprover.value.approver_candidates;
-    manualForm.approver_id = cachedCorporateApprover.value.auto_approver_id;
-    return;
-  }
-  void fetchApproversByParam(`org_id=${orgId}`);
-};
-
-const handleProjectChange = (projectId: number | null) => {
-  manualForm.project_id = projectId;
-  manualForm.approver_id = null;
-  approverCandidates.value = [];
-  delete manualErrors.value.project_id;
-  delete manualErrors.value.approver_id;
-  if (projectId) void fetchApproversByParam(`project_id=${projectId}`);
 };
 
 watch(
