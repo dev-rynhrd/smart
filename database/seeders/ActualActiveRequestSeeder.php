@@ -10,13 +10,13 @@ class ActualActiveRequestSeeder extends Seeder
 {
     /**
      * Run the migrated active Assignment (LT) and Borrowing (ST) request seeds from AMS.
-     * Total requests: 604 (733 active assets)
+     * Total requests: 613 (742 active assets)
      */
     public function run(): void
     {
         $records = [
             [
-                'request_number' => '2018-07-0001',
+                'request_number' => '2018-07-0002',
                 'user_npk' => '083943',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -27,7 +27,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0002',
+                'request_number' => '2018-07-0003',
                 'user_npk' => '094081',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -38,7 +38,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0003',
+                'request_number' => '2018-07-0004',
                 'user_npk' => '104136',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -49,7 +49,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0004',
+                'request_number' => '2018-07-0007',
                 'user_npk' => '124274',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -60,7 +60,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0005',
+                'request_number' => '2018-07-0010',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -71,7 +71,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0006',
+                'request_number' => '2018-07-0011',
                 'user_npk' => '124303',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -82,7 +82,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0007',
+                'request_number' => '2018-07-0014',
                 'user_npk' => '130090',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -93,7 +93,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0008',
+                'request_number' => '2018-07-0016',
                 'user_npk' => '134390',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -104,18 +104,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0009',
+                'request_number' => '2018-07-0027',
                 'user_npk' => '154565',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2018-07-06 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2081, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2092, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2018-07-0010',
+                'request_number' => '2018-07-0029',
                 'user_npk' => '043585',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -126,7 +126,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2018-07-0011',
+                'request_number' => '2018-07-0030',
                 'user_npk' => '063688',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -144,7 +144,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2019-02-18 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2072, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2083, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
@@ -159,7 +159,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0003',
+                'request_number' => '2019-02-0005',
                 'user_npk' => '083943',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -170,7 +170,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0004',
+                'request_number' => '2019-02-0008',
                 'user_npk' => '114219',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -181,7 +181,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0005',
+                'request_number' => '2019-02-0009',
                 'user_npk' => '124330',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -192,18 +192,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0006',
+                'request_number' => '2019-02-0011',
                 'user_npk' => '134413',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2019-02-18 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2069, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2080, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2019-02-0007',
+                'request_number' => '2019-02-0013',
                 'user_npk' => '134460',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -214,7 +214,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0008',
+                'request_number' => '2019-02-0014',
                 'user_npk' => '144495',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -225,18 +225,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0009',
+                'request_number' => '2019-02-0016',
                 'user_npk' => '154574',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2019-02-18 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2071, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2082, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2019-02-0010',
+                'request_number' => '2019-02-0022',
                 'user_npk' => '184708',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -247,7 +247,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0011',
+                'request_number' => '2019-02-0024',
                 'user_npk' => '300317',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -258,7 +258,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0012',
+                'request_number' => '2019-02-0028',
                 'user_npk' => '307018',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -269,7 +269,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0013',
+                'request_number' => '2019-02-0031',
                 'user_npk' => '308618',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -280,7 +280,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0014',
+                'request_number' => '2019-02-0032',
                 'user_npk' => '309018',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -291,7 +291,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0015',
+                'request_number' => '2019-02-0043',
                 'user_npk' => '022001',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -302,7 +302,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2019-02-0016',
+                'request_number' => '2019-02-0044',
                 'user_npk' => '033019',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -335,18 +335,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0003',
+                'request_number' => '2020-05-0004',
                 'user_npk' => '023091',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2090, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2101, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0004',
+                'request_number' => '2020-05-0005',
                 'user_npk' => '032029',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -357,7 +357,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0005',
+                'request_number' => '2020-05-0006',
                 'user_npk' => '033151',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -368,18 +368,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0006',
+                'request_number' => '2020-05-0009',
                 'user_npk' => '053507',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2059, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2070, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0007',
+                'request_number' => '2020-05-0010',
                 'user_npk' => '063675',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -390,18 +390,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0008',
+                'request_number' => '2020-05-0011',
                 'user_npk' => '063680',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2084, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2095, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0009',
+                'request_number' => '2020-05-0012',
                 'user_npk' => '063706',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -412,7 +412,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0010',
+                'request_number' => '2020-05-0014',
                 'user_npk' => '073833',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -423,7 +423,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0011',
+                'request_number' => '2020-05-0015',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -434,7 +434,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0012',
+                'request_number' => '2020-05-0017',
                 'user_npk' => '094062',
                 'admin_npk' => '053573',
                 'req_type' => 'st',
@@ -445,18 +445,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0013',
+                'request_number' => '2020-05-0019',
                 'user_npk' => '104133',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2053, 'condition' => 'rusak', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2064, 'condition' => 'rusak', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0014',
+                'request_number' => '2020-05-0024',
                 'user_npk' => '110007',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -467,7 +467,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0015',
+                'request_number' => '2020-05-0025',
                 'user_npk' => '110014',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -478,18 +478,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0016',
+                'request_number' => '2020-05-0027',
                 'user_npk' => '114175',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2087, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2098, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0017',
+                'request_number' => '2020-05-0028',
                 'user_npk' => '114190',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -500,7 +500,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0018',
+                'request_number' => '2020-05-0029',
                 'user_npk' => '114195',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -511,7 +511,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0019',
+                'request_number' => '2020-05-0031',
                 'user_npk' => '114229',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -523,7 +523,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0020',
+                'request_number' => '2020-05-0037',
                 'user_npk' => '124272',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -534,7 +534,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0021',
+                'request_number' => '2020-05-0038',
                 'user_npk' => '124278',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -545,7 +545,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0022',
+                'request_number' => '2020-05-0039',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -557,7 +557,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0023',
+                'request_number' => '2020-05-0040',
                 'user_npk' => '124316',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -568,7 +568,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0024',
+                'request_number' => '2020-05-0042',
                 'user_npk' => '130096',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -579,18 +579,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-05-0025',
+                'request_number' => '2020-05-0049',
                 'user_npk' => '184679',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-05-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2096, 'condition' => 'bagus', 'location_id' => 139]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2107, 'condition' => 'bagus', 'location_id' => 139]]],
                 ],
             ],
             [
-                'request_number' => '2020-05-0026',
+                'request_number' => '2020-05-0051',
                 'user_npk' => '303617',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -608,7 +608,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-06-16 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4937, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4987, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
@@ -619,7 +619,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => 'Workstation dibawa ke rumah',
                 'start_date' => '2020-09-02 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => 'Workstation dibawa ke rumah', 'assets' => [['asset_id' => 2080, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => 'Workstation dibawa ke rumah', 'assets' => [['asset_id' => 2091, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
@@ -630,7 +630,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-09-21 00:00:00',
                 'items' => [
-                    ['type_id' => 55, 'model_id' => 352, 'reasoning' => null, 'assets' => [['asset_id' => 5851, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 55, 'model_id' => 352, 'reasoning' => null, 'assets' => [['asset_id' => 5902, 'condition' => 'bagus', 'location_id' => 114]]],
                 ],
             ],
             [
@@ -641,9 +641,9 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-09-21 00:00:00',
                 'items' => [
-                    ['type_id' => 94, 'model_id' => 177, 'reasoning' => null, 'assets' => [['asset_id' => 2099, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 94, 'model_id' => 178, 'reasoning' => null, 'assets' => [['asset_id' => 2100, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 86, 'model_id' => 233, 'reasoning' => null, 'assets' => [['asset_id' => 2628, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 94, 'model_id' => 177, 'reasoning' => null, 'assets' => [['asset_id' => 2110, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 94, 'model_id' => 178, 'reasoning' => null, 'assets' => [['asset_id' => 2111, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 86, 'model_id' => 233, 'reasoning' => null, 'assets' => [['asset_id' => 2641, 'condition' => 'bagus', 'location_id' => 114]]],
                 ],
             ],
             [
@@ -660,7 +660,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-09-0005',
+                'request_number' => '2020-09-0006',
                 'user_npk' => '053573',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -668,16 +668,16 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2020-09-24 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 138, 'reasoning' => null, 'assets' => [['asset_id' => 1690, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 52, 'model_id' => 169, 'reasoning' => null, 'assets' => [['asset_id' => 2047, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 55, 'model_id' => 352, 'reasoning' => null, 'assets' => [['asset_id' => 5877, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5878, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5879, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5880, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5881, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5882, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5883, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5884, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5885, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5886, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5893, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5894, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5895, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5896, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5897, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5898, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5899, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5900, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 57, 'model_id' => 449, 'reasoning' => null, 'assets' => [['asset_id' => 6204, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 57, 'model_id' => 456, 'reasoning' => null, 'assets' => [['asset_id' => 6205, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6206, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6207, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6208, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6209, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 64, 'model_id' => 475, 'reasoning' => null, 'assets' => [['asset_id' => 6245, 'condition' => 'bagus', 'location_id' => 114]]],
-                    ['type_id' => 67, 'model_id' => 500, 'reasoning' => null, 'assets' => [['asset_id' => 6280, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 52, 'model_id' => 169, 'reasoning' => null, 'assets' => [['asset_id' => 2058, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 55, 'model_id' => 352, 'reasoning' => null, 'assets' => [['asset_id' => 5928, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5929, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5930, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5931, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5932, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5933, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5934, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5935, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5936, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5937, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5944, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5945, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5946, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5947, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5948, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5949, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5950, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 5951, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 57, 'model_id' => 449, 'reasoning' => null, 'assets' => [['asset_id' => 6255, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 57, 'model_id' => 456, 'reasoning' => null, 'assets' => [['asset_id' => 6256, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6257, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6258, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6259, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6260, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 64, 'model_id' => 475, 'reasoning' => null, 'assets' => [['asset_id' => 6296, 'condition' => 'bagus', 'location_id' => 114]]],
+                    ['type_id' => 67, 'model_id' => 500, 'reasoning' => null, 'assets' => [['asset_id' => 6331, 'condition' => 'bagus', 'location_id' => 114]]],
                 ],
             ],
             [
-                'request_number' => '2020-09-0006',
+                'request_number' => '2020-09-0008',
                 'user_npk' => '114190',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -688,7 +688,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-09-0007',
+                'request_number' => '2020-09-0011',
                 'user_npk' => '194795',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -699,14 +699,14 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-09-0008',
+                'request_number' => '2020-09-0016',
                 'user_npk' => '020036',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-09-25 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4141, 'condition' => 'bagus', 'location_id' => 197]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4164, 'condition' => 'bagus', 'location_id' => 197]]],
                 ],
             ],
             [
@@ -717,7 +717,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3375, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3387, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
@@ -728,7 +728,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3376, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3388, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
@@ -739,7 +739,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3373, 'condition' => 'bagus', 'location_id' => 221]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3385, 'condition' => 'bagus', 'location_id' => 221]]],
                 ],
             ],
             [
@@ -750,7 +750,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3378, 'condition' => 'bagus', 'location_id' => 221]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3390, 'condition' => 'bagus', 'location_id' => 221]]],
                 ],
             ],
             [
@@ -761,7 +761,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 3106, 'condition' => 'bagus', 'location_id' => 221]]],
+                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 3118, 'condition' => 'bagus', 'location_id' => 221]]],
                 ],
             ],
             [
@@ -772,7 +772,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 3105, 'condition' => 'bagus', 'location_id' => 221]]],
+                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 3117, 'condition' => 'bagus', 'location_id' => 221]]],
                 ],
             ],
             [
@@ -783,232 +783,232 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2020-10-16 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3377, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3389, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0008',
+                'request_number' => '2020-10-0013',
                 'user_npk' => '023215',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4539, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4589, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0009',
+                'request_number' => '2020-10-0014',
                 'user_npk' => '023224',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3944, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3967, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0010',
+                'request_number' => '2020-10-0017',
                 'user_npk' => '073833',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4526, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4576, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0011',
+                'request_number' => '2020-10-0018',
                 'user_npk' => '073865',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4529, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4579, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0012',
+                'request_number' => '2020-10-0019',
                 'user_npk' => '083913',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4527, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4577, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0013',
+                'request_number' => '2020-10-0020',
                 'user_npk' => '083914',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 292, 'reasoning' => null, 'assets' => [['asset_id' => 4541, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 292, 'reasoning' => null, 'assets' => [['asset_id' => 4591, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0014',
+                'request_number' => '2020-10-0021',
                 'user_npk' => '083943',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4525, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4575, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0015',
+                'request_number' => '2020-10-0022',
                 'user_npk' => '094062',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3942, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3965, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0016',
+                'request_number' => '2020-10-0023',
                 'user_npk' => '094081',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4535, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4585, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0017',
+                'request_number' => '2020-10-0024',
                 'user_npk' => '104136',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4493, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4543, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0018',
+                'request_number' => '2020-10-0030',
                 'user_npk' => '124274',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4532, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4582, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0019',
+                'request_number' => '2020-10-0031',
                 'user_npk' => '124281',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3969, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3992, 'condition' => 'bagus', 'location_id' => 137]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0020',
+                'request_number' => '2020-10-0032',
                 'user_npk' => '124310',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4531, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4581, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0021',
+                'request_number' => '2020-10-0039',
                 'user_npk' => '194723',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4500, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4550, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0022',
+                'request_number' => '2020-10-0043',
                 'user_npk' => '194867',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3861, 'condition' => 'bagus', 'location_id' => 222]]],
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4506, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3884, 'condition' => 'bagus', 'location_id' => 222]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4556, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0023',
+                'request_number' => '2020-10-0044',
                 'user_npk' => '225148',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2704, 'condition' => 'bagus', 'location_id' => 222]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2717, 'condition' => 'bagus', 'location_id' => 222]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0024',
+                'request_number' => '2020-10-0045',
                 'user_npk' => '245423',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2670, 'condition' => 'bagus', 'location_id' => 222]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2683, 'condition' => 'bagus', 'location_id' => 222]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0025',
+                'request_number' => '2020-10-0048',
                 'user_npk' => '302616',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4645, 'condition' => 'bagus', 'location_id' => 236]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4695, 'condition' => 'bagus', 'location_id' => 236]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0026',
+                'request_number' => '2020-10-0052',
                 'user_npk' => '308618',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 292, 'reasoning' => null, 'assets' => [['asset_id' => 4540, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 2, 'model_id' => 292, 'reasoning' => null, 'assets' => [['asset_id' => 4590, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0027',
+                'request_number' => '2020-10-0057',
                 'user_npk' => '134362',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2020-10-22 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2082, 'condition' => 'bagus', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2093, 'condition' => 'bagus', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-10-0028',
+                'request_number' => '2020-10-0058',
                 'user_npk' => '134391',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1019,7 +1019,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-10-0029',
+                'request_number' => '2020-10-0061',
                 'user_npk' => '194711',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1037,11 +1037,11 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => 'RTO 1 Lantai 2',
                 'start_date' => '2020-11-09 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => 'RTO 1 Lantai 2', 'assets' => [['asset_id' => 2056, 'condition' => 'rusak', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => 'RTO 1 Lantai 2', 'assets' => [['asset_id' => 2067, 'condition' => 'rusak', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2020-11-0002',
+                'request_number' => '2020-11-0004',
                 'user_npk' => '194820',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1052,7 +1052,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-11-0003',
+                'request_number' => '2020-11-0009',
                 'user_npk' => '104136',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1063,7 +1063,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2020-11-0004',
+                'request_number' => '2020-11-0011',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1074,7 +1074,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2021-02-0001',
+                'request_number' => '2021-02-0002',
                 'user_npk' => '043585',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1085,7 +1085,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2021-02-0002',
+                'request_number' => '2021-02-0003',
                 'user_npk' => '134370',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1096,7 +1096,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2021-02-0003',
+                'request_number' => '2021-02-0004',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1108,7 +1108,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2021-02-0004',
+                'request_number' => '2021-02-0007',
                 'user_npk' => '023058',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1175,17 +1175,6 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2022-08-0002',
-                'user_npk' => '194711',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2022-08-04 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1801, 'condition' => 'bagus', 'location_id' => 176]]],
-                ],
-            ],
-            [
-                'request_number' => '2022-08-0003',
                 'user_npk' => '305517',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1196,14 +1185,25 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0004',
+                'request_number' => '2022-08-0003',
                 'user_npk' => '022005',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2022-08-24 00:00:00',
                 'items' => [
-                    ['type_id' => 70, 'model_id' => 512, 'reasoning' => null, 'assets' => [['asset_id' => 6294, 'condition' => 'bagus', 'location_id' => 153]]],
+                    ['type_id' => 70, 'model_id' => 512, 'reasoning' => null, 'assets' => [['asset_id' => 6345, 'condition' => 'bagus', 'location_id' => 153]]],
+                ],
+            ],
+            [
+                'request_number' => '2022-08-0004',
+                'user_npk' => '053573',
+                'admin_npk' => '053573',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2022-08-24 00:00:00',
+                'items' => [
+                    ['type_id' => 63, 'model_id' => 470, 'reasoning' => null, 'assets' => [['asset_id' => 6289, 'condition' => 'bagus', 'location_id' => 151]]],
                 ],
             ],
             [
@@ -1212,24 +1212,13 @@ class ActualActiveRequestSeeder extends Seeder
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
-                'start_date' => '2022-08-24 00:00:00',
+                'start_date' => '2022-08-25 00:00:00',
                 'items' => [
-                    ['type_id' => 63, 'model_id' => 470, 'reasoning' => null, 'assets' => [['asset_id' => 6238, 'condition' => 'bagus', 'location_id' => 151]]],
+                    ['type_id' => 62, 'model_id' => 424, 'reasoning' => null, 'assets' => [['asset_id' => 6171, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6172, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6173, 'condition' => 'bagus', 'location_id' => 114]]],
                 ],
             ],
             [
                 'request_number' => '2022-08-0006',
-                'user_npk' => '053573',
-                'admin_npk' => '053573',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2022-08-25 00:00:00',
-                'items' => [
-                    ['type_id' => 62, 'model_id' => 424, 'reasoning' => null, 'assets' => [['asset_id' => 6120, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6121, 'condition' => 'bagus', 'location_id' => 114], ['asset_id' => 6122, 'condition' => 'bagus', 'location_id' => 114]]],
-                ],
-            ],
-            [
-                'request_number' => '2022-08-0007',
                 'user_npk' => '020036',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1240,18 +1229,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0008',
+                'request_number' => '2022-08-0007',
                 'user_npk' => '053573',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2022-08-28 00:00:00',
                 'items' => [
-                    ['type_id' => 57, 'model_id' => 450, 'reasoning' => null, 'assets' => [['asset_id' => 6210, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 57, 'model_id' => 450, 'reasoning' => null, 'assets' => [['asset_id' => 6261, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2022-08-0009',
+                'request_number' => '2022-08-0008',
                 'user_npk' => '073746',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1262,7 +1251,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0010',
+                'request_number' => '2022-08-0009',
                 'user_npk' => '114200',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1273,7 +1262,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0011',
+                'request_number' => '2022-08-0010',
                 'user_npk' => '124281',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1284,7 +1273,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0012',
+                'request_number' => '2022-08-0011',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1295,7 +1284,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0013',
+                'request_number' => '2022-08-0012',
                 'user_npk' => '144472',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1306,7 +1295,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0014',
+                'request_number' => '2022-08-0013',
                 'user_npk' => '194723',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1317,7 +1306,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0015',
+                'request_number' => '2022-08-0014',
                 'user_npk' => '194848',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1328,7 +1317,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0016',
+                'request_number' => '2022-08-0015',
                 'user_npk' => '204996',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1339,7 +1328,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0017',
+                'request_number' => '2022-08-0016',
                 'user_npk' => '063614',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1351,17 +1340,6 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2022-08-0018',
-                'user_npk' => '094081',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2022-08-29 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 1748, 'condition' => 'bagus', 'location_id' => 232]]],
-                ],
-            ],
-            [
-                'request_number' => '2022-08-0019',
                 'user_npk' => '104153',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1372,7 +1350,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0020',
+                'request_number' => '2022-08-0019',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1384,7 +1362,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0021',
+                'request_number' => '2022-08-0022',
                 'user_npk' => '184708',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1395,7 +1373,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0022',
+                'request_number' => '2022-08-0023',
                 'user_npk' => '194829',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1406,7 +1384,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-08-0023',
+                'request_number' => '2022-08-0024',
                 'user_npk' => '205002',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1472,7 +1450,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2022-11-0001',
+                'request_number' => '2022-11-0022',
                 'user_npk' => '063679',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1549,7 +1527,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0003',
+                'request_number' => '2023-01-0006',
                 'user_npk' => '073775',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1560,7 +1538,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0004',
+                'request_number' => '2023-01-0007',
                 'user_npk' => '083913',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -1571,7 +1549,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0005',
+                'request_number' => '2023-01-0016',
                 'user_npk' => '033345',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1582,7 +1560,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0006',
+                'request_number' => '2023-01-0018',
                 'user_npk' => '083914',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1593,18 +1571,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0007',
+                'request_number' => '2023-01-0020',
                 'user_npk' => '124281',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2023-01-13 00:00:00',
                 'items' => [
-                    ['type_id' => 63, 'model_id' => 467, 'reasoning' => null, 'assets' => [['asset_id' => 6232, 'condition' => 'rusak', 'location_id' => 77]]],
+                    ['type_id' => 63, 'model_id' => 467, 'reasoning' => null, 'assets' => [['asset_id' => 6283, 'condition' => 'rusak', 'location_id' => 77]]],
                 ],
             ],
             [
-                'request_number' => '2023-01-0008',
+                'request_number' => '2023-01-0021',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1615,7 +1593,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0009',
+                'request_number' => '2023-01-0022',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1623,11 +1601,11 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2023-01-13 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 150, 'reasoning' => null, 'assets' => [['asset_id' => 1826, 'condition' => 'bagus', 'location_id' => 221]]],
-                    ['type_id' => 62, 'model_id' => 429, 'reasoning' => null, 'assets' => [['asset_id' => 6124, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 62, 'model_id' => 429, 'reasoning' => null, 'assets' => [['asset_id' => 6175, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2023-01-0010',
+                'request_number' => '2023-01-0024',
                 'user_npk' => '130072',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1638,7 +1616,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0011',
+                'request_number' => '2023-01-0025',
                 'user_npk' => '164600',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1649,7 +1627,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0012',
+                'request_number' => '2023-01-0029',
                 'user_npk' => '194891',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1660,7 +1638,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0013',
+                'request_number' => '2023-01-0038',
                 'user_npk' => '225152',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1671,7 +1649,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0014',
+                'request_number' => '2023-01-0039',
                 'user_npk' => '300217',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1682,7 +1660,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0015',
+                'request_number' => '2023-01-0041',
                 'user_npk' => '308818',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1693,7 +1671,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0016',
+                'request_number' => '2023-01-0043',
                 'user_npk' => '313518',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1705,7 +1683,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0017',
+                'request_number' => '2023-01-0046',
                 'user_npk' => '124295',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1716,7 +1694,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0018',
+                'request_number' => '2023-01-0047',
                 'user_npk' => '225148',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1727,7 +1705,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-01-0019',
+                'request_number' => '2023-01-0049',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1783,7 +1761,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-06-0001',
+                'request_number' => '2023-06-0002',
                 'user_npk' => '225164',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1794,29 +1772,29 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-06-0002',
+                'request_number' => '2023-06-0003',
                 'user_npk' => '022020',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2023-06-21 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 486, 'reasoning' => null, 'assets' => [['asset_id' => 6259, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 486, 'reasoning' => null, 'assets' => [['asset_id' => 6310, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2023-06-0003',
+                'request_number' => '2023-06-0004',
                 'user_npk' => '114229',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2023-06-21 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 6258, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 6309, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2023-06-0004',
+                'request_number' => '2023-06-0005',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1824,11 +1802,11 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2023-06-21 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 158, 'reasoning' => 'MPS PHR', 'assets' => [['asset_id' => 1843, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 1846, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 1847, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 1850, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 60, 'model_id' => 408, 'reasoning' => 'dipakai di site MPS PHR Zona', 'assets' => [['asset_id' => 6088, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 60, 'model_id' => 408, 'reasoning' => 'dipakai di site MPS PHR Zona', 'assets' => [['asset_id' => 6139, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2023-06-0005',
+                'request_number' => '2023-06-0006',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -1841,7 +1819,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-06-0006',
+                'request_number' => '2023-06-0007',
                 'user_npk' => '194795',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1973,7 +1951,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0006',
+                'request_number' => '2023-10-0007',
                 'user_npk' => '235327',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1984,7 +1962,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0007',
+                'request_number' => '2023-10-0008',
                 'user_npk' => '235342',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -1995,7 +1973,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0008',
+                'request_number' => '2023-10-0009',
                 'user_npk' => '225130',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2006,7 +1984,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0009',
+                'request_number' => '2023-10-0011',
                 'user_npk' => '073833',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2017,7 +1995,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0010',
+                'request_number' => '2023-10-0012',
                 'user_npk' => '104094',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2029,7 +2007,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0011',
+                'request_number' => '2023-10-0013',
                 'user_npk' => '235253',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2040,7 +2018,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0012',
+                'request_number' => '2023-10-0015',
                 'user_npk' => '235273',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2051,7 +2029,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0013',
+                'request_number' => '2023-10-0017',
                 'user_npk' => '235322',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2062,7 +2040,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0014',
+                'request_number' => '2023-10-0018',
                 'user_npk' => '124330',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2073,7 +2051,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0015',
+                'request_number' => '2023-10-0019',
                 'user_npk' => '134382',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2084,7 +2062,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0016',
+                'request_number' => '2023-10-0020',
                 'user_npk' => '235273',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2095,7 +2073,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0017',
+                'request_number' => '2023-10-0021',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2106,7 +2084,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0018',
+                'request_number' => '2023-10-0022',
                 'user_npk' => '124295',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2117,7 +2095,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0019',
+                'request_number' => '2023-10-0023',
                 'user_npk' => '134390',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2128,18 +2106,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0020',
+                'request_number' => '2023-10-0024',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2023-10-31 00:00:00',
                 'items' => [
-                    ['type_id' => 65, 'model_id' => 482, 'reasoning' => null, 'assets' => [['asset_id' => 6254, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 65, 'model_id' => 482, 'reasoning' => null, 'assets' => [['asset_id' => 6305, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2023-10-0021',
+                'request_number' => '2023-10-0025',
                 'user_npk' => '300317',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2150,7 +2128,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0022',
+                'request_number' => '2023-10-0026',
                 'user_npk' => '308618',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2161,7 +2139,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2023-10-0023',
+                'request_number' => '2023-10-0027',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2234,7 +2212,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-01-02 00:00:00',
                 'items' => [
-                    ['type_id' => 105, 'model_id' => 381, 'reasoning' => null, 'assets' => [['asset_id' => 5940, 'condition' => 'bagus', 'location_id' => 174]]],
+                    ['type_id' => 105, 'model_id' => 381, 'reasoning' => null, 'assets' => [['asset_id' => 5991, 'condition' => 'bagus', 'location_id' => 174]]],
                 ],
             ],
             [
@@ -2245,7 +2223,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-01-21 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 6261, 'condition' => 'bagus', 'location_id' => 154]]],
+                    ['type_id' => 69, 'model_id' => 485, 'reasoning' => null, 'assets' => [['asset_id' => 6312, 'condition' => 'bagus', 'location_id' => 154]]],
                 ],
             ],
             [
@@ -2256,8 +2234,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-01-21 00:00:00',
                 'items' => [
-                    ['type_id' => 86, 'model_id' => 238, 'reasoning' => null, 'assets' => [['asset_id' => 2631, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => null, 'assets' => [['asset_id' => 5911, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 86, 'model_id' => 238, 'reasoning' => null, 'assets' => [['asset_id' => 2644, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => null, 'assets' => [['asset_id' => 5962, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -2396,7 +2374,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0016',
+                'request_number' => '2024-01-0017',
                 'user_npk' => '154576',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2407,7 +2385,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0017',
+                'request_number' => '2024-01-0023',
                 'user_npk' => '194869',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2418,7 +2396,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0018',
+                'request_number' => '2024-01-0025',
                 'user_npk' => '215075',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2430,7 +2408,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0019',
+                'request_number' => '2024-01-0026',
                 'user_npk' => '225160',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2441,7 +2419,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0020',
+                'request_number' => '2024-01-0027',
                 'user_npk' => '225168',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2452,7 +2430,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0021',
+                'request_number' => '2024-01-0028',
                 'user_npk' => '303617',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2463,40 +2441,40 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-01-0022',
+                'request_number' => '2024-01-0029',
                 'user_npk' => '033340',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-01-24 00:00:00',
                 'items' => [
-                    ['type_id' => 86, 'model_id' => 233, 'reasoning' => null, 'assets' => [['asset_id' => 2629, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 86, 'model_id' => 233, 'reasoning' => null, 'assets' => [['asset_id' => 2642, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2024-01-0023',
+                'request_number' => '2024-01-0030',
                 'user_npk' => '053573',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-01-24 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 484, 'reasoning' => null, 'assets' => [['asset_id' => 6256, 'condition' => 'rusak', 'location_id' => 114], ['asset_id' => 6257, 'condition' => 'rusak', 'location_id' => 114]]],
+                    ['type_id' => 69, 'model_id' => 484, 'reasoning' => null, 'assets' => [['asset_id' => 6307, 'condition' => 'rusak', 'location_id' => 114], ['asset_id' => 6308, 'condition' => 'rusak', 'location_id' => 114]]],
                 ],
             ],
             [
-                'request_number' => '2024-01-0024',
+                'request_number' => '2024-01-0031',
                 'user_npk' => '124299',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-01-24 00:00:00',
                 'items' => [
-                    ['type_id' => 55, 'model_id' => 372, 'reasoning' => null, 'assets' => [['asset_id' => 5901, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5902, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5903, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5904, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5905, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5906, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5907, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5908, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5909, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5910, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 55, 'model_id' => 372, 'reasoning' => null, 'assets' => [['asset_id' => 5952, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5953, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5954, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5955, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5956, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5957, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5958, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5959, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5960, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 5961, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2024-01-0025',
+                'request_number' => '2024-01-0032',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2504,9 +2482,9 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2024-01-24 00:00:00',
                 'items' => [
                     ['type_id' => 50, 'model_id' => 103, 'reasoning' => null, 'assets' => [['asset_id' => 1442, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 60, 'model_id' => 409, 'reasoning' => null, 'assets' => [['asset_id' => 6089, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 65, 'model_id' => 482, 'reasoning' => null, 'assets' => [['asset_id' => 6253, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 69, 'model_id' => 487, 'reasoning' => null, 'assets' => [['asset_id' => 6260, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 60, 'model_id' => 409, 'reasoning' => null, 'assets' => [['asset_id' => 6140, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 65, 'model_id' => 482, 'reasoning' => null, 'assets' => [['asset_id' => 6304, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 487, 'reasoning' => null, 'assets' => [['asset_id' => 6311, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -2528,7 +2506,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-02-15 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 488, 'reasoning' => null, 'assets' => [['asset_id' => 6263, 'condition' => 'bagus', 'location_id' => 139]]],
+                    ['type_id' => 69, 'model_id' => 488, 'reasoning' => null, 'assets' => [['asset_id' => 6314, 'condition' => 'bagus', 'location_id' => 139]]],
                 ],
             ],
             [
@@ -2539,7 +2517,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-02-15 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 488, 'reasoning' => null, 'assets' => [['asset_id' => 6262, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 69, 'model_id' => 488, 'reasoning' => null, 'assets' => [['asset_id' => 6313, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
@@ -2550,7 +2528,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-02-15 00:00:00',
                 'items' => [
-                    ['type_id' => 62, 'model_id' => 425, 'reasoning' => null, 'assets' => [['asset_id' => 6125, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 62, 'model_id' => 425, 'reasoning' => null, 'assets' => [['asset_id' => 6176, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
@@ -2561,7 +2539,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-02-28 00:00:00',
                 'items' => [
-                    ['type_id' => 52, 'model_id' => 172, 'reasoning' => null, 'assets' => [['asset_id' => 2048, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 52, 'model_id' => 172, 'reasoning' => null, 'assets' => [['asset_id' => 2059, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -2572,7 +2550,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-02-28 00:00:00',
                 'items' => [
-                    ['type_id' => 62, 'model_id' => 426, 'reasoning' => null, 'assets' => [['asset_id' => 6126, 'condition' => 'bagus', 'location_id' => 165]]],
+                    ['type_id' => 62, 'model_id' => 426, 'reasoning' => null, 'assets' => [['asset_id' => 6177, 'condition' => 'bagus', 'location_id' => 165]]],
                 ],
             ],
             [
@@ -2598,7 +2576,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0001',
+                'request_number' => '2024-03-0002',
                 'user_npk' => '022005',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -2609,7 +2587,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0002',
+                'request_number' => '2024-03-0004',
                 'user_npk' => '032227',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2620,19 +2598,19 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0003',
+                'request_number' => '2024-03-0005',
                 'user_npk' => '033340',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-03-12 00:00:00',
                 'items' => [
-                    ['type_id' => 57, 'model_id' => 454, 'reasoning' => null, 'assets' => [['asset_id' => 6211, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 57, 'model_id' => 461, 'reasoning' => null, 'assets' => [['asset_id' => 6212, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 57, 'model_id' => 454, 'reasoning' => null, 'assets' => [['asset_id' => 6262, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 57, 'model_id' => 461, 'reasoning' => null, 'assets' => [['asset_id' => 6263, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
-                'request_number' => '2024-03-0004',
+                'request_number' => '2024-03-0006',
                 'user_npk' => '053573',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2643,7 +2621,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0005',
+                'request_number' => '2024-03-0007',
                 'user_npk' => '063679',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2654,7 +2632,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0006',
+                'request_number' => '2024-03-0008',
                 'user_npk' => '094062',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2665,7 +2643,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0007',
+                'request_number' => '2024-03-0009',
                 'user_npk' => '094077',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2676,18 +2654,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0008',
+                'request_number' => '2024-03-0010',
                 'user_npk' => '114191',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-03-12 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2095, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2106, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-03-0009',
+                'request_number' => '2024-03-0011',
                 'user_npk' => '114195',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2699,7 +2677,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0010',
+                'request_number' => '2024-03-0012',
                 'user_npk' => '124303',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2711,18 +2689,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0011',
+                'request_number' => '2024-03-0013',
                 'user_npk' => '124339',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-03-12 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2070, 'condition' => 'bagus', 'location_id' => 139]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2081, 'condition' => 'bagus', 'location_id' => 139]]],
                 ],
             ],
             [
-                'request_number' => '2024-03-0012',
+                'request_number' => '2024-03-0014',
                 'user_npk' => '140134',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2733,7 +2711,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0013',
+                'request_number' => '2024-03-0016',
                 'user_npk' => '194855',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2744,7 +2722,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0014',
+                'request_number' => '2024-03-0017',
                 'user_npk' => '204983',
                 'admin_npk' => '306117',
                 'req_type' => 'lt',
@@ -2755,7 +2733,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0015',
+                'request_number' => '2024-03-0018',
                 'user_npk' => '215050',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2766,7 +2744,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0016',
+                'request_number' => '2024-03-0019',
                 'user_npk' => '225145',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2777,7 +2755,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0017',
+                'request_number' => '2024-03-0021',
                 'user_npk' => '235287',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2788,18 +2766,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0018',
+                'request_number' => '2024-03-0022',
                 'user_npk' => '235309',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-03-12 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2093, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2104, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
-                'request_number' => '2024-03-0019',
+                'request_number' => '2024-03-0024',
                 'user_npk' => '235350',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2810,7 +2788,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0020',
+                'request_number' => '2024-03-0025',
                 'user_npk' => '235358',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2821,7 +2799,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0021',
+                'request_number' => '2024-03-0026',
                 'user_npk' => '315118',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2832,7 +2810,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0022',
+                'request_number' => '2024-03-0027',
                 'user_npk' => '245368',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2843,7 +2821,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0023',
+                'request_number' => '2024-03-0028',
                 'user_npk' => '110014',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2854,7 +2832,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0024',
+                'request_number' => '2024-03-0029',
                 'user_npk' => '114219',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2865,7 +2843,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-03-0025',
+                'request_number' => '2024-03-0031',
                 'user_npk' => '235335',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2920,7 +2898,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0005',
+                'request_number' => '2024-04-0006',
                 'user_npk' => '245370',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2931,7 +2909,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0006',
+                'request_number' => '2024-04-0008',
                 'user_npk' => '194867',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2942,7 +2920,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0007',
+                'request_number' => '2024-04-0009',
                 'user_npk' => '053573',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2953,7 +2931,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0008',
+                'request_number' => '2024-04-0010',
                 'user_npk' => '104133',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2964,7 +2942,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0009',
+                'request_number' => '2024-04-0011',
                 'user_npk' => '130072',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -2975,29 +2953,29 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0010',
+                'request_number' => '2024-04-0012',
                 'user_npk' => '134358',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-16 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2068, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2079, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0011',
+                'request_number' => '2024-04-0013',
                 'user_npk' => '134413',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-16 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2086, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2097, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0012',
+                'request_number' => '2024-04-0014',
                 'user_npk' => '194767',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3008,7 +2986,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0013',
+                'request_number' => '2024-04-0015',
                 'user_npk' => '194768',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3019,7 +2997,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0014',
+                'request_number' => '2024-04-0016',
                 'user_npk' => '194891',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3030,7 +3008,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0015',
+                'request_number' => '2024-04-0018',
                 'user_npk' => '235281',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3041,18 +3019,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0016',
+                'request_number' => '2024-04-0019',
                 'user_npk' => '235324',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-16 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2079, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2090, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0017',
+                'request_number' => '2024-04-0020',
                 'user_npk' => '235331',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3063,7 +3041,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0018',
+                'request_number' => '2024-04-0021',
                 'user_npk' => '245369',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3074,18 +3052,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0019',
+                'request_number' => '2024-04-0022',
                 'user_npk' => '315818',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-16 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2085, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 174, 'reasoning' => null, 'assets' => [['asset_id' => 2096, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0020',
+                'request_number' => '2024-04-0023',
                 'user_npk' => '144495',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3096,7 +3074,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0021',
+                'request_number' => '2024-04-0024',
                 'user_npk' => '184705',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3107,7 +3085,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0022',
+                'request_number' => '2024-04-0025',
                 'user_npk' => '205016',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3118,7 +3096,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0023',
+                'request_number' => '2024-04-0026',
                 'user_npk' => '215070',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3129,7 +3107,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0024',
+                'request_number' => '2024-04-0027',
                 'user_npk' => '235296',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3140,18 +3118,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0025',
+                'request_number' => '2024-04-0028',
                 'user_npk' => '300217',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-17 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2064, 'condition' => 'bagus', 'location_id' => 140]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2075, 'condition' => 'bagus', 'location_id' => 140]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0026',
+                'request_number' => '2024-04-0029',
                 'user_npk' => '130090',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3162,7 +3140,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0027',
+                'request_number' => '2024-04-0030',
                 'user_npk' => '245374',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3173,7 +3151,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0028',
+                'request_number' => '2024-04-0031',
                 'user_npk' => '033043',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3184,7 +3162,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0029',
+                'request_number' => '2024-04-0032',
                 'user_npk' => '033232',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3195,7 +3173,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0030',
+                'request_number' => '2024-04-0033',
                 'user_npk' => '124274',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3206,7 +3184,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0031',
+                'request_number' => '2024-04-0035',
                 'user_npk' => '194821',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3217,7 +3195,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0032',
+                'request_number' => '2024-04-0036',
                 'user_npk' => '225164',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3228,7 +3206,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0033',
+                'request_number' => '2024-04-0037',
                 'user_npk' => '306117',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3239,7 +3217,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0034',
+                'request_number' => '2024-04-0038',
                 'user_npk' => '184668',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3250,18 +3228,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-04-0035',
+                'request_number' => '2024-04-0039',
                 'user_npk' => '194829',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-04-25 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2067, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2078, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
-                'request_number' => '2024-04-0036',
+                'request_number' => '2024-04-0041',
                 'user_npk' => '073770',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3294,7 +3272,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-05-0003',
+                'request_number' => '2024-05-0004',
                 'user_npk' => '235280',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3305,7 +3283,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-05-0004',
+                'request_number' => '2024-05-0005',
                 'user_npk' => '235315',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3316,7 +3294,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-05-0005',
+                'request_number' => '2024-05-0007',
                 'user_npk' => '245367',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3327,18 +3305,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-05-0006',
+                'request_number' => '2024-05-0008',
                 'user_npk' => '205009',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2024-05-21 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2075, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2086, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2024-05-0007',
+                'request_number' => '2024-05-0009',
                 'user_npk' => '235318',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3382,7 +3360,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-06-0004',
+                'request_number' => '2024-06-0005',
                 'user_npk' => '033043',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3393,7 +3371,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-06-0005',
+                'request_number' => '2024-06-0006',
                 'user_npk' => '245390',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3404,7 +3382,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-07-0001',
+                'request_number' => '2024-07-0002',
                 'user_npk' => '134408',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3499,7 +3477,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-09-24 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6266, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 6267, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6317, 'condition' => 'bagus', 'location_id' => 215], ['asset_id' => 6318, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -3510,7 +3488,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-09-24 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6264, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6315, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -3565,11 +3543,11 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-09-24 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6265, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 69, 'model_id' => 489, 'reasoning' => null, 'assets' => [['asset_id' => 6316, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2024-10-0001',
+                'request_number' => '2024-10-0002',
                 'user_npk' => '194742',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3580,7 +3558,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-10-0002',
+                'request_number' => '2024-10-0003',
                 'user_npk' => '245382',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3591,7 +3569,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-10-0003',
+                'request_number' => '2024-10-0004',
                 'user_npk' => '314018',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3609,7 +3587,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-11-08 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 490, 'reasoning' => null, 'assets' => [['asset_id' => 6268, 'condition' => 'bagus', 'location_id' => 165]]],
+                    ['type_id' => 69, 'model_id' => 490, 'reasoning' => null, 'assets' => [['asset_id' => 6319, 'condition' => 'bagus', 'location_id' => 165]]],
                 ],
             ],
             [
@@ -3653,7 +3631,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2024-12-04 00:00:00',
                 'items' => [
-                    ['type_id' => 69, 'model_id' => 491, 'reasoning' => null, 'assets' => [['asset_id' => 6269, 'condition' => 'bagus', 'location_id' => 176]]],
+                    ['type_id' => 69, 'model_id' => 491, 'reasoning' => null, 'assets' => [['asset_id' => 6320, 'condition' => 'bagus', 'location_id' => 176]]],
                 ],
             ],
             [
@@ -3745,7 +3723,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0011',
+                'request_number' => '2024-12-0012',
                 'user_npk' => '073860',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3756,7 +3734,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0012',
+                'request_number' => '2024-12-0013',
                 'user_npk' => '205005',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3767,7 +3745,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0013',
+                'request_number' => '2024-12-0014',
                 'user_npk' => '245409',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3778,7 +3756,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0014',
+                'request_number' => '2024-12-0015',
                 'user_npk' => '245385',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -3789,7 +3767,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0015',
+                'request_number' => '2024-12-0017',
                 'user_npk' => '245417',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3800,7 +3778,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0016',
+                'request_number' => '2024-12-0018',
                 'user_npk' => '023013',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3811,7 +3789,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0017',
+                'request_number' => '2024-12-0019',
                 'user_npk' => '073775',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3822,7 +3800,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0018',
+                'request_number' => '2024-12-0020',
                 'user_npk' => '073865',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3833,7 +3811,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0019',
+                'request_number' => '2024-12-0021',
                 'user_npk' => '104153',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3844,7 +3822,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0020',
+                'request_number' => '2024-12-0022',
                 'user_npk' => '114236',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3855,7 +3833,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0021',
+                'request_number' => '2024-12-0023',
                 'user_npk' => '134367',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3866,7 +3844,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0022',
+                'request_number' => '2024-12-0024',
                 'user_npk' => '134408',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3878,7 +3856,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0023',
+                'request_number' => '2024-12-0025',
                 'user_npk' => '215071',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3889,7 +3867,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0024',
+                'request_number' => '2024-12-0027',
                 'user_npk' => '300917',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -3900,7 +3878,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2024-12-0025',
+                'request_number' => '2024-12-0028',
                 'user_npk' => '235364',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4021,7 +3999,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0011',
+                'request_number' => '2025-01-0012',
                 'user_npk' => '134408',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4032,7 +4010,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0012',
+                'request_number' => '2025-01-0013',
                 'user_npk' => '255488',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4043,7 +4021,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0013',
+                'request_number' => '2025-01-0014',
                 'user_npk' => '104099',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -4054,7 +4032,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0014',
+                'request_number' => '2025-01-0015',
                 'user_npk' => '033019',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4065,7 +4043,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0015',
+                'request_number' => '2025-01-0016',
                 'user_npk' => '104099',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4076,7 +4054,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0016',
+                'request_number' => '2025-01-0017',
                 'user_npk' => '245438',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4087,7 +4065,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0017',
+                'request_number' => '2025-01-0018',
                 'user_npk' => '255486',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4098,7 +4076,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-01-0018',
+                'request_number' => '2025-01-0019',
                 'user_npk' => '255489',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4138,7 +4116,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-02-11 00:00:00',
                 'items' => [
-                    ['type_id' => 62, 'model_id' => 427, 'reasoning' => null, 'assets' => [['asset_id' => 6129, 'condition' => 'bagus', 'location_id' => 153]]],
+                    ['type_id' => 62, 'model_id' => 427, 'reasoning' => null, 'assets' => [['asset_id' => 6180, 'condition' => 'bagus', 'location_id' => 153]]],
                 ],
             ],
             [
@@ -4231,7 +4209,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-02-0012',
+                'request_number' => '2025-02-0013',
                 'user_npk' => '255491',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4239,17 +4217,6 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2025-02-16 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 118, 'reasoning' => null, 'assets' => [['asset_id' => 1678, 'condition' => 'bagus', 'location_id' => 153]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-02-0013',
-                'user_npk' => '235253',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-02-19 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1814, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
@@ -4276,17 +4243,6 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2025-02-0016',
-                'user_npk' => '235322',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-02-21 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 161, 'reasoning' => null, 'assets' => [['asset_id' => 1926, 'condition' => 'bagus', 'location_id' => 232]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-02-0017',
                 'user_npk' => '073833',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4297,7 +4253,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-02-0018',
+                'request_number' => '2025-02-0017',
                 'user_npk' => '194767',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4309,7 +4265,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-02-0019',
+                'request_number' => '2025-02-0018',
                 'user_npk' => '063680',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4320,7 +4276,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-02-0020',
+                'request_number' => '2025-02-0019',
                 'user_npk' => '114200',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4470,7 +4426,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2934, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2946, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4481,62 +4437,51 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2941, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2953, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
                 'request_number' => '2025-05-0005',
-                'user_npk' => '134413',
-                'admin_npk' => '255578',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-05-19 00:00:00',
-                'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2933, 'condition' => 'bagus', 'location_id' => 121]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-05-0006',
                 'user_npk' => '184678',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2931, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2943, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2025-05-0007',
+                'request_number' => '2025-05-0006',
                 'user_npk' => '194820',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2936, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2948, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2025-05-0008',
+                'request_number' => '2025-05-0007',
                 'user_npk' => '194891',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2935, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2947, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2025-05-0009',
+                'request_number' => '2025-05-0008',
                 'user_npk' => '204983',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2923, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2935, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4547,7 +4492,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2929, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2941, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4558,7 +4503,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2918, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2930, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -4569,7 +4514,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-20 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2773, 'condition' => 'bagus', 'location_id' => 243]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2785, 'condition' => 'bagus', 'location_id' => 243]]],
                 ],
             ],
             [
@@ -4580,7 +4525,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-20 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2932, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2944, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4591,7 +4536,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-20 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2939, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2951, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4602,7 +4547,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-20 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2943, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2955, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4613,7 +4558,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-20 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2940, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2952, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4624,7 +4569,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-21 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2802, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2814, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -4635,7 +4580,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-21 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2794, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2806, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -4657,7 +4602,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2775, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2787, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -4668,7 +4613,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3411, 'condition' => 'bagus', 'location_id' => 224]]],
+                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3423, 'condition' => 'bagus', 'location_id' => 224]]],
                 ],
             ],
             [
@@ -4679,7 +4624,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2928, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2940, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4690,7 +4635,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2703, 'condition' => 'bagus', 'location_id' => 222]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2716, 'condition' => 'bagus', 'location_id' => 222]]],
                 ],
             ],
             [
@@ -4701,7 +4646,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3618, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3630, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -4712,7 +4657,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2782, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2794, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -4723,7 +4668,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2701, 'condition' => 'bagus', 'location_id' => 222]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2714, 'condition' => 'bagus', 'location_id' => 222]]],
                 ],
             ],
             [
@@ -4734,7 +4679,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3410, 'condition' => 'bagus', 'location_id' => 245]]],
+                    ['type_id' => 1, 'model_id' => 247, 'reasoning' => null, 'assets' => [['asset_id' => 3422, 'condition' => 'bagus', 'location_id' => 245]]],
                 ],
             ],
             [
@@ -4745,7 +4690,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2925, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2937, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -4756,7 +4701,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3617, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3629, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -4767,56 +4712,34 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2025-05-23 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3616, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 1, 'model_id' => 253, 'reasoning' => null, 'assets' => [['asset_id' => 3628, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
                 'request_number' => '2025-06-0001',
-                'user_npk' => '073866',
-                'admin_npk' => '255578',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-06-04 00:00:00',
-                'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2797, 'condition' => 'bagus', 'location_id' => 117]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-06-0002',
                 'user_npk' => '114236',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2823, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2835, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0003',
+                'request_number' => '2025-06-0002',
                 'user_npk' => '130096',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2825, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2837, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0004',
+                'request_number' => '2025-06-0003',
                 'user_npk' => '134370',
-                'admin_npk' => '255578',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-06-04 00:00:00',
-                'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2804, 'condition' => 'bagus', 'location_id' => 117]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-06-0005',
-                'user_npk' => '184708',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
@@ -4826,106 +4749,117 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-06-0006',
+                'request_number' => '2025-06-0004',
+                'user_npk' => '184708',
+                'admin_npk' => '255578',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2025-06-04 00:00:00',
+                'items' => [
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2828, 'condition' => 'bagus', 'location_id' => 117]]],
+                ],
+            ],
+            [
+                'request_number' => '2025-06-0005',
                 'user_npk' => '194757',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 2828, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 2840, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0007',
+                'request_number' => '2025-06-0006',
                 'user_npk' => '194825',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2820, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2832, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0008',
+                'request_number' => '2025-06-0007',
                 'user_npk' => '235348',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2818, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2830, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0009',
+                'request_number' => '2025-06-0008',
                 'user_npk' => '235354',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2815, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2827, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0010',
+                'request_number' => '2025-06-0009',
                 'user_npk' => '235355',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2819, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2831, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0011',
+                'request_number' => '2025-06-0010',
                 'user_npk' => '235363',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2793, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2805, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0012',
+                'request_number' => '2025-06-0014',
                 'user_npk' => '245438',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2826, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2838, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0013',
+                'request_number' => '2025-06-0015',
                 'user_npk' => '308818',
                 'admin_npk' => '140133',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4404, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4454, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0014',
+                'request_number' => '2025-06-0016',
                 'user_npk' => '314018',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-06-04 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2824, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2836, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
-                'request_number' => '2025-06-0015',
+                'request_number' => '2025-06-0017',
                 'user_npk' => '124299',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4936,29 +4870,29 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-06-0016',
-                'user_npk' => '194778',
-                'admin_npk' => '140133',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-06-16 00:00:00',
-                'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3418, 'condition' => 'bagus', 'location_id' => 115]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-06-0017',
-                'user_npk' => '205002',
-                'admin_npk' => '140133',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-06-16 00:00:00',
-                'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3429, 'condition' => 'bagus', 'location_id' => 115]]],
-                ],
-            ],
-            [
                 'request_number' => '2025-06-0018',
+                'user_npk' => '194778',
+                'admin_npk' => '255578',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2025-06-16 00:00:00',
+                'items' => [
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3430, 'condition' => 'bagus', 'location_id' => 236]]],
+                ],
+            ],
+            [
+                'request_number' => '2025-06-0019',
+                'user_npk' => '205002',
+                'admin_npk' => '255578',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2025-06-16 00:00:00',
+                'items' => [
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3441, 'condition' => 'bagus', 'location_id' => 236]]],
+                ],
+            ],
+            [
+                'request_number' => '2025-06-0022',
                 'user_npk' => '124299',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -4969,7 +4903,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-06-0019',
+                'request_number' => '2025-06-0023',
                 'user_npk' => '184697',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5020,7 +4954,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => 'PHR JP',
                 'start_date' => '2025-07-21 00:00:00',
                 'items' => [
-                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => 'PHR JP', 'assets' => [['asset_id' => 5917, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => 'PHR JP', 'assets' => [['asset_id' => 5968, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -5044,7 +4978,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'items' => [
                     ['type_id' => 50, 'model_id' => 97, 'reasoning' => null, 'assets' => [['asset_id' => 1273, 'condition' => 'bagus', 'location_id' => 139], ['asset_id' => 1433, 'condition' => 'bagus', 'location_id' => 215]]],
                     ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1445, 'condition' => 'bagus', 'location_id' => 120]]],
-                    ['type_id' => 55, 'model_id' => 367, 'reasoning' => null, 'assets' => [['asset_id' => 5918, 'condition' => 'bagus', 'location_id' => 120], ['asset_id' => 5919, 'condition' => 'bagus', 'location_id' => 120]]],
+                    ['type_id' => 55, 'model_id' => 367, 'reasoning' => null, 'assets' => [['asset_id' => 5969, 'condition' => 'bagus', 'location_id' => 120], ['asset_id' => 5970, 'condition' => 'bagus', 'location_id' => 120]]],
                 ],
             ],
             [
@@ -5100,7 +5034,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2025-08-29 00:00:00',
                 'items' => [
                     ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1446, 'condition' => 'bagus', 'location_id' => 232]]],
-                    ['type_id' => 55, 'model_id' => 367, 'reasoning' => null, 'assets' => [['asset_id' => 5920, 'condition' => 'bagus', 'location_id' => 232]]],
+                    ['type_id' => 55, 'model_id' => 367, 'reasoning' => null, 'assets' => [['asset_id' => 5971, 'condition' => 'bagus', 'location_id' => 232]]],
                 ],
             ],
             [
@@ -5123,7 +5057,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2025-09-23 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 150, 'reasoning' => 'PHR JP', 'assets' => [['asset_id' => 1754, 'condition' => 'bagus', 'location_id' => 215]]],
-                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => 'PHR JP', 'assets' => [['asset_id' => 5916, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 55, 'model_id' => 374, 'reasoning' => 'PHR JP', 'assets' => [['asset_id' => 5967, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
@@ -5249,17 +5183,6 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2025-10-0006',
-                'user_npk' => '235303',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2025-10-20 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 161, 'reasoning' => null, 'assets' => [['asset_id' => 1922, 'condition' => 'bagus', 'location_id' => 164]]],
-                ],
-            ],
-            [
-                'request_number' => '2025-10-0007',
                 'user_npk' => '245402',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5270,7 +5193,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0008',
+                'request_number' => '2025-10-0007',
                 'user_npk' => '255481',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5281,7 +5204,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0009',
+                'request_number' => '2025-10-0008',
                 'user_npk' => '255500FI',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5292,7 +5215,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0010',
+                'request_number' => '2025-10-0009',
                 'user_npk' => '255569',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5303,7 +5226,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0011',
+                'request_number' => '2025-10-0010',
                 'user_npk' => '255573FI',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5314,7 +5237,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0012',
+                'request_number' => '2025-10-0011',
                 'user_npk' => '255580',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5325,7 +5248,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0013',
+                'request_number' => '2025-10-0012',
                 'user_npk' => '255571',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5336,7 +5259,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0014',
+                'request_number' => '2025-10-0013',
                 'user_npk' => '255581',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5347,14 +5270,14 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2025-10-0015',
+                'request_number' => '2025-10-0014',
                 'user_npk' => '225168',
                 'admin_npk' => '130090',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2025-10-31 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4119, 'condition' => 'bagus', 'location_id' => 117]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4142, 'condition' => 'bagus', 'location_id' => 117]]],
                 ],
             ],
             [
@@ -5377,7 +5300,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2026-01-12 00:00:00',
                 'items' => [
                     ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1448, 'condition' => 'bagus', 'location_id' => 121]]],
-                    ['type_id' => 55, 'model_id' => 373, 'reasoning' => null, 'assets' => [['asset_id' => 5923, 'condition' => 'bagus', 'location_id' => 121], ['asset_id' => 5924, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 55, 'model_id' => 373, 'reasoning' => null, 'assets' => [['asset_id' => 5974, 'condition' => 'bagus', 'location_id' => 121], ['asset_id' => 5975, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -5432,8 +5355,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2785, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4648, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2797, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4698, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5444,9 +5367,9 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2774, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3882, 'condition' => 'bagus', 'location_id' => 223], ['asset_id' => 4041, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 4956, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2786, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3905, 'condition' => 'bagus', 'location_id' => 223], ['asset_id' => 4064, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 5006, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5457,7 +5380,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 4953, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 5003, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5468,7 +5391,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4994, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5044, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5479,8 +5402,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2784, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 4950, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2796, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 5000, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5491,7 +5414,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3949, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3972, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5513,7 +5436,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4998, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5048, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5524,7 +5447,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 4952, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 5002, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5535,7 +5458,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4999, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5049, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5546,8 +5469,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2803, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3985, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2815, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4008, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5558,7 +5481,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5003, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5053, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5569,7 +5492,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2811, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2823, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5580,7 +5503,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 4955, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 302, 'reasoning' => null, 'assets' => [['asset_id' => 5005, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5591,8 +5514,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4010, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4576, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 4033, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4626, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5614,7 +5537,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5001, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5051, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5625,7 +5548,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4654, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4704, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5647,7 +5570,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2652, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2665, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5658,9 +5581,9 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-19 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2651, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3873, 'condition' => 'bagus', 'location_id' => 223]]],
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4647, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2664, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 3, 'model_id' => 268, 'reasoning' => null, 'assets' => [['asset_id' => 3896, 'condition' => 'bagus', 'location_id' => 223]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4697, 'condition' => 'bagus', 'location_id' => 223]]],
                 ],
             ],
             [
@@ -5682,7 +5605,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-21 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2786, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 2798, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
@@ -5704,9 +5627,9 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-26 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3464, 'condition' => 'bagus', 'location_id' => 137]]],
-                    ['type_id' => 4, 'model_id' => 279, 'reasoning' => null, 'assets' => [['asset_id' => 4343, 'condition' => 'bagus', 'location_id' => 137]]],
-                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 4989, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3476, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 4, 'model_id' => 279, 'reasoning' => null, 'assets' => [['asset_id' => 4393, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 2, 'model_id' => 289, 'reasoning' => null, 'assets' => [['asset_id' => 5039, 'condition' => 'bagus', 'location_id' => 137]]],
                 ],
             ],
             [
@@ -5717,8 +5640,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-26 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3462, 'condition' => 'bagus', 'location_id' => 137]]],
-                    ['type_id' => 2, 'model_id' => 297, 'reasoning' => null, 'assets' => [['asset_id' => 4997, 'condition' => 'bagus', 'location_id' => 246]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3474, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 2, 'model_id' => 297, 'reasoning' => null, 'assets' => [['asset_id' => 5047, 'condition' => 'bagus', 'location_id' => 246]]],
                 ],
             ],
             [
@@ -5729,7 +5652,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-26 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3455, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3467, 'condition' => 'bagus', 'location_id' => 137]]],
                 ],
             ],
             [
@@ -5740,8 +5663,8 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-26 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3453, 'condition' => 'bagus', 'location_id' => 137]]],
-                    ['type_id' => 2, 'model_id' => 297, 'reasoning' => null, 'assets' => [['asset_id' => 4995, 'condition' => 'bagus', 'location_id' => 174]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3465, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 2, 'model_id' => 297, 'reasoning' => null, 'assets' => [['asset_id' => 5045, 'condition' => 'bagus', 'location_id' => 174]]],
                 ],
             ],
             [
@@ -5752,7 +5675,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-01-26 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3463, 'condition' => 'bagus', 'location_id' => 137]]],
+                    ['type_id' => 1, 'model_id' => 241, 'reasoning' => null, 'assets' => [['asset_id' => 3475, 'condition' => 'bagus', 'location_id' => 137]]],
                 ],
             ],
             [
@@ -5823,18 +5746,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-02-0009',
+                'request_number' => '2026-02-0010',
                 'user_npk' => '245438',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2026-02-23 00:00:00',
                 'items' => [
-                    ['type_id' => 60, 'model_id' => 410, 'reasoning' => null, 'assets' => [['asset_id' => 6090, 'condition' => 'bagus', 'location_id' => 215]]],
+                    ['type_id' => 60, 'model_id' => 410, 'reasoning' => null, 'assets' => [['asset_id' => 6141, 'condition' => 'bagus', 'location_id' => 215]]],
                 ],
             ],
             [
-                'request_number' => '2026-02-0010',
+                'request_number' => '2026-02-0011',
                 'user_npk' => '255522',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5845,7 +5768,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-02-0011',
+                'request_number' => '2026-02-0012',
                 'user_npk' => '255480',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -5951,7 +5874,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'reasoning' => null,
                 'start_date' => '2026-03-17 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3628, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3640, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
@@ -6032,7 +5955,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0010',
+                'request_number' => '2026-04-0011',
                 'user_npk' => '255486',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6043,7 +5966,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0011',
+                'request_number' => '2026-04-0012',
                 'user_npk' => '255488',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6055,7 +5978,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0012',
+                'request_number' => '2026-04-0013',
                 'user_npk' => '265603',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6066,7 +5989,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0013',
+                'request_number' => '2026-04-0014',
                 'user_npk' => '265609',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6077,18 +6000,18 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0014',
+                'request_number' => '2026-04-0015',
                 'user_npk' => '265611',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2026-04-28 00:00:00',
                 'items' => [
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2094, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2105, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2026-04-0015',
+                'request_number' => '2026-04-0016',
                 'user_npk' => '265612',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6099,7 +6022,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0016',
+                'request_number' => '2026-04-0017',
                 'user_npk' => '265623',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6110,7 +6033,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0017',
+                'request_number' => '2026-04-0018',
                 'user_npk' => '265625',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6121,7 +6044,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0018',
+                'request_number' => '2026-04-0019',
                 'user_npk' => '265626',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6132,7 +6055,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-04-0019',
+                'request_number' => '2026-04-0020',
                 'user_npk' => '255495',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6292,7 +6215,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-05-0016',
+                'request_number' => '2026-05-0018',
                 'user_npk' => '134391',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6326,29 +6249,29 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-07-0005',
+                'request_number' => '2026-07-0006',
                 'user_npk' => '020036',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2026-07-15 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3649, 'condition' => 'bagus', 'location_id' => 138]]],
+                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3661, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
             [
-                'request_number' => '2026-07-0006',
+                'request_number' => '2026-07-0007',
                 'user_npk' => '245385',
                 'admin_npk' => '255578',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2026-07-15 00:00:00',
                 'items' => [
-                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3640, 'condition' => 'bagus', 'location_id' => 121], ['asset_id' => 3641, 'condition' => 'bagus', 'location_id' => 121]]],
+                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3652, 'condition' => 'bagus', 'location_id' => 121], ['asset_id' => 3653, 'condition' => 'bagus', 'location_id' => 121]]],
                 ],
             ],
             [
-                'request_number' => '2026-07-0007',
+                'request_number' => '2026-07-0008',
                 'user_npk' => '265656',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -6512,7 +6435,7 @@ class ActualActiveRequestSeeder extends Seeder
                 'start_date' => '2026-08-31 00:00:00',
                 'items' => [
                     ['type_id' => 50, 'model_id' => 89, 'reasoning' => null, 'assets' => [['asset_id' => 1449, 'condition' => 'bagus', 'location_id' => 121]]],
-                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2063, 'condition' => 'rusak', 'location_id' => 77]]],
+                    ['type_id' => 53, 'model_id' => 173, 'reasoning' => null, 'assets' => [['asset_id' => 2074, 'condition' => 'rusak', 'location_id' => 77]]],
                 ],
             ],
             [
@@ -6629,17 +6552,6 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2026-09-0013',
-                'user_npk' => '245394',
-                'admin_npk' => '225164',
-                'req_type' => 'lt',
-                'reasoning' => null,
-                'start_date' => '2026-09-14 00:00:00',
-                'items' => [
-                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 1950, 'condition' => 'bagus', 'location_id' => 215]]],
-                ],
-            ],
-            [
-                'request_number' => '2026-09-0014',
                 'user_npk' => '235278',
                 'admin_npk' => '053573',
                 'req_type' => 'lt',
@@ -6650,7 +6562,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0015',
+                'request_number' => '2026-09-0014',
                 'user_npk' => '265640',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6661,7 +6573,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0016',
+                'request_number' => '2026-09-0015',
                 'user_npk' => '265664',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6672,7 +6584,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0017',
+                'request_number' => '2026-09-0016',
                 'user_npk' => '265639',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6683,7 +6595,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0018',
+                'request_number' => '2026-09-0017',
                 'user_npk' => '245409',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6694,7 +6606,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0019',
+                'request_number' => '2026-09-0018',
                 'user_npk' => '235355',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6705,7 +6617,7 @@ class ActualActiveRequestSeeder extends Seeder
                 ],
             ],
             [
-                'request_number' => '2026-09-0020',
+                'request_number' => '2026-09-0019',
                 'user_npk' => '255598',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
@@ -6717,13 +6629,200 @@ class ActualActiveRequestSeeder extends Seeder
             ],
             [
                 'request_number' => '2026-10-0007',
-                'user_npk' => '124274',
+                'user_npk' => '265626',
                 'admin_npk' => '225164',
                 'req_type' => 'lt',
                 'reasoning' => null,
                 'start_date' => '2026-10-02 00:00:00',
                 'items' => [
                     ['type_id' => 51, 'model_id' => 132, 'reasoning' => null, 'assets' => [['asset_id' => 1553, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0008',
+                'user_npk' => '265658',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-02 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 1950, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0009',
+                'user_npk' => '235303',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-08 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 2034, 'condition' => 'bagus', 'location_id' => 236]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0010',
+                'user_npk' => '265636',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-08 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 161, 'reasoning' => null, 'assets' => [['asset_id' => 1926, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0011',
+                'user_npk' => '194768',
+                'admin_npk' => '255578',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-15 00:00:00',
+                'items' => [
+                    ['type_id' => 1, 'model_id' => 251, 'reasoning' => null, 'assets' => [['asset_id' => 3665, 'condition' => 'bagus', 'location_id' => 221]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0012',
+                'user_npk' => '194711',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-16 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 161, 'reasoning' => null, 'assets' => [['asset_id' => 1922, 'condition' => 'bagus', 'location_id' => 215]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0013',
+                'user_npk' => '265671',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-16 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 151, 'reasoning' => null, 'assets' => [['asset_id' => 1801, 'condition' => 'bagus', 'location_id' => 229]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0014',
+                'user_npk' => '255490',
+                'admin_npk' => '255578',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-26 00:00:00',
+                'items' => [
+                    ['type_id' => 1, 'model_id' => 242, 'reasoning' => null, 'assets' => [['asset_id' => 3435, 'condition' => 'bagus', 'location_id' => 121]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0015',
+                'user_npk' => '094081',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-30 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 2035, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0016',
+                'user_npk' => '124264',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-30 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 140, 'reasoning' => null, 'assets' => [['asset_id' => 2039, 'condition' => 'bagus', 'location_id' => 137]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0017',
+                'user_npk' => '194925',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-30 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 130, 'reasoning' => null, 'assets' => [['asset_id' => 1638, 'condition' => 'bagus', 'location_id' => 221]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0018',
+                'user_npk' => '235253',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-30 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 1814, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-10-0019',
+                'user_npk' => '265668',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-10-30 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 143, 'reasoning' => null, 'assets' => [['asset_id' => 1748, 'condition' => 'bagus', 'location_id' => 232]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-11-0007',
+                'user_npk' => '104103',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-11-17 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 160, 'reasoning' => null, 'assets' => [['asset_id' => 2040, 'condition' => 'bagus', 'location_id' => 140]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-11-0008',
+                'user_npk' => '245368',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-11-17 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 166, 'reasoning' => null, 'assets' => [['asset_id' => 2041, 'condition' => 'bagus', 'location_id' => 221]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-11-0009',
+                'user_npk' => '255543',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-11-17 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 166, 'reasoning' => null, 'assets' => [['asset_id' => 2042, 'condition' => 'bagus', 'location_id' => 221]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-12-0001',
+                'user_npk' => '094077',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-12-01 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 140, 'reasoning' => null, 'assets' => [['asset_id' => 2036, 'condition' => 'bagus', 'location_id' => 176]]],
+                ],
+            ],
+            [
+                'request_number' => '2026-12-0002',
+                'user_npk' => '245365',
+                'admin_npk' => '225164',
+                'req_type' => 'lt',
+                'reasoning' => null,
+                'start_date' => '2026-12-02 00:00:00',
+                'items' => [
+                    ['type_id' => 51, 'model_id' => 145, 'reasoning' => null, 'assets' => [['asset_id' => 2044, 'condition' => 'bagus', 'location_id' => 138]]],
                 ],
             ],
         ];

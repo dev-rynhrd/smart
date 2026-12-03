@@ -9,9 +9,9 @@ class ActualInventorySeeder extends Seeder
     /**
      * Run the actual Inventory database seeds in relational dependency order.
      * Order:
-     * 1. Models (650 items)
-     * 2. Lots (659 items)
-     * 3. Assets (6,515 items)
+     * 1. Models (590 items)
+     * 2. Lots (599 items)
+     * 3. Assets (6,564 items)
      */
     public function run(): void
     {

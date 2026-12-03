@@ -173,7 +173,7 @@ class ActualVendorSeeder extends Seeder
                 'id' => 15,
                 'code' => 'VN00021',
                 'name' => 'Sentra Grafika Kompumedia',
-                'address' => 'Jl. Kaliata Timur II No 27 PT Rekayasa Engineering Gedung Graha RE Lt. Mezzanine Div ICT',
+                'address' => 'Jl. Kalibata Timur II No 27 PT Rekayasa Engineering Gedung Graha RE Lt. Mezzanine Div ICT',
                 'phone_number' => '81310527999',
                 'email' => null,
                 'description' => null,

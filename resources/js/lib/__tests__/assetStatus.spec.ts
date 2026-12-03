@@ -82,7 +82,7 @@ describe('assetStatus utility', () => {
 
     const mockT = (k: string) => ({
       'status.tersedia': 'Available',
-      'status.diAssignLt': 'Di-assign (LT)',
+      'status.diAssignLt': 'Assigned (LT)',
       'status.assignmentTidakValid': 'Invalid Assignment',
       'status.dipinjamSt': 'Borrowed (ST)',
       'status.pendingDm': 'Pending:DM',
@@ -93,7 +93,7 @@ describe('assetStatus utility', () => {
     }[k] || k);
 
     expect(getAssetStatusLabel('tersedia', mockT)).toBe('Available');
-    expect(getAssetStatusLabel('di_assign_lt', mockT)).toBe('Di-assign (LT)');
+    expect(getAssetStatusLabel('di_assign_lt', mockT)).toBe('Assigned (LT)');
     expect(getAssetStatusLabel('assignment_tak_valid', mockT)).toBe('Invalid Assignment');
     expect(getAssetStatusLabel('dipinjam_st', mockT)).toBe('Borrowed (ST)');
     expect(getAssetStatusLabel('lisensi_kedaluwarsa', mockT)).toBe('License Expired');
